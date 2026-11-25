@@ -103,6 +103,15 @@ describe('getRouteParams', () => {
     ).toEqual({userId: '23', postId: '42'});
   });
 
+  it('assigns values of a segment with several params next to other params', () => {
+    expect(
+      getRouteParams(
+        '/[category]/v[major]-[minor]/[...rest]',
+        '/shoes/v1-2/a/b'
+      )
+    ).toEqual({category: 'shoes', major: '1', minor: '2', '...rest': 'a/b'});
+  });
+
   it('handles special characters in parameter values', () => {
     expect(getRouteParams('/users/[userId]', '/users/23%20jane')).toEqual({
       userId: '23%20jane'

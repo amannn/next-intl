@@ -2,6 +2,7 @@ import {beforeEach, describe, expect, it} from 'vitest';
 import {
   getSortedPathnames,
   hasPathnamePrefixed,
+  matchTemplate,
   matchesPathname,
   normalizeTrailingSlash,
   prefixPathname,
@@ -114,6 +115,45 @@ describe('matchesPathname', () => {
         '/users/23/posts/42/comments'
       )
     ).toBe(false);
+  });
+});
+
+describe('matchTemplate', () => {
+  it('splits several params in a segment like a greedy match', () => {
+    expect(matchTemplate('/p/[a]-[b]-[c]', '/p/1-2-3-4')).toEqual([
+      '1-2',
+      '3',
+      '4'
+    ]);
+    expect(
+      matchTemplate(
+        '/users/[userId]-[userName]-hello',
+        '/users/23-jane-smith-hello'
+      )
+    ).toEqual(['23-jane', 'smith']);
+  });
+
+  it('matches the text between several params in a segment literally', () => {
+    expect(matchTemplate('/files/[name].[ext]', '/files/a.b.c')).toEqual([
+      'a.b',
+      'c'
+    ]);
+    expect(matchTemplate('/files/[name].[ext]', '/files/abc')).toBeUndefined();
+  });
+
+  it('matches several params in a segment in linear time', () => {
+    const template = '/p/[year]-[month]-[day]';
+    const start = performance.now();
+    for (const pathname of [
+      // Rejected by the regex
+      '/p/' + '-'.repeat(3000) + '/x',
+      // Accepted by the regex, then split
+      '/p/' + '-'.repeat(3000),
+      '/p/' + 'a'.repeat(3000)
+    ]) {
+      matchTemplate(template, pathname);
+    }
+    expect(performance.now() - start).toBeLessThan(1000);
   });
 });
 
