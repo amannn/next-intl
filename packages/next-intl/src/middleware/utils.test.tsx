@@ -195,6 +195,25 @@ describe('formatPathname', () => {
     );
   });
 
+  it('fills optional catch-all segments', () => {
+    expect(
+      formatPathnameTemplate('/categories/[[...slug]]', {'...slug': 'a/b'})
+    ).toBe('/categories/a/b');
+    expect(
+      formatPathnameTemplate('/categories/[[...slug]]', {'...slug': ''})
+    ).toBe('/categories/');
+  });
+
+  it('does not substitute placeholders that come from parameter values', () => {
+    expect(
+      formatPathnameTemplate('/[category]/[product]/reviews/[[...page]]', {
+        category: '[...page]',
+        product: 'example.com',
+        '...page': ''
+      })
+    ).toBe('/[...page]/example.com/reviews/');
+  });
+
   it('keeps `$` patterns in parameter values literally', () => {
     expect(formatPathnameTemplate('/users/[userId]', {userId: 'a$&b'})).toBe(
       '/users/a$&b'

@@ -238,19 +238,16 @@ export function getRouteParams(template: string, pathname: string) {
   return params;
 }
 
-export function formatPathnameTemplate(template: string, params?: object) {
+export function formatPathnameTemplate(
+  template: string,
+  params?: Record<string, string>
+) {
   if (!params) return template;
 
-  // Simplify syntax for optional catchall ('[[...slug]]') so
-  // we can replace the value with simple interpolation
-  template = template.replace(/\[\[/g, '[').replace(/\]\]/g, ']');
-
-  let result = template;
-  Object.entries(params).forEach(([key, value]) => {
-    result = result.replace(`[${key}]`, () => value);
-  });
-
-  return result;
+  // A single pass, so an inserted value is never read as a placeholder itself
+  return template.replace(/\[\[?([^\]]+)\]\]?/g, (match, key: string) =>
+    Object.prototype.hasOwnProperty.call(params, key) ? params[key] : match
+  );
 }
 
 export function formatPathname(
