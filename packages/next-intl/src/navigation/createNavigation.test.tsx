@@ -1103,12 +1103,26 @@ describe.each([
   });
 
   describe("localePrefix: 'as-needed', with `domains` and `pathnames`", () => {
-    const {Link, permanentRedirect, redirect} = createNavigation({
+    const {Link, getPathname, permanentRedirect, redirect} = createNavigation({
       locales,
       defaultLocale,
       domains,
       localePrefix: 'as-needed',
       pathnames
+    });
+
+    describe('getPathname', () => {
+      it('keeps params with dot segments on the current origin for the default locale', () => {
+        expect(
+          getPathname({
+            locale: 'en',
+            href: {
+              pathname: '/catch-all/[[...parts]]',
+              params: {parts: ['..', '', 'example.com']}
+            }
+          })
+        ).toBe('/example.com');
+      });
     });
 
     describe('Link', () => {
