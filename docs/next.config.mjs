@@ -163,12 +163,12 @@ export default withNextra({
     {
       source: '/docs/localization-management',
       destination: '/docs/workflows',
-      permanent: true
+      permanent: false
     },
     {
       source: '/docs/workflows/localization-management',
       destination: '/docs/workflows',
-      permanent: true
+      permanent: false
     },
     {
       source: '/docs/environments/sitemap',
