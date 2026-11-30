@@ -162,7 +162,12 @@ export default withNextra({
     },
     {
       source: '/docs/localization-management',
-      destination: '/docs/workflows/localization-management',
+      destination: '/docs/workflows',
+      permanent: true
+    },
+    {
+      source: '/docs/workflows/localization-management',
+      destination: '/docs/workflows',
       permanent: true
     },
     {
