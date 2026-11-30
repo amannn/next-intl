@@ -58,7 +58,11 @@ function resolvePath(
 
   let message = messages;
 
-  for (const part of key.split('.')) {
+  // Walking the key with `indexOf` avoids allocating an array via `split`
+  let start = 0;
+  for (;;) {
+    const dot = key.indexOf('.', start);
+    const part = dot === -1 ? key.slice(start) : key.slice(start, dot);
     const next = (message as any)[part];
 
     if (next == null) {
@@ -71,9 +75,9 @@ function resolvePath(
     }
 
     message = next;
+    if (dot === -1) return message;
+    start = dot + 1;
   }
-
-  return message;
 }
 
 function getMessagesOrError<Messages extends AbstractIntlMessages>(
