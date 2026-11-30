@@ -40,12 +40,14 @@ function createMemoCache<Value>(
   };
 }
 
-export function memoFn<Fn extends (...args: Array<any>) => any>(
+function memoFn<Fn extends (...args: Array<any>) => any>(
   fn: Fn,
   cache: Record<string, ReturnType<Fn> | undefined>
 ) {
   return memoize(fn, {
     cache: createMemoCache(cache),
+    // The default serializer stringifies an `arguments` object, which is much slower
+    serializer: JSON.stringify,
     strategy: strategies.variadic
   }) as Fn;
 }
