@@ -4,31 +4,7 @@ import IntlError from '../IntlError.js';
 import IntlErrorCode from '../IntlErrorCode.js';
 import type {RichTranslationValues} from '../TranslationValues.js';
 import convertFormatsToIntlMessageFormat from '../convertFormatsToIntlMessageFormat.js';
-import {
-  type IntlCache,
-  type IntlFormatters,
-  type MessageFormatter,
-  memoFn
-} from '../formatters.js';
 import type {FormatMessage} from './types.js';
-
-// Placed here for improved tree shaking. Somehow when this is placed in
-// `formatters.tsx`, then it can't be shaken off from `next-intl`.
-function createMessageFormatter(
-  cache: IntlCache,
-  intlFormatters: IntlFormatters
-): MessageFormatter {
-  const getMessageFormat = memoFn(
-    (...args: ConstructorParameters<typeof IntlMessageFormat>) =>
-      new IntlMessageFormat(args[0], args[1], args[2], {
-        formatters: intlFormatters,
-        ...args[3]
-      }),
-    cache.message
-  );
-
-  return getMessageFormat;
-}
 
 function getPlainMessage(
   candidate: string,
@@ -81,38 +57,44 @@ export default function formatMessage(
 
   const {cache, formats, formatters, globalFormats, locale, timeZone} = options;
 
-  // Lazy init the message formatter for better tree
-  // shaking in case message formatting is not used.
-  if (!formatters.getMessageFormat) {
-    formatters.getMessageFormat = createMessageFormatter(cache, formatters);
-  }
+  // Only stringify the inputs to avoid serializing the converted formats on every call
+  const cacheKey = JSON.stringify([
+    message,
+    locale,
+    timeZone,
+    globalFormats,
+    formats
+  ]);
 
-  let messageFormat;
-  try {
-    messageFormat = formatters.getMessageFormat(
-      message,
-      locale,
-      convertFormatsToIntlMessageFormat(globalFormats, formats, timeZone),
-      {
-        formatters: {
-          ...formatters,
-          getDateTimeFormat(locales, dateTimeOptions) {
-            // Workaround for https://github.com/formatjs/formatjs/issues/4279
-            return formatters.getDateTimeFormat(locales, {
-              ...dateTimeOptions,
-              timeZone: dateTimeOptions?.timeZone ?? timeZone
-            });
+  let messageFormat = cache.message[cacheKey];
+  if (!messageFormat) {
+    try {
+      messageFormat = new IntlMessageFormat(
+        message,
+        locale,
+        convertFormatsToIntlMessageFormat(globalFormats, formats, timeZone),
+        {
+          formatters: {
+            ...formatters,
+            getDateTimeFormat(locales, dateTimeOptions) {
+              // Workaround for https://github.com/formatjs/formatjs/issues/4279
+              return formatters.getDateTimeFormat(locales, {
+                ...dateTimeOptions,
+                timeZone: dateTimeOptions?.timeZone ?? timeZone
+              });
+            }
           }
         }
-      }
-    );
-  } catch (error) {
-    throw new IntlError(
-      IntlErrorCode.INVALID_MESSAGE,
-      process.env.NODE_ENV !== 'production'
-        ? `${(error as any).message} (${(error as any).originalMessage})`
-        : undefined
-    );
+      );
+    } catch (error) {
+      throw new IntlError(
+        IntlErrorCode.INVALID_MESSAGE,
+        process.env.NODE_ENV !== 'production'
+          ? `${(error as any).message} (${(error as any).originalMessage})`
+          : undefined
+      );
+    }
+    cache.message[cacheKey] = messageFormat;
   }
 
   const formattedMessage = messageFormat.format(

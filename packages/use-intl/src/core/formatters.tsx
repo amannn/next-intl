@@ -4,7 +4,7 @@ import type {IntlMessageFormat} from 'intl-messageformat';
 export type IntlCache = {
   dateTime: Record<string, Intl.DateTimeFormat>;
   number: Record<string, Intl.NumberFormat>;
-  message: Record<string, IntlMessageFormat>;
+  message: Record<string, IntlMessageFormat | undefined>;
   relativeTime: Record<string, Intl.RelativeTimeFormat>;
   pluralRules: Record<string, Intl.PluralRules>;
   list: Record<string, Intl.ListFormat>;
@@ -108,10 +108,4 @@ export function createIntlFormatters(cache: IntlCache): IntlFormatters {
   };
 }
 
-export type MessageFormatter = (
-  ...args: ConstructorParameters<typeof IntlMessageFormat>
-) => IntlMessageFormat;
-
-export type Formatters = IntlFormatters & {
-  getMessageFormat?: MessageFormatter;
-};
+export type Formatters = IntlFormatters;
