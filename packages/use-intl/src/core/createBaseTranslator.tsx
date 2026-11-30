@@ -48,23 +48,21 @@ function resolvePath(
   key: string,
   namespace?: string
 ) {
-  const fullKey = joinPath(namespace, key);
-
   if (!messages) {
     throw new Error(
       process.env.NODE_ENV !== 'production'
         ? `No messages available at \`${namespace}\`.`
-        : fullKey
+        : joinPath(namespace, key)
     );
   }
 
   let message = messages;
 
-  key.split('.').forEach((part) => {
+  for (const part of key.split('.')) {
     const next = (message as any)[part];
 
-    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
-    if (part == null || next == null) {
+    if (next == null) {
+      const fullKey = joinPath(namespace, key);
       throw new Error(
         process.env.NODE_ENV !== 'production'
           ? `Could not resolve \`${fullKey}\` in messages for locale \`${locale}\`.`
@@ -73,7 +71,7 @@ function resolvePath(
     }
 
     message = next;
-  });
+  }
 
   return message;
 }
