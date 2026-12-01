@@ -1,15 +1,9 @@
 import {useRouter} from 'next/router';
-import {
-  DocsThemeConfig,
-  Navbar,
-  ThemeSwitch,
-  useConfig
-} from 'nextra-theme-docs';
+import {DocsThemeConfig, Navbar, useConfig} from 'nextra-theme-docs';
 import {ComponentProps} from 'react';
 import AlgoliaSearch from '@/components/AlgoliaSearch';
 import Footer from '@/components/Footer';
 import Logo from '@/components/Logo';
-import PartnerSidebar from '@/components/PartnerSidebar';
 import Pre from '@/components/Pre';
 import config from './config';
 
@@ -55,16 +49,6 @@ export default {
     autoCollapse: true,
     defaultMenuCollapseLevel: 1,
     toggleButton: false
-  },
-  themeSwitch: {
-    component(props: ComponentProps<typeof ThemeSwitch>) {
-      return (
-        <div className="flex items-end justify-between">
-          <PartnerSidebar />
-          <ThemeSwitch {...props} />
-        </div>
-      );
-    }
   },
   navbar: {
     component: function CustomNavbar({
