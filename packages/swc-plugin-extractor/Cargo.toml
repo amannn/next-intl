@@ -1,4 +1,3 @@
-# Enables `trim-paths` below (unstable, the toolchain is pinned to a nightly)
 cargo-features = ["trim-paths"]
 
 [package]
