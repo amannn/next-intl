@@ -1,3 +1,6 @@
+# Enables `trim-paths` below (unstable, the toolchain is pinned to a nightly)
+cargo-features = ["trim-paths"]
+
 [package]
 name = "swc-plugin-extractor"
 version = "0.1.0"
@@ -40,3 +43,5 @@ testing = "27.0.0"
 codegen-units = 1
 lto = true
 strip = "symbols"
+# No absolute paths of the build machine in the binary, so it's reproducible
+trim-paths = "all"
