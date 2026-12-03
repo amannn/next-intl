@@ -29,7 +29,7 @@
   "devDependencies": {
     "@types/node": "^20.19.43",
     "@types/react": "^19.3.0",
-    "autoprefixer": "^10.6.2",
+    "autoprefixer": "^10.7.0",
     "eslint": "9.11.1",
     "eslint-config-molindo": "^8.0.0",
     "fast-glob": "^3.3.3",
