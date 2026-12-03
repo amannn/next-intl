@@ -12,7 +12,7 @@ trap 'rm -rf "$tmp"' EXIT
 
 npm pack "next-intl-swc-plugin-extractor@$version" --pack-destination "$tmp" --silent > /dev/null
 tar -xzf "$tmp"/*.tgz -C "$tmp" "package/target/$wasm"
-cargo build --locked --release --target wasm32-wasip1 --target-dir "$tmp/target"
+RUSTC_WRAPPER=./rustc-wrapper.sh cargo build --locked --release --target wasm32-wasip1 --target-dir "$tmp/target"
 
 if cmp -s "$tmp/target/$wasm" "$tmp/package/target/$wasm"; then
   echo "The build matches next-intl-swc-plugin-extractor@$version"
