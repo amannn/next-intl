@@ -154,7 +154,10 @@ function compileTemplate(template: string): CompiledTemplate {
         return '[segment]';
       }
       params.forEach(() => groups.push(undefined));
-      return segment;
+      // Match the text outside of params literally
+      return segment.replace(/\[[^\]]+\]\]?|[.*+?^${}()|\\]/g, (match) =>
+        match[1] ? match : '\\' + match
+      );
     })
     .join('/')
     // Replace optional catchall ('[[...slug]]')
