@@ -11,7 +11,7 @@
   "dependencies": {
     "@tailwindcss/postcss": "^4.3.5",
     "e2e-shared-ui": "workspace:*",
-    "next": "^16.4.6",
+    "next": "^16.5.0",
     "next-intl": "workspace:*",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -22,7 +22,7 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "eslint": "^9.39.5",
-    "eslint-config-next": "^16.4.6",
+    "eslint-config-next": "^16.5.0",
     "postcss": "^8.5.33",
     "prettier": "^3.10.1",
     "typescript": "^6.0.3"
