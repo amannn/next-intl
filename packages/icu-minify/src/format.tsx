@@ -438,10 +438,6 @@ function formatTag<RichTextElement>(
 function optimizeResult<RichTextElement>(
   result: Array<string | RichTextElement>
 ): string | RichTextElement | Array<string | RichTextElement> {
-  if (result.length === 0) {
-    return '';
-  }
-
   const merged: Array<string | RichTextElement> = [];
   let currentString = '';
 
@@ -461,8 +457,9 @@ function optimizeResult<RichTextElement>(
     merged.push(currentString);
   }
 
-  if (merged.length === 1) {
-    return merged[0];
+  // Empty strings are dropped above, so an empty result has no items
+  if (merged.length <= 1) {
+    return merged[0] ?? '';
   }
 
   return merged;

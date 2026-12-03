@@ -885,6 +885,12 @@ describe('cardinal plural (plural)', () => {
     );
   });
 
+  it('formats a message that is empty for the selected branch', () => {
+    const compiled = compile('{count, plural, =0 {} other {# new}}');
+    expect(formatMessage(compiled, 'en', {count: 0})).toBe('');
+    expect(formatMessage(compiled, 'en', {count: 2})).toBe('2 new');
+  });
+
   it('throws for a plural without other', () => {
     expect(() => compile('{count, plural, one {item}}')).toThrow(
       'MISSING_OTHER_CLAUSE'
