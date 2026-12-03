@@ -24,7 +24,10 @@
       "outputs": ["dist/**"]
     },
     "@eloqnt/extractor#build": {
-      "dependsOn": ["@eloqnt/messages#build"],
+      "dependsOn": [
+        "@eloqnt/messages#build",
+        "next-intl-swc-plugin-extractor#build"
+      ],
       "outputs": ["dist/**"]
     },
     "lint": {
