@@ -66,8 +66,12 @@ export default function format<RichTextElement = string>(
     return message;
   }
 
-  const result = formatNodes(message, locale, values, options, undefined);
-  return optimizeResult(result);
+  const result = optimizeResult(
+    formatNodes(message, locale, values, options, undefined)
+  );
+  // Empty strings are dropped while merging, but tag handlers still expect
+  // `[]` for empty content (like `intl-messageformat`)
+  return Array.isArray(result) && result.length === 0 ? '' : result;
 }
 
 type PluralContext = {
@@ -438,6 +442,10 @@ function formatTag<RichTextElement>(
 function optimizeResult<RichTextElement>(
   result: Array<string | RichTextElement>
 ): string | RichTextElement | Array<string | RichTextElement> {
+  if (result.length === 0) {
+    return '';
+  }
+
   const merged: Array<string | RichTextElement> = [];
   let currentString = '';
 
@@ -457,9 +465,8 @@ function optimizeResult<RichTextElement>(
     merged.push(currentString);
   }
 
-  // Empty strings are dropped above, so an empty result has no items
-  if (merged.length <= 1) {
-    return merged[0] ?? '';
+  if (merged.length === 1) {
+    return merged[0];
   }
 
   return merged;
