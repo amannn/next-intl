@@ -14,11 +14,13 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
 mkdir "$tmp/source"
-git archive "$name@$version" . | tar -x -f - -C "$tmp/source"
+git archive -o "$tmp/source.tar" "$name@$version" .
+tar -xf "$tmp/source.tar" -C "$tmp/source"
 (cd "$tmp/source" && npm run build --silent)
 
 if [ -n "$2" ]; then
-  (cd "$tmp" && pnpm stage download "$2" > /dev/null)
+  # `--dir` instead of `cd`, so the repo's pnpm version runs
+  pnpm --dir "$tmp" stage download "$2" > /dev/null
 else
   npm pack "$name@$version" --pack-destination "$tmp" --silent > /dev/null
 fi
