@@ -14,7 +14,7 @@ A report should include:
 - A minimal reproduction in a real app that uses the package's public API
 - What an attacker controls and what they gain
 
-You can expect a reply within a week. If the report is confirmed, the fix is developed in the advisory's temporary private fork and released as a patch. The advisory is published with a CVE once the patch is available. Reporters are credited in the advisory unless they prefer not to be.
+You can expect a reply within a week. If the report is confirmed, the fix is developed in the advisory's temporary private fork and released as a patch. The advisory is published once the patch is available, with a CVE where one has been assigned. Reporters are credited in the advisory unless they prefer not to be.
 
 ## Scope
 
@@ -51,7 +51,7 @@ Maintainers fix confirmed vulnerabilities without a public branch or pull reques
 
 1. Accept the report, or open a draft advisory for an issue found by a maintainer. Once the issue is confirmed, request a CVE on the advisory.
 2. Develop the fix with a patch changeset privately, in the advisory's temporary private fork. CI doesn't run there, so run the checks locally. Keep commit messages factual, since they're public before the advisory.
-3. Once the CVE is assigned, merge the fix on the advisory page, so that security tools pick up the vulnerability quickly. This lands the fix on `main`, where it's public, and stages a patch release. Approve it as soon as CI on `main` passes, to keep that gap short. Waiting for all CI checks here is important, as temporary private forks don't run CI workflows.
-4. Once the patch is live, enter its version as the patched version and publish the advisories the same day.
+3. Merge the fix into `main`, ideally once the CVE is assigned, so that security tools pick up the vulnerability quickly. If the CVE takes more than a few days, don't hold the fix back for it. This makes the fix public and stages a patch release. Approve it as soon as CI on `main` passes, to keep that gap short. Waiting for all CI checks here is important, as temporary private forks don't run CI workflows.
+4. Once the patch is live, enter its version as the patched version and publish the advisories the same day. Open pull requests in the temporary private fork need to be closed first.
 
 Issues that can't be exploited in practice are fixed as hardening, without an advisory.
