@@ -4,7 +4,7 @@
   "scripts": {
     "version-packages": "changeset version && pnpm install --lockfile-only",
     "release:approve": "./scripts/approve-release.sh",
-    "build-packages": "turbo run build --filter './packages/**' --filter '!./packages/swc-plugin-extractor'"
+    "build-packages": "turbo run build --filter './packages/**'"
   },
   "devDependencies": {
     "@changesets/changelog-github": "1.0.1",

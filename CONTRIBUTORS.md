@@ -31,9 +31,10 @@ We aim to create resources that help developers in the following situations:
 ### Setup
 
 1. Make sure you have [pnpm](https://pnpm.io/) installed
-2. Clone the repo
-3. `pnpm install`
-4. `pnpm build-packages`
+2. Install Rust via [rustup](https://rustup.rs/)
+3. Clone the repo
+4. `pnpm install`
+5. `pnpm build-packages`
 
 Now, you're all set and you can work on individual packages.
 
