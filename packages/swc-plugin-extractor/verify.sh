@@ -1,22 +1,32 @@
 #!/bin/sh
-# Checks that the Wasm binary of a published version is identical to a build
-# of the current checkout (check out the version's tag first).
-# Usage: pnpm verify [version], defaults to the version in package.json
+# Checks that the Wasm binary of a version is identical to a build of its
+# source, i.e. the version's git tag.
+# Usage: pnpm verify [version] [stage-id]
+# The version defaults to the one in package.json. With a stage id, the staged
+# tarball is checked instead of the published one.
 set -e
 cd "$(dirname "$0")"
 
+name=$(node -p "require('./package.json').name")
 version=${1:-$(node -p "require('./package.json').version")}
-wasm=wasm32-wasip1/release/swc_plugin_extractor.wasm
+wasm=target/wasm32-wasip1/release/swc_plugin_extractor.wasm
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
-npm pack "next-intl-swc-plugin-extractor@$version" --pack-destination "$tmp" --silent > /dev/null
-tar -xzf "$tmp"/*.tgz -C "$tmp" "package/target/$wasm"
-RUSTC_WRAPPER=./rustc-wrapper.sh cargo build --locked --release --target wasm32-wasip1 --target-dir "$tmp/target"
+mkdir "$tmp/source"
+git archive "$name@$version" . | tar -x -f - -C "$tmp/source"
+(cd "$tmp/source" && npm run build --silent)
 
-if cmp -s "$tmp/target/$wasm" "$tmp/package/target/$wasm"; then
-  echo "The build matches next-intl-swc-plugin-extractor@$version"
+if [ -n "$2" ]; then
+  (cd "$tmp" && pnpm stage download "$2" > /dev/null)
 else
-  echo "The build differs from next-intl-swc-plugin-extractor@$version" >&2
+  npm pack "$name@$version" --pack-destination "$tmp" --silent > /dev/null
+fi
+tar -xzf "$tmp"/*.tgz -C "$tmp" "package/$wasm"
+
+if cmp -s "$tmp/source/$wasm" "$tmp/package/$wasm"; then
+  echo "The build matches $name@$version"
+else
+  echo "The build differs from $name@$version" >&2
   exit 1
 fi

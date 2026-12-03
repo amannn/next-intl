@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "version-packages": "changeset version && pnpm install --lockfile-only",
-    "release:approve": "./scripts/approve-release.sh",
+    "approve-release": "./scripts/approve-release.sh",
     "build-packages": "turbo run build --filter './packages/**'"
   },
   "devDependencies": {

@@ -4,6 +4,15 @@
 # `gh auth login`. See https://github.com/amannn/next-intl/blob/main/CONTRIBUTORS.md#stable-releases
 set -e
 
+# Approving publishes the staged versions, so first check that the SWC plugin's
+# Wasm binary was built from its source
+git fetch --tags --quiet
+staged=$(pnpm stage list next-intl-swc-plugin-extractor --json)
+staged=$(echo "$staged" | node -p 'JSON.parse(require("fs").readFileSync(0, "utf8")).map((item) => `${item.id}@${item.version}`).join(" ")')
+for item in $staged; do
+  packages/swc-plugin-extractor/verify.sh "${item#*@}" "${item%%@*}"
+done
+
 # Pick the versions to approve, one OTP for all
 echo
 echo "The staged versions are listed below for confirmation."
