@@ -1,5 +1,5 @@
 ---
-'@eloqnt/po-parser': minor
+'@eloqnt/po-parser': patch
 ---
 
-Initial release, moved from [`po-parser`](https://www.npmjs.com/package/po-parser) 2.2.0 with the same API.
+First release under this name, moved from [`po-parser`](https://www.npmjs.com/package/po-parser) with the same API.
