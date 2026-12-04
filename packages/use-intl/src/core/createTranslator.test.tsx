@@ -444,6 +444,11 @@ describe('type safety', () => {
       }
     });
 
+    it('strips ICU escape quotes from `>`', () => {
+      const t = translateMessage("Press '>' to continue");
+      expect(t('msg')).toBe('Press > to continue');
+    });
+
     it('validates simple rich text', () => {
       const t = translateMessage(
         'Please refer to <guidelines>the guidelines</guidelines>.'

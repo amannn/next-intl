@@ -1,5 +1,11 @@
 # @eloqnt/format-json
 
+## 0.1.2
+
+### Patch Changes
+
+- Skip retained empty values whose path runs through an array when writing a messages file. (, [`a0be20e`](https://github.com/amannn/next-intl/commit/a0be20ef12d1596ba01306ffdae2711f54a0e858), [@amannn](https://github.com/amannn))
+
 ## 0.1.1
 
 ### Patch Changes

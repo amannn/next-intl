@@ -94,6 +94,17 @@ it('treats null as absent but reproduces it on the file it came from', () => {
   });
 });
 
+it('reproduces empty values inside arrays on encode', () => {
+  const codec = createJsonCodec();
+  const messages = codec.decode('{"items": ["One", []]}', {
+    locale: 'en',
+    sourceLocale: 'en'
+  });
+  expect(JSON.parse(encodeBack(codec, messages))).toEqual({
+    items: ['One', []]
+  });
+});
+
 it('reproduces empty arrays and objects on encode', () => {
   const codec = createJsonCodec();
   const messages = codec.decode('{"empty": [], "blank": {}}', {
@@ -160,6 +171,33 @@ it('resolves a structure conflict toward the source shape on write', () => {
     {locale: 'de', sourceMessagesById}
   );
   expect(JSON.parse(written)).toEqual({a: ['Eins', 'Zwei']});
+});
+
+it('drops retained values whose path runs through an array of the source shape', () => {
+  const source = createJsonCodec();
+  const sourceMessages = source.decode('{"list": ["One"]}', {
+    locale: 'en',
+    sourceLocale: 'en'
+  });
+  const sourceMessagesById = new Map(
+    sourceMessages.map((message) => [message.id, message])
+  );
+
+  const target = createJsonCodec();
+  target.decode('{"list": {"__proto__": {"__proto__": {"polluted": {}}}}}', {
+    locale: 'de',
+    sourceLocale: 'en'
+  });
+  try {
+    const written = target.encode(
+      [{id: 'list.0', message: 'Eins', description: [], references: []}],
+      {locale: 'de', sourceMessagesById}
+    );
+    expect(JSON.parse(written)).toEqual({list: ['Eins']});
+    expect(Object.prototype).not.toHaveProperty('polluted');
+  } finally {
+    delete (Object.prototype as Record<string, unknown>).polluted;
+  }
 });
 
 it('treats keys that collide with Object.prototype members as plain messages', () => {

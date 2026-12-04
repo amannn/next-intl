@@ -48,23 +48,25 @@ function resolvePath(
   key: string,
   namespace?: string
 ) {
-  const fullKey = joinPath(namespace, key);
-
   if (!messages) {
     throw new Error(
       process.env.NODE_ENV !== 'production'
         ? `No messages available at \`${namespace}\`.`
-        : fullKey
+        : joinPath(namespace, key)
     );
   }
 
   let message = messages;
 
-  key.split('.').forEach((part) => {
+  // Walking the key with `indexOf` avoids allocating an array via `split`
+  let start = 0;
+  for (;;) {
+    const dot = key.indexOf('.', start);
+    const part = dot === -1 ? key.slice(start) : key.slice(start, dot);
     const next = (message as any)[part];
 
-    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
-    if (part == null || next == null) {
+    if (next == null) {
+      const fullKey = joinPath(namespace, key);
       throw new Error(
         process.env.NODE_ENV !== 'production'
           ? `Could not resolve \`${fullKey}\` in messages for locale \`${locale}\`.`
@@ -73,9 +75,9 @@ function resolvePath(
     }
 
     message = next;
-  });
-
-  return message;
+    if (dot === -1) return message;
+    start = dot + 1;
+  }
 }
 
 function getMessagesOrError<Messages extends AbstractIntlMessages>(

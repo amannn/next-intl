@@ -166,7 +166,10 @@ export function compileLocalizedPathname<AppLocales extends Locales, Pathname>({
         );
       }
 
-      compiled = encodePathname(compiled);
+      // `new URL()` resolves dot segments in param values, which can leave
+      // several leading slashes. Keep one, so the result is never read as
+      // a protocol-relative URL.
+      compiled = encodePathname(compiled).replace(/^\/{2,}/, '/');
     } else {
       // Unknown pathnames
       compiled = value;

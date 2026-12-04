@@ -102,8 +102,7 @@ export function matchesPathname(
   const normalizedTemplate = normalizeTrailingSlash(template);
   const normalizedPathname = normalizeTrailingSlash(pathname);
 
-  const regex = templateToRegex(normalizedTemplate);
-  return regex.test(normalizedPathname);
+  return matchTemplate(normalizedTemplate, normalizedPathname) !== undefined;
 }
 
 export function getLocalePrefix<
@@ -125,14 +124,39 @@ export function getLocaleAsPrefix(locale: string) {
   return '/' + locale;
 }
 
-// Templates come from the `pathnames` config, therefore the cache is bounded
-const templateRegexCache = new Map<string, RegExp>();
+type CompiledTemplate = {
+  regex: RegExp;
+  /**
+   * One entry per capture group of `regex`: the literals around the params of
+   * a segment that is captured whole, or `undefined` for a single param.
+   */
+  groups: Array<Array<string> | undefined>;
+};
 
-export function templateToRegex(template: string): RegExp {
-  const cached = templateRegexCache.get(template);
+// Templates come from the `pathnames` config, therefore the cache is bounded
+const compiledTemplateCache = new Map<string, CompiledTemplate>();
+
+function compileTemplate(template: string): CompiledTemplate {
+  const cached = compiledTemplateCache.get(template);
   if (cached) return cached;
 
+  // A segment with several params (e.g. `[userId]-[userName]`) is captured
+  // whole and split afterwards: overlapping `([^/]+)` groups would backtrack
+  // polynomially on a request path that fails to match.
+  const groups: CompiledTemplate['groups'] = [];
   const regexPattern = template
+    .split('/')
+    .map((segment) => {
+      const params = segment.match(/\[[^\]]+\]/g) ?? [];
+      if (params.length > 1 && !segment.includes('[...')) {
+        groups.push(segment.split(/\[[^\]]+\]/));
+        // Becomes a single `([^/]+)` below
+        return '[segment]';
+      }
+      params.forEach(() => groups.push(undefined));
+      return segment;
+    })
+    .join('/')
     // Replace optional catchall ('[[...slug]]')
     .replace(/\/\[\[(\.\.\.[^\]]+)\]\]/g, '(?:/(.*))?') // With leading slash
     .replace(/\[\[(\.\.\.[^\]]+)\]\]/g, '(?:/(.*))?') // Without leading slash
@@ -141,9 +165,55 @@ export function templateToRegex(template: string): RegExp {
     // Replace regular parameter ('[slug]')
     .replace(/\[([^\]]+)\]/g, '([^/]+)');
 
-  const regex = new RegExp(`^${regexPattern}$`);
-  templateRegexCache.set(template, regex);
-  return regex;
+  const compiled = {regex: new RegExp(`^${regexPattern}$`), groups};
+  compiledTemplateCache.set(template, compiled);
+  return compiled;
+}
+
+/**
+ * Returns the values of the template's params in order of appearance, or
+ * `undefined` if the pathname doesn't match.
+ */
+export function matchTemplate(template: string, pathname: string) {
+  const {groups, regex} = compileTemplate(template);
+  const match = regex.exec(pathname);
+  if (!match) return undefined;
+
+  const values: Array<string | undefined> = [];
+  for (let i = 0; i < groups.length; i++) {
+    const literals = groups[i];
+    const value = match[i + 1];
+    if (!literals) {
+      values.push(value);
+      continue;
+    }
+    const segmentValues = value && splitSegment(value, literals);
+    if (!segmentValues) return undefined;
+    values.push(...segmentValues);
+  }
+  return values;
+}
+
+// Gives the same values as the greedy regex: each literal is searched from the
+// right, at its latest position that leaves every param non-empty.
+function splitSegment(segment: string, literals: Array<string>) {
+  const first = literals[0];
+  const last = literals[literals.length - 1];
+  if (!segment.startsWith(first) || !segment.endsWith(last)) return undefined;
+
+  const values: Array<string> = [];
+  let end = segment.length - last.length;
+  for (let i = literals.length - 2; i > 0; i--) {
+    const literal = literals[i];
+    // Leave at least one character for the param after the literal …
+    const start = segment.lastIndexOf(literal, end - literal.length - 1);
+    // … and at least one for the param before it
+    if (start <= first.length) return undefined;
+    values.unshift(segment.slice(start + literal.length, end));
+    end = start;
+  }
+  values.unshift(segment.slice(first.length, end));
+  return values;
 }
 
 function isOptionalCatchAllSegment(pathname: string) {

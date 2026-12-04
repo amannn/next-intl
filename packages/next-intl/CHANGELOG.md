@@ -3,6 +3,20 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 4.16.3
+
+### Patch Changes
+
+- Update `@formatjs/intl-localematcher` to v0.10. (, [`caffd44`](https://github.com/amannn/next-intl/commit/caffd44d58aacaf8a6d1e763c0319b909d2796d2), [@amannn](https://github.com/amannn))
+
+- Fill localized pathname templates in a single pass in the middleware when redirecting between localized pathnames. (, [`c48184c`](https://github.com/amannn/next-intl/commit/c48184c967c6f05aab3df5683829ae7c7813a62c), [@amannn](https://github.com/amannn))
+
+- Keep pathnames compiled from `params` on the current origin in `getPathname`, `Link` and `redirect`. (, [`e07341e`](https://github.com/amannn/next-intl/commit/e07341e3d0df0d3554f48dd9381b72ffc81dbba8), [@amannn](https://github.com/amannn))
+
+- Match localized pathnames with several params in one segment (e.g. `/p/[year]-[month]-[day]`) in linear time, matching the text between them literally. (, [`34383db`](https://github.com/amannn/next-intl/commit/34383dbdc907763c9b5397cedd9487e5c61c8457), [@amannn](https://github.com/amannn))
+- Updated dependencies [[`a0be20e`](https://github.com/amannn/next-intl/commit/a0be20ef12d1596ba01306ffdae2711f54a0e858)]:
+  - @eloqnt/format-json@0.1.2
+
 ## 4.16.2
 
 ### Patch Changes

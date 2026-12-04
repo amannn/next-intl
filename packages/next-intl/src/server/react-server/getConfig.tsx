@@ -81,6 +81,7 @@ async function getConfigImpl(localeOverride?: Locale): Promise<{
   getMessageFallback: NonNullable<IntlConfig['getMessageFallback']>;
   messages?: NonNullable<IntlConfig['messages']>;
   now?: NonNullable<IntlConfig['now']>;
+  _cache: ReturnType<typeof _createCache>;
   _formatters: ReturnType<typeof _createIntlFormatters>;
 }> {
   const runtimeConfig = await receiveRuntimeConfig(
@@ -89,6 +90,7 @@ async function getConfigImpl(localeOverride?: Locale): Promise<{
   );
   return {
     ...initializeConfig(runtimeConfig),
+    _cache: getCache(),
     _formatters: getFormatters(getCache()),
     timeZone: runtimeConfig.timeZone || getDefaultTimeZone()
   };
