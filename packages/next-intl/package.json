@@ -150,6 +150,7 @@
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.5",
     "@edge-runtime/vm": "^5.0.0",
+    "@eloqnt/po-parser": "workspace:~",
     "@size-limit/preset-small-lib": "^11.2.0",
     "@testing-library/react": "^16.3.3",
     "@types/negotiator": "^0.6.5",
@@ -162,7 +163,6 @@
     "eslint-plugin-react-compiler": "0.0.0-experimental-8e3b87c-20240822",
     "next": "^16.4.6",
     "path-to-regexp": "^6.3.0",
-    "po-parser": "^2.2.0",
     "prettier": "^3.10.1",
     "publint": "^0.3.25",
     "react": "^19.3.1",

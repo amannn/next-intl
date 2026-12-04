@@ -37,7 +37,7 @@
   },
   "dependencies": {
     "@eloqnt/config": "workspace:^",
-    "po-parser": "^2.2.0"
+    "@eloqnt/po-parser": "workspace:^"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.5",
