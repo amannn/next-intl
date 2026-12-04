@@ -14,8 +14,9 @@ function getPlainMessage(
   return (
     // 1. Values are provided
     values ||
-      // 2. There are ICU escape sequences (e.g. "'{name'}")
-      (candidate.includes("'") && /'[{}<#|']/.test(candidate)) ||
+      // 2. There are ICU escape sequences (e.g. "'{name'}"). `'#'` is only
+      //    an escape in plurals, which always come with values.
+      (candidate.includes("'") && /'[{}<>']/.test(candidate)) ||
       // 3. There are missing arguments or tags (dev-only error handling)
       (process.env.NODE_ENV !== 'production' && /<|{/.test(candidate))
       ? undefined // Compile
