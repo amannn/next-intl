@@ -154,7 +154,12 @@ function compileTemplate(template: string): CompiledTemplate {
         return '[segment]';
       }
       params.forEach(() => groups.push(undefined));
-      return segment;
+      // Match the text outside of params literally: params (`[slug]`,
+      // `[...slug]`, `[[...slug]]`) are kept, every other character with a
+      // special meaning in a regex gets a backslash (`/rss.xml` → `/rss\.xml`)
+      return segment.replace(/\[[^\]]+\]\]?|[.*+?^${}()|\\]/g, (match) =>
+        match[1] ? match : '\\' + match
+      );
     })
     .join('/')
     // Replace optional catchall ('[[...slug]]')

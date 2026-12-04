@@ -155,6 +155,18 @@ describe('matchTemplate', () => {
     }
     expect(performance.now() - start).toBeLessThan(1000);
   });
+
+  it('matches static text literally', () => {
+    expect(matchTemplate('/rss.xml', '/rss.xml')).toEqual([]);
+    expect(matchTemplate('/rss.xml', '/rssXxml')).toBeUndefined();
+    expect(matchTemplate('/files/[name].json', '/files/a.json')).toEqual(['a']);
+    expect(
+      matchTemplate('/files/[name].json', '/files/aXjson')
+    ).toBeUndefined();
+    expect(matchTemplate('/c++/[slug]', '/c++/intro')).toEqual(['intro']);
+    expect(matchTemplate('/(a|b)/[slug]', '/a/intro')).toBeUndefined();
+    expect(matchTemplate('/a.b]', '/aXb]')).toBeUndefined();
+  });
 });
 
 describe('getSortedPathnames', () => {
