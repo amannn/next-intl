@@ -814,6 +814,30 @@ describe('serialize', () => {
     `);
   });
 
+  it('serializes extracted comments that contain newlines', () => {
+    const serialized = POParser.serialize({
+      messages: [
+        {
+          msgid: 'hello',
+          msgstr: 'Hello',
+          extractedComments: ['First line\nSecond line', 'Windows\r\nnewline']
+        }
+      ]
+    });
+    expect(serialized).toMatchInlineSnapshot(`
+      "#. First line
+      #. Second line
+      #. Windows
+      #. newline
+      msgid "hello"
+      msgstr "Hello"
+      "
+    `);
+    expect(POParser.parse(serialized).messages?.[0]?.extractedComments).toEqual(
+      ['First line', 'Second line', 'Windows', 'newline']
+    );
+  });
+
   it('serializes nested namespaces correctly', () => {
     expect(
       POParser.serialize({

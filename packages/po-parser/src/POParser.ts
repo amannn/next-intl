@@ -280,7 +280,10 @@ export default class POParser {
       for (const entry of catalog.messages) {
         if (entry.extractedComments && entry.extractedComments.length > 0) {
           for (const comment of entry.extractedComments) {
-            lines.push(`${POParser.COMMENTS.EXTRACTED} ${comment}`);
+            // A comment can't span lines, so each line gets its own `#.`
+            for (const part of comment.split(/\r?\n/)) {
+              lines.push(`${POParser.COMMENTS.EXTRACTED} ${part}`);
+            }
           }
         }
 
