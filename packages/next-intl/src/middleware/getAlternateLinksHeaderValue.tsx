@@ -47,6 +47,9 @@ export default function getAlternateLinksHeaderValue<
 }) {
   const normalizedUrl = request.nextUrl.clone();
 
+  // Search params of the request are not part of the alternate links
+  normalizedUrl.search = '';
+
   const host = getHost(request.headers);
   if (host) {
     normalizedUrl.port = '';
