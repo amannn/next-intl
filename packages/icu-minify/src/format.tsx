@@ -66,8 +66,12 @@ export default function format<RichTextElement = string>(
     return message;
   }
 
-  const result = formatNodes(message, locale, values, options, undefined);
-  return optimizeResult(result);
+  const result = optimizeResult(
+    formatNodes(message, locale, values, options, undefined)
+  );
+  // Empty strings are dropped while merging, but tag handlers still expect
+  // `[]` for empty content (like `intl-messageformat`)
+  return Array.isArray(result) && result.length === 0 ? '' : result;
 }
 
 type PluralContext = {

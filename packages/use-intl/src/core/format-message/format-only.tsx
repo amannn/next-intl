@@ -11,6 +11,9 @@ export default function formatMessage(
   /** The precompiled ICU message (CompiledMessage from icu-minify) */
   ...[, message, values, options]: Parameters<FormatMessage<CompiledMessage>>
 ): ReturnType<FormatMessage<CompiledMessage>> {
+  // Plain strings are compiled to themselves
+  if (typeof message === 'string') return message;
+
   const {formats, globalFormats, locale, ...rest} = options;
 
   const result = format<ReactNode>(message, locale, values, {

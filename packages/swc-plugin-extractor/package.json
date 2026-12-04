@@ -16,7 +16,8 @@
   "scripts": {
     "prepublishOnly": "turbo build",
     "test": "cargo test --release",
-    "build": "cargo build --release --target wasm32-wasip1 --target-dir target"
+    "build": "RUSTC_WRAPPER=./rustc-wrapper.sh cargo build --locked --release --target wasm32-wasip1 --target-dir target",
+    "verify": "./verify.sh"
   },
   "main": "target/wasm32-wasip1/release/swc_plugin_extractor.wasm",
   "files": [

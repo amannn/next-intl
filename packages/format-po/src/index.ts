@@ -1,5 +1,5 @@
 import {defineCodec} from '@eloqnt/config';
-import POParser, {type Entry} from 'po-parser';
+import POParser, {type Entry} from '@eloqnt/po-parser';
 
 /**
  * The layouts the codec can round-trip. Files identify their own layout and

@@ -290,6 +290,40 @@ describe.each([{basePath: undefined}, {basePath: '/base'}])(
       ]);
     });
 
+    it('leaves out search params of the request for type domain', () => {
+      const routing = receiveRoutingConfig({
+        defaultLocale: 'en',
+        locales: ['en', 'es'],
+        localePrefix: 'as-needed',
+        domains: [
+          {
+            domain: 'example.com',
+            defaultLocale: 'en',
+            locales: ['en', 'es']
+          },
+          {
+            domain: 'example.es',
+            defaultLocale: 'es',
+            locales: ['es']
+          }
+        ]
+      });
+
+      expect(
+        getAlternateLinksHeaderValue({
+          routing,
+          request: getMockRequest(
+            'https://example.com/about?utm_source=newsletter'
+          ),
+          resolvedLocale: 'en'
+        }).split(', ')
+      ).toEqual([
+        `<https://example.com${basePath}/about>; rel="alternate"; hreflang="en"`,
+        `<https://example.com${basePath}/es/about>; rel="alternate"; hreflang="es"`,
+        `<https://example.es${basePath}/about>; rel="alternate"; hreflang="es"`
+      ]);
+    });
+
     it("works for type domain with `localePrefix: 'always'`", () => {
       const routing = receiveRoutingConfig({
         defaultLocale: 'en',
