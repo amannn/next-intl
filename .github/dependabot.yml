@@ -45,3 +45,4 @@ updates:
       - dependency-name: '@types/node' # Follows the lowest supported Node.js version
         update-types: [version-update:semver-major]
       - dependency-name: next # Upgraded by hand; Next.js 12 in the legacy example breaks security updates for it (#2569)
+      - dependency-name: '@schummar/icu-type-parser' # Planned to be removed in the next major
