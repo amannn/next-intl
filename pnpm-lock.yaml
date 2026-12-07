@@ -182,16 +182,16 @@ importers:
   .:
     devDependencies:
       '@changesets/changelog-github':
-        specifier: 1.0.1
+        specifier: ^1.0.1
         version: 1.0.1
       '@changesets/cli':
         specifier: ^3.0.3
         version: 3.1.0
       pkg-pr-new:
-        specifier: 0.0.95
+        specifier: ^0.0.95
         version: 0.0.95
       turbo:
-        specifier: 2.11.13
+        specifier: ^2.11.13
         version: 2.11.13
 
   docs:
@@ -209,7 +209,7 @@ importers:
         specifier: ^2.2.0
         version: 2.2.0(react@18.3.1)
       '@vercel/analytics':
-        specifier: 2.0.1
+        specifier: ^2.0.1
         version: 2.0.1(next@15.5.29(@babel/core@7.29.13(supports-color@8.1.1))(@opentelemetry/api@1.9.0)(@playwright/test@1.65.1)(@types/node@20.19.43)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react@18.3.1)
       '@vercel/speed-insights':
         specifier: ^2.1.0
@@ -706,7 +706,7 @@ importers:
         specifier: ^4.18.1
         version: 4.18.1
       ms:
-        specifier: 2.1.3
+        specifier: ^2.1.3
         version: 2.1.3
       next:
         specifier: ^16.5.0
@@ -770,7 +770,7 @@ importers:
         specifier: ^19.3.0
         version: 19.3.0
       chokidar-cli:
-        specifier: 3.0.0
+        specifier: ^3.0.0
         version: 3.0.0
       css-loader:
         specifier: ^6.11.0
