@@ -17,7 +17,7 @@
     "url": "git+https://github.com/amannn/next-intl.git"
   },
   "scripts": {
-    "build": "rm -rf dist && vp pack",
+    "build": "vp pack",
     "test": "TZ=Europe/Berlin vitest",
     "lint": "pnpm run lint:source && pnpm run lint:package",
     "lint:source": "eslint src test && tsc --noEmit && pnpm run lint:prettier",
@@ -29,12 +29,12 @@
   "type": "module",
   "exports": {
     "./compile": {
-      "types": "./dist/types/compile.d.ts",
+      "types": "./dist/esm/production/compile.d.ts",
       "development": "./dist/esm/development/compile.js",
       "default": "./dist/esm/production/compile.js"
     },
     "./format": {
-      "types": "./dist/types/format.d.ts",
+      "types": "./dist/esm/production/format.d.ts",
       "development": "./dist/esm/development/format.js",
       "default": "./dist/esm/production/format.js"
     }
