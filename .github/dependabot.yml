@@ -19,6 +19,7 @@ updates:
 
   - package-ecosystem: npm
     directory: /
+    versioning-strategy: increase-if-necessary # Only touch ranges a lockfile bump can't satisfy
     schedule:
       interval: quarterly
     commit-message:
@@ -43,3 +44,4 @@ updates:
     ignore:
       - dependency-name: '@types/node' # Follows the lowest supported Node.js version
         update-types: [version-update:semver-major]
+      - dependency-name: next # Upgraded by hand; Next.js 12 in the legacy example breaks security updates for it (#2569)
