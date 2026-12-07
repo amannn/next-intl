@@ -17,7 +17,7 @@
     "url": "git+https://github.com/amannn/next-intl.git"
   },
   "scripts": {
-    "build": "rm -rf dist && vp pack && tsc -p tsconfig.build.json",
+    "build": "vp pack",
     "test": "TZ=Europe/Berlin vitest",
     "lint": "pnpm run lint:source && pnpm run lint:package",
     "lint:source": "eslint src test && tsc --noEmit && pnpm run lint:prettier",
@@ -29,10 +29,10 @@
   },
   "type": "module",
   "main": "./dist/esm/production/index.react-client.js",
-  "typings": "./dist/types/index.react-client.d.ts",
+  "typings": "./dist/esm/production/index.react-client.d.ts",
   "exports": {
     ".": {
-      "types": "./dist/types/index.react-client.d.ts",
+      "types": "./dist/esm/production/index.react-client.d.ts",
       "react-server": {
         "development": "./dist/esm/development/index.react-server.js",
         "default": "./dist/esm/production/index.react-server.js"
@@ -41,7 +41,7 @@
       "default": "./dist/esm/production/index.react-client.js"
     },
     "./server": {
-      "types": "./dist/types/server.react-server.d.ts",
+      "types": "./dist/esm/production/server.react-server.d.ts",
       "react-server": {
         "development": "./dist/esm/development/server.react-server.js",
         "default": "./dist/esm/production/server.react-server.js"
@@ -50,17 +50,17 @@
       "default": "./dist/esm/production/server.react-client.js"
     },
     "./config": {
-      "types": "./dist/types/config.d.ts",
+      "types": "./dist/esm/production/config.d.ts",
       "development": "./dist/esm/development/config.js",
       "default": "./dist/esm/production/config.js"
     },
     "./middleware": {
-      "types": "./dist/types/middleware.d.ts",
+      "types": "./dist/esm/production/middleware.d.ts",
       "development": "./dist/esm/development/middleware.js",
       "default": "./dist/esm/production/middleware.js"
     },
     "./navigation": {
-      "types": "./dist/types/navigation.react-client.d.ts",
+      "types": "./dist/esm/production/navigation.react-client.d.ts",
       "react-server": {
         "development": "./dist/esm/development/navigation.react-server.js",
         "default": "./dist/esm/production/navigation.react-server.js"
@@ -69,13 +69,13 @@
       "default": "./dist/esm/production/navigation.react-client.js"
     },
     "./routing": {
-      "types": "./dist/types/routing.d.ts",
+      "types": "./dist/esm/production/routing.d.ts",
       "development": "./dist/esm/development/routing.js",
       "default": "./dist/esm/production/routing.js"
     },
     "./plugin": {
       "import": {
-        "types": "./dist/types/plugin.d.ts",
+        "types": "./dist/esm/production/plugin.d.ts",
         "development": "./dist/esm/development/plugin.js",
         "default": "./dist/esm/production/plugin.js"
       },
@@ -86,15 +86,15 @@
       "default": "./dist/esm/production/plugin.js"
     },
     "./extractor": {
-      "types": "./dist/types/extractor.d.ts",
+      "types": "./dist/esm/production/extractor.d.ts",
       "default": "./dist/esm/production/extractor.js"
     },
     "./extractor/extractionLoader": {
-      "types": "./dist/types/plugin/extractor/extractionLoader.d.ts",
+      "types": "./dist/esm/production/extractor/extractionLoader.d.ts",
       "default": "./dist/esm/production/extractor/extractionLoader.js"
     },
     "./extractor/catalogLoader": {
-      "types": "./dist/types/plugin/catalog/catalogLoader.d.ts",
+      "types": "./dist/esm/production/extractor/catalogLoader.d.ts",
       "default": "./dist/esm/production/extractor/catalogLoader.js"
     }
   },

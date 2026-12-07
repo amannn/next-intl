@@ -1,2 +1,2 @@
 // Needed for projects with `moduleResolution: 'node'`
-export * from './dist/types/routing';
+export * from './dist/esm/production/routing';

@@ -40,15 +40,15 @@ export default defineConfig({
     ...getPackConfigs({
       entry,
       unbundle: true,
-      // Keep every package import external
+      // Keep every package import external, including type-only imports
+      // of dev dependencies like `webpack` in the emitted declarations
       deps: {neverBundle: true},
       // Drops imports of modules that are only left over from re-exports
       treeshake: {moduleSideEffects: false},
       // Inlining a constant from another module leaves a bare import of that
       // module behind, which bundlers like esbuild warn about
       inputOptions: {optimization: {inlineConst: false}},
-      plugins: [stripNextImportExtension],
-      dts: false
+      plugins: [stripNextImportExtension]
     }),
     // For `require('next-intl/plugin')` from a CommonJS `next.config.js`
     {
