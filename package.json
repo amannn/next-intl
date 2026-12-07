@@ -7,10 +7,10 @@
     "build-packages": "turbo run build --filter './packages/**'"
   },
   "devDependencies": {
-    "@changesets/changelog-github": "1.0.1",
+    "@changesets/changelog-github": "^1.0.1",
     "@changesets/cli": "^3.0.3",
-    "pkg-pr-new": "0.0.95",
-    "turbo": "2.11.13"
+    "pkg-pr-new": "^0.0.95",
+    "turbo": "^2.11.13"
   },
   "packageManager": "pnpm@12.21.0"
 }
