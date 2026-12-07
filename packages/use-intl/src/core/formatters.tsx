@@ -1,5 +1,6 @@
 import {type Cache, memoize, strategies} from '@formatjs/fast-memoize';
 import type {IntlMessageFormat} from 'intl-messageformat';
+import type NumberFormatOptions from './NumberFormatOptions.js';
 
 export type IntlCache = {
   dateTime: Record<string, Intl.DateTimeFormat>;
@@ -67,7 +68,9 @@ export type IntlFormatters = {
     ...args: ConstructorParameters<typeof Intl.DateTimeFormat>
   ): Intl.DateTimeFormat;
   getNumberFormat(
-    ...args: ConstructorParameters<typeof Intl.NumberFormat>
+    locales?: ConstructorParameters<typeof Intl.NumberFormat>[0],
+    // `intl-messageformat` can know options that TypeScript's `Intl` types don't yet (e.g. `trailingZeroDisplay: 'stripToMinimum'`)
+    options?: Intl.NumberFormatOptions | NumberFormatOptions
   ): Intl.NumberFormat;
   getPluralRules(
     ...args: ConstructorParameters<typeof Intl.PluralRules>
@@ -88,7 +91,10 @@ export function createIntlFormatters(cache: IntlCache): IntlFormatters {
     Intl.DateTimeFormat,
     cache.dateTime
   );
-  const getNumberFormat = memoConstructor(Intl.NumberFormat, cache.number);
+  const getNumberFormat = memoConstructor(
+    Intl.NumberFormat,
+    cache.number
+  ) as IntlFormatters['getNumberFormat'];
   const getPluralRules = memoConstructor(Intl.PluralRules, cache.pluralRules);
   const getRelativeTimeFormat = memoConstructor(
     Intl.RelativeTimeFormat,
