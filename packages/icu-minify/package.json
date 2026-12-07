@@ -64,6 +64,7 @@
     "prettier": "^3.10.1",
     "publint": "^0.3.25",
     "size-limit": "^11.2.0",
+    "tools": "workspace:^",
     "typescript": "^6.0.3",
     "vite-plus": "^1.6.0",
     "vitest": "^3.2.7"

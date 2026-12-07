@@ -1092,6 +1092,9 @@ importers:
       size-limit:
         specifier: ^11.2.0
         version: 11.2.0
+      tools:
+        specifier: workspace:^
+        version: link:../../tools
       typescript:
         specifier: ^6.0.3
         version: 6.0.3
