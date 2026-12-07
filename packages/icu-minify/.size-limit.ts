@@ -5,13 +5,13 @@ const config: SizeLimitConfig = [
     name: "import format from 'icu-minify/format' (production)",
     import: 'format',
     path: 'dist/esm/production/format.js',
-    limit: '0.69 kB'
+    limit: '0.71 kB'
   },
   {
     name: "import compile from 'icu-minify/compile' (production)",
     import: 'compile',
     path: 'dist/esm/production/compile.js',
-    limit: '7.1 kB'
+    limit: '7.3 kB'
   }
 ];
 

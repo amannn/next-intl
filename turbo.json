@@ -17,6 +17,7 @@
         "tools#build",
         "@eloqnt/config#build",
         "@eloqnt/format-json#build",
+        "@eloqnt/po-parser#build",
         "@eloqnt/format-po#build",
         "@eloqnt/messages#build",
         "@eloqnt/extractor#build"
@@ -24,7 +25,10 @@
       "outputs": ["dist/**"]
     },
     "@eloqnt/extractor#build": {
-      "dependsOn": ["@eloqnt/messages#build"],
+      "dependsOn": [
+        "@eloqnt/messages#build",
+        "next-intl-swc-plugin-extractor#build"
+      ],
       "outputs": ["dist/**"]
     },
     "lint": {

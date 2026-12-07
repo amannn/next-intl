@@ -1,10 +1,11 @@
 import {type Cache, memoize, strategies} from '@formatjs/fast-memoize';
 import type {IntlMessageFormat} from 'intl-messageformat';
+import type NumberFormatOptions from './NumberFormatOptions.js';
 
 export type IntlCache = {
   dateTime: Record<string, Intl.DateTimeFormat>;
   number: Record<string, Intl.NumberFormat>;
-  message: Record<string, IntlMessageFormat>;
+  message: Record<string, IntlMessageFormat | undefined>;
   relativeTime: Record<string, Intl.RelativeTimeFormat>;
   pluralRules: Record<string, Intl.PluralRules>;
   list: Record<string, Intl.ListFormat>;
@@ -40,12 +41,14 @@ function createMemoCache<Value>(
   };
 }
 
-export function memoFn<Fn extends (...args: Array<any>) => any>(
+function memoFn<Fn extends (...args: Array<any>) => any>(
   fn: Fn,
   cache: Record<string, ReturnType<Fn> | undefined>
 ) {
   return memoize(fn, {
     cache: createMemoCache(cache),
+    // The default serializer stringifies an `arguments` object, which is much slower
+    serializer: JSON.stringify,
     strategy: strategies.variadic
   }) as Fn;
 }
@@ -65,7 +68,9 @@ export type IntlFormatters = {
     ...args: ConstructorParameters<typeof Intl.DateTimeFormat>
   ): Intl.DateTimeFormat;
   getNumberFormat(
-    ...args: ConstructorParameters<typeof Intl.NumberFormat>
+    locales?: ConstructorParameters<typeof Intl.NumberFormat>[0],
+    // `intl-messageformat` can know options that TypeScript's `Intl` types don't yet (e.g. `trailingZeroDisplay: 'stripToMinimum'`)
+    options?: Intl.NumberFormatOptions | NumberFormatOptions
   ): Intl.NumberFormat;
   getPluralRules(
     ...args: ConstructorParameters<typeof Intl.PluralRules>
@@ -86,7 +91,10 @@ export function createIntlFormatters(cache: IntlCache): IntlFormatters {
     Intl.DateTimeFormat,
     cache.dateTime
   );
-  const getNumberFormat = memoConstructor(Intl.NumberFormat, cache.number);
+  const getNumberFormat = memoConstructor(
+    Intl.NumberFormat,
+    cache.number
+  ) as IntlFormatters['getNumberFormat'];
   const getPluralRules = memoConstructor(Intl.PluralRules, cache.pluralRules);
   const getRelativeTimeFormat = memoConstructor(
     Intl.RelativeTimeFormat,
@@ -108,10 +116,4 @@ export function createIntlFormatters(cache: IntlCache): IntlFormatters {
   };
 }
 
-export type MessageFormatter = (
-  ...args: ConstructorParameters<typeof IntlMessageFormat>
-) => IntlMessageFormat;
-
-export type Formatters = IntlFormatters & {
-  getMessageFormat?: MessageFormatter;
-};
+export type Formatters = IntlFormatters;
