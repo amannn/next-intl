@@ -1,8 +1,10 @@
 import {defineConfig} from 'vite-plus';
 
+const entry = {compile: 'src/compile.tsx', format: 'src/format.tsx'};
+
 function getPackConfig(env: 'development' | 'production') {
   return {
-    entry: {compile: 'src/compile.tsx', format: 'src/format.tsx'},
+    entry,
     outDir: `dist/esm/${env}`,
     platform: 'neutral' as const,
     target: 'es2020',
@@ -13,5 +15,9 @@ function getPackConfig(env: 'development' | 'production') {
 }
 
 export default defineConfig({
-  pack: [getPackConfig('development'), getPackConfig('production')]
+  pack: [
+    getPackConfig('development'),
+    getPackConfig('production'),
+    {entry, outDir: 'dist/types', platform: 'neutral', dts: {emitDtsOnly: true}}
+  ]
 });
