@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 4.15.2
+
+### Patch Changes
+
+- Speed up `t()` calls: plain messages resolve about 3x faster, and messages with arguments reuse their cached formatter without serializing all formats on every call. ([#2553](https://github.com/amannn/next-intl/pull/2553), [`8569c31`](https://github.com/amannn/next-intl/commit/8569c31b615bfa43bac602a79ab4c2ebd858b52c), [@amannn](https://github.com/amannn))
+
+- Handle ICU escape quotes from the sequence `'>'` correctly. ([#2564](https://github.com/amannn/next-intl/pull/2564), [`8dc9dc1`](https://github.com/amannn/next-intl/commit/8dc9dc1e3830650a73d1c1c2902a4c7240108fc2), [@amannn](https://github.com/amannn))
+- Updated dependencies [[`d5f2b61`](https://github.com/amannn/next-intl/commit/d5f2b61b2eb2c8fe47f59516a5ead9eb204334ea)]:
+  - icu-minify@4.15.4
+
 ## 4.15.1 (2026-11-12)
 
 ### Bug Fixes

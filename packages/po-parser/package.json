@@ -1,6 +1,6 @@
 {
   "name": "@eloqnt/po-parser",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "description": "Parses and serializes `.po` file content",
   "homepage": "https://github.com/amannn/next-intl/tree/main/packages/po-parser",
   "license": "MIT",

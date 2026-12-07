@@ -1,5 +1,12 @@
 # @eloqnt/extractor
 
+## 0.1.1
+
+### Patch Changes
+
+- Updated dependencies [[`56f7502`](https://github.com/amannn/next-intl/commit/56f75029dee69eb9ed4ce69b2984f70a8ff3ad41)]:
+  - next-intl-swc-plugin-extractor@4.15.2
+
 ## 0.1.0
 
 ### Minor Changes

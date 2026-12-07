@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 4.15.4
+
+### Patch Changes
+
+- Return an empty string for a precompiled message that formats to nothing (e.g. `{count, plural, =0 {} other {# new}}` with `count: 0`), instead of an empty array that rendered the message key. ([#2563](https://github.com/amannn/next-intl/pull/2563), [`d5f2b61`](https://github.com/amannn/next-intl/commit/d5f2b61b2eb2c8fe47f59516a5ead9eb204334ea), [@amannn](https://github.com/amannn))
+
 ## 4.15.3
 
 ### Patch Changes

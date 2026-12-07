@@ -3,6 +3,26 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 4.16.4
+
+### Patch Changes
+
+- Leave the request's search params out of the alternate links when `domains` are configured, as they already are without `domains`. ([#2568](https://github.com/amannn/next-intl/pull/2568), [`1e1e419`](https://github.com/amannn/next-intl/commit/1e1e4190fc97ab47d0834214470761a5f7819ea6), [@burrows99](https://github.com/burrows99))
+
+- Speed up `t()` calls: plain messages resolve about 3x faster, and messages with arguments reuse their cached formatter without serializing all formats on every call. ([#2553](https://github.com/amannn/next-intl/pull/2553), [`8569c31`](https://github.com/amannn/next-intl/commit/8569c31b615bfa43bac602a79ab4c2ebd858b52c), [@amannn](https://github.com/amannn))
+
+- Return an empty string for a precompiled message that formats to nothing (e.g. `{count, plural, =0 {} other {# new}}` with `count: 0`), instead of an empty array that rendered the message key. ([#2563](https://github.com/amannn/next-intl/pull/2563), [`d5f2b61`](https://github.com/amannn/next-intl/commit/d5f2b61b2eb2c8fe47f59516a5ead9eb204334ea), [@amannn](https://github.com/amannn))
+
+- Match the static text of localized pathnames literally (e.g. the `.` in `/rss.xml`). ([#2565](https://github.com/amannn/next-intl/pull/2565), [`9dcf0fc`](https://github.com/amannn/next-intl/commit/9dcf0fc40227e7f6278e1c76c34180177aae60b4), [@amannn](https://github.com/amannn))
+
+- Handle ICU escape quotes from the sequence `'>'` correctly. ([#2564](https://github.com/amannn/next-intl/pull/2564), [`8dc9dc1`](https://github.com/amannn/next-intl/commit/8dc9dc1e3830650a73d1c1c2902a4c7240108fc2), [@amannn](https://github.com/amannn))
+- Updated dependencies [[`8569c31`](https://github.com/amannn/next-intl/commit/8569c31b615bfa43bac602a79ab4c2ebd858b52c), [`4b0337f`](https://github.com/amannn/next-intl/commit/4b0337ffe974815cf3d8e57a06ad44bed96b48d5), [`d5f2b61`](https://github.com/amannn/next-intl/commit/d5f2b61b2eb2c8fe47f59516a5ead9eb204334ea), [`1b980b7`](https://github.com/amannn/next-intl/commit/1b980b73015192fdc286a3ad653660d941eef1b9), [`56f7502`](https://github.com/amannn/next-intl/commit/56f75029dee69eb9ed4ce69b2984f70a8ff3ad41), [`8dc9dc1`](https://github.com/amannn/next-intl/commit/8dc9dc1e3830650a73d1c1c2902a4c7240108fc2)]:
+  - use-intl@4.15.2
+  - @eloqnt/format-po@0.1.3
+  - icu-minify@4.15.4
+  - next-intl-swc-plugin-extractor@4.15.2
+  - @eloqnt/extractor@0.1.1
+
 ## 4.16.3
 
 ### Patch Changes

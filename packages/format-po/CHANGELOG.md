@@ -1,5 +1,15 @@
 # @eloqnt/format-po
 
+## 0.1.3
+
+### Patch Changes
+
+- Read and write PO files with `@eloqnt/po-parser` (formerly `po-parser`). ([#2566](https://github.com/amannn/next-intl/pull/2566), [`4b0337f`](https://github.com/amannn/next-intl/commit/4b0337ffe974815cf3d8e57a06ad44bed96b48d5), [@amannn](https://github.com/amannn))
+
+- Write each line of a multi-line description as its own `#.` comment, so the PO file can be read again. ([#2567](https://github.com/amannn/next-intl/pull/2567), [`1b980b7`](https://github.com/amannn/next-intl/commit/1b980b73015192fdc286a3ad653660d941eef1b9), [@amannn](https://github.com/amannn))
+- Updated dependencies [[`4b0337f`](https://github.com/amannn/next-intl/commit/4b0337ffe974815cf3d8e57a06ad44bed96b48d5), [`1b980b7`](https://github.com/amannn/next-intl/commit/1b980b73015192fdc286a3ad653660d941eef1b9)]:
+  - @eloqnt/po-parser@2.2.1
+
 ## 0.1.2
 
 ### Patch Changes
