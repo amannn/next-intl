@@ -11,12 +11,11 @@ export default defineConfig({
       'format-message/format-only': 'src/core/format-message/format-only.tsx'
     },
     deps: {
-      // Inlined by the previous build too, kept for identical output
-      alwaysBundle: [/^icu-minify\//],
-      neverBundle: [
-        'use-intl/format-message',
-        'use-intl/format-message/format-only'
-      ]
+      // `createBaseTranslator` imports this via the package name, so that
+      // next-intl's plugin can alias it to `format-only` when messages are
+      // precompiled. The build can't resolve a self-import, so mark it as
+      // external explicitly instead of relying on the fallback warning.
+      neverBundle: ['use-intl/format-message']
     }
   })
 });
