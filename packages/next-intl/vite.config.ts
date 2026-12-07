@@ -49,6 +49,20 @@ export default defineConfig({
       inputOptions: {optimization: {inlineConst: false}},
       plugins: [stripNextImportExtension],
       dts: false
-    })
+    }),
+    // For `require('next-intl/plugin')` from a CommonJS `next.config.js`
+    {
+      entry: {plugin: 'src/plugin.tsx'},
+      outDir: 'dist/cjs/development',
+      format: 'cjs',
+      platform: 'node',
+      target: 'es2020',
+      define: {'process.env.NODE_ENV': JSON.stringify('development')},
+      // Types for `require` come from `plugin.d.cts`
+      dts: false,
+      // The `@eloqnt/*` packages are ESM-only, so they're bundled to avoid
+      // relying on `require(esm)` support in Node.js
+      deps: {alwaysBundle: [/^@eloqnt\//]}
+    }
   ]
 });

@@ -17,7 +17,7 @@
     "url": "git+https://github.com/amannn/next-intl.git"
   },
   "scripts": {
-    "build": "rm -rf dist && vp pack && rollup -c && tsc -p tsconfig.build.json",
+    "build": "rm -rf dist && vp pack && tsc -p tsconfig.build.json",
     "test": "TZ=Europe/Berlin vitest",
     "lint": "pnpm run lint:source && pnpm run lint:package",
     "lint:source": "eslint src test && tsc --noEmit && pnpm run lint:prettier",
@@ -167,7 +167,6 @@
     "publint": "^0.3.25",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "rollup": "^4.68.5",
     "size-limit": "^11.2.0",
     "tools": "workspace:^",
     "typescript": "^6.0.3",
