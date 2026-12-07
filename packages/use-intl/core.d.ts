@@ -1,2 +1,2 @@
 // Needed for projects with `moduleResolution: 'node'`
-export * from './dist/types/core.d.ts';
+export * from './dist/esm/production/core.d.ts';
