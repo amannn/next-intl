@@ -15,7 +15,7 @@ export default function extractionLoader(
   const callback = this.async();
   const projectRoot = this.rootContext;
 
-  // Avoid rollup's `replace` plugin to compile this away
+  // Keep this as a runtime check, the build replaces `process.env.NODE_ENV`
   const isDevelopment = process.env['NODE_ENV'.trim()] === 'development';
 
   if (!transformer) {
