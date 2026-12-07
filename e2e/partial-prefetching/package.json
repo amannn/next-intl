@@ -10,7 +10,7 @@
     "test": "playwright test"
   },
   "dependencies": {
-    "next": "^16.4.6",
+    "next": "^16.5.0",
     "next-intl": "workspace:*",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
@@ -21,7 +21,7 @@
     "@types/react-dom": "^19.3.0",
     "e2e-utils": "workspace:*",
     "eslint": "^9.39.5",
-    "eslint-config-next": "^16.4.6",
+    "eslint-config-next": "^16.5.0",
     "prettier": "^3.10.1",
     "typescript": "^6.0.3"
   },
