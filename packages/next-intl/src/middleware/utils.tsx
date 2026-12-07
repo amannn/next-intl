@@ -11,10 +11,10 @@ import {
   getLocalePrefix,
   getLocalizedTemplate,
   getSortedPathnames,
+  matchTemplate,
   matchesPathname,
   normalizeTrailingSlash,
-  prefixPathname,
-  templateToRegex
+  prefixPathname
 } from '../shared/utils.js';
 
 export function getFirstPathnameSegment(pathname: string) {
@@ -223,34 +223,29 @@ export function getRouteParams(template: string, pathname: string) {
   const normalizedPathname = normalizeTrailingSlash(pathname);
   const normalizedTemplate = normalizeTrailingSlash(template);
 
-  const regex = templateToRegex(normalizedTemplate);
-  const match = regex.exec(normalizedPathname);
-  if (!match) return undefined;
+  const values = matchTemplate(normalizedTemplate, normalizedPathname);
+  if (!values) return undefined;
   const params: Record<string, string> = {};
   const keys = normalizedTemplate.match(/\[([^\]]+)\]/g) ?? [];
-  for (let i = 1; i < match.length; i++) {
-    const rawKey = keys[i - 1];
+  for (let i = 0; i < values.length; i++) {
+    const rawKey = keys[i];
     if (!rawKey) continue;
     const key = rawKey.replace(/[[\]]/g, '');
-    const value = match[i] ?? '';
-    params[key] = value;
+    params[key] = values[i] ?? '';
   }
   return params;
 }
 
-export function formatPathnameTemplate(template: string, params?: object) {
+export function formatPathnameTemplate(
+  template: string,
+  params?: Record<string, string>
+) {
   if (!params) return template;
 
-  // Simplify syntax for optional catchall ('[[...slug]]') so
-  // we can replace the value with simple interpolation
-  template = template.replace(/\[\[/g, '[').replace(/\]\]/g, ']');
-
-  let result = template;
-  Object.entries(params).forEach(([key, value]) => {
-    result = result.replace(`[${key}]`, () => value);
-  });
-
-  return result;
+  // A single pass, so an inserted value is never read as a placeholder itself
+  return template.replace(/\[\[?([^\]]+)\]\]?/g, (match, key: string) =>
+    Object.prototype.hasOwnProperty.call(params, key) ? params[key] : match
+  );
 }
 
 export function formatPathname(

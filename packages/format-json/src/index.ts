@@ -201,7 +201,10 @@ function setValue(
   (current as Record<string, unknown>)[last as string] = value;
 }
 
-/** `setValue`, except an occupied path is left untouched. */
+/**
+ * `setValue`, except an occupied path is left untouched — including an array
+ * where the segments expect an object.
+ */
 function setValueIfAbsent(
   root: Record<string, unknown>,
   segments: ValueSegments,
@@ -210,6 +213,8 @@ function setValueIfAbsent(
   let current: Record<string, unknown> | Array<unknown> = root;
   for (let i = 0; i < segments.length - 1; i++) {
     const segment = segments[i];
+    // Arrays only take index segments
+    if (Array.isArray(current) && typeof segment !== 'number') return;
     const next = (current as Record<string, unknown>)[segment as string];
     if (next === null || typeof next !== 'object') {
       if (next !== undefined) return;
@@ -222,6 +227,7 @@ function setValueIfAbsent(
     }
   }
   const last = segments[segments.length - 1];
+  if (Array.isArray(current) && typeof last !== 'number') return;
   if ((current as Record<string, unknown>)[last as string] !== undefined) {
     return;
   }

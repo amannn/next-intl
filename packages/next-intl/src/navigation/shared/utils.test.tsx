@@ -138,6 +138,23 @@ describe('compileLocalizedPathname', () => {
     );
   });
 
+  it('keeps param values with dot segments on the current origin', () => {
+    for (const param of [
+      '..//example.com',
+      '..///example.com',
+      '..\\\\example.com'
+    ]) {
+      expect(
+        compileLocalizedPathname<Locales, '/about/[param]'>({
+          locale: 'en',
+          pathname: '/about/[param]',
+          params: {param},
+          pathnames
+        })
+      ).toBe('/example.com');
+    }
+  });
+
   it('keeps `$` patterns in param values literally', () => {
     expect(
       compileLocalizedPathname<Locales, '/about/[param]'>({
