@@ -1,7 +1,6 @@
-# Change Log
+# @eloqnt/icu-minify
 
-All notable changes to this project will be documented in this file.
-See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
+Releases before 4.16.1 were published as [`icu-minify`](https://www.npmjs.com/package/icu-minify).
 
 ## 4.16.0
 

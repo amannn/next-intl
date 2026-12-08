@@ -1,5 +1,5 @@
 {
-  "name": "icu-minify",
+  "name": "@eloqnt/icu-minify",
   "version": "4.16.0",
   "sideEffects": false,
   "author": "Jan Amann <jan@amann.work>",
@@ -15,6 +15,9 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/amannn/next-intl.git"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "scripts": {
     "build": "vp pack",

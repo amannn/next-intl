@@ -1,6 +1,8 @@
-# `icu-minify`
+# `@eloqnt/icu-minify`
 
 ICU message format compiler with a ~650 bytes runtime ✨
+
+Formerly published as [`icu-minify`](https://www.npmjs.com/package/icu-minify).
 
 ## Features
 
@@ -14,8 +16,8 @@ ICU message format compiler with a ~650 bytes runtime ✨
 ## Usage
 
 ```ts
-import compile from 'icu-minify/compile';
-import format from 'icu-minify/format';
+import compile from '@eloqnt/icu-minify/compile';
+import format from '@eloqnt/icu-minify/format';
 
 // At build time
 const compiled = compile('Hello {name}!');
