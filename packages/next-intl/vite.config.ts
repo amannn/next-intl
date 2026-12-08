@@ -29,7 +29,10 @@ const stripNextImportExtension = {
   resolveId: {
     order: 'pre' as const,
     filter: {id: /^next\/\w+\.js$/},
-    handler(id: string) {
+    handler(id: string, importer: string | undefined) {
+      // Declarations keep the `.js` suffix, since `next` has no `exports` map
+      // and `moduleResolution: 'nodenext'` can't resolve `next/server`
+      if (importer && /\.d\.[cm]?ts$/.test(importer)) return;
       return {id: id.slice(0, -'.js'.length), external: true};
     }
   }
