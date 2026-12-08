@@ -20,7 +20,6 @@
     "build": "vp pack",
     "test": "TZ=Europe/Berlin vitest",
     "lint": "eslint src test && tsc --noEmit && pnpm run lint:prettier",
-    "lint:package": "publint && attw --pack --ignore-rules=cjs-resolves-to-esm",
     "lint:prettier": "prettier src --check",
     "prepublishOnly": "turbo build && cp ../../README.md .",
     "postpublish": "git checkout . && rm ./README.md",
@@ -147,7 +146,7 @@
     }
   },
   "devDependencies": {
-    "@arethetypeswrong/cli": "^0.18.5",
+    "@arethetypeswrong/core": "^0.18.5",
     "@edge-runtime/vm": "^5.0.0",
     "@eloqnt/po-parser": "workspace:~",
     "@size-limit/preset-small-lib": "^11.2.0",

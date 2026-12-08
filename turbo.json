@@ -34,9 +34,6 @@
     "lint": {
       "dependsOn": ["^build"]
     },
-    "lint:package": {
-      "dependsOn": ["build"]
-    },
     "example-app-router-playground#lint": {
       "dependsOn": ["example-app-router-playground#build"]
     },

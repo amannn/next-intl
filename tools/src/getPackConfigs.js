@@ -12,6 +12,14 @@ export default function getPackConfigs({entry, ...rest}) {
     define: {'process.env.NODE_ENV': JSON.stringify(env)},
     minify: env === 'production',
     dts: env === 'production',
+    // `vp pack` runs these once per package after all of its configs are
+    // built, so enabling them here also covers e.g. next-intl's CJS build
+    publint: env === 'production',
+    attw: env === 'production' && {
+      profile: 'strict',
+      level: 'error',
+      ignoreRules: ['cjs-resolves-to-esm']
+    },
     ...rest
   }));
 }

@@ -33,15 +33,14 @@
     "access": "public"
   },
   "scripts": {
-    "build": "vp pack --minify src/index.ts",
+    "build": "vp pack --minify --publint --attw.level error src/index.ts",
     "test": "vp test",
     "lint": "eslint src && tsc --noEmit && pnpm run lint:prettier",
-    "lint:package": "publint && attw --pack --profile esm-only",
     "lint:prettier": "prettier src --check",
     "prepublishOnly": "turbo build"
   },
   "devDependencies": {
-    "@arethetypeswrong/cli": "^0.18.5",
+    "@arethetypeswrong/core": "^0.18.5",
     "@types/node": "^22.0.0",
     "eslint": "9.11.1",
     "eslint-config-molindo": "^8.0.0",

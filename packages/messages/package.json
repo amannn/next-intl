@@ -31,9 +31,8 @@
     "access": "public"
   },
   "scripts": {
-    "build": "vp pack --minify src/_internal.ts src/_internal-codec.ts",
+    "build": "vp pack --minify --publint --attw.level error src/_internal.ts src/_internal-codec.ts",
     "lint": "eslint src && tsc --noEmit && pnpm run lint:prettier",
-    "lint:package": "publint && attw --pack --profile esm-only",
     "lint:prettier": "prettier src --check",
     "prepublishOnly": "turbo build",
     "test": "vp test"
@@ -44,7 +43,7 @@
     "@eloqnt/format-po": "workspace:~"
   },
   "devDependencies": {
-    "@arethetypeswrong/cli": "^0.18.5",
+    "@arethetypeswrong/core": "^0.18.5",
     "@types/node": "^22.0.0",
     "eslint": "9.11.1",
     "eslint-config-molindo": "^8.0.0",
