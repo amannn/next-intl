@@ -3,6 +3,19 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 4.17.1
+
+### Patch Changes
+
+- Depend on `@eloqnt/icu-minify` (formerly `icu-minify`) for precompiled messages. If you [precompile messages manually](https://next-intl.dev/docs/usage/plugin#precompile-runtime-messages), import `compile` from `@eloqnt/icu-minify/compile` instead and add `@eloqnt/icu-minify` to your dependencies, since `next-intl` no longer installs `icu-minify`. ([#2587](https://github.com/amannn/next-intl/pull/2587), [`a8c9688`](https://github.com/amannn/next-intl/commit/a8c96889f9c8e1efb19d5a0acdc58fedab9f0462), [@amannn](https://github.com/amannn))
+
+- Load the SWC plugin from `@eloqnt/swc-plugin-extractor` (formerly `next-intl-swc-plugin-extractor`). ([#2587](https://github.com/amannn/next-intl/pull/2587), [`a8c9688`](https://github.com/amannn/next-intl/commit/a8c96889f9c8e1efb19d5a0acdc58fedab9f0462), [@amannn](https://github.com/amannn))
+- Updated dependencies [[`a8c9688`](https://github.com/amannn/next-intl/commit/a8c96889f9c8e1efb19d5a0acdc58fedab9f0462), [`a8c9688`](https://github.com/amannn/next-intl/commit/a8c96889f9c8e1efb19d5a0acdc58fedab9f0462), [`a8c9688`](https://github.com/amannn/next-intl/commit/a8c96889f9c8e1efb19d5a0acdc58fedab9f0462), [`a8c9688`](https://github.com/amannn/next-intl/commit/a8c96889f9c8e1efb19d5a0acdc58fedab9f0462)]:
+  - @eloqnt/icu-minify@4.16.1
+  - @eloqnt/swc-plugin-extractor@4.15.3
+  - use-intl@4.16.1
+  - @eloqnt/extractor@0.1.2
+
 ## 4.17.0
 
 ### Minor Changes

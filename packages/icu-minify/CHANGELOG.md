@@ -2,6 +2,12 @@
 
 Releases before 4.16.1 were published as [`icu-minify`](https://www.npmjs.com/package/icu-minify).
 
+## 4.16.1
+
+### Patch Changes
+
+- First release under this name, moved from [`icu-minify`](https://www.npmjs.com/package/icu-minify) with the same API. ([#2587](https://github.com/amannn/next-intl/pull/2587), [`a8c9688`](https://github.com/amannn/next-intl/commit/a8c96889f9c8e1efb19d5a0acdc58fedab9f0462), [@amannn](https://github.com/amannn))
+
 ## 4.16.0
 
 ### Minor Changes
