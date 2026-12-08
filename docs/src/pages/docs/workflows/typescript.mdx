@@ -116,6 +116,8 @@ function About() {
 }
 ```
 
+**Note**: Augmenting `Messages` only has an effect when using `useTranslations`. If you're using [`useExtracted`](/docs/usage/extraction) instead, you can skip this step.
+
 To enable this validation, you can adapt `AppConfig` as follows:
 
 ```ts filename="global.ts"
@@ -130,6 +132,12 @@ declare module 'next-intl' {
 ```
 
 You can freely define the interface, but if you have your messages available locally, it can be helpful to automatically create the type based on the messages from your default locale.
+
+<Callout>
+
+Type checking catches unknown keys, but not messages that are no longer used or issues in your translations. To cover these as well, you can additionally [lint your messages](/docs/workflows/messages).
+
+</Callout>
 
 <Details id="messages-performance-tsc">
 <summary>Does this affect the performance of type checking?</summary>
