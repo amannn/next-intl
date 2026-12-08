@@ -67,7 +67,7 @@ export default defineConfig({
       outDir: 'dist/cjs/development',
       format: 'cjs',
       platform: 'node',
-      target: 'es2020',
+      target: 'es2022',
       define: {'process.env.NODE_ENV': JSON.stringify('development')},
       // Types for `require` come from `plugin.d.cts`
       dts: false,
