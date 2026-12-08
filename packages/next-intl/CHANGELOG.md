@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 4.17.0
+
+### Minor Changes
+
+- Build the package with `vp pack` (Rolldown and Oxc) instead of Rollup and Babel, to modernize the tooling. The published code is equivalent: same entry points, exports, `'use client'` boundaries and types, so no changes are needed. Type declarations now live next to the production build in `dist/esm/production` instead of `dist/types`, which only matters if you imported from `next-intl/dist/types` directly. ([#2584](https://github.com/amannn/next-intl/pull/2584), [`96e812a`](https://github.com/amannn/next-intl/commit/96e812a8ebf20f2a6567e94b4ae86bc300c47273), [@amannn](https://github.com/amannn))
+
+### Patch Changes
+
+- Updated dependencies [[`96e812a`](https://github.com/amannn/next-intl/commit/96e812a8ebf20f2a6567e94b4ae86bc300c47273), [`96e812a`](https://github.com/amannn/next-intl/commit/96e812a8ebf20f2a6567e94b4ae86bc300c47273)]:
+  - icu-minify@4.16.0
+  - use-intl@4.16.0
+
 ## 4.16.4
 
 ### Patch Changes
