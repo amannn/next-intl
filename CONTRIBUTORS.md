@@ -90,8 +90,6 @@ Nothing is installable until a maintainer approves the staged versions with 2FA:
 
 To abandon a release, reject the staged versions and delete the draft release.
 
-A new package (or a package under a new name) needs to exist on npm before CI can publish it, since trusted publishing can only be configured for an existing package. Publish a placeholder version `0.0.0-stage` manually and set up the trusted publisher for [`release.yml`](.github/workflows/release.yml) before merging the PR that adds it. Otherwise uploading fails for all packages after the tags were pushed.
-
 ### Batching changes
 
 When several changes are known to be coming, they can optionally be collected on a `canary` branch, so they're released together instead of one release each:

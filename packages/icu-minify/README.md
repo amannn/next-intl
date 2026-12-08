@@ -2,8 +2,6 @@
 
 ICU message format compiler with a ~650 bytes runtime ✨
 
-Formerly published as [`icu-minify`](https://www.npmjs.com/package/icu-minify).
-
 ## Features
 
 1. **Build-time compilation** ⚡  
