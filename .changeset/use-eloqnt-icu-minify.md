@@ -3,4 +3,4 @@
 'use-intl': patch
 ---
 
-Depend on `@eloqnt/icu-minify` (formerly `icu-minify`) for precompiled messages.
+Depend on `@eloqnt/icu-minify` (formerly `icu-minify`) for precompiled messages. If you [precompile messages manually](https://next-intl.dev/docs/usage/plugin#precompile-runtime-messages), import `compile` from `@eloqnt/icu-minify/compile` instead.
