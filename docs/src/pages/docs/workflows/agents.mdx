@@ -39,10 +39,14 @@ If you're using [`useTranslations`](/docs/usage/translations), it can be helpful
   the current source string.
 - Use ICU arguments instead of string concatenation to give translators the flexibility
   to change the order of words within a sentence.
+- After changing messages or where they're used, run `npx eloqnt lint` and fix
+  all reported errors.
 - ...
 ```
 
 Make sure to adapt these instructions to the conventions of your project.
+
+Since keys are referenced by name, agents can occasionally use keys that don't exist, or that live in a different namespace. To catch such errors before they reach production, you can [lint your messages](/docs/workflows/messages), which reports [undefined keys](https://cli.eloqnt.dev/docs/lint-rules/undefined-key) along with other issues like unused messages or broken translations. Additionally, [TypeScript augmentation](/docs/workflows/typescript#messages) can help to provide autocompletion for message keys.
 
 ## Translating messages [#translating-messages]
 

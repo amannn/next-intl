@@ -95,6 +95,12 @@ declare module 'next-intl' {
 
 Messages can be strictly typed to ensure you're using valid keys.
 
+<Callout>
+
+If you're using [`useExtracted`](/docs/usage/extraction), there are no keys to validate, therefore you can skip augmenting `Messages`.
+
+</Callout>
+
 ```json filename="messages.json"
 {
   "About": {
@@ -130,6 +136,12 @@ declare module 'next-intl' {
 ```
 
 You can freely define the interface, but if you have your messages available locally, it can be helpful to automatically create the type based on the messages from your default locale.
+
+<Callout>
+
+Type checking catches unknown keys, but not messages that are no longer used or issues in your translations. To cover these as well, you can additionally [lint your messages](/docs/workflows/messages).
+
+</Callout>
 
 <Details id="messages-performance-tsc">
 <summary>Does this affect the performance of type checking?</summary>
