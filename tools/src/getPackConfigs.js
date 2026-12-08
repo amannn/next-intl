@@ -8,7 +8,7 @@ export default function getPackConfigs({entry, ...rest}) {
     entry,
     outDir: `dist/esm/${env}`,
     platform: 'neutral',
-    target: 'es2020',
+    target: 'es2022',
     define: {'process.env.NODE_ENV': JSON.stringify(env)},
     minify: env === 'production',
     dts: env === 'production',
