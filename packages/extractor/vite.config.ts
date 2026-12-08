@@ -2,6 +2,12 @@ import {fileURLToPath} from 'url';
 import {defineConfig} from 'vite-plus';
 
 export default defineConfig({
+  pack: {
+    entry: ['src/_internal.ts'],
+    minify: true,
+    publint: true,
+    attw: {level: 'error'}
+  },
   test: {
     // Run against the source so module mocks (e.g. `fs/promises`) also apply
     // to the catalog code that lives in `@eloqnt/messages`.

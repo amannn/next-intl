@@ -26,7 +26,7 @@
     "access": "public"
   },
   "scripts": {
-    "build": "vp pack --minify --publint --attw.level error src/_internal.ts",
+    "build": "vp pack",
     "test": "vp test",
     "lint": "eslint src && tsc --noEmit && pnpm run lint:prettier",
     "lint:prettier": "prettier src --check",
