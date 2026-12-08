@@ -95,12 +95,6 @@ declare module 'next-intl' {
 
 Messages can be strictly typed to ensure you're using valid keys.
 
-<Callout>
-
-If you're using [`useExtracted`](/docs/usage/extraction), there are no keys to validate, therefore you can skip augmenting `Messages`.
-
-</Callout>
-
 ```json filename="messages.json"
 {
   "About": {
@@ -121,6 +115,8 @@ function About() {
   t('title');
 }
 ```
+
+**Note**: Augmenting `Messages` only has an effect when using `useTranslations`, it's not needed for [`useExtracted`](/docs/usage/extraction).
 
 To enable this validation, you can adapt `AppConfig` as follows:
 
