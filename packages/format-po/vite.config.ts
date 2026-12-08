@@ -4,7 +4,8 @@ export default defineConfig({
   pack: {
     entry: ['src/index.ts'],
     minify: true,
-    publint: true,
+    publint: {strict: true},
+    failOnWarn: true,
     attw: {level: 'error'}
   }
 });

@@ -5,7 +5,8 @@ export default defineConfig({
   pack: {
     entry: ['src/_internal.ts'],
     minify: true,
-    publint: true,
+    publint: {strict: true},
+    failOnWarn: true,
     attw: {level: 'error'}
   },
   test: {

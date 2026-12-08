@@ -66,6 +66,7 @@ export default defineConfig({
       entry: {plugin: 'src/plugin.tsx'},
       outDir: 'dist/cjs/development',
       format: 'cjs',
+      failOnWarn: true,
       platform: 'node',
       target: 'es2022',
       define: {'process.env.NODE_ENV': JSON.stringify('development')},
