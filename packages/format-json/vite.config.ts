@@ -1,11 +1,6 @@
+import {getPackConfig} from 'tools';
 import {defineConfig} from 'vite-plus';
 
 export default defineConfig({
-  pack: {
-    entry: ['src/index.ts'],
-    minify: true,
-    publint: {strict: true},
-    failOnWarn: true,
-    attw: {level: 'error'}
-  }
+  pack: getPackConfig({entry: ['src/index.ts']})
 });

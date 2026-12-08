@@ -39,6 +39,7 @@
     "eslint-config-molindo": "^8.0.0",
     "prettier": "^3.10.1",
     "publint": "^0.3.25",
+    "tools": "workspace:^",
     "typescript": "^6.0.3",
     "vite-plus": "^1.6.0"
   },

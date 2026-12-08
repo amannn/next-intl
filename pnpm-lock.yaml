@@ -950,6 +950,9 @@ importers:
       publint:
         specifier: ^0.3.25
         version: 0.3.25
+      tools:
+        specifier: workspace:^
+        version: link:../../tools
       typescript:
         specifier: ^6.0.3
         version: 6.0.3
@@ -987,6 +990,9 @@ importers:
       publint:
         specifier: ^0.3.25
         version: 0.3.25
+      tools:
+        specifier: workspace:^
+        version: link:../../tools
       typescript:
         specifier: ^6.0.3
         version: 6.0.3
@@ -1018,6 +1024,9 @@ importers:
       publint:
         specifier: ^0.3.25
         version: 0.3.25
+      tools:
+        specifier: workspace:^
+        version: link:../../tools
       typescript:
         specifier: ^6.0.3
         version: 6.0.3
@@ -1052,6 +1061,9 @@ importers:
       publint:
         specifier: ^0.3.25
         version: 0.3.25
+      tools:
+        specifier: workspace:^
+        version: link:../../tools
       typescript:
         specifier: ^6.0.3
         version: 6.0.3
@@ -1132,6 +1144,9 @@ importers:
       publint:
         specifier: ^0.3.25
         version: 0.3.25
+      tools:
+        specifier: workspace:^
+        version: link:../../tools
       typescript:
         specifier: ^6.0.3
         version: 6.0.3
@@ -1271,6 +1286,9 @@ importers:
       publint:
         specifier: ^0.3.25
         version: 0.3.25
+      tools:
+        specifier: workspace:^
+        version: link:../../tools
       typescript:
         specifier: ^6.0.3
         version: 6.0.3
