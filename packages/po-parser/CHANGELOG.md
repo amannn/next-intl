@@ -2,6 +2,14 @@
 
 Releases before 2.2.1 were published as [`po-parser`](https://www.npmjs.com/package/po-parser).
 
+## 2.2.1
+
+### Patch Changes
+
+- First release under this name, moved from [`po-parser`](https://www.npmjs.com/package/po-parser) with the same API. ([#2566](https://github.com/amannn/next-intl/pull/2566), [`4b0337f`](https://github.com/amannn/next-intl/commit/4b0337ffe974815cf3d8e57a06ad44bed96b48d5), [@amannn](https://github.com/amannn))
+
+- Write each line of a multi-line description as its own `#.` comment, so the PO file can be read again. ([#2567](https://github.com/amannn/next-intl/pull/2567), [`1b980b7`](https://github.com/amannn/next-intl/commit/1b980b73015192fdc286a3ad653660d941eef1b9), [@amannn](https://github.com/amannn))
+
 ## [2.2.0](https://github.com/amannn/po-parser/compare/v2.1.1...v2.2.0) (2026-08-14)
 
 ### Features
@@ -41,14 +49,6 @@ Releases before 2.2.1 were published as [`po-parser`](https://www.npmjs.com/pack
 ### Bug Fixes
 
 - Add publish step for CI ([3088b6b](https://github.com/amannn/po-parser/commit/3088b6b625b86d600e659f18532935ec7016816f))
-
-## 2.2.1
-
-### Patch Changes
-
-- First release under this name, moved from [`po-parser`](https://www.npmjs.com/package/po-parser) with the same API. ([#2566](https://github.com/amannn/next-intl/pull/2566), [`4b0337f`](https://github.com/amannn/next-intl/commit/4b0337ffe974815cf3d8e57a06ad44bed96b48d5), [@amannn](https://github.com/amannn))
-
-- Write each line of a multi-line description as its own `#.` comment, so the PO file can be read again. ([#2567](https://github.com/amannn/next-intl/pull/2567), [`1b980b7`](https://github.com/amannn/next-intl/commit/1b980b73015192fdc286a3ad653660d941eef1b9), [@amannn](https://github.com/amannn))
 
 ## 1.0.0 (2025-11-24)
 

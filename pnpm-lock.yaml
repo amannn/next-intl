@@ -962,12 +962,12 @@ importers:
       '@eloqnt/messages':
         specifier: workspace:~
         version: link:../messages
+      '@eloqnt/swc-plugin-extractor':
+        specifier: workspace:*
+        version: link:../swc-plugin-extractor
       '@swc/core':
         specifier: ~1.16.0
         version: 1.16.22(@swc/helpers@0.5.23)
-      next-intl-swc-plugin-extractor:
-        specifier: workspace:*
-        version: link:../swc-plugin-extractor
     devDependencies:
       '@arethetypeswrong/cli':
         specifier: ^0.18.5
@@ -1153,9 +1153,15 @@ importers:
       '@eloqnt/format-po':
         specifier: workspace:~
         version: link:../format-po
+      '@eloqnt/icu-minify':
+        specifier: workspace:^
+        version: link:../icu-minify
       '@eloqnt/messages':
         specifier: workspace:~
         version: link:../messages
+      '@eloqnt/swc-plugin-extractor':
+        specifier: workspace:*
+        version: link:../swc-plugin-extractor
       '@formatjs/intl-localematcher':
         specifier: ^0.10.1
         version: 0.10.3
@@ -1165,15 +1171,9 @@ importers:
       '@swc/core':
         specifier: ~1.16.0
         version: 1.16.22(@swc/helpers@0.5.23)
-      icu-minify:
-        specifier: workspace:^
-        version: link:../icu-minify
       negotiator:
         specifier: ^1.0.0
         version: 1.1.0
-      next-intl-swc-plugin-extractor:
-        specifier: workspace:*
-        version: link:../swc-plugin-extractor
       use-intl:
         specifier: workspace:^
         version: link:../use-intl
@@ -1282,15 +1282,15 @@ importers:
 
   packages/use-intl:
     dependencies:
+      '@eloqnt/icu-minify':
+        specifier: workspace:^
+        version: link:../icu-minify
       '@formatjs/fast-memoize':
         specifier: ^3.1.0
         version: 3.1.8
       '@schummar/icu-type-parser':
         specifier: 1.21.5
         version: 1.21.5
-      icu-minify:
-        specifier: workspace:^
-        version: link:../icu-minify
       intl-messageformat:
         specifier: ^11.1.0 || ^12.0.0
         version: 12.2.1

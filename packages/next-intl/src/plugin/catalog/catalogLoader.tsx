@@ -1,11 +1,11 @@
 import path from 'path';
+import compile from '@eloqnt/icu-minify/compile';
 import {
   type ExtractorCodec,
   type ExtractorMessage,
   getFormatExtension,
   resolveCodec
 } from '@eloqnt/messages/_internal-codec';
-import compile from 'icu-minify/compile';
 import type {CatalogLoaderConfig} from '../../extractor/types.js';
 import prefixUserError from '../prefixUserError.js';
 import type {TurbopackLoaderContext} from '../types.js';
@@ -128,7 +128,7 @@ function assertStringMessage(message: ExtractorMessage) {
 
 /**
  * Recursively precompiles all ICU message strings in a messages object
- * using icu-minify/compile for smaller runtime bundles.
+ * using @eloqnt/icu-minify/compile for smaller runtime bundles.
  */
 function precompileMessages(
   messages: Array<ExtractorMessage>,

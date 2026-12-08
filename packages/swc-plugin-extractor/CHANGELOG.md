@@ -1,7 +1,6 @@
-# Change Log
+# @eloqnt/swc-plugin-extractor
 
-All notable changes to this project will be documented in this file.
-See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
+Releases before 4.15.3 were published as [`next-intl-swc-plugin-extractor`](https://www.npmjs.com/package/next-intl-swc-plugin-extractor).
 
 ## 4.15.2
 

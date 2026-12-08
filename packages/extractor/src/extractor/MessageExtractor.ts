@@ -49,7 +49,7 @@ export default class MessageExtractor {
           disableAllLints: true,
           plugins: [
             [
-              require.resolve('next-intl-swc-plugin-extractor'),
+              require.resolve('@eloqnt/swc-plugin-extractor'),
               {
                 // Only changes the compiled code, not the messages
                 isDevelopment: false,

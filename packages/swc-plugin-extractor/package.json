@@ -1,5 +1,5 @@
 {
-  "name": "next-intl-swc-plugin-extractor",
+  "name": "@eloqnt/swc-plugin-extractor",
   "version": "4.15.2",
   "sideEffects": false,
   "author": "Jan Amann <jan@amann.work>",
@@ -12,6 +12,9 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/amannn/next-intl.git"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "scripts": {
     "prepublishOnly": "turbo build",

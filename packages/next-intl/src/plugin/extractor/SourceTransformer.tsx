@@ -68,7 +68,7 @@ export default class SourceTransformer {
           disableAllLints: true,
           plugins: [
             [
-              require.resolve('next-intl-swc-plugin-extractor'),
+              require.resolve('@eloqnt/swc-plugin-extractor'),
               {
                 isDevelopment: this.isDevelopment,
                 filePath

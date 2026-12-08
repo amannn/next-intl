@@ -75,9 +75,9 @@
     "formatting"
   ],
   "dependencies": {
+    "@eloqnt/icu-minify": "workspace:^",
     "@formatjs/fast-memoize": "^3.1.0",
     "@schummar/icu-type-parser": "1.21.5",
-    "icu-minify": "workspace:^",
     "intl-messageformat": "^11.1.0 || ^12.0.0"
   },
   "peerDependencies": {
