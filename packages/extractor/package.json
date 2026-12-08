@@ -36,8 +36,8 @@
   },
   "dependencies": {
     "@eloqnt/messages": "workspace:~",
-    "@swc/core": "~1.16.0",
-    "next-intl-swc-plugin-extractor": "workspace:*"
+    "@eloqnt/swc-plugin-extractor": "workspace:*",
+    "@swc/core": "~1.16.0"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.5",

@@ -962,12 +962,12 @@ importers:
       '@eloqnt/messages':
         specifier: workspace:~
         version: link:../messages
+      '@eloqnt/swc-plugin-extractor':
+        specifier: workspace:*
+        version: link:../swc-plugin-extractor
       '@swc/core':
         specifier: ~1.16.0
         version: 1.16.22(@swc/helpers@0.5.23)
-      next-intl-swc-plugin-extractor:
-        specifier: workspace:*
-        version: link:../swc-plugin-extractor
     devDependencies:
       '@arethetypeswrong/cli':
         specifier: ^0.18.5
@@ -1156,6 +1156,9 @@ importers:
       '@eloqnt/messages':
         specifier: workspace:~
         version: link:../messages
+      '@eloqnt/swc-plugin-extractor':
+        specifier: workspace:*
+        version: link:../swc-plugin-extractor
       '@formatjs/intl-localematcher':
         specifier: ^0.10.1
         version: 0.10.3
@@ -1171,9 +1174,6 @@ importers:
       negotiator:
         specifier: ^1.0.0
         version: 1.1.0
-      next-intl-swc-plugin-extractor:
-        specifier: workspace:*
-        version: link:../swc-plugin-extractor
       use-intl:
         specifier: workspace:^
         version: link:../use-intl
