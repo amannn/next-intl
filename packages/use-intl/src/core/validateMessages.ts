@@ -15,6 +15,7 @@ function validateMessagesSegment(
       invalidKeyLabels.push(keyLabel);
     }
 
+    // Messages loaded from JSON can contain `null`
     // oxlint-disable-next-line typescript/no-unnecessary-condition
     if (messageOrMessages != null && typeof messageOrMessages === 'object') {
       validateMessagesSegment(

@@ -130,13 +130,14 @@ it.describe('never.example.com (localePrefix: never)', () => {
     const page = await createPage(browser, 'nl');
 
     const response = await page.goto('http://never.example.com');
-    // Headers only exist when they are set
-    // oxlint-disable-next-line typescript/no-unnecessary-condition
-    expect(response!.headers().link ?? '').not.toContain('hreflang');
+    expect((await response!.headerValue('link')) ?? '').not.toContain(
+      'hreflang'
+    );
 
     const response2 = await page.goto('http://never.example.com/genest');
-    // oxlint-disable-next-line typescript/no-unnecessary-condition
-    expect(response2!.headers().link ?? '').not.toContain('hreflang');
+    expect((await response2!.headerValue('link')) ?? '').not.toContain(
+      'hreflang'
+    );
 
     await page.close();
   });

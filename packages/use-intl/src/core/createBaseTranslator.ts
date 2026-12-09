@@ -97,6 +97,7 @@ function getMessagesOrError<Messages extends AbstractIntlMessages>(
       ? resolvePath(locale, messages, namespace)
       : messages;
 
+    // A namespace can point to an empty message
     // oxlint-disable-next-line typescript/no-unnecessary-condition
     if (!retrievedMessages) {
       throw new Error(

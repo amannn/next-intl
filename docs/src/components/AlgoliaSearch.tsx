@@ -1,4 +1,3 @@
-/* oxlint-disable typescript/no-unnecessary-condition */
 import {DocSearch} from '@docsearch/react';
 import Router from 'next/router';
 import {TITLE_TEMPLATE_SUFFIX} from '@/theme.config';
@@ -30,8 +29,11 @@ export default function AlgoliaSearch() {
               ...item._snippetResult,
               hierarchy: {
                 ...item._snippetResult.hierarchy,
+                // Algolia records can lack hierarchy levels that the types require
                 lvl1: {
+                  // oxlint-disable-next-line typescript/no-unnecessary-condition
                   ...item._snippetResult.hierarchy?.lvl1,
+                  // oxlint-disable-next-line typescript/no-unnecessary-condition
                   value: item._snippetResult.hierarchy?.lvl1?.value?.replace(
                     TITLE_TEMPLATE_SUFFIX,
                     ''

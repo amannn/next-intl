@@ -5,8 +5,7 @@ import {renderToReadableStream} from 'react-dom/server.browser';
 async function readStream(stream: ReactDOMServerReadableStream) {
   const reader = stream.getReader();
   let result = '';
-  // oxlint-disable-next-line typescript/no-unnecessary-condition
-  while (true) {
+  for (;;) {
     const {done, value} = await reader.read();
     if (done) break;
     result += Buffer.from(value).toString('utf8');

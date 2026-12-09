@@ -250,6 +250,7 @@ function formatSelect<RichTextElement>(
     ? options[value]
     : options.other;
 
+  // Messages can lack a branch the types assume to exist
   // oxlint-disable-next-line typescript/no-unnecessary-condition
   if (process.env.NODE_ENV !== 'production' && branch === undefined) {
     throw new Error(
@@ -291,6 +292,7 @@ function formatPlural<RichTextElement>(
     .select(value);
   const branch: CompiledNode | undefined = options[category] ?? options.other;
 
+  // Messages can lack a branch the types assume to exist
   // oxlint-disable-next-line typescript/no-unnecessary-condition
   if (process.env.NODE_ENV !== 'production' && branch === undefined) {
     throw new Error(

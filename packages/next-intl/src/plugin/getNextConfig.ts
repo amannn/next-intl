@@ -164,11 +164,10 @@ export default function getNextConfig(
   }
 
   function addTurboRule(
-    rules: Record<string, TurbopackRuleConfigCollection>,
+    rules: Partial<Record<string, TurbopackRuleConfigCollection>>,
     glob: string,
     rule: TurbopackRuleConfigItem
   ) {
-    // oxlint-disable-next-line typescript/no-unnecessary-condition
     if (rules[glob]) {
       if (Array.isArray(rules[glob])) {
         rules[glob].push(rule);
