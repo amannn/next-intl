@@ -1,10 +1,10 @@
 import {IntlMessageFormat} from 'intl-messageformat';
 import {isValidElement} from 'react';
-import IntlError from '../IntlError.js';
-import IntlErrorCode from '../IntlErrorCode.js';
-import type {RichTranslationValues} from '../TranslationValues.js';
-import convertFormatsToIntlMessageFormat from '../convertFormatsToIntlMessageFormat.js';
-import type {FormatMessage} from './types.js';
+import IntlError from '../IntlError.tsx';
+import IntlErrorCode from '../IntlErrorCode.tsx';
+import type {RichTranslationValues} from '../TranslationValues.tsx';
+import convertFormatsToIntlMessageFormat from '../convertFormatsToIntlMessageFormat.tsx';
+import type {FormatMessage} from './types.tsx';
 
 function getPlainMessage(
   candidate: string,

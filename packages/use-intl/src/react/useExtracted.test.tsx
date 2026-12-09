@@ -1,8 +1,8 @@
 import {render, screen} from '@testing-library/react';
 import type {ComponentProps, ReactNode} from 'react';
 import {describe, expect, it, vi} from 'vitest';
-import IntlProvider from './IntlProvider.js';
-import useExtracted from './useExtracted.js';
+import IntlProvider from './IntlProvider.tsx';
+import useExtracted from './useExtracted.tsx';
 
 function MockProvider(
   props: Partial<ComponentProps<typeof IntlProvider>> & {children: ReactNode}

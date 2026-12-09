@@ -2,13 +2,13 @@ import compile from '@eloqnt/icu-minify/compile';
 import {IntlMessageFormat} from 'intl-messageformat';
 import {type ReactElement, isValidElement} from 'react';
 import {describe, expect, it, vi} from 'vitest';
-import type IntlError from './IntlError.js';
-import IntlErrorCode from './IntlErrorCode.js';
-import convertFormatsToIntlMessageFormat from './convertFormatsToIntlMessageFormat.js';
-import createTranslator from './createTranslator.js';
+import type IntlError from './IntlError.tsx';
+import IntlErrorCode from './IntlErrorCode.tsx';
+import convertFormatsToIntlMessageFormat from './convertFormatsToIntlMessageFormat.tsx';
+import createTranslator from './createTranslator.tsx';
 
 vi.mock('use-intl/format-message', async () => {
-  const formatOnly = await import('./format-message/format-only.js');
+  const formatOnly = await import('./format-message/format-only.tsx');
   return {
     ...formatOnly,
     default: vi.fn(formatOnly.default)

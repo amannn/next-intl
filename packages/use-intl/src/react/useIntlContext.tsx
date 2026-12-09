@@ -1,5 +1,5 @@
 import {useContext} from 'react';
-import IntlContext, {type IntlContextValue} from './IntlContext.js';
+import IntlContext, {type IntlContextValue} from './IntlContext.tsx';
 
 export default function useIntlContext(): IntlContextValue {
   const context = useContext(IntlContext);

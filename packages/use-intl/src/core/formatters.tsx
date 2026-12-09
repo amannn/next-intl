@@ -1,6 +1,6 @@
 import {type Cache, memoize, strategies} from '@formatjs/fast-memoize';
 import type {IntlMessageFormat} from 'intl-messageformat';
-import type NumberFormatOptions from './NumberFormatOptions.js';
+import type NumberFormatOptions from './NumberFormatOptions.tsx';
 
 export type IntlCache = {
   dateTime: Record<string, Intl.DateTimeFormat>;

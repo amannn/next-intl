@@ -1,8 +1,8 @@
 import type {ReactNode} from 'react';
-import type Formats from '../Formats.js';
-import type TimeZone from '../TimeZone.js';
-import type {RichTranslationValues} from '../TranslationValues.js';
-import type {Formatters, IntlCache} from '../formatters.js';
+import type Formats from '../Formats.tsx';
+import type TimeZone from '../TimeZone.tsx';
+import type {RichTranslationValues} from '../TranslationValues.tsx';
+import type {Formatters, IntlCache} from '../formatters.tsx';
 
 type FormatMessageOptions = {
   cache: IntlCache;

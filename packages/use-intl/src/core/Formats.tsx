@@ -1,5 +1,5 @@
-import type DateTimeFormatOptions from './DateTimeFormatOptions.js';
-import type NumberFormatOptions from './NumberFormatOptions.js';
+import type DateTimeFormatOptions from './DateTimeFormatOptions.tsx';
+import type NumberFormatOptions from './NumberFormatOptions.tsx';
 
 type Formats = {
   dateTime?: Record<string, DateTimeFormatOptions>;

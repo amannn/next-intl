@@ -1,20 +1,20 @@
 import {type ReactNode, cloneElement, isValidElement} from 'react';
 import formatMessage from 'use-intl/format-message';
-import type AbstractIntlMessages from './AbstractIntlMessages.js';
-import type {Locale} from './AppConfig.js';
-import type Formats from './Formats.js';
-import type {InitializedIntlConfig} from './IntlConfig.js';
-import IntlError from './IntlError.js';
-import IntlErrorCode from './IntlErrorCode.js';
-import type {MessageKeys, NestedKeyOf, NestedValueOf} from './MessageKeys.js';
+import type AbstractIntlMessages from './AbstractIntlMessages.tsx';
+import type {Locale} from './AppConfig.tsx';
+import type Formats from './Formats.tsx';
+import type {InitializedIntlConfig} from './IntlConfig.tsx';
+import IntlError from './IntlError.tsx';
+import IntlErrorCode from './IntlErrorCode.tsx';
+import type {MessageKeys, NestedKeyOf, NestedValueOf} from './MessageKeys.tsx';
 import type {
   MarkupTranslationValues,
   RichTranslationValues,
   TranslationValues
-} from './TranslationValues.js';
-import {defaultGetMessageFallback} from './defaults.js';
-import type {Formatters, IntlCache} from './formatters.js';
-import joinPath from './joinPath.js';
+} from './TranslationValues.tsx';
+import {defaultGetMessageFallback} from './defaults.tsx';
+import type {Formatters, IntlCache} from './formatters.tsx';
+import joinPath from './joinPath.tsx';
 
 function prepareTranslationValues(values: RichTranslationValues) {
   // Related to https://github.com/formatjs/formatjs/issues/1467

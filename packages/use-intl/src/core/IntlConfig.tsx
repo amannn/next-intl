@@ -1,8 +1,8 @@
-import type {Locale, Messages} from './AppConfig.js';
-import type Formats from './Formats.js';
-import type IntlError from './IntlError.js';
-import type TimeZone from './TimeZone.js';
-import type {DeepPartial} from './types.js';
+import type {Locale, Messages} from './AppConfig.tsx';
+import type Formats from './Formats.tsx';
+import type IntlError from './IntlError.tsx';
+import type TimeZone from './TimeZone.tsx';
+import type {DeepPartial} from './types.tsx';
 
 /**
  * Should be used for entry points that configure the library.

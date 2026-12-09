@@ -1,7 +1,7 @@
 import format, {type CompiledMessage} from '@eloqnt/icu-minify/format';
 import type {ReactNode} from 'react';
-import defaultFormats from './defaultFormats.js';
-import type {FormatMessage} from './types.js';
+import defaultFormats from './defaultFormats.tsx';
+import type {FormatMessage} from './types.tsx';
 
 /**
  * Formats a precompiled ICU message using @eloqnt/icu-minify/format.

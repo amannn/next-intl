@@ -1,7 +1,7 @@
-import type AbstractIntlMessages from './AbstractIntlMessages.js';
-import IntlError from './IntlError.js';
-import IntlErrorCode from './IntlErrorCode.js';
-import joinPath from './joinPath.js';
+import type AbstractIntlMessages from './AbstractIntlMessages.tsx';
+import IntlError from './IntlError.tsx';
+import IntlErrorCode from './IntlErrorCode.tsx';
+import joinPath from './joinPath.tsx';
 
 function validateMessagesSegment(
   messages: AbstractIntlMessages,

@@ -1,6 +1,6 @@
 import {parseISO} from 'date-fns';
 import {describe, expect, it, vi} from 'vitest';
-import createFormatter from './createFormatter.js';
+import createFormatter from './createFormatter.tsx';
 
 describe('dateTime', () => {
   it('formats a date and time', () => {

@@ -1,4 +1,4 @@
-import type {Locale} from './AppConfig.js';
+import type {Locale} from './AppConfig.tsx';
 
 /**
  * Checks if a locale exists in a list of locales.

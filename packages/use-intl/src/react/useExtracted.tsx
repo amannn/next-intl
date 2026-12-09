@@ -2,9 +2,9 @@ import type {ReactNode} from 'react';
 import type {
   MarkupTagsFunction,
   RichTagsFunction
-} from '../core/TranslationValues.js';
-import type {TranslateArgs} from '../core/createTranslator.js';
-import useTranslations from './useTranslations.js';
+} from '../core/TranslationValues.tsx';
+import type {TranslateArgs} from '../core/createTranslator.tsx';
+import useTranslations from './useTranslations.tsx';
 
 type TranslateArgsObject<
   Value extends string,
