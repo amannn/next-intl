@@ -1,13 +1,15 @@
-import getPackConfig from './getPackConfig.js';
+import type {PackUserConfig} from 'vite-plus/pack';
+import getPackConfig from './getPackConfig.ts';
 
 /**
  * Two `vp pack` configs for a published package: `development` keeps the
  * output readable, `production` is minified and emits the types. Consumers
  * pick one via the `development` export condition.
- *
- * @param {import('vite-plus/pack').PackUserConfig} options
  */
-export default function getPackConfigs({entry, ...rest}) {
+export default function getPackConfigs({
+  entry,
+  ...rest
+}: PackUserConfig): Array<PackUserConfig> {
   return ['development', 'production'].map((env) => {
     const isProduction = env === 'production';
     return getPackConfig({

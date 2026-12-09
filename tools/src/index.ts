@@ -1,4 +1,4 @@
-export {default as getLintConfig} from './getLintConfig.js';
-export {default as getPackageLintConfig} from './getPackageLintConfig.js';
-export {default as getPackConfig} from './getPackConfig.js';
-export {default as getPackConfigs} from './getPackConfigs.js';
+export {default as getLintConfig} from './getLintConfig.ts';
+export {default as getPackageLintConfig} from './getPackageLintConfig.ts';
+export {default as getPackConfig} from './getPackConfig.ts';
+export {default as getPackConfigs} from './getPackConfigs.ts';
