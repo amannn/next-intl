@@ -2,7 +2,7 @@ import fs from 'fs';
 import fsPromises from 'fs/promises';
 import path from 'path';
 import type {Locale} from '@eloqnt/messages/_internal';
-import getTargetLocales from './getTargetLocales.tsx';
+import getTargetLocales from './getTargetLocales.ts';
 
 type LocaleChangeCallback = (params: {
   added: Array<Locale>;

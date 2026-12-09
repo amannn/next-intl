@@ -2,7 +2,7 @@
 import fs from 'fs/promises';
 import path from 'path';
 import {beforeEach, describe, expect, it, vi} from 'vitest';
-import BaseExtractionCompiler from './ExtractionCompiler.tsx';
+import BaseExtractionCompiler from './ExtractionCompiler.ts';
 
 // Stands in for `SourceFileWatcher`, which forwards watcher events to `update`
 class ExtractionCompiler extends BaseExtractionCompiler {
@@ -2041,7 +2041,7 @@ describe('custom format', () => {
         },
         messages: {
           format: {
-            codec: path.resolve(__dirname, 'fixtures/POCodecLegacy.tsx'),
+            codec: path.resolve(__dirname, 'fixtures/POCodecLegacy.ts'),
             extension: '.po'
           },
           path: ['./messages']
@@ -2133,7 +2133,7 @@ describe('custom format', () => {
         },
         messages: {
           format: {
-            codec: path.resolve(__dirname, 'fixtures/JSONCodecStructured.tsx'),
+            codec: path.resolve(__dirname, 'fixtures/JSONCodecStructured.ts'),
             extension: '.json'
           },
           path: ['./messages']

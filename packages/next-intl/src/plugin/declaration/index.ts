@@ -1,1 +1,1 @@
-export {default} from './createMessagesDeclaration.tsx';
+export {default} from './createMessagesDeclaration.ts';

@@ -1,6 +1,6 @@
 import type {useNow as useNowType} from 'use-intl';
-import getDefaultNow from '../server/react-server/getDefaultNow.tsx';
-import useConfig from './useConfig.tsx';
+import getDefaultNow from '../server/react-server/getDefaultNow.ts';
+import useConfig from './useConfig.ts';
 
 export default function useNow(
   options?: Parameters<typeof useNowType>[0]

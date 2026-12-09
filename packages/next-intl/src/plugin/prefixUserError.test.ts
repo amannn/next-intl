@@ -1,6 +1,6 @@
 import {UserError} from '@eloqnt/messages/_internal-codec';
 import {expect, it} from 'vitest';
-import prefixUserError from './prefixUserError.tsx';
+import prefixUserError from './prefixUserError.ts';
 
 it('formats user errors like errors thrown by next-intl itself', () => {
   const error = prefixUserError(new UserError('Codec not found')) as Error;

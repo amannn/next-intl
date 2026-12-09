@@ -2,9 +2,9 @@
 
 import {NextRequest} from 'next/server.js';
 import {afterEach, beforeEach, describe, expect, it} from 'vitest';
-import {receiveRoutingConfig} from '../routing/config.tsx';
-import type {Pathnames} from '../routing.tsx';
-import getAlternateLinksHeaderValue from './getAlternateLinksHeaderValue.tsx';
+import {receiveRoutingConfig} from '../routing/config.ts';
+import type {Pathnames} from '../routing.ts';
+import getAlternateLinksHeaderValue from './getAlternateLinksHeaderValue.ts';
 
 describe.each([{basePath: undefined}, {basePath: '/base'}])(
   'basePath: $basePath',

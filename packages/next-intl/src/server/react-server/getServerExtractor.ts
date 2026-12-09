@@ -1,7 +1,7 @@
 import {type ReactNode, cache} from 'react';
 import type {createTranslator} from 'use-intl/core';
 import type {_useExtracted as useExtractedType} from 'use-intl/react';
-import getServerTranslator from './getServerTranslator.tsx';
+import getServerTranslator from './getServerTranslator.ts';
 
 type Return = ReturnType<typeof getServerTranslator>;
 

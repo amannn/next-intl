@@ -6,10 +6,10 @@ import {
   getFormatExtension,
   resolveCodec
 } from '@eloqnt/messages/_internal-codec';
-import type {CatalogLoaderConfig} from '../../extractor/types.tsx';
-import prefixUserError from '../prefixUserError.tsx';
-import type {TurbopackLoaderContext} from '../types.tsx';
-import setNestedProperty from './setNestedProperty.tsx';
+import type {CatalogLoaderConfig} from '../../extractor/types.ts';
+import prefixUserError from '../prefixUserError.ts';
+import type {TurbopackLoaderContext} from '../types.ts';
+import setNestedProperty from './setNestedProperty.ts';
 
 // The module scope is safe for some caching, but Next.js can
 // create multiple loader instances so don't expect a singleton.

@@ -1,13 +1,13 @@
 import type {ParsedUrlQueryInput} from 'node:querystring';
 import type {UrlObject} from 'url';
 import type {Locale} from 'use-intl';
-import type {ResolvedRoutingConfig} from '../../routing/config.tsx';
+import type {ResolvedRoutingConfig} from '../../routing/config.ts';
 import type {
   DomainsConfig,
   LocalePrefixMode,
   Locales,
   Pathnames
-} from '../../routing/types.tsx';
+} from '../../routing/types.ts';
 import {
   getLocalePrefix,
   getLocalizedTemplate,
@@ -16,8 +16,8 @@ import {
   matchesPathname,
   normalizeTrailingSlash,
   prefixPathname
-} from '../../shared/utils.tsx';
-import type StrictParams from './StrictParams.tsx';
+} from '../../shared/utils.ts';
+import type StrictParams from './StrictParams.ts';
 
 type SearchParamValue = ParsedUrlQueryInput[keyof ParsedUrlQueryInput];
 
@@ -206,7 +206,7 @@ function encodePathname(pathname: string) {
   // 2. Navigation APIs: When generating a URLs to be used for <Link /> & friends
   //
   // Next.js normalizes incoming pathnames to always be encoded, therefore we can safely
-  // decode them there (see middleware.tsx). On the other hand, Next.js doesn't consistently
+  // decode them there (see middleware.ts). On the other hand, Next.js doesn't consistently
   // encode non-ASCII characters that are passed to navigation APIs:
   // 1. <Link /> doesn't encode non-ASCII characters
   // 2. useRouter() uses `new URL()` internally, which will encode—but only if necessary

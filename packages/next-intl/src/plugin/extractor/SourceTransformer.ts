@@ -1,6 +1,6 @@
 import {createRequire} from 'module';
 import path from 'path';
-import LRUCache from './LRUCache.tsx';
+import LRUCache from './LRUCache.ts';
 
 const require = createRequire(import.meta.url);
 

@@ -1,6 +1,6 @@
-import type {ExtractorConfig} from '../../extractor/types.tsx';
-import type {TurbopackLoaderContext} from '../types.tsx';
-import SourceTransformer from './SourceTransformer.tsx';
+import type {ExtractorConfig} from '../../extractor/types.ts';
+import type {TurbopackLoaderContext} from '../types.ts';
+import SourceTransformer from './SourceTransformer.ts';
 
 // Module-level instance for transformation caching.
 // Note: Next.js/Turbopack may create multiple loader instances, but each

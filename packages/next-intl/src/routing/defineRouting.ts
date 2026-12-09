@@ -1,10 +1,10 @@
-import type {RoutingConfig} from './config.tsx';
+import type {RoutingConfig} from './config.ts';
 import type {
   DomainsConfig,
   LocalePrefixMode,
   Locales,
   Pathnames
-} from './types.tsx';
+} from './types.ts';
 
 export default function defineRouting<
   const AppLocales extends Locales,

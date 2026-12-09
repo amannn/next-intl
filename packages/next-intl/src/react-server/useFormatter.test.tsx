@@ -1,10 +1,10 @@
 import {describe, expect, it, vi} from 'vitest';
-import getDefaultNow from '../server/react-server/getDefaultNow.tsx';
+import getDefaultNow from '../server/react-server/getDefaultNow.ts';
 import {renderToStream} from './testUtils.tsx';
-import useFormatter from './useFormatter.tsx';
+import useFormatter from './useFormatter.ts';
 
 vi.mock('react');
-vi.mock('../server/react-server/getDefaultNow.tsx', () => ({
+vi.mock('../server/react-server/getDefaultNow.ts', () => ({
   default: vi.fn(() => new Date())
 }));
 

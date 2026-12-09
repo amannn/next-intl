@@ -7,7 +7,7 @@ import {
   getPathnameMatch,
   getRouteParams,
   sanitizePathname
-} from './utils.tsx';
+} from './utils.ts';
 
 describe('decodePathname', () => {
   it('decodes foreign symbols', () => {

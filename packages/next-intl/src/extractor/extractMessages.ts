@@ -1,9 +1,9 @@
 import {extractMessages as extractAll} from '@eloqnt/extractor/_internal';
-import prefixUserError from '../plugin/prefixUserError.tsx';
-import {warn} from '../plugin/utils.tsx';
-import normalizeExtractorConfig from './normalizeExtractorConfig.tsx';
-import type {ExtractorConfigInput} from './types.tsx';
-import {getDefaultProjectRoot, hasLocalesToExtract} from './utils.tsx';
+import prefixUserError from '../plugin/prefixUserError.ts';
+import {warn} from '../plugin/utils.ts';
+import normalizeExtractorConfig from './normalizeExtractorConfig.ts';
+import type {ExtractorConfigInput} from './types.ts';
+import {getDefaultProjectRoot, hasLocalesToExtract} from './utils.ts';
 
 export default async function extractMessages(params: ExtractorConfigInput) {
   const config = normalizeExtractorConfig(params);

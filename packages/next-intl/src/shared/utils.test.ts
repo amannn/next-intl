@@ -7,7 +7,7 @@ import {
   normalizeTrailingSlash,
   prefixPathname,
   unprefixPathname
-} from './utils.tsx';
+} from './utils.ts';
 
 describe('prefixPathname', () => {
   it("doesn't add trailing slashes for the root", () => {

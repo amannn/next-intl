@@ -2,19 +2,15 @@ import {match} from '@formatjs/intl-localematcher';
 import Negotiator from 'negotiator';
 import type {RequestCookies} from 'next/dist/server/web/spec-extension/cookies.js';
 import type {Locale} from 'use-intl';
-import type {ResolvedRoutingConfig} from '../routing/config.tsx';
+import type {ResolvedRoutingConfig} from '../routing/config.ts';
 import type {
   DomainConfig,
   DomainsConfig,
   LocalePrefixMode,
   Locales,
   Pathnames
-} from '../routing/types.tsx';
-import {
-  getHost,
-  getPathnameMatch,
-  isLocaleSupportedOnDomain
-} from './utils.tsx';
+} from '../routing/types.ts';
+import {getHost, getPathnameMatch, isLocaleSupportedOnDomain} from './utils.ts';
 
 function findDomainFromHost<AppLocales extends Locales>(
   requestHeaders: Headers,

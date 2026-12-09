@@ -1,6 +1,6 @@
 /* oxlint-disable no-unused-expressions */
 import {describe, it} from 'vitest';
-import getExtracted from './getExtracted.tsx';
+import getExtracted from './getExtracted.ts';
 
 describe('type tests', () => {
   it('returns a function to be called with a string', () => {

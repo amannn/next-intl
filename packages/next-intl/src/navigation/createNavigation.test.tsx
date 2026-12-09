@@ -7,14 +7,10 @@ import {
 import {renderToString} from 'react-dom/server';
 import {type Locale, useLocale} from 'use-intl';
 import {beforeEach, describe, expect, it, vi} from 'vitest';
-import {
-  type DomainsConfig,
-  type Pathnames,
-  defineRouting
-} from '../routing.tsx';
-import createNavigationClient from './react-client/createNavigation.tsx';
-import createNavigationServer from './react-server/createNavigation.tsx';
-import getServerLocale from './react-server/getServerLocale.tsx';
+import {type DomainsConfig, type Pathnames, defineRouting} from '../routing.ts';
+import createNavigationClient from './react-client/createNavigation.ts';
+import createNavigationServer from './react-server/createNavigation.ts';
+import getServerLocale from './react-server/getServerLocale.ts';
 
 vi.mock('react');
 vi.mock('next/navigation.js', async () => ({

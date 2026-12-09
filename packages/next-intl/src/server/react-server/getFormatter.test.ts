@@ -1,9 +1,9 @@
 import {describe, expect, it, vi} from 'vitest';
-import getDefaultNow from './getDefaultNow.tsx';
-import getFormatter from './getFormatter.tsx';
+import getDefaultNow from './getDefaultNow.ts';
+import getFormatter from './getFormatter.ts';
 
 vi.mock('react');
-vi.mock('./getDefaultNow.tsx', () => ({
+vi.mock('./getDefaultNow.ts', () => ({
   default: vi.fn(() => new Date())
 }));
 

@@ -7,14 +7,14 @@
  */
 
 // Replaced exports from the `react` package
-export {default as useLocale} from './useLocale.tsx';
-export {default as useTranslations} from './useTranslations.tsx';
-export {default as useFormatter} from './useFormatter.tsx';
-export {default as useNow} from './useNow.tsx';
-export {default as useTimeZone} from './useTimeZone.tsx';
-export {default as useMessages} from './useMessages.tsx';
+export {default as useLocale} from './useLocale.ts';
+export {default as useTranslations} from './useTranslations.ts';
+export {default as useFormatter} from './useFormatter.ts';
+export {default as useNow} from './useNow.ts';
+export {default as useTimeZone} from './useTimeZone.ts';
+export {default as useMessages} from './useMessages.ts';
 export {default as NextIntlClientProvider} from './NextIntlClientProviderServer.tsx';
-export {default as useExtracted} from './useExtracted.tsx';
+export {default as useExtracted} from './useExtracted.ts';
 
 // Everything from `core`
 export * from 'use-intl/core';

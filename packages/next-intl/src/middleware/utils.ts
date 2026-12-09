@@ -6,7 +6,7 @@ import type {
   LocalePrefixMode,
   Locales,
   Pathnames
-} from '../routing/types.tsx';
+} from '../routing/types.ts';
 import {
   getLocalePrefix,
   getLocalizedTemplate,
@@ -15,7 +15,7 @@ import {
   matchesPathname,
   normalizeTrailingSlash,
   prefixPathname
-} from '../shared/utils.tsx';
+} from '../shared/utils.ts';
 
 export function getFirstPathnameSegment(pathname: string) {
   return pathname.split('/')[1];

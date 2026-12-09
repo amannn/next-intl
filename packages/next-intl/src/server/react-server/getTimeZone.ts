@@ -1,6 +1,6 @@
 import {cache} from 'react';
 import type {Locale, Timezone} from 'use-intl';
-import getConfig from './getConfig.tsx';
+import getConfig from './getConfig.ts';
 
 async function getTimeZoneCachedImpl(locale?: Locale) {
   const config = await getConfig(locale);

@@ -1,9 +1,9 @@
 import {headers} from 'next/headers.js';
 import {cache} from 'react';
 import type {Locale} from 'use-intl';
-import {HEADER_LOCALE_NAME} from '../../shared/constants.tsx';
-import {isPromise} from '../../shared/utils.tsx';
-import {getCachedRequestLocale} from './RequestLocaleCache.tsx';
+import {HEADER_LOCALE_NAME} from '../../shared/constants.ts';
+import {isPromise} from '../../shared/utils.ts';
+import {getCachedRequestLocale} from './RequestLocaleCache.ts';
 
 async function getHeadersImpl(): Promise<Headers> {
   const promiseOrValue = headers();

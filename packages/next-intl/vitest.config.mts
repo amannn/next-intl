@@ -8,7 +8,7 @@ function resolveSource(relativePath: string) {
 export default defineConfig({
   test: {
     environment: 'jsdom',
-    setupFiles: './test/setup.tsx',
+    setupFiles: './test/setup.ts',
     // Run against the source so module mocks (e.g. `fs/promises`) also apply
     // to the code that lives in the shared extraction packages
     alias: {

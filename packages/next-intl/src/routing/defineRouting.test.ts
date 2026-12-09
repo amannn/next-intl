@@ -1,5 +1,5 @@
 import {beforeEach, describe, expect, it, vi} from 'vitest';
-import defineRouting from './defineRouting.tsx';
+import defineRouting from './defineRouting.ts';
 
 describe('defaultLocale', () => {
   it('ensures the `defaultLocale` is within `locales`', () => {

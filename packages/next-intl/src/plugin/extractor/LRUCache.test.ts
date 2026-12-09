@@ -1,5 +1,5 @@
 import {expect, it} from 'vitest';
-import LRUCache from './LRUCache.tsx';
+import LRUCache from './LRUCache.ts';
 
 it('should store and retrieve values', () => {
   const cache = new LRUCache<string>(3);

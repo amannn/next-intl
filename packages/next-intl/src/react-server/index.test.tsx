@@ -1,6 +1,6 @@
 import {describe, expect, it, vi} from 'vitest';
-import {getTranslations} from '../server.react-server.tsx';
-import {isPromise} from '../shared/utils.tsx';
+import {getTranslations} from '../server.react-server.ts';
+import {isPromise} from '../shared/utils.ts';
 import {renderToStream} from './testUtils.tsx';
 import {
   _createCache,
@@ -9,7 +9,7 @@ import {
   useMessages,
   useNow,
   useTranslations
-} from './index.tsx';
+} from './index.ts';
 
 vi.mock('react');
 

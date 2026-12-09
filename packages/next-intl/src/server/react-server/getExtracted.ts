@@ -1,7 +1,7 @@
 import {cache} from 'react';
 import type {Locale} from 'use-intl/core';
-import getConfig from './getConfig.tsx';
-import getServerExtractor from './getServerExtractor.tsx';
+import getConfig from './getConfig.ts';
+import getServerExtractor from './getServerExtractor.ts';
 
 type Return = ReturnType<typeof getServerExtractor>;
 

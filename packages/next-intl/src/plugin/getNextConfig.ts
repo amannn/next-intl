@@ -10,15 +10,12 @@ import type {
   TurbopackRuleConfigItem
 } from 'next/dist/server/config-shared.js';
 import type {Configuration} from 'webpack';
-import {normalizeMessagesCatalogPaths} from '../extractor/normalizeExtractorConfig.tsx';
-import type {
-  CatalogLoaderConfig,
-  ExtractorConfig
-} from '../extractor/types.tsx';
-import {isDevelopmentOrNextBuild} from './config.tsx';
-import {hasStableTurboConfig, isNextJs16OrHigher} from './nextFlags.tsx';
-import type {PluginConfig} from './types.tsx';
-import {throwError} from './utils.tsx';
+import {normalizeMessagesCatalogPaths} from '../extractor/normalizeExtractorConfig.ts';
+import type {CatalogLoaderConfig, ExtractorConfig} from '../extractor/types.ts';
+import {isDevelopmentOrNextBuild} from './config.ts';
+import {hasStableTurboConfig, isNextJs16OrHigher} from './nextFlags.ts';
+import type {PluginConfig} from './types.ts';
+import {throwError} from './utils.ts';
 
 const require = createRequire(import.meta.url);
 function withExtensions(localPath: string) {

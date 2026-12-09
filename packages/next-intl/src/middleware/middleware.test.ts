@@ -12,8 +12,8 @@ import {
   it,
   vi
 } from 'vitest';
-import createMiddleware from '../middleware.tsx';
-import {type Pathnames, defineRouting} from '../routing.tsx';
+import createMiddleware from '../middleware.ts';
+import {type Pathnames, defineRouting} from '../routing.ts';
 
 const COOKIE_LOCALE_NAME = 'NEXT_LOCALE';
 

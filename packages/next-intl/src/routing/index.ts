@@ -3,6 +3,6 @@ export type {
   LocalePrefix,
   DomainsConfig,
   LocalePrefixMode
-} from './types.tsx';
-export {default as defineRouting} from './defineRouting.tsx';
-export type {RoutingConfig} from './config.tsx';
+} from './types.ts';
+export {default as defineRouting} from './defineRouting.ts';
+export type {RoutingConfig} from './config.ts';

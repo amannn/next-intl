@@ -1,4 +1,4 @@
-import getConfig from '../../server/react-server/getConfig.tsx';
+import getConfig from '../../server/react-server/getConfig.ts';
 
 /**
  * This is only moved to a separate module for easier mocking in

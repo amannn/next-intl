@@ -4,17 +4,17 @@ import {type Locale, useLocale} from 'use-intl';
 import type {
   RoutingConfigLocalizedNavigation,
   RoutingConfigSharedNavigation
-} from '../../routing/config.tsx';
+} from '../../routing/config.ts';
 import type {
   DomainsConfig,
   LocalePrefixMode,
   Locales,
   Pathnames
-} from '../../routing/types.tsx';
+} from '../../routing/types.ts';
 import createSharedNavigationFns from '../shared/createSharedNavigationFns.tsx';
-import syncLocaleCookie from '../shared/syncLocaleCookie.tsx';
-import {getRoute} from '../shared/utils.tsx';
-import useBasePathname from './useBasePathname.tsx';
+import syncLocaleCookie from '../shared/syncLocaleCookie.ts';
+import {getRoute} from '../shared/utils.ts';
+import useBasePathname from './useBasePathname.ts';
 
 export default function createNavigation<
   const AppLocales extends Locales,

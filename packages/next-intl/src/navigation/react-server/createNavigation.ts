@@ -1,15 +1,15 @@
 import type {
   RoutingConfigLocalizedNavigation,
   RoutingConfigSharedNavigation
-} from '../../routing/config.tsx';
+} from '../../routing/config.ts';
 import type {
   DomainsConfig,
   LocalePrefixMode,
   Locales,
   Pathnames
-} from '../../routing/types.tsx';
+} from '../../routing/types.ts';
 import createSharedNavigationFns from '../shared/createSharedNavigationFns.tsx';
-import getServerLocale from './getServerLocale.tsx';
+import getServerLocale from './getServerLocale.ts';
 
 export default function createNavigation<
   const AppLocales extends Locales,

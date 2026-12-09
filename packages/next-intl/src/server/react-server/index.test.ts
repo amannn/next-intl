@@ -1,14 +1,14 @@
 // @vitest-environment edge-runtime
 
 import {describe, expect, it, vi} from 'vitest';
-import {HEADER_LOCALE_NAME} from '../../shared/constants.tsx';
+import {HEADER_LOCALE_NAME} from '../../shared/constants.ts';
 import {
   getFormatter,
   getMessages,
   getNow,
   getTimeZone,
   getTranslations
-} from './index.tsx';
+} from './index.ts';
 
 vi.mock('next-intl/config', () => ({
   default: async () =>

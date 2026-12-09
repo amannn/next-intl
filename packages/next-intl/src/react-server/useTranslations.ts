@@ -1,6 +1,6 @@
 import type {useTranslations as useTranslationsType} from 'use-intl';
-import getServerTranslator from '../server/react-server/getServerTranslator.tsx';
-import useConfig from './useConfig.tsx';
+import getServerTranslator from '../server/react-server/getServerTranslator.ts';
+import useConfig from './useConfig.ts';
 
 export default function useTranslations(
   ...[namespace]: Parameters<typeof useTranslationsType>

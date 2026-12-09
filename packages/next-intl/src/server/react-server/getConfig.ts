@@ -6,11 +6,11 @@ import {
   _createIntlFormatters,
   initializeConfig
 } from 'use-intl/core';
-import {isPromise} from '../../shared/utils.tsx';
-import {getRequestLocale} from './RequestLocale.tsx';
-import createRequestConfig from './createRequestConfig.tsx';
-import type {GetRequestConfigParams} from './getRequestConfig.tsx';
-import validateLocale from './validateLocale.tsx';
+import {isPromise} from '../../shared/utils.ts';
+import {getRequestLocale} from './RequestLocale.ts';
+import createRequestConfig from './createRequestConfig.ts';
+import type {GetRequestConfigParams} from './getRequestConfig.ts';
+import validateLocale from './validateLocale.ts';
 
 // This is automatically inherited by `NextIntlClientProvider` if
 // the component is rendered from a Server Component

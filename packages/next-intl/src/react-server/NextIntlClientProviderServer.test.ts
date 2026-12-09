@@ -1,7 +1,7 @@
 import {expect, it, vi} from 'vitest';
-import getConfigNow from '../server/react-server/getConfigNow.tsx';
-import getFormats from '../server/react-server/getFormats.tsx';
-import {getLocale, getMessages, getTimeZone} from '../server.react-server.tsx';
+import getConfigNow from '../server/react-server/getConfigNow.ts';
+import getFormats from '../server/react-server/getFormats.ts';
+import {getLocale, getMessages, getTimeZone} from '../server.react-server.ts';
 import NextIntlClientProvider from '../shared/NextIntlClientProvider.tsx';
 import NextIntlClientProviderServer from './NextIntlClientProviderServer.tsx';
 

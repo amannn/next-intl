@@ -1,5 +1,5 @@
 import {UserError} from '@eloqnt/messages/_internal-codec';
-import {formatMessage} from './utils.tsx';
+import {formatMessage} from './utils.ts';
 
 // The shared packages leave naming the product to us
 export default function prefixUserError(error: unknown) {
