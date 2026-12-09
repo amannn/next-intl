@@ -1,8 +1,9 @@
 import {fileURLToPath} from 'url';
-import {getPackConfig} from 'tools';
+import {getPackageLintConfig, getPackConfig} from 'tools';
 import {defineConfig} from 'vite-plus';
 
 export default defineConfig({
+  lint: getPackageLintConfig(),
   pack: getPackConfig({entry: ['src/_internal.ts']}),
   test: {
     // Run against the source so module mocks (e.g. `fs/promises`) also apply

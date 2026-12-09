@@ -453,7 +453,7 @@ describe("localePrefix: 'always', with `basePath`", () => {
 });
 
 describe("localePrefix: 'always', with `pathnames`", () => {
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  // eslint-disable-next-line no-unused-vars
   const {usePathname, useRouter} = createNavigation({
     locales,
     defaultLocale,

@@ -1,4 +1,4 @@
-import {getPackConfigs} from 'tools';
+import {getPackageLintConfig, getPackConfigs} from 'tools';
 import {defineConfig} from 'vite-plus';
 
 const entry = {
@@ -39,6 +39,25 @@ const stripNextImportExtension = {
 };
 
 export default defineConfig({
+  lint: getPackageLintConfig({
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            {
+              // Because:
+              // - Avoid hardcoding the `locale` param
+              // - Prepare for a new API in Next.js to read params deeply
+              // - Avoid issues with `dynamicIO`
+              name: 'next/navigation.js',
+              importNames: ['useParams']
+            }
+          ]
+        }
+      ]
+    }
+  }),
   pack: [
     ...getPackConfigs({
       entry,

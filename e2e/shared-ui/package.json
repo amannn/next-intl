@@ -8,7 +8,7 @@
   },
   "scripts": {
     "build": "node extractMessages.mjs",
-    "lint": "eslint src && prettier . --check"
+    "lint": "vp lint && prettier . --check"
   },
   "peerDependencies": {
     "next-intl": "workspace:*",
@@ -21,7 +21,8 @@
     "eslint-config-next": "^16.5.0",
     "next-intl": "workspace:*",
     "prettier": "^3.10.1",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "vite-plus": "^1.9.0"
   },
   "prettier": {
     "singleQuote": true,

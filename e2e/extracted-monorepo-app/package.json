@@ -5,7 +5,7 @@
   "scripts": {
     "build": "next build",
     "dev": "next dev",
-    "lint": "eslint src && prettier . --check",
+    "lint": "vp lint && prettier . --check",
     "start": "next start"
   },
   "dependencies": {
@@ -25,7 +25,8 @@
     "eslint-config-next": "^16.5.0",
     "postcss": "^8.5.33",
     "prettier": "^3.10.1",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "vite-plus": "^1.9.0"
   },
   "prettier": {
     "singleQuote": true,

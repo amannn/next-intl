@@ -39,7 +39,6 @@ export default function Example({
         <div className="absolute -left-6 top-0 h-full w-1 bg-sky-200 dark:bg-sky-900" />
       )}
       {image && (
-        // eslint-disable-next-line react/jsx-no-target-blank
         <a
           className="relative mb-3 block aspect-[512/350] max-w-lg overflow-hidden rounded-md after:!hidden"
           href={sourceLink}

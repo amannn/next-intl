@@ -46,7 +46,6 @@ export default function normalizeExtractorConfig(
   }
 
   const locales = input.messages.locales;
-  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
   if (!locales) {
     throwError('`messages.locales` is required when extracting messages.');
   }

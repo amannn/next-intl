@@ -227,7 +227,7 @@ export default defineCodec(() => {
           ...retained
         };
       } else {
-        // eslint-disable-next-line @typescript-eslint/no-unused-vars
+        // eslint-disable-next-line no-unused-vars
         const {[LEGACY_HEADER]: _, ...withoutLegacyHeader} = retained;
         meta = {
           Language: context.locale,

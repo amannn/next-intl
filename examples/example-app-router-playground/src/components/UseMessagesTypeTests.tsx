@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-unused-expressions */
+/* eslint-disable no-unused-expressions */
 import {useMessages} from 'next-intl';
 import {getMessages} from 'next-intl/server';
 

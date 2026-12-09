@@ -16,7 +16,7 @@ export default function Pre({
   'data-word-wrap'?: '';
   icon?: FC<ComponentProps<'svg'>>;
 }): ReactElement {
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  // eslint-disable-next-line no-unused-vars
   const {icon, ...rest} = props;
   const preRef = useRef<HTMLPreElement>(null);
 

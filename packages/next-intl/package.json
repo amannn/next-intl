@@ -19,7 +19,7 @@
   "scripts": {
     "build": "vp pack",
     "test": "TZ=Europe/Berlin vitest",
-    "lint": "eslint src test && tsc --noEmit && pnpm run lint:prettier",
+    "lint": "vp lint && tsc --noEmit && pnpm run lint:prettier",
     "lint:prettier": "prettier src --check",
     "prepublishOnly": "turbo build && cp ../../README.md .",
     "postpublish": "git checkout . && rm ./README.md",
@@ -168,7 +168,7 @@
     "size-limit": "^11.2.0",
     "tools": "workspace:^",
     "typescript": "^6.0.3",
-    "vite-plus": "^1.6.0",
+    "vite-plus": "^1.9.0",
     "vitest": "^3.2.7"
   },
   "prettier": "eslint-config-molindo/.prettierrc.json"

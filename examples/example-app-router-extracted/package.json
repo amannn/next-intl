@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
-    "lint": "eslint src && prettier src --check",
+    "lint": "vp lint && prettier src --check",
     "build": "next build",
     "start": "next start",
     "test": "vitest"
@@ -26,6 +26,7 @@
     "prettier": "^3.10.1",
     "typescript": "^6.0.3",
     "vite": "^8.3.8",
+    "vite-plus": "^1.9.0",
     "vitest": "^5.1.0"
   },
   "prettier": {

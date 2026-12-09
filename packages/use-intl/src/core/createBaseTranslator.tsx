@@ -98,7 +98,6 @@ function getMessagesOrError<Messages extends AbstractIntlMessages>(
       ? resolvePath(locale, messages, namespace)
       : messages;
 
-    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
     if (!retrievedMessages) {
       throw new Error(
         process.env.NODE_ENV !== 'production'

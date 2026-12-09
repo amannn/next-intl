@@ -1,5 +1,6 @@
 {
   "$schema": "https://turbo.build/schema.json",
+  "globalDependencies": ["vite.config.ts", "tools/src/**"],
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
@@ -33,6 +34,12 @@
     },
     "lint": {
       "dependsOn": ["^build"]
+    },
+    "next-intl#lint": {
+      "dependsOn": ["^build", "build"]
+    },
+    "use-intl#lint": {
+      "dependsOn": ["^build", "build"]
     },
     "example-app-router-playground#lint": {
       "dependsOn": ["example-app-router-playground#build"]

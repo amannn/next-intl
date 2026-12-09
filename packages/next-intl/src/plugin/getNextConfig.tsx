@@ -168,7 +168,6 @@ export default function getNextConfig(
     glob: string,
     rule: TurbopackRuleConfigItem
   ) {
-    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
     if (rules[glob]) {
       if (Array.isArray(rules[glob])) {
         rules[glob].push(rule);

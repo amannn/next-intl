@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
-    "lint": "eslint src tests && prettier . --check",
+    "lint": "vp lint && prettier . --check",
     "build": "next build",
     "start": "next start",
     "test": "playwright test"
@@ -23,7 +23,8 @@
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.0",
     "prettier": "^3.10.1",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "vite-plus": "^1.9.0"
   },
   "prettier": {
     "singleQuote": true,

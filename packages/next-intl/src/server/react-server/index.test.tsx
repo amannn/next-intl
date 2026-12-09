@@ -73,7 +73,7 @@ describe('getTranslations', () => {
     expect(t.raw('rich')).toBe('<link>{name}</link>');
   });
 
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  // eslint-disable-next-line no-unused-vars
   async function TypeTests() {
     const t = await getTranslations();
 
@@ -100,7 +100,7 @@ describe('getFormatter', () => {
     );
   });
 
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  // eslint-disable-next-line no-unused-vars
   async function TypeTests() {
     const format = await getFormatter();
     const date = new Date('2020-01-01T00:00:00.000Z');
@@ -124,7 +124,7 @@ describe('getNow', () => {
     );
   });
 
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  // eslint-disable-next-line no-unused-vars
   async function TypeTests() {
     const now = await getNow();
 
@@ -145,7 +145,7 @@ describe('getMessages', () => {
     expect(await getMessages({locale: 'en'})).toHaveProperty('About');
   });
 
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  // eslint-disable-next-line no-unused-vars
   async function TypeTests() {
     const messages = await getMessages();
 
@@ -166,7 +166,7 @@ describe('getTimeZone', () => {
     expect(await getTimeZone({locale: 'en'})).toBe('Europe/London');
   });
 
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  // eslint-disable-next-line no-unused-vars
   async function TypeTests() {
     const timeZone = await getTimeZone();
 

@@ -1,6 +1,3 @@
-/* eslint-disable react/no-unescaped-entities */
-/* eslint-disable react/jsx-no-comment-textnodes */
-
 import CodeSnippet from './CodeSnippet';
 
 function icu() {
