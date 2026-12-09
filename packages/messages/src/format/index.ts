@@ -1,13 +1,13 @@
 import {createRequire} from 'module';
 import path from 'path';
 import {pathToFileURL} from 'url';
-import UserError from '../UserError.js';
-import type ExtractorCodec from './ExtractorCodec.js';
-import type {BuiltInMessagesFormat, MessagesFormat} from './types.js';
+import UserError from '../UserError.ts';
+import type ExtractorCodec from './ExtractorCodec.ts';
+import type {BuiltInMessagesFormat, MessagesFormat} from './types.ts';
 
 const formats = {
   json: {codec: () => import('@eloqnt/format-json'), extension: '.json'},
-  po: {codec: () => import('./codecs/BuiltInPoCodec.js'), extension: '.po'}
+  po: {codec: () => import('./codecs/BuiltInPoCodec.ts'), extension: '.po'}
 } satisfies Record<
   string,
   {

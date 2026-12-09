@@ -1,5 +1,5 @@
 import {describe, expect, it} from 'vite-plus/test';
-import MessageExtractor from './MessageExtractor.js';
+import MessageExtractor from './MessageExtractor.ts';
 
 async function process(code: string) {
   return await new MessageExtractor({projectRoot: '/project'}).extract(

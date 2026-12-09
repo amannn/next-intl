@@ -1,5 +1,5 @@
 import type {defineCodec} from '@eloqnt/config';
-import type {ExtractorMessage, Locale} from '../types.js';
+import type {ExtractorMessage, Locale} from '../types.ts';
 
 // Unlike `ExtractorCodec`, which is the per-locale codec next-intl's loader
 // accepts, this covers both file layouts

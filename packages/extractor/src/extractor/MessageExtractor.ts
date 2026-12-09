@@ -1,7 +1,7 @@
 import {createRequire} from 'module';
 import path from 'path';
-import type {SourceExtractedMessage} from '../types.js';
-import {getDefaultProjectRoot, normalizePathToPosix} from '../utils.js';
+import type {SourceExtractedMessage} from '../types.ts';
+import {getDefaultProjectRoot, normalizePathToPosix} from '../utils.ts';
 
 const require = createRequire(import.meta.url);
 

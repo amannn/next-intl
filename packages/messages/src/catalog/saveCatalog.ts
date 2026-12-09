@@ -1,8 +1,8 @@
 import fs from 'fs/promises';
 import path from 'path';
-import type {ExtractorMessage, Locale} from '../types.js';
-import {stripNamespacePrefix} from './namespacePrefix.js';
-import type {SeparateFileCodec} from './types.js';
+import type {ExtractorMessage, Locale} from '../types.ts';
+import {stripNamespacePrefix} from './namespacePrefix.ts';
+import type {SeparateFileCodec} from './types.ts';
 
 export default async function saveCatalog(options: {
   file: string;

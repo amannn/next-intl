@@ -1,5 +1,5 @@
 import {describe, expect, it} from 'vite-plus/test';
-import POParser from './POParser.js';
+import POParser from './POParser.ts';
 
 describe('parse', () => {
   it('parses a basic message', () => {

@@ -14,10 +14,10 @@ import {
   TYPE_SELECT,
   TYPE_SELECTORDINAL,
   TYPE_TIME
-} from './types.js';
+} from './types.tsx';
 
 // Re-export CompiledMessage type for consumers
-export type {CompiledMessage} from './types.js';
+export type {CompiledMessage} from './types.tsx';
 
 // Could potentially share this with `use-intl` if we had a shared package for both
 export type FormatValues<RichTextElement = unknown> = Record<

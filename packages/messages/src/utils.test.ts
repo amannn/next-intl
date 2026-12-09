@@ -1,5 +1,5 @@
 import {describe, expect, it, vi} from 'vite-plus/test';
-import {warnAboutMissingReferences} from './utils.js';
+import {warnAboutMissingReferences} from './utils.ts';
 
 describe('warnAboutMissingReferences', () => {
   it('warns once per message id without a reference', () => {

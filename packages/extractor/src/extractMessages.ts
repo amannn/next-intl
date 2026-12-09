@@ -13,16 +13,16 @@ import {
   fillUnownedFields,
   getLocaleMessages,
   groupSourceMessagesById
-} from './catalog/mergeMessages.js';
-import MessageExtractor from './extractor/MessageExtractor.js';
-import SourceFileScanner from './source/SourceFileScanner.js';
-import type {ExtractorConfig, SourceExtractedMessage} from './types.js';
+} from './catalog/mergeMessages.ts';
+import MessageExtractor from './extractor/MessageExtractor.ts';
+import SourceFileScanner from './source/SourceFileScanner.ts';
+import type {ExtractorConfig, SourceExtractedMessage} from './types.ts';
 import {
   describeParseFailures,
   getDefaultProjectRoot,
   getSrcPaths,
   localeCompare
-} from './utils.js';
+} from './utils.ts';
 
 type ExtractMessagesResult = {
   messageCount: number;

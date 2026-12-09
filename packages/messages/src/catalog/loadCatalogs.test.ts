@@ -3,9 +3,9 @@ import {tmpdir} from 'node:os';
 import {dirname, join} from 'node:path';
 import createJsonCodec from '@eloqnt/format-json';
 import {describe, expect, it} from 'vite-plus/test';
-import type UserError from '../UserError.js';
-import loadCatalogs, {type LoadCatalogsOptions} from './loadCatalogs.js';
-import type {MessagesCodec} from './types.js';
+import type UserError from '../UserError.ts';
+import loadCatalogs, {type LoadCatalogsOptions} from './loadCatalogs.ts';
+import type {MessagesCodec} from './types.ts';
 
 function loadCatalogGroups(
   options: Omit<LoadCatalogsOptions, 'codecFactory' | 'extension'> &

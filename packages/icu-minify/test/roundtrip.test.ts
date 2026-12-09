@@ -1,7 +1,7 @@
 import {describe, expect, it} from 'vitest';
-import compile from '../src/compile.js';
-import format, {type FormatOptions, type FormatValues} from '../src/format.js';
-import type {CompiledMessage} from '../src/types.js';
+import compile from '../src/compile.tsx';
+import format, {type FormatOptions, type FormatValues} from '../src/format.tsx';
+import type {CompiledMessage} from '../src/types.tsx';
 
 const formatters: FormatOptions['formatters'] = {
   getDateTimeFormat: (...args) => new Intl.DateTimeFormat(...args),

@@ -1,5 +1,5 @@
 import {expect, it} from 'vite-plus/test';
-import createJsonCodec from './index.js';
+import createJsonCodec from './index.ts';
 
 type Message = ReturnType<ReturnType<typeof createJsonCodec>['decode']>[number];
 

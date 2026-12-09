@@ -1,12 +1,12 @@
-import UserError from '../UserError.js';
-import type {Locale, MessagesPathEntry} from '../types.js';
+import UserError from '../UserError.ts';
+import type {Locale, MessagesPathEntry} from '../types.ts';
 import {
   createLocaleCodes,
   discoverFiles,
   hasToken,
   parsePathEntry,
   substituteTemplate
-} from './pathTemplate.js';
+} from './pathTemplate.ts';
 
 /**
  * The messages file of each locale, the source locale first. With `'infer'`,

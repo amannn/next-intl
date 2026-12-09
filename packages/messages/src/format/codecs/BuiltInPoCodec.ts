@@ -1,5 +1,5 @@
 import createPoCodec from '@eloqnt/format-po';
-import {defineCodec} from '../ExtractorCodec.js';
+import {defineCodec} from '../ExtractorCodec.ts';
 
 // `@eloqnt/format-po`, guarded so catalogs in the previous key-based layout
 // fail loudly. Custom codecs referencing the package directly opt out.
