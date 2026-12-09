@@ -25,7 +25,7 @@ import {
   TYPE_SELECT,
   TYPE_SELECTORDINAL,
   TYPE_TIME
-} from './types.tsx';
+} from './types.ts';
 
 export default function compile(message: string): CompiledMessage {
   const ast = parse(message);
