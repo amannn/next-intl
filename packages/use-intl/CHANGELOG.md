@@ -3,6 +3,37 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 4.16.1
+
+### Patch Changes
+
+- Depend on `@eloqnt/icu-minify` (formerly `icu-minify`) for precompiled messages. If you [precompile messages manually](https://next-intl.dev/docs/usage/plugin#precompile-runtime-messages), import `compile` from `@eloqnt/icu-minify/compile` instead and add `@eloqnt/icu-minify` to your dependencies, since `next-intl` no longer installs `icu-minify`. ([#2587](https://github.com/amannn/next-intl/pull/2587), [`a8c9688`](https://github.com/amannn/next-intl/commit/a8c96889f9c8e1efb19d5a0acdc58fedab9f0462), [@amannn](https://github.com/amannn))
+- Updated dependencies [[`a8c9688`](https://github.com/amannn/next-intl/commit/a8c96889f9c8e1efb19d5a0acdc58fedab9f0462)]:
+  - @eloqnt/icu-minify@4.16.1
+
+## 4.16.0
+
+### Minor Changes
+
+- Build the package with `vp pack` (Rolldown and Oxc) instead of Rollup and Babel, to modernize the tooling. The published code is equivalent: same entry points, exports and types, so no changes are needed. Type declarations now live next to the production build in `dist/esm/production` instead of `dist/types`, which only matters if you imported from `dist/types` directly. ([#2584](https://github.com/amannn/next-intl/pull/2584), [`96e812a`](https://github.com/amannn/next-intl/commit/96e812a8ebf20f2a6567e94b4ae86bc300c47273), [@amannn](https://github.com/amannn))
+  
+  The package now imports `icu-minify/format` from its `icu-minify` dependency instead of bundling a copy of it.
+
+### Patch Changes
+
+- Updated dependencies [[`96e812a`](https://github.com/amannn/next-intl/commit/96e812a8ebf20f2a6567e94b4ae86bc300c47273)]:
+  - icu-minify@4.16.0
+
+## 4.15.2
+
+### Patch Changes
+
+- Speed up `t()` calls: plain messages resolve about 3x faster, and messages with arguments reuse their cached formatter without serializing all formats on every call. ([#2553](https://github.com/amannn/next-intl/pull/2553), [`8569c31`](https://github.com/amannn/next-intl/commit/8569c31b615bfa43bac602a79ab4c2ebd858b52c), [@amannn](https://github.com/amannn))
+
+- Handle ICU escape quotes from the sequence `'>'` correctly. ([#2564](https://github.com/amannn/next-intl/pull/2564), [`8dc9dc1`](https://github.com/amannn/next-intl/commit/8dc9dc1e3830650a73d1c1c2902a4c7240108fc2), [@amannn](https://github.com/amannn))
+- Updated dependencies [[`d5f2b61`](https://github.com/amannn/next-intl/commit/d5f2b61b2eb2c8fe47f59516a5ead9eb204334ea)]:
+  - icu-minify@4.15.4
+
 ## 4.15.1 (2026-11-12)
 
 ### Bug Fixes

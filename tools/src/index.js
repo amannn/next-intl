@@ -1,1 +1,2 @@
-export {default as getBuildConfig} from './getBuildConfig.js';
+export {default as getPackConfig} from './getPackConfig.js';
+export {default as getPackConfigs} from './getPackConfigs.js';

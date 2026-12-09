@@ -1,21 +1,21 @@
-# `icu-minify`
+# `@eloqnt/icu-minify`
 
-ICU message format compiler with a 650 bytes runtime ✨
+ICU message format compiler with a ~650 bytes runtime ✨
 
 ## Features
 
 1. **Build-time compilation** ⚡  
    Converts ICU messages to a compact JSON intermediate representation
 2. **Minimal runtime** 📦  
-   650 bytes (minified + compressed) with zero runtime dependencies
+   ~650 bytes (minified + compressed) with zero runtime dependencies
 3. **Full ICU support** 🌍  
    `{arguments}`, `plural`, `select`, `selectordinal`, `date`, `time`, `number` and `<tags>`
 
 ## Usage
 
 ```ts
-import compile from 'icu-minify/compile';
-import format from 'icu-minify/format';
+import compile from '@eloqnt/icu-minify/compile';
+import format from '@eloqnt/icu-minify/format';
 
 // At build time
 const compiled = compile('Hello {name}!');

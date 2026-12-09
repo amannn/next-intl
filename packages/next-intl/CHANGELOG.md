@@ -3,6 +3,51 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 4.17.1
+
+### Patch Changes
+
+- Depend on `@eloqnt/icu-minify` (formerly `icu-minify`) for precompiled messages. If you [precompile messages manually](https://next-intl.dev/docs/usage/plugin#precompile-runtime-messages), import `compile` from `@eloqnt/icu-minify/compile` instead and add `@eloqnt/icu-minify` to your dependencies, since `next-intl` no longer installs `icu-minify`. ([#2587](https://github.com/amannn/next-intl/pull/2587), [`a8c9688`](https://github.com/amannn/next-intl/commit/a8c96889f9c8e1efb19d5a0acdc58fedab9f0462), [@amannn](https://github.com/amannn))
+
+- Load the SWC plugin from `@eloqnt/swc-plugin-extractor` (formerly `next-intl-swc-plugin-extractor`). ([#2587](https://github.com/amannn/next-intl/pull/2587), [`a8c9688`](https://github.com/amannn/next-intl/commit/a8c96889f9c8e1efb19d5a0acdc58fedab9f0462), [@amannn](https://github.com/amannn))
+- Updated dependencies [[`a8c9688`](https://github.com/amannn/next-intl/commit/a8c96889f9c8e1efb19d5a0acdc58fedab9f0462), [`a8c9688`](https://github.com/amannn/next-intl/commit/a8c96889f9c8e1efb19d5a0acdc58fedab9f0462), [`a8c9688`](https://github.com/amannn/next-intl/commit/a8c96889f9c8e1efb19d5a0acdc58fedab9f0462), [`a8c9688`](https://github.com/amannn/next-intl/commit/a8c96889f9c8e1efb19d5a0acdc58fedab9f0462)]:
+  - @eloqnt/icu-minify@4.16.1
+  - @eloqnt/swc-plugin-extractor@4.15.3
+  - use-intl@4.16.1
+  - @eloqnt/extractor@0.1.2
+
+## 4.17.0
+
+### Minor Changes
+
+- Build the package with `vp pack` (Rolldown and Oxc) instead of Rollup and Babel, to modernize the tooling. The published code is equivalent: same entry points, exports, `'use client'` boundaries and types, so no changes are needed. Type declarations now live next to the production build in `dist/esm/production` instead of `dist/types`, which only matters if you imported from `next-intl/dist/types` directly. ([#2584](https://github.com/amannn/next-intl/pull/2584), [`96e812a`](https://github.com/amannn/next-intl/commit/96e812a8ebf20f2a6567e94b4ae86bc300c47273), [@amannn](https://github.com/amannn))
+
+### Patch Changes
+
+- Updated dependencies [[`96e812a`](https://github.com/amannn/next-intl/commit/96e812a8ebf20f2a6567e94b4ae86bc300c47273), [`96e812a`](https://github.com/amannn/next-intl/commit/96e812a8ebf20f2a6567e94b4ae86bc300c47273)]:
+  - icu-minify@4.16.0
+  - use-intl@4.16.0
+
+## 4.16.4
+
+### Patch Changes
+
+- Leave the request's search params out of the alternate links when `domains` are configured, as they already are without `domains`. ([#2568](https://github.com/amannn/next-intl/pull/2568), [`1e1e419`](https://github.com/amannn/next-intl/commit/1e1e4190fc97ab47d0834214470761a5f7819ea6), [@burrows99](https://github.com/burrows99))
+
+- Speed up `t()` calls: plain messages resolve about 3x faster, and messages with arguments reuse their cached formatter without serializing all formats on every call. ([#2553](https://github.com/amannn/next-intl/pull/2553), [`8569c31`](https://github.com/amannn/next-intl/commit/8569c31b615bfa43bac602a79ab4c2ebd858b52c), [@amannn](https://github.com/amannn))
+
+- Return an empty string for a precompiled message that formats to nothing (e.g. `{count, plural, =0 {} other {# new}}` with `count: 0`), instead of an empty array that rendered the message key. ([#2563](https://github.com/amannn/next-intl/pull/2563), [`d5f2b61`](https://github.com/amannn/next-intl/commit/d5f2b61b2eb2c8fe47f59516a5ead9eb204334ea), [@amannn](https://github.com/amannn))
+
+- Match the static text of localized pathnames literally (e.g. the `.` in `/rss.xml`). ([#2565](https://github.com/amannn/next-intl/pull/2565), [`9dcf0fc`](https://github.com/amannn/next-intl/commit/9dcf0fc40227e7f6278e1c76c34180177aae60b4), [@amannn](https://github.com/amannn))
+
+- Handle ICU escape quotes from the sequence `'>'` correctly. ([#2564](https://github.com/amannn/next-intl/pull/2564), [`8dc9dc1`](https://github.com/amannn/next-intl/commit/8dc9dc1e3830650a73d1c1c2902a4c7240108fc2), [@amannn](https://github.com/amannn))
+- Updated dependencies [[`8569c31`](https://github.com/amannn/next-intl/commit/8569c31b615bfa43bac602a79ab4c2ebd858b52c), [`4b0337f`](https://github.com/amannn/next-intl/commit/4b0337ffe974815cf3d8e57a06ad44bed96b48d5), [`d5f2b61`](https://github.com/amannn/next-intl/commit/d5f2b61b2eb2c8fe47f59516a5ead9eb204334ea), [`1b980b7`](https://github.com/amannn/next-intl/commit/1b980b73015192fdc286a3ad653660d941eef1b9), [`56f7502`](https://github.com/amannn/next-intl/commit/56f75029dee69eb9ed4ce69b2984f70a8ff3ad41), [`8dc9dc1`](https://github.com/amannn/next-intl/commit/8dc9dc1e3830650a73d1c1c2902a4c7240108fc2)]:
+  - use-intl@4.15.2
+  - @eloqnt/format-po@0.1.3
+  - icu-minify@4.15.4
+  - next-intl-swc-plugin-extractor@4.15.2
+  - @eloqnt/extractor@0.1.1
+
 ## 4.16.3
 
 ### Patch Changes

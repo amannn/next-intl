@@ -31,9 +31,10 @@ We aim to create resources that help developers in the following situations:
 ### Setup
 
 1. Make sure you have [pnpm](https://pnpm.io/) installed
-2. Clone the repo
-3. `pnpm install`
-4. `pnpm build-packages`
+2. Install Rust via [rustup](https://rustup.rs/)
+3. Clone the repo
+4. `pnpm install`
+5. `pnpm build-packages`
 
 Now, you're all set and you can work on individual packages.
 
@@ -84,7 +85,7 @@ When a PR with changesets is merged to `main`, CI consumes them right away: it b
 
 Nothing is installable until a maintainer approves the staged versions with 2FA:
 
-- `pnpm release:approve` (needs `npm login` and `gh auth login`) shows the staged versions in a picker, approves the ones you select with one OTP and publishes the draft release. Select all staged versions, since packages can depend on each other's new versions.
+- `pnpm approve-release` (needs `npm login`, `gh auth login` and Rust) checks that the staged SWC plugin was built from its source, shows the staged versions in a picker, approves the ones you select with one OTP and publishes the draft release. Select all staged versions, since packages can depend on each other's new versions.
 - Alternatively, approve them on npmjs.com ("Staged Packages") and publish the draft release on GitHub.
 
 To abandon a release, reject the staged versions and delete the draft release.
@@ -94,12 +95,12 @@ To abandon a release, reject the staged versions and delete the draft release.
 When several changes are known to be coming, they can optionally be collected on a `canary` branch, so they're released together instead of one release each:
 
 1. Create `canary` from `main` and target PRs at it.
-2. Open a draft PR from `canary` to `main` that lists the merged PRs. Repeat `Closes #…` there for each fixed issue, since issues are only closed by merges into `main`.
-3. To release, merge that PR with a merge commit (keeping changes from PRs as individual commits)
+2. Open a draft PR from `canary` to `main` with a single list of all PRs targeting `canary`, whether merged or still open. Repeat `Closes #…` there for each fixed issue, since issues are only closed by merges into `main`.
+3. To release, merge that PR with a merge commit (keeping changes from PRs as individual commits).
 
 ### Preview packages
 
-Every PR with the `preview` label publishes its packages to [pkg.pr.new](https://pkg.pr.new), so a change can be tried before it's released, e.g. `npm i https://pkg.pr.new/next-intl@<pr-number>`. The pkg.pr.new bot comments the install commands on the PR. Previews aren't published to npm and include all packages except the SWC plugin, which resolves to its version on npm.
+Every PR with the `preview` label publishes its packages to [pkg.pr.new](https://pkg.pr.new), so a change can be tried before it's released, e.g. `npm i https://pkg.pr.new/next-intl@<pr-number>`. The pkg.pr.new bot comments the install commands on the PR. Previews aren't published to npm.
 
 ### Major releases
 

@@ -4,7 +4,14 @@ import Callout from '@/components/Callout';
 
 To ensure quality and completeness of your messages, you can lint them with [`@eloqnt/cli`](https://cli.eloqnt.dev/docs).
 
-This tool is purpose-built for `next-intl`, and uses AST-level analysis to catch common issues like missing translations, inconsistent ICU arguments, and more.
+This tool is purpose-built for `next-intl`, and uses AST-level analysis to catch common issues like:
+
+- Keys that are used in your code, but don't exist in your messages ([`undefined-key`](https://cli.eloqnt.dev/docs/lint-rules/undefined-key))
+- Messages that are no longer used in your code ([`orphan-message`](https://cli.eloqnt.dev/docs/lint-rules/orphan-message))
+- Missing translations ([`missing-translation`](https://cli.eloqnt.dev/docs/lint-rules/missing-translation))
+- Translations with ICU arguments that don't match the source message ([`inconsistent-args`](https://cli.eloqnt.dev/docs/lint-rules/inconsistent-args))
+
+See [all rules](https://cli.eloqnt.dev/docs/cli/lint#rules) in the `@eloqnt/cli` docs.
 
 ## Getting started
 

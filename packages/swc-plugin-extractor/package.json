@@ -1,6 +1,6 @@
 {
-  "name": "next-intl-swc-plugin-extractor",
-  "version": "4.15.1",
+  "name": "@eloqnt/swc-plugin-extractor",
+  "version": "4.15.3",
   "sideEffects": false,
   "author": "Jan Amann <jan@amann.work>",
   "contributors": [
@@ -13,10 +13,14 @@
     "type": "git",
     "url": "git+https://github.com/amannn/next-intl.git"
   },
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "prepublishOnly": "turbo build",
     "test": "cargo test --release",
-    "build": "cargo build --release --target wasm32-wasip1 --target-dir target"
+    "build": "RUSTC_WRAPPER=./rustc-wrapper.sh cargo build --locked --release --target wasm32-wasip1 --target-dir target",
+    "verify": "./verify.sh"
   },
   "main": "target/wasm32-wasip1/release/swc_plugin_extractor.wasm",
   "files": [

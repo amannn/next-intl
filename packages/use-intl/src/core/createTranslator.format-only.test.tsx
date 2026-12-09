@@ -1,4 +1,4 @@
-import compile from 'icu-minify/compile';
+import compile from '@eloqnt/icu-minify/compile';
 import {IntlMessageFormat} from 'intl-messageformat';
 import {type ReactElement, isValidElement} from 'react';
 import {describe, expect, it, vi} from 'vitest';

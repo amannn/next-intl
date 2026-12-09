@@ -1,6 +1,6 @@
 {
   "name": "use-intl",
-  "version": "4.15.1",
+  "version": "4.16.1",
   "sideEffects": false,
   "author": "Jan Amann <jan@amann.work>",
   "funding": [
@@ -17,41 +17,39 @@
     "url": "git+https://github.com/amannn/next-intl.git"
   },
   "scripts": {
-    "build": "rm -rf dist && rollup -c",
+    "build": "vp pack",
     "test": "TZ=Europe/Berlin vitest",
-    "lint": "pnpm run lint:source && pnpm run lint:package",
-    "lint:source": "eslint src test && tsc --noEmit && pnpm run lint:prettier",
-    "lint:package": "publint && attw --pack --ignore-rules=cjs-resolves-to-esm",
+    "lint": "eslint src test && tsc --noEmit && pnpm run lint:prettier",
     "lint:prettier": "prettier src --check",
     "prepublishOnly": "turbo build",
     "size": "size-limit"
   },
   "type": "module",
   "main": "./dist/esm/production/index.js",
-  "typings": "./dist/types/index.d.ts",
+  "typings": "./dist/esm/production/index.d.ts",
   "exports": {
     ".": {
-      "types": "./dist/types/index.d.ts",
+      "types": "./dist/esm/production/index.d.ts",
       "development": "./dist/esm/development/index.js",
       "default": "./dist/esm/production/index.js"
     },
     "./core": {
-      "types": "./dist/types/core.d.ts",
+      "types": "./dist/esm/production/core.d.ts",
       "development": "./dist/esm/development/core.js",
       "default": "./dist/esm/production/core.js"
     },
     "./react": {
-      "types": "./dist/types/react.d.ts",
+      "types": "./dist/esm/production/react.d.ts",
       "development": "./dist/esm/development/react.js",
       "default": "./dist/esm/production/react.js"
     },
     "./format-message": {
-      "types": "./dist/types/core/format-message/index.d.ts",
+      "types": "./dist/esm/production/format-message/index.d.ts",
       "development": "./dist/esm/development/format-message/index.js",
       "default": "./dist/esm/production/format-message/index.js"
     },
     "./format-message/format-only": {
-      "types": "./dist/types/core/format-message/format-only.d.ts",
+      "types": "./dist/esm/production/format-message/format-only.d.ts",
       "development": "./dist/esm/development/format-message/format-only.js",
       "default": "./dist/esm/production/format-message/format-only.js"
     }
@@ -75,9 +73,9 @@
     "formatting"
   ],
   "dependencies": {
+    "@eloqnt/icu-minify": "workspace:^",
     "@formatjs/fast-memoize": "^3.1.0",
     "@schummar/icu-type-parser": "1.21.5",
-    "icu-minify": "workspace:^",
     "intl-messageformat": "^11.1.0 || ^12.0.0"
   },
   "peerDependencies": {
@@ -90,7 +88,7 @@
     }
   },
   "devDependencies": {
-    "@arethetypeswrong/cli": "^0.18.5",
+    "@arethetypeswrong/core": "^0.18.5",
     "@size-limit/preset-small-lib": "^11.2.0",
     "@testing-library/react": "^16.3.3",
     "@types/node": "^20.19.43",
@@ -104,11 +102,11 @@
     "publint": "^0.3.25",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "rollup": "^4.68.5",
     "size-limit": "^11.2.0",
     "tinyspy": "^4.0.6",
     "tools": "workspace:^",
     "typescript": "^6.0.3",
+    "vite-plus": "^1.6.0",
     "vitest": "^3.2.7"
   },
   "prettier": "eslint-config-molindo/.prettierrc.json"

@@ -1,4 +1,4 @@
-# next-intl-swc-plugin-extractor
+# `@eloqnt/swc-plugin-extractor`
 
 SWC plugin for extracting inline messages.
 

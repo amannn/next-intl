@@ -1,6 +1,6 @@
 {
-  "name": "icu-minify",
-  "version": "4.15.3",
+  "name": "@eloqnt/icu-minify",
+  "version": "4.16.1",
   "sideEffects": false,
   "author": "Jan Amann <jan@amann.work>",
   "funding": [
@@ -16,12 +16,13 @@
     "type": "git",
     "url": "git+https://github.com/amannn/next-intl.git"
   },
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
-    "build": "rm -rf dist && rollup -c",
+    "build": "vp pack",
     "test": "TZ=Europe/Berlin vitest",
-    "lint": "pnpm run lint:source && pnpm run lint:package",
-    "lint:source": "eslint src test && tsc --noEmit && pnpm run lint:prettier",
-    "lint:package": "publint && attw --pack --ignore-rules=cjs-resolves-to-esm",
+    "lint": "eslint src test && tsc --noEmit && pnpm run lint:prettier",
     "lint:prettier": "prettier src --check",
     "prepublishOnly": "turbo build",
     "size": "size-limit"
@@ -29,12 +30,12 @@
   "type": "module",
   "exports": {
     "./compile": {
-      "types": "./dist/types/compile.d.ts",
+      "types": "./dist/esm/production/compile.d.ts",
       "development": "./dist/esm/development/compile.js",
       "default": "./dist/esm/production/compile.js"
     },
     "./format": {
-      "types": "./dist/types/format.d.ts",
+      "types": "./dist/esm/production/format.d.ts",
       "development": "./dist/esm/development/format.js",
       "default": "./dist/esm/production/format.js"
     }
@@ -56,17 +57,17 @@
     "@formatjs/icu-messageformat-parser": "^3.4.0"
   },
   "devDependencies": {
-    "@arethetypeswrong/cli": "^0.18.5",
+    "@arethetypeswrong/core": "^0.18.5",
     "@size-limit/preset-small-lib": "^11.2.0",
     "@types/node": "^20.19.43",
     "eslint": "9.11.1",
     "eslint-config-molindo": "^8.0.0",
     "prettier": "^3.10.1",
     "publint": "^0.3.25",
-    "rollup": "^4.68.5",
     "size-limit": "^11.2.0",
     "tools": "workspace:^",
     "typescript": "^6.0.3",
+    "vite-plus": "^1.6.0",
     "vitest": "^3.2.7"
   },
   "prettier": "eslint-config-molindo/.prettierrc.json"

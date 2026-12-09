@@ -1,7 +1,18 @@
-# Change Log
+# @eloqnt/swc-plugin-extractor
 
-All notable changes to this project will be documented in this file.
-See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
+Releases before 4.15.3 were published as [`next-intl-swc-plugin-extractor`](https://www.npmjs.com/package/next-intl-swc-plugin-extractor).
+
+## 4.15.3
+
+### Patch Changes
+
+- First release under this name, moved from [`next-intl-swc-plugin-extractor`](https://www.npmjs.com/package/next-intl-swc-plugin-extractor) with the same plugin. ([#2587](https://github.com/amannn/next-intl/pull/2587), [`a8c9688`](https://github.com/amannn/next-intl/commit/a8c96889f9c8e1efb19d5a0acdc58fedab9f0462), [@amannn](https://github.com/amannn))
+
+## 4.15.2
+
+### Patch Changes
+
+- Build the Wasm binary reproducibly, so a published version can be verified against its source. ([#2559](https://github.com/amannn/next-intl/pull/2559), [`56f7502`](https://github.com/amannn/next-intl/commit/56f75029dee69eb9ed4ce69b2984f70a8ff3ad41), [@amannn](https://github.com/amannn))
 
 ## 4.15.1 (2026-11-12)
 

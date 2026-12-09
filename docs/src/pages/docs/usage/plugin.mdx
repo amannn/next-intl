@@ -332,10 +332,10 @@ See also: [Ahead-of-time compilation with `next-intl`](/blog/precompilation)
 <Details id="precompile-runtime-messages">
 <summary>How can I manually precompile messages?</summary>
 
-For cases where you don't `import` messages into your app (e.g. when fetching them at runtime), you can manually precompile them using `icu-minify/compile`:
+For cases where you don't `import` messages into your app (e.g. when fetching them at runtime), you can manually precompile them using `@eloqnt/icu-minify/compile`:
 
 ```tsx filename="i18n/request.ts"
-import compile from 'icu-minify/compile';
+import compile from '@eloqnt/icu-minify/compile';
 import {getRequestConfig} from 'next-intl/server';
 
 type Messages = Record<string, unknown>;
@@ -368,6 +368,6 @@ export default getRequestConfig(async () => {
 });
 ```
 
-If you do this, be sure to use the same version of `icu-minify` as the one that your `next-intl` version depends on to ensure compatibility.
+If you do this, be sure to use the same version of `@eloqnt/icu-minify` as the one that your `next-intl` version depends on to ensure compatibility.
 
 </Details>

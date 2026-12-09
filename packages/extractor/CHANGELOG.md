@@ -1,5 +1,20 @@
 # @eloqnt/extractor
 
+## 0.1.2
+
+### Patch Changes
+
+- Load the SWC plugin from `@eloqnt/swc-plugin-extractor` (formerly `next-intl-swc-plugin-extractor`). ([#2587](https://github.com/amannn/next-intl/pull/2587), [`a8c9688`](https://github.com/amannn/next-intl/commit/a8c96889f9c8e1efb19d5a0acdc58fedab9f0462), [@amannn](https://github.com/amannn))
+- Updated dependencies [[`a8c9688`](https://github.com/amannn/next-intl/commit/a8c96889f9c8e1efb19d5a0acdc58fedab9f0462)]:
+  - @eloqnt/swc-plugin-extractor@4.15.3
+
+## 0.1.1
+
+### Patch Changes
+
+- Updated dependencies [[`56f7502`](https://github.com/amannn/next-intl/commit/56f75029dee69eb9ed4ce69b2984f70a8ff3ad41)]:
+  - next-intl-swc-plugin-extractor@4.15.2
+
 ## 0.1.0
 
 ### Minor Changes

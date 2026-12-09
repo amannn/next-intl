@@ -1,4 +1,4 @@
-// Avoid rollup's `replace` plugin to compile this away
+// Keep this as a runtime check, the build replaces `process.env.NODE_ENV`
 const nodeEnvKey = 'NODE_ENV'.trim();
 
 // We avoid reading `argv.includes('dev')` related to
