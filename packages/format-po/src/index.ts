@@ -196,8 +196,8 @@ export default defineCodec(() => {
       // then column. Without a column (e.g. references read from a file),
       // ties keep their input order.
       function compareByReference(a: Message, b: Message): number {
-        const refA = a.references[0];
-        const refB = b.references[0];
+        const refA = a.references.at(0);
+        const refB = b.references.at(0);
         if (!refA || !refB) return 0;
         const pathCompare = refA.path.localeCompare(refB.path, 'en');
         if (pathCompare !== 0) return pathCompare;

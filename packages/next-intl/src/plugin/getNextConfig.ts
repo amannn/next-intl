@@ -168,6 +168,7 @@ export default function getNextConfig(
     glob: string,
     rule: TurbopackRuleConfigItem
   ) {
+    // oxlint-disable-next-line typescript/no-unnecessary-condition
     if (rules[glob]) {
       if (Array.isArray(rules[glob])) {
         rules[glob].push(rule);

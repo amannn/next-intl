@@ -33,12 +33,12 @@ export default function getLintConfig({
       // Not in Oxlint's default category
       'react/rules-of-hooks': 'error',
       'eslint/no-console': ['error', {allow: ['warn', 'error']}],
+      'typescript/no-unnecessary-condition': 'error',
 
       // Off until the code that existed before these rules is fixed
       'react/immutability': 'off',
       'react/purity': 'off',
       'typescript/no-floating-promises': 'off',
-      'typescript/no-unnecessary-condition': 'off',
       'typescript/unbound-method': 'off',
       ...rules
     },

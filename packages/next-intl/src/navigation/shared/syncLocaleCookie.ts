@@ -28,6 +28,7 @@ export default function syncLocaleCookie(
   for (const [key, value] of Object.entries(rest)) {
     // Browsers enable e.g. `Secure` by its name alone, so
     // `false` (and unset values) have to be omitted entirely
+    // oxlint-disable-next-line typescript/no-unnecessary-condition
     if (value == null || value === false) continue;
 
     // Map object properties to cookie properties.

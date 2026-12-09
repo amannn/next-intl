@@ -97,6 +97,7 @@ function getMessagesOrError<Messages extends AbstractIntlMessages>(
       ? resolvePath(locale, messages, namespace)
       : messages;
 
+    // oxlint-disable-next-line typescript/no-unnecessary-condition
     if (!retrievedMessages) {
       throw new Error(
         process.env.NODE_ENV !== 'production'
