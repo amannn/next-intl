@@ -6,11 +6,20 @@ import getLintConfig from './getLintConfig.ts';
  * rules for how modules import each other.
  */
 export default function getPackageLintConfig({
+  plugins = [],
   rules,
   ...rest
 }: OxlintConfig = {}): OxlintConfig {
   return getLintConfig({
+    plugins: ['import', ...plugins],
     rules: {
+      // Relative imports point to the `.ts` source file, `vp pack` writes the
+      // published import paths
+      'import/extensions': [
+        'error',
+        'ignorePackages',
+        {js: 'never', checkTypeImports: true}
+      ],
       // Type-only imports and exports have to be marked as such, so that
       // bundlers can drop them without leaving side-effect imports behind
       'typescript/consistent-type-imports': 'error',
