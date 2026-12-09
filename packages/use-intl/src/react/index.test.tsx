@@ -1,11 +1,11 @@
 import {render, screen} from '@testing-library/react';
 import {parseISO} from 'date-fns';
 import {beforeEach, describe, expect, it, vi} from 'vitest';
-import type {Locale} from '../core.tsx';
+import type {Locale} from '../core.ts';
 import IntlProvider from './IntlProvider.tsx';
-import useFormatter from './useFormatter.tsx';
-import useNow from './useNow.tsx';
-import useTranslations from './useTranslations.tsx';
+import useFormatter from './useFormatter.ts';
+import useNow from './useNow.ts';
+import useTranslations from './useTranslations.ts';
 
 describe('performance', () => {
   beforeEach(() => {

@@ -1,10 +1,10 @@
 import {isValidElement} from 'react';
 import {renderToString} from 'react-dom/server';
 import {describe, expect, it, vi} from 'vitest';
-import type {Messages} from './AppConfig.tsx';
-import type IntlError from './IntlError.tsx';
-import IntlErrorCode from './IntlErrorCode.tsx';
-import createTranslator from './createTranslator.tsx';
+import type {Messages} from './AppConfig.ts';
+import type IntlError from './IntlError.ts';
+import IntlErrorCode from './IntlErrorCode.ts';
+import createTranslator from './createTranslator.ts';
 
 const messages = {
   Home: {

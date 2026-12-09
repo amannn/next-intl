@@ -2,8 +2,8 @@ import {fireEvent, render, screen} from '@testing-library/react';
 import {memo, useState} from 'react';
 import {expect, it, vi} from 'vitest';
 import IntlProvider from './IntlProvider.tsx';
-import useNow from './useNow.tsx';
-import useTranslations from './useTranslations.tsx';
+import useNow from './useNow.ts';
+import useTranslations from './useTranslations.ts';
 
 it("doesn't re-render context consumers unnecessarily", () => {
   const messages = {StaticText: {hello: 'Hello!'}};

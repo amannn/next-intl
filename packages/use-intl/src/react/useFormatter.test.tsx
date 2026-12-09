@@ -9,9 +9,9 @@ import {
   IntlErrorCode,
   type NumberFormatOptions,
   type RelativeTimeFormatOptions
-} from '../core.tsx';
+} from '../core.ts';
 import IntlProvider from './IntlProvider.tsx';
-import useFormatter from './useFormatter.tsx';
+import useFormatter from './useFormatter.ts';
 
 function MockProvider(
   props: Partial<ComponentProps<typeof IntlProvider>> & {children: ReactNode}
