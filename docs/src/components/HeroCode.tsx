@@ -1,4 +1,3 @@
-/* eslint-disable react/no-unescaped-entities */
 import clsx from 'clsx';
 import {ReactNode, useState} from 'react';
 import CodeSnippet from './CodeSnippet';

@@ -29,7 +29,7 @@
   "scripts": {
     "build": "vp pack",
     "test": "vp test",
-    "lint": "eslint src && tsc --noEmit && pnpm run lint:prettier",
+    "lint": "vp lint && tsc --noEmit && pnpm run lint:prettier",
     "lint:prettier": "prettier src --check",
     "prepublishOnly": "turbo build"
   },
@@ -39,13 +39,10 @@
   "devDependencies": {
     "@arethetypeswrong/core": "^0.18.5",
     "@types/node": "^22.0.0",
-    "eslint": "9.11.1",
-    "eslint-config-molindo": "^8.0.0",
     "prettier": "^3.10.1",
     "publint": "^0.3.25",
     "tools": "workspace:^",
     "typescript": "^6.0.3",
-    "vite-plus": "^1.6.0"
-  },
-  "prettier": "eslint-config-molindo/.prettierrc.json"
+    "vite-plus": "^1.9.0"
+  }
 }

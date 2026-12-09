@@ -1,7 +1,7 @@
 {
-  "extends": "eslint-config-molindo/tsconfig.json",
   "include": ["src"],
   "compilerOptions": {
+    "strict": true,
     "target": "ES2024",
     "lib": ["ES2024"],
     "types": ["node"],

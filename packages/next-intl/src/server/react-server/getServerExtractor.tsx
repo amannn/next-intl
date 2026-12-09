@@ -61,7 +61,7 @@ function getServerExtractorImpl(
   };
 
   translateFn.has = function translateHasFn(
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    // oxlint-disable-next-line no-unused-vars
     ...[message]: Parameters<Return['has']>
   ): boolean {
     // Not really something better we can do here

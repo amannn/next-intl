@@ -36,7 +36,7 @@ export default function useTranslationsImpl<
   ) as NestedKey;
 
   if (!timeZone && !hasWarnedForMissingTimezone && isServer) {
-    // eslint-disable-next-line react-compiler/react-compiler
+    // oxlint-disable-next-line react/globals
     hasWarnedForMissingTimezone = true;
     onError(
       new IntlError(

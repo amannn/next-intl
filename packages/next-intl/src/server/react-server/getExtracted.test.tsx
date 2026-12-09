@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-unused-expressions */
+/* oxlint-disable no-unused-expressions */
 import {describe, it} from 'vitest';
 import getExtracted from './getExtracted.js';
 

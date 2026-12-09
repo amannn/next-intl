@@ -23,7 +23,6 @@ export {
 } from 'use-intl/react';
 export {_useExtracted as useExtracted} from 'use-intl/react';
 
-// eslint-disable-next-line @typescript-eslint/no-unsafe-function-type
 function callHook(name: string, hook: Function) {
   return (...args: Array<unknown>) => {
     try {

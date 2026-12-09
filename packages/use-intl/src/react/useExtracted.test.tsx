@@ -157,7 +157,7 @@ it('throws in production when extraction did not compile useExtracted', () => {
 });
 
 it("doesn't accept raw messages", () => {
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  // oxlint-disable-next-line no-unused-vars
   function Component() {
     const t = useExtracted();
     // @ts-expect-error -- Raw messages are not accepted

@@ -1,7 +1,11 @@
-import {getPackConfigs} from 'tools';
+import {getPackageLintConfig, getPackConfigs} from 'tools';
 import {defineConfig} from 'vite-plus';
 
 export default defineConfig({
+  lint: getPackageLintConfig({
+    // Off until the existing classes declare their member accessibility
+    rules: {'typescript/explicit-member-accessibility': 'off'}
+  }),
   pack: getPackConfigs({
     entry: {
       index: 'src/index.tsx',

@@ -24,7 +24,7 @@ function notSupported(message: string) {
 }
 
 export function getRequestConfig(
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  // oxlint-disable-next-line no-unused-vars
   ...args: Parameters<typeof getRequestConfig_type>
 ): ReturnType<typeof getRequestConfig_type> {
   return notSupported('getRequestConfig');

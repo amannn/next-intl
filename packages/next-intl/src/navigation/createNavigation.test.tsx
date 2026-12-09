@@ -110,7 +110,7 @@ describe.each([
 
     describe('createNavigation', () => {
       it('ensures `defaultLocale` is in `locales`', () => {
-        // eslint-disable-next-line @typescript-eslint/no-unused-expressions
+        // oxlint-disable-next-line no-unused-expressions
         () =>
           createNavigation({
             locales,
@@ -264,7 +264,7 @@ describe.each([
       });
 
       it('does not accept `query` on the root', () => {
-        // eslint-disable-next-line @typescript-eslint/no-unused-expressions
+        // oxlint-disable-next-line no-unused-expressions
         () =>
           getPathname({
             href: '/about',
@@ -275,7 +275,7 @@ describe.each([
       });
 
       it('does not accept `params` on href', () => {
-        // eslint-disable-next-line @typescript-eslint/no-unused-expressions
+        // oxlint-disable-next-line no-unused-expressions
         () =>
           getPathname({
             href: {
@@ -297,7 +297,7 @@ describe.each([
         // works in either environment.
 
         // @ts-expect-error -- Missing locale
-        // eslint-disable-next-line @typescript-eslint/no-unused-expressions
+        // oxlint-disable-next-line no-unused-expressions
         () => getPathname({href: '/about'});
       });
 
@@ -844,7 +844,7 @@ describe.each([
 
       it('requires a locale', () => {
         // @ts-expect-error -- Missing locale
-        // eslint-disable-next-line @typescript-eslint/no-unused-expressions
+        // oxlint-disable-next-line no-unused-expressions
         () => getPathname({href: '/about'});
       });
 
@@ -1200,7 +1200,7 @@ describe.each([
 
       it('requires a locale', () => {
         // @ts-expect-error -- Missing locale
-        // eslint-disable-next-line @typescript-eslint/no-unused-expressions
+        // oxlint-disable-next-line no-unused-expressions
         () => getPathname({href: '/about'});
       });
 
