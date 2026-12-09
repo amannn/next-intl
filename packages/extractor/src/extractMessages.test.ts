@@ -2,8 +2,8 @@ import fs from 'fs/promises';
 import os from 'os';
 import path from 'path';
 import {afterEach, beforeEach, expect, it} from 'vite-plus/test';
-import extractMessages from './extractMessages.js';
-import type {ExtractorConfig} from './types.js';
+import extractMessages from './extractMessages.ts';
+import type {ExtractorConfig} from './types.ts';
 
 let projectRoot: string;
 

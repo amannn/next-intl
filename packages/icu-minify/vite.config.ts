@@ -8,8 +8,8 @@ export default defineConfig({
   }),
   pack: getPackConfigs({
     entry: {
-      compile: 'src/compile.tsx',
-      format: 'src/format.tsx'
+      compile: 'src/compile.ts',
+      format: 'src/format.ts'
     }
   })
 });

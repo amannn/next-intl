@@ -1,6 +1,6 @@
 import {render, screen} from '@testing-library/react';
 import {it} from 'vitest';
-import {NextIntlClientProvider, useNow} from './index.js';
+import {NextIntlClientProvider, useNow} from './index.ts';
 
 function Component() {
   const now = useNow();

@@ -1,7 +1,7 @@
 import fs from 'fs/promises';
 import path from 'path';
-import UserError from '../UserError.js';
-import type {Locale, MessagesPathEntry} from '../types.js';
+import UserError from '../UserError.ts';
+import type {Locale, MessagesPathEntry} from '../types.ts';
 
 const TOKEN_NAMES = ['locale', 'code', 'namespace'] as const;
 type TokenName = (typeof TOKEN_NAMES)[number];

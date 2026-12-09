@@ -1,9 +1,9 @@
 import fs from 'fs/promises';
 import path from 'path';
-import type {ExtractorMessage, Locale} from '../types.js';
-import {stripNamespacePrefix} from './namespacePrefix.js';
-import saveCatalog from './saveCatalog.js';
-import type {CatalogGroup, MessagesCodec, SeparateFileCodec} from './types.js';
+import type {ExtractorMessage, Locale} from '../types.ts';
+import {stripNamespacePrefix} from './namespacePrefix.ts';
+import saveCatalog from './saveCatalog.ts';
+import type {CatalogGroup, MessagesCodec, SeparateFileCodec} from './types.ts';
 
 /**
  * The single write funnel both layouts go through. A shared-file group

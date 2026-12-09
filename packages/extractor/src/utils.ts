@@ -1,6 +1,6 @@
 import path from 'path';
 import type {ExtractorMessageReference} from '@eloqnt/messages/_internal';
-import type {ExtractorConfig} from './types.js';
+import type {ExtractorConfig} from './types.ts';
 
 export function normalizePathToPosix(filePath: string): string {
   // `path.relative` uses OS-specific separators. For stable `.po` references we

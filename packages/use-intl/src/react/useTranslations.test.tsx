@@ -9,9 +9,9 @@ import {
   IntlErrorCode,
   type RichTranslationValues,
   type TranslationValues
-} from '../core.js';
-import IntlProvider from './IntlProvider.js';
-import useTranslations from './useTranslations.js';
+} from '../core.ts';
+import IntlProvider from './IntlProvider.tsx';
+import useTranslations from './useTranslations.ts';
 
 // Wrap the library to include a counter for parse
 // invocations for the cache test below.

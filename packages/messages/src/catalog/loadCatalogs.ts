@@ -1,8 +1,8 @@
 import fs from 'fs/promises';
 import path from 'path';
-import UserError from '../UserError.js';
-import type {ExtractorMessage, Locale, MessagesPathEntry} from '../types.js';
-import {addNamespacePrefix} from './namespacePrefix.js';
+import UserError from '../UserError.ts';
+import type {ExtractorMessage, Locale, MessagesPathEntry} from '../types.ts';
+import {addNamespacePrefix} from './namespacePrefix.ts';
 import {
   type LocaleCodes,
   type ParsedPathEntry,
@@ -12,11 +12,11 @@ import {
   parsePathEntry,
   resolveBaseDir,
   substituteTemplate
-} from './pathTemplate.js';
+} from './pathTemplate.ts';
 import readCatalogFile, {
   readIfExists,
   toDecodeError
-} from './readCatalogFile.js';
+} from './readCatalogFile.ts';
 import type {
   Catalog,
   CatalogGroup,
@@ -24,7 +24,7 @@ import type {
   MessagesCodec,
   SeparateFileCodec,
   SharedFileCodec
-} from './types.js';
+} from './types.ts';
 
 export type LoadCatalogsOptions = {
   messagesPath: MessagesPathEntry | Array<MessagesPathEntry>;

@@ -1,2 +1,2 @@
-export {default} from './POParser.js';
-export type {Entry} from './POParser.js';
+export {default} from './POParser.ts';
+export type {Entry} from './POParser.ts';

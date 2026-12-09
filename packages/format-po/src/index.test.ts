@@ -1,5 +1,5 @@
 import {describe, expect, it} from 'vite-plus/test';
-import createPoCodec from './index.js';
+import createPoCodec from './index.ts';
 
 type Message = ReturnType<ReturnType<typeof createPoCodec>['decode']>[number];
 

@@ -1,4 +1,4 @@
-import type {ExtractorMessage} from './types.js';
+import type {ExtractorMessage} from './types.ts';
 
 export function warnAboutMissingReferences(
   messages: Array<ExtractorMessage>,

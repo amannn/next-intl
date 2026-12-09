@@ -10,13 +10,13 @@ export default defineConfig({
       // Use real source file for `use-intl/format-message`
       'use-intl/format-message': resolve(
         __dirname,
-        'src/core/format-message/compile-format.tsx'
+        'src/core/format-message/compile-format.ts'
       )
     }
   },
   test: {
     environment: 'jsdom',
-    setupFiles: './test/setup.tsx',
+    setupFiles: './test/setup.ts',
     env: {
       TZ: 'Europe/Berlin'
     }

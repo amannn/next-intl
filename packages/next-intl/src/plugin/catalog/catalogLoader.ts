@@ -1,0 +1,165 @@
+import path from 'path';
+import compile from '@eloqnt/icu-minify/compile';
+import {
+  type ExtractorCodec,
+  type ExtractorMessage,
+  getFormatExtension,
+  resolveCodec
+} from '@eloqnt/messages/_internal-codec';
+import type {CatalogLoaderConfig} from '../../extractor/types.ts';
+import prefixUserError from '../prefixUserError.ts';
+import type {TurbopackLoaderContext} from '../types.ts';
+import setNestedProperty from './setNestedProperty.ts';
+
+// The module scope is safe for some caching, but Next.js can
+// create multiple loader instances so don't expect a singleton.
+let cachedCodec: ExtractorCodec | null = null;
+
+let hasWarnedAboutToJSONString = false;
+
+type CompiledMessageCacheEntry = {
+  compiledMessage: unknown;
+  messageValue: string;
+};
+
+const messageCacheByCatalog = new Map<
+  string,
+  Map<string, CompiledMessageCacheEntry>
+>();
+
+function getMessageCache(catalogId: string) {
+  let cache = messageCacheByCatalog.get(catalogId);
+  if (!cache) {
+    cache = new Map();
+    messageCacheByCatalog.set(catalogId, cache);
+  }
+  return cache;
+}
+
+async function getCodec(
+  options: CatalogLoaderConfig,
+  projectRoot: string
+): Promise<ExtractorCodec> {
+  if (!cachedCodec) {
+    cachedCodec = await resolveCodec(options.messages.format, projectRoot);
+  }
+  return cachedCodec;
+}
+
+/**
+ * Parses and optimizes catalog files.
+ *
+ * Note that if we use a dynamic import like `import(`${locale}.json`)`, then
+ * the loader will optimistically run for all candidates in this folder (both
+ * during dev as well as at build time).
+ */
+export default function catalogLoader(
+  this: TurbopackLoaderContext<CatalogLoaderConfig>,
+  source: string
+) {
+  const options = this.getOptions();
+  const callback = this.async();
+  const extension = getFormatExtension(options.messages.format);
+
+  getCodec(options, this.rootContext)
+    .then((codec) => {
+      warnIfToJSONStringProvided(codec);
+
+      const locale = path.basename(this.resourcePath, extension);
+      const decoded = codec.decode(source, {
+        locale,
+        sourceLocale: options.messages.sourceLocale
+      });
+
+      let messages: Record<string, unknown>;
+      if (options.messages.precompile) {
+        const cache = getMessageCache(this.resourcePath);
+        messages = precompileMessages(decoded, cache);
+      } else {
+        messages = buildMessages(decoded);
+      }
+
+      // https://v8.dev/blog/cost-of-javascript-2019#json
+      const result = `export default JSON.parse(${JSON.stringify(JSON.stringify(messages))});`;
+
+      callback(null, result);
+    })
+    .catch((error) => callback(prefixUserError(error) as Error));
+}
+
+function warnIfToJSONStringProvided(codec: ExtractorCodec) {
+  if (hasWarnedAboutToJSONString || !codec.toJSONString) return;
+  hasWarnedAboutToJSONString = true;
+  console.warn(
+    '`toJSONString` is deprecated and no longer needed, please remove it.'
+  );
+}
+
+/**
+ * Builds a nested messages object from decoded messages, mirroring the shape
+ * produced by `precompileMessages` but keeping the raw message strings.
+ */
+function buildMessages(
+  messages: Array<ExtractorMessage>
+): Record<string, unknown> {
+  const result = Object.create(null) as Record<string, unknown>;
+  for (const message of messages) {
+    assertStringMessage(message);
+    setNestedProperty(result, message.id, message.message);
+  }
+  return result;
+}
+
+function assertStringMessage(message: ExtractorMessage) {
+  const messageValue = message.message;
+
+  if (Array.isArray(messageValue)) {
+    throw new Error(
+      `Message at \`${message.id}\` resolved to an array, but only strings are supported. See https://next-intl.dev/docs/usage/translations#arrays-of-messages`
+    );
+  }
+
+  if (typeof messageValue === 'object') {
+    throw new Error(
+      `Message at \`${message.id}\` resolved to \`${typeof messageValue}\`, but only strings are supported. Use a \`.\` to retrieve nested messages. See https://next-intl.dev/docs/usage/translations#structuring-messages`
+    );
+  }
+}
+
+/**
+ * Recursively precompiles all ICU message strings in a messages object
+ * using @eloqnt/icu-minify/compile for smaller runtime bundles.
+ */
+function precompileMessages(
+  messages: Array<ExtractorMessage>,
+  cache: Map<string, CompiledMessageCacheEntry>
+): Record<string, unknown> {
+  const result = Object.create(null) as Record<string, unknown>;
+  const cacheKeysToEvict = new Set(cache.keys());
+
+  for (const message of messages) {
+    cacheKeysToEvict.delete(message.id);
+    assertStringMessage(message);
+    const messageValue = message.message;
+
+    const cachedEntry = cache.get(message.id);
+    const hasCacheMatch = cachedEntry?.messageValue === messageValue;
+
+    let compiledMessage;
+    if (hasCacheMatch) {
+      compiledMessage = cachedEntry.compiledMessage;
+    } else {
+      compiledMessage = compile(messageValue);
+      cache.set(message.id, {compiledMessage, messageValue});
+    }
+
+    setNestedProperty(result, message.id, compiledMessage);
+  }
+
+  // Evict unused cache entries
+  for (const cachedId of cacheKeysToEvict) {
+    cache.delete(cachedId);
+  }
+
+  return result;
+}

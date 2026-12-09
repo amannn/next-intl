@@ -1,6 +1,6 @@
 import fs from 'fs/promises';
 import path from 'path';
-import SourceFileFilter from './SourceFileFilter.js';
+import SourceFileFilter from './SourceFileFilter.ts';
 
 export default class SourceFileScanner {
   private static async walkSourceFiles(

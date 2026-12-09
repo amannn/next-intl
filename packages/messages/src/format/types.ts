@@ -1,4 +1,4 @@
-import type formats from './index.js';
+import type formats from './index.ts';
 
 export type BuiltInMessagesFormat = keyof typeof formats;
 

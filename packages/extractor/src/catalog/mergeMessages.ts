@@ -1,6 +1,6 @@
 import type {ExtractorMessage} from '@eloqnt/messages/_internal';
-import type {SourceExtractedMessage} from '../types.js';
-import {compareReferences} from '../utils.js';
+import type {SourceExtractedMessage} from '../types.ts';
+import {compareReferences} from '../utils.ts';
 
 // Source code is the source of truth for these fields, only ancillary codec
 // fields may merge from disk (e.g. flags)

@@ -10,11 +10,11 @@ export default defineConfig({
   }),
   pack: getPackConfigs({
     entry: {
-      index: 'src/index.tsx',
-      core: 'src/core.tsx',
-      react: 'src/react.tsx',
-      'format-message/index': 'src/core/format-message/index.tsx',
-      'format-message/format-only': 'src/core/format-message/format-only.tsx'
+      index: 'src/index.ts',
+      core: 'src/core.ts',
+      react: 'src/react.ts',
+      'format-message/index': 'src/core/format-message/index.ts',
+      'format-message/format-only': 'src/core/format-message/format-only.ts'
     },
     deps: {
       // `createBaseTranslator` imports this via the package name, so that

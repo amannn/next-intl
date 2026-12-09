@@ -1,8 +1,8 @@
 import type {ComponentProps} from 'react';
-import getConfigNow from '../server/react-server/getConfigNow.js';
-import getFormats from '../server/react-server/getFormats.js';
-import {getLocale, getMessages, getTimeZone} from '../server.react-server.js';
-import BaseNextIntlClientProvider from '../shared/NextIntlClientProvider.js';
+import getConfigNow from '../server/react-server/getConfigNow.ts';
+import getFormats from '../server/react-server/getFormats.ts';
+import {getLocale, getMessages, getTimeZone} from '../server.react-server.ts';
+import BaseNextIntlClientProvider from '../shared/NextIntlClientProvider.tsx';
 
 type Props = ComponentProps<typeof BaseNextIntlClientProvider>;
 

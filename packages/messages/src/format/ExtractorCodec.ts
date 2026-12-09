@@ -1,5 +1,5 @@
 import type {defineCodec as sharedDefineCodec} from '@eloqnt/config';
-import type {Locale} from '../types.js';
+import type {Locale} from '../types.ts';
 
 // Derived from `@eloqnt/config`, so next-intl and eloqnt pass identical
 // options to codecs.

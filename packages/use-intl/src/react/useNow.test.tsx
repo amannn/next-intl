@@ -1,8 +1,8 @@
 import {render, waitFor} from '@testing-library/react';
 import {parseISO} from 'date-fns';
 import {expect, it} from 'vitest';
-import IntlProvider from './IntlProvider.js';
-import useNow from './useNow.js';
+import IntlProvider from './IntlProvider.tsx';
+import useNow from './useNow.ts';
 
 it('returns the current time', () => {
   function Component() {

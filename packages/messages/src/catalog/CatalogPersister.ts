@@ -1,9 +1,9 @@
 import {randomUUID} from 'crypto';
 import fs from 'fs/promises';
 import fsPath from 'path';
-import type ExtractorCodec from '../format/ExtractorCodec.js';
-import type {ExtractorMessage, Locale} from '../types.js';
-import {warnAboutMissingReferences} from '../utils.js';
+import type ExtractorCodec from '../format/ExtractorCodec.ts';
+import type {ExtractorMessage, Locale} from '../types.ts';
+import {warnAboutMissingReferences} from '../utils.ts';
 
 export default class CatalogPersister {
   private getFilePath: (locale: Locale) => string;

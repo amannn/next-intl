@@ -1,9 +1,9 @@
 import fs from 'fs/promises';
 import path from 'path';
-import UserError, {type UserErrorCode} from '../UserError.js';
-import type {Locale} from '../types.js';
-import {addNamespacePrefix} from './namespacePrefix.js';
-import type {Catalog, SeparateFileCodec} from './types.js';
+import UserError, {type UserErrorCode} from '../UserError.ts';
+import type {Locale} from '../types.ts';
+import {addNamespacePrefix} from './namespacePrefix.ts';
+import type {Catalog, SeparateFileCodec} from './types.ts';
 
 /**
  * `undefined` when the file doesn't exist, so callers can decide whether

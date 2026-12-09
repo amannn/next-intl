@@ -1,12 +1,12 @@
 import {type ReactNode, useContext, useMemo} from 'react';
-import type IntlConfig from '../core/IntlConfig.js';
+import type IntlConfig from '../core/IntlConfig.ts';
 import {
   type Formatters,
   createCache,
   createIntlFormatters
-} from '../core/formatters.js';
-import initializeConfig from '../core/initializeConfig.js';
-import IntlContext from './IntlContext.js';
+} from '../core/formatters.ts';
+import initializeConfig from '../core/initializeConfig.ts';
+import IntlContext from './IntlContext.ts';
 
 type Props = IntlConfig & {
   children: ReactNode;

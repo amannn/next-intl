@@ -2,19 +2,19 @@ import {getPackageLintConfig, getPackConfigs} from 'tools';
 import {defineConfig} from 'vite-plus';
 
 const entry = {
-  'index.react-client': 'src/index.react-client.tsx',
-  'index.react-server': 'src/index.react-server.tsx',
-  'navigation.react-client': 'src/navigation.react-client.tsx',
-  'navigation.react-server': 'src/navigation.react-server.tsx',
-  'server.react-client': 'src/server.react-client.tsx',
-  'server.react-server': 'src/server.react-server.tsx',
-  middleware: 'src/middleware.tsx',
-  routing: 'src/routing.tsx',
-  plugin: 'src/plugin.tsx',
-  config: 'src/config.tsx',
-  extractor: 'src/extractor.tsx',
-  'extractor/extractionLoader': 'src/plugin/extractor/extractionLoader.tsx',
-  'extractor/catalogLoader': 'src/plugin/catalog/catalogLoader.tsx'
+  'index.react-client': 'src/index.react-client.ts',
+  'index.react-server': 'src/index.react-server.ts',
+  'navigation.react-client': 'src/navigation.react-client.ts',
+  'navigation.react-server': 'src/navigation.react-server.ts',
+  'server.react-client': 'src/server.react-client.ts',
+  'server.react-server': 'src/server.react-server.ts',
+  middleware: 'src/middleware.ts',
+  routing: 'src/routing.ts',
+  plugin: 'src/plugin.ts',
+  config: 'src/config.ts',
+  extractor: 'src/extractor.ts',
+  'extractor/extractionLoader': 'src/plugin/extractor/extractionLoader.ts',
+  'extractor/catalogLoader': 'src/plugin/catalog/catalogLoader.ts'
 };
 
 // Since we're writing our code with ESM, we have to import e.g. from
@@ -84,7 +84,7 @@ export default defineConfig({
     }),
     // For `require('next-intl/plugin')` from a CommonJS `next.config.js`
     {
-      entry: {plugin: 'src/plugin.tsx'},
+      entry: {plugin: 'src/plugin.ts'},
       outDir: 'dist/cjs/development',
       format: 'cjs',
       failOnWarn: true,

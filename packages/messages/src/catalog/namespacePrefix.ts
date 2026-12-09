@@ -1,4 +1,4 @@
-import type {ExtractorMessage} from '../types.js';
+import type {ExtractorMessage} from '../types.ts';
 
 // A file loaded through a template with a captured `{namespace}` carries the
 // namespace as an id prefix in memory (key `login.title` in `auth.json`
