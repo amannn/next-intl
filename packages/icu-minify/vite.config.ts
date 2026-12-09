@@ -3,8 +3,8 @@ import {defineConfig} from 'vite-plus';
 
 export default defineConfig({
   lint: getPackageLintConfig({
-    // Entry points for `moduleResolution: 'node'`, these point at the build
-    // output
+    // Shims for consumers on `moduleResolution: 'node'`, not valid under
+    // this package's tsconfig
     ignorePatterns: ['/*.d.ts']
   }),
   pack: getPackConfigs({

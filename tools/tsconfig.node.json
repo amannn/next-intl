@@ -8,6 +8,7 @@
     "moduleResolution": "NodeNext",
     "verbatimModuleSyntax": true,
     "noUncheckedIndexedAccess": true,
+    "declaration": true,
     "skipLibCheck": true,
     "noEmit": true
   }
