@@ -21,9 +21,13 @@ export default function getLintConfig({
     ],
     options: {
       typeAware: true,
-      denyWarnings: true
+      denyWarnings: true,
+      reportUnusedDisableDirectives: 'error'
     },
     rules: {
+      // Not in Oxlint's default category
+      'react/rules-of-hooks': 'error',
+
       // Off until the code that existed before these rules is fixed
       'eslint/no-useless-escape': 'off',
       'react/immutability': 'off',

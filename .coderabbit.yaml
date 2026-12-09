@@ -43,6 +43,8 @@ reviews:
   tools:
     eslint:
       enabled: false
+    oxc:
+      enabled: false
     biome:
       enabled: false
     markdownlint:
