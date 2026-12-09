@@ -35,9 +35,8 @@ export default function getLintConfig({
       'eslint/no-console': ['error', {allow: ['warn', 'error']}],
       'typescript/no-unnecessary-condition': 'error',
 
-      // Off until the code that existed before these rules is fixed
-      'react/immutability': 'off',
-      'react/purity': 'off',
+      // Flags callbacks typed with method syntax (e.g. `onError?(error): void`)
+      // when they are destructured, although none of them uses `this`
       'typescript/unbound-method': 'off',
       ...rules
     },

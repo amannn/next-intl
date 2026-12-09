@@ -94,6 +94,9 @@ export default function useExtracted(namespace?: string) {
     return t(...getArgs(...params));
   }
 
+  // The function gets its methods right after it's created, so callers never
+  // see it without them
+  /* oxlint-disable react/immutability */
   translateFn.rich = ((...params: Parameters<typeof getArgs>): ReactNode =>
     // @ts-expect-error -- Passing `undefined` as an ID is secretly allowed here
     t.rich(...getArgs(...params))) as {
@@ -137,6 +140,7 @@ export default function useExtracted(namespace?: string) {
     // Not really something better we can do here
     return true;
   };
+  /* oxlint-enable react/immutability */
 
   return translateFn;
 }
