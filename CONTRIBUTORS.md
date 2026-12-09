@@ -49,15 +49,15 @@ In either case, you can focus individual tests during development via `it.only`.
 
 ### Linting & formatting
 
-This project uses ESLint for detecting issues in code, as well as Prettier for formatting.
+This project uses [Oxlint](https://oxc.rs/docs/guide/usage/linter) (via `vp lint`) for detecting issues in code, as well as Prettier for formatting. Packages configure linting in their `vite.config.ts`, everything else uses the root `vite.config.ts`.
 
 It's recommended to use an editor integration for both, so that autofixable issues are automatically resolved. For editor plugins to work correctly, you should open individual packages you work on as the workspace root (e.g. `next-intl/packages/next-intl` instead of `next-intl`).
 
-Alternatively, you can run ESLint and Prettier via the command line:
+Alternatively, you can run both via the command line:
 
 ```sh
 cd packages/next-intl
-pnpm eslint src --fix
+pnpm vp lint --fix
 pnpm prettier src --write
 ```
 

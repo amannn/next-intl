@@ -12,9 +12,6 @@
   "author": "Jan Amann",
   "license": "MIT",
   "devDependencies": {
-    "eslint": "^9.39.5",
-    "eslint-config-molindo": "^8.0.0",
-    "globals": "^16.5.0",
     "vite-plus": "^1.9.0"
   }
 }
