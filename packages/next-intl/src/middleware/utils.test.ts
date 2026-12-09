@@ -20,8 +20,26 @@ describe('decodePathname', () => {
     expect(decodePathname('/%255C')).toBe('/%255C');
   });
 
+  it('decodes characters that browsers percent-encode', () => {
+    expect(decodePathname('/a%22%3C%3E%5E%60%7B%7Db')).toBe('/a"<>^`{}b');
+    expect(decodePathname('/%C3%BC%E7%B4%84%F0%9F%98%80')).toBe('/ü約😀');
+  });
+
+  it('keeps sequences with mixed-case hex digits', () => {
+    expect(decodePathname('/%E7%B4%8a')).toBe('/%E7%B4%8a');
+    expect(decodePathname('/%C3%bc')).toBe('/%C3%bc');
+  });
+
+  it('keeps other percent-encodings', () => {
+    expect(decodePathname('/%61%09%0A%0D%20%5C%2F%3F%7C%7E')).toBe(
+      '/%61%09%0A%0D%20%5C%2F%3F%7C%7E'
+    );
+    expect(decodePathname('/%e7%b4%84')).toBe('/%e7%b4%84');
+  });
+
   it('throws for malformed pathnames', () => {
     expect(() => decodePathname('/%')).toThrow();
+    expect(() => decodePathname('/%E7%B4')).toThrow();
   });
 });
 

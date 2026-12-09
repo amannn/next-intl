@@ -42,7 +42,7 @@ const config: SizeLimitConfig = [
   {
     name: "import * from 'next-intl/middleware'",
     path: 'dist/esm/production/middleware.js',
-    limit: '14.93 KB'
+    limit: '14.96 KB'
   },
   {
     name: "import * from 'next-intl/routing'",

@@ -43,8 +43,7 @@ export default function createMiddleware<
       return NextResponse.next();
     }
 
-    // Sanitize malicious URIs to prevent open redirect attacks due to
-    // decodeURI doesn't escape encoded backslashes ('%5C' & '%5c')
+    // Sanitize malicious URIs to prevent open redirect attacks
     const externalPathname = sanitizePathname(unsafeExternalPathname);
 
     const {domain, locale} = resolveLocale(

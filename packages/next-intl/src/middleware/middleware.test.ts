@@ -189,7 +189,7 @@ describe('prefix-based routing', () => {
         'http://localhost:3000/%5Cexample.org'
       );
       expect(MockedNextResponse.redirect.mock.calls[1][0].toString()).toBe(
-        'http://localhost:3000/%5Cexample.org'
+        'http://localhost:3000/%5cexample.org'
       );
     });
 
@@ -1146,6 +1146,85 @@ describe('prefix-based routing', () => {
       expect(MockedNextResponse.redirect.mock.calls[0][0].toString()).toBe(
         'http://localhost:3000/de'
       );
+    });
+
+    describe('percent-encoded pathnames', () => {
+      const middlewareWithPathnames = createMiddleware({
+        defaultLocale: 'en',
+        locales: ['en', 'de'],
+        localePrefix: 'always',
+        pathnames: {
+          '/about': {en: '/about', de: '/über-uns'}
+        }
+      });
+
+      it.each([
+        '/en/ab%09out',
+        '/en/%61bout',
+        '/de/%c3%bcber-uns',
+        '/en/about%E2%80%A8',
+        '/de/%C3%BCber-uns%E2%80%A9x',
+        '/en/about%20',
+        '/en/about%20/',
+        '/de/%C3%BCber-uns%20'
+      ])('does not rewrite %s to a decoded route', (pathname) => {
+        middlewareWithPathnames(createMockRequest(pathname));
+        expect(MockedNextResponse.redirect).not.toHaveBeenCalled();
+        expect(MockedNextResponse.rewrite).not.toHaveBeenCalled();
+        expect(MockedNextResponse.next).toHaveBeenCalled();
+      });
+
+      it.each(['/e%09n/about', '/%65n/about'])(
+        'handles an encoded locale prefix in %s like an unknown segment',
+        (pathname) => {
+          middlewareWithPathnames(createMockRequest(pathname));
+          expect(MockedNextResponse.next).not.toHaveBeenCalled();
+          expect(MockedNextResponse.rewrite).not.toHaveBeenCalled();
+          expect(MockedNextResponse.redirect.mock.calls[0][0].toString()).toBe(
+            'http://localhost:3000/en' + pathname
+          );
+        }
+      );
+
+      it.each(['as-needed', 'never'] as const)(
+        'does not rewrite unprefixed pathnames to a decoded route (%s)',
+        (mode) => {
+          createMiddleware({
+            defaultLocale: 'en',
+            locales: ['en', 'de'],
+            localePrefix: mode
+          })(createMockRequest('/about%20'));
+          expect(MockedNextResponse.rewrite.mock.calls[0][0].toString()).toBe(
+            'http://localhost:3000/en/about%20'
+          );
+        }
+      );
+
+      it.each([
+        ['/a.b', '/aXb/about'],
+        ['/ελ', '/%CF%B5%CE%BB/about']
+      ])('only strips the custom prefix %s when it matches in %s', (prefix, pathname) => {
+        const middlewareWithPrefixes = createMiddleware({
+          defaultLocale: 'en',
+          locales: ['en', 'de'],
+          localePrefix: {mode: 'as-needed', prefixes: {de: prefix}}
+        });
+        middlewareWithPrefixes(createMockRequest(new URL(prefix + '/about', 'http://l').pathname));
+        middlewareWithPrefixes(createMockRequest(pathname));
+        expect(MockedNextResponse.rewrite.mock.calls[0][0].toString()).toBe(
+          'http://localhost:3000/de/about'
+        );
+        expect(MockedNextResponse.rewrite.mock.calls[1][0].toString()).toBe(
+          'http://localhost:3000/en' + pathname
+        );
+      });
+
+      it('decodes non-ASCII characters to match localized pathnames', () => {
+        middlewareWithPathnames(createMockRequest('/de/%C3%BCber-uns'));
+        expect(MockedNextResponse.rewrite.mock.calls[0][0].toString()).toBe(
+          'http://localhost:3000/de/about'
+        );
+      });
     });
 
     it('redirects when a pathname starts with the locale characters', () => {

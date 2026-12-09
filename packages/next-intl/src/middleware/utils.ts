@@ -112,14 +112,13 @@ export function getNormalizedPathname<
     pathname += '/';
   }
 
-  const localePrefixes = getLocalePrefixes(locales, localePrefix);
-  const regex = new RegExp(
-    `^(${localePrefixes.map(([, prefix]) => prefix.replaceAll('/', '\\/')).join('|')})/(.*)`,
-    'i'
+  // Compare like `getPathnameMatch` (case-insensitive, no pattern matching)
+  const lowerCasedPathname = pathname.toLowerCase();
+  const match = getLocalePrefixes(locales, localePrefix).find(([, prefix]) =>
+    lowerCasedPathname.startsWith(prefix.toLowerCase() + '/')
   );
-  const match = pathname.match(regex);
 
-  let result = match ? '/' + match[2] : pathname;
+  let result = match ? pathname.slice(match[1].length) : pathname;
   if (result !== '/') {
     result = normalizeTrailingSlash(result);
   }
@@ -300,30 +299,37 @@ export function getLocaleAsPrefix<AppLocales extends Locales>(locale: AppLocales
 }
 
 /**
- * Resolves potential foreign symbols (e.g. /ja/%E7%B4%84 → /ja/約).
+ * Decodes only percent-encodings that browsers produce themselves:
+ * uppercase UTF-8 sequences for non-ASCII characters and a subset of the
+ * ASCII characters in the WHATWG path percent-encode set (`"`, `<`, `>`,
+ * `^`, `` ` ``, `{`, `}`). Other encodings (e.g. `%61` for `a`, `%09`,
+ * `%20`, `%25` or lowercase hex digits) are kept, so that every result of
+ * this function corresponds to exactly one encoded pathname.
  *
- * Similar to how `decodeURI` keeps reserved characters like `%2F` encoded,
- * `%25` is kept encoded too. Otherwise the decoded `%` would end up in
- * redirect and rewrite targets (e.g. /a%25b → /a%b), which are invalid.
+ * - https://url.spec.whatwg.org/#path-percent-encode-set
+ * - https://www.rfc-editor.org/rfc/rfc3986#section-2.1
+ * - https://www.rfc-editor.org/rfc/rfc3986#section-6.2.2
  *
  * Throws for malformed pathnames (e.g. /%).
  */
 export function decodePathname(pathname: string) {
-  return decodeURI(pathname.replace(/%25/g, '%2525'));
+  // Validate only (throws for malformed pathnames, e.g. `/%`)
+  decodeURI(pathname);
+
+  return pathname.replace(
+    /%(?:[CD][\dA-F]|E[\dA-F]%[89AB][\dA-F]|F[0-4](?:%[89AB][\dA-F]){2})%[89AB][\dA-F]|%(?:22|3[CE]|5E|60|7[BD])/g,
+    decodeURIComponent
+  );
 }
 
 export function sanitizePathname(pathname: string) {
-  // Sanitize malicious URIs, e.g.:
-  // '/en/\\example.org'  → '/en/%5Cexample.org'     (backslash → %5C)
-  // '/en/\t/example.org' → '/en/example.org'        (WHATWG-stripped TAB)
-  // '/en/\n/example.org' → '/en/example.org'        (WHATWG-stripped LF)
-  // '/en/\r/example.org' → '/en/example.org'        (WHATWG-stripped CR)
+  // Prevents protocol-relative redirect targets (e.g. '//example.org'):
   // '/en////example.org' → '/en/example.org'        (consecutive slashes)
+  // '/en/\\example.org'  → '/en/%5Cexample.org'     (backslash → %5C)
+  // '/en/\t/example.org' → '/en/example.org'        (TAB, LF, CR)
   //
-  // U+0009/000A/000D are silently stripped by the WHATWG URL parser
-  // (https://url.spec.whatwg.org/#concept-url-parser). Without removing
-  // them here, a decoded TAB in a segment separator position causes
-  // new URL("/\t/host", base) to collapse to "//host" → open redirect.
+  // `decodePathname` doesn't produce backslashes, TAB, LF or CR and the
+  // WHATWG URL parser converts or removes raw ones, so these are defensive.
   return pathname
     .replace(/\\/g, '%5C')
     .replace(/[\t\n\r]/g, '')
