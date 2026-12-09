@@ -55,7 +55,7 @@ export async function resolveCodec(
         );
       } catch (error) {
         throw new UserError(
-          `Could not resolve the codec package "${format.codec}". Is it installed?\n${error}`
+          `Could not resolve the codec package "${format.codec}". Is it installed?\n${String(error)}`
         );
       }
     }
@@ -65,7 +65,7 @@ export async function resolveCodec(
       module = await import(pathToFileURL(resolvedPath).href);
     } catch (error) {
       throw new UserError(
-        `Could not load codec from "${resolvedPath}".\n${error}`
+        `Could not load codec from "${resolvedPath}".\n${String(error)}`
       );
     }
 

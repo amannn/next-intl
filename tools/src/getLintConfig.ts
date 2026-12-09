@@ -35,16 +35,10 @@ export default function getLintConfig({
       'eslint/no-console': ['error', {allow: ['warn', 'error']}],
 
       // Off until the code that existed before these rules is fixed
-      'eslint/no-useless-escape': 'off',
       'react/immutability': 'off',
       'react/purity': 'off',
-      'typescript/no-base-to-string': 'off',
-      'typescript/no-duplicate-type-constituents': 'off',
       'typescript/no-floating-promises': 'off',
-      'typescript/no-misused-spread': 'off',
       'typescript/no-unnecessary-condition': 'off',
-      'typescript/no-useless-default-assignment': 'off',
-      'typescript/restrict-template-expressions': 'off',
       'typescript/unbound-method': 'off',
       ...rules
     },

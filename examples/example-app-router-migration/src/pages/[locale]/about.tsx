@@ -17,7 +17,7 @@ export default function About() {
 export async function getStaticProps({params}: GetStaticPropsContext) {
   return {
     props: {
-      messages: (await import(`../../../messages/${params?.locale}.json`))
+      messages: (await import(`../../../messages/${params?.locale as string}.json`))
         .default
     }
   };

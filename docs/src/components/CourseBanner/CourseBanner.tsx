@@ -5,8 +5,8 @@ import LinkButton from '@/components/LinkButton';
 import thumb from './thumb.jpg';
 
 type Props = {
-  title: string;
-  description: string;
+  title?: string;
+  description?: string;
 };
 
 export default function CourseBanner({

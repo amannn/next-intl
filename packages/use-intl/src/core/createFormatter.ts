@@ -378,22 +378,20 @@ export default function createFormatter(props: Props) {
       formats?.list,
       // @ts-expect-error -- `richValues.size` is used to determine the return type, but TypeScript can't infer the meaning of this correctly
       (options) => {
-        const result = formatters
-          .getListFormat(locale, options)
+        const listFormat = formatters.getListFormat(locale, options);
+        if (richValues.size === 0) {
+          return listFormat.format(serializedValue);
+        }
+
+        return listFormat
           .formatToParts(serializedValue)
           .map((part) =>
             part.type === 'literal'
               ? part.value
               : richValues.get(part.value) || part.value
           );
-
-        if (richValues.size > 0) {
-          return result;
-        } else {
-          return result.join('');
-        }
       },
-      () => String(value)
+      () => serializedValue.join(',')
     );
   }
 

@@ -12,7 +12,6 @@ import type {
   RichTranslationValues,
   TranslationValues
 } from './TranslationValues.ts';
-import {defaultGetMessageFallback} from './defaults.ts';
 import type {Formatters, IntlCache} from './formatters.ts';
 import joinPath from './joinPath.ts';
 
@@ -146,7 +145,7 @@ function createBaseTranslatorImpl<
   cache,
   formats: globalFormats,
   formatters,
-  getMessageFallback = defaultGetMessageFallback,
+  getMessageFallback,
   locale,
   messagesOrError,
   namespace,
@@ -264,7 +263,7 @@ function createBaseTranslatorImpl<
         key,
         IntlErrorCode.INVALID_MESSAGE,
         process.env.NODE_ENV !== 'production'
-          ? `The message \`${key}\` in ${
+          ? `The message \`${String(key)}\` in ${
               namespace ? `namespace \`${namespace}\`` : 'messages'
             } didn't resolve to a string. If you want to format rich text, use \`t.rich\` instead.`
           : undefined

@@ -142,7 +142,7 @@ export default function Greeting() {
   });
   const entry = getPoEntry(content, '-YJVTi');
   expect(entry).toMatch(/#\. Shown on home screen/);
-  expect(entry).toMatch(/msgctxt "\-YJVTi"/);
+  expect(entry).toMatch(/msgctxt "-YJVTi"/);
 });
 
 it('combines references from multiple files', async ({page}) => {
