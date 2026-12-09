@@ -1,15 +1,4 @@
 {
-  "include": ["src"],
-  "compilerOptions": {
-    "strict": true,
-    "target": "ES2024",
-    "lib": ["ES2024"],
-    "types": ["node"],
-    "module": "NodeNext",
-    "moduleResolution": "NodeNext",
-    "verbatimModuleSyntax": true,
-    "skipLibCheck": true,
-    "noEmit": true,
-    "noUncheckedIndexedAccess": true
-  }
+  "extends": "tools/tsconfig.node.json",
+  "include": ["src"]
 }

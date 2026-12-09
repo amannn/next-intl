@@ -1,16 +1,4 @@
 {
-  "include": ["src", "test", "__mocks__", "types", "next-env.d.ts"],
-  "compilerOptions": {
-    "strict": true,
-    "lib": ["dom", "esnext"],
-    "types": ["node"],
-    "target": "ES2020",
-    "declaration": true,
-    "rootDir": ".",
-    "module": "NodeNext",
-    "moduleResolution": "NodeNext",
-    "jsx": "react-jsx",
-    "skipLibCheck": true,
-    "noEmit": true
-  }
+  "extends": "tools/tsconfig.react.json",
+  "include": ["src", "test", "__mocks__", "types", "next-env.d.ts"]
 }

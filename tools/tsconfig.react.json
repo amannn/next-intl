@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    // ES2022 would switch `vp pack` to native class fields
+    // (`useDefineForClassFields`), which changes the published output
+    "target": "ES2020",
+    "lib": ["dom", "esnext"],
+    "types": ["node"],
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "jsx": "react-jsx",
+    "skipLibCheck": true,
+    "noEmit": true
+  }
+}
