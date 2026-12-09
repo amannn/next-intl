@@ -2,7 +2,7 @@
 import fs from 'fs/promises';
 import path from 'path';
 import {beforeEach, describe, expect, it, vi} from 'vitest';
-import BaseExtractionCompiler from './ExtractionCompiler.js';
+import BaseExtractionCompiler from './ExtractionCompiler.tsx';
 
 // Stands in for `SourceFileWatcher`, which forwards watcher events to `update`
 class ExtractionCompiler extends BaseExtractionCompiler {

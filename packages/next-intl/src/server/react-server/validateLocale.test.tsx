@@ -1,5 +1,5 @@
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest';
-import validateLocale from './validateLocale.js';
+import validateLocale from './validateLocale.tsx';
 
 describe('accepts valid formats', () => {
   let consoleErrorSpy: ReturnType<typeof vi.spyOn>;

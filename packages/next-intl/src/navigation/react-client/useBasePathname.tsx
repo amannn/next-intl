@@ -5,13 +5,13 @@ import type {
   LocalePrefixConfigVerbose,
   LocalePrefixMode,
   Locales
-} from '../../routing/types.js';
+} from '../../routing/types.tsx';
 import {
   getLocaleAsPrefix,
   getLocalePrefix,
   hasPathnamePrefixed,
   unprefixPathname
-} from '../../shared/utils.js';
+} from '../../shared/utils.tsx';
 
 export default function useBasePathname<
   AppLocales extends Locales,

@@ -6,7 +6,7 @@ import type {
   LocalePrefixMode,
   Locales,
   Pathnames
-} from './types.js';
+} from './types.tsx';
 
 type CookieAttributes = Pick<
   NonNullable<Parameters<typeof NextResponse.prototype.cookies.set>['2']>,

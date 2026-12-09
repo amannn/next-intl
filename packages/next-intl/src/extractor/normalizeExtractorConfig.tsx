@@ -1,5 +1,5 @@
-import {throwError, warn} from '../plugin/utils.js';
-import type {ExtractorConfig, ExtractorConfigInput} from './types.js';
+import {throwError, warn} from '../plugin/utils.tsx';
+import type {ExtractorConfig, ExtractorConfigInput} from './types.tsx';
 
 function stripTrailingSlash(dirPath: string): string {
   if (dirPath.endsWith('/')) {

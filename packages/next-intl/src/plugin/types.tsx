@@ -1,5 +1,5 @@
 import type {LoaderContext} from 'webpack';
-import type {ExtractorConfigInput} from '../extractor/types.js';
+import type {ExtractorConfigInput} from '../extractor/types.tsx';
 
 export type PluginConfig = {
   requestConfig?: string;

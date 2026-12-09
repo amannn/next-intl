@@ -4,7 +4,7 @@ import type {
   LocalePrefixMode,
   Locales,
   Pathnames
-} from '../routing/types.js';
+} from '../routing/types.tsx';
 
 type Href = LinkProps['href'];
 

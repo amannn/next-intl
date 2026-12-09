@@ -1,5 +1,5 @@
 import {describe, expect, it} from 'vitest';
-import SourceTransformer from './SourceTransformer.js';
+import SourceTransformer from './SourceTransformer.tsx';
 
 async function transform(
   code: string,

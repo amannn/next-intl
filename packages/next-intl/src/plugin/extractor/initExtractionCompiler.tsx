@@ -1,11 +1,11 @@
 import {extractMessages} from '@eloqnt/extractor/_internal';
-import type {ExtractorConfig} from '../../extractor/types.js';
-import {hasLocalesToExtract} from '../../extractor/utils.js';
-import {isDevelopment, isNextBuild} from '../config.js';
-import prefixUserError from '../prefixUserError.js';
-import {formatMessage, once, warn} from '../utils.js';
-import ExtractionCompiler from './ExtractionCompiler.js';
-import SourceFileWatcher from './SourceFileWatcher.js';
+import type {ExtractorConfig} from '../../extractor/types.tsx';
+import {hasLocalesToExtract} from '../../extractor/utils.tsx';
+import {isDevelopment, isNextBuild} from '../config.tsx';
+import prefixUserError from '../prefixUserError.tsx';
+import {formatMessage, once, warn} from '../utils.tsx';
+import ExtractionCompiler from './ExtractionCompiler.tsx';
+import SourceFileWatcher from './SourceFileWatcher.tsx';
 
 // Single compiler instance, initialized once per process
 let compiler: ExtractionCompiler | undefined;

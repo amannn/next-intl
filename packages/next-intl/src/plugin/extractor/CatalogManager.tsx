@@ -20,14 +20,14 @@ import {
   getFormatExtension,
   resolveCodec
 } from '@eloqnt/messages/_internal';
-import type {ExtractorConfig} from '../../extractor/types.js';
-import CatalogLocales from './CatalogLocales.js';
-import SaveScheduler from './SaveScheduler.js';
+import type {ExtractorConfig} from '../../extractor/types.tsx';
+import CatalogLocales from './CatalogLocales.tsx';
+import SaveScheduler from './SaveScheduler.tsx';
 import {
   type SourceFileEvent,
   expandDirectoryDeleteEvents,
   normalizeEvents
-} from './SourceFileEvents.js';
+} from './SourceFileEvents.tsx';
 
 /**
  * Keeps the messages files up to date while `next dev` runs: re-extracts the

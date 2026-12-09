@@ -1,4 +1,4 @@
-import {isPromise} from '../src/shared/utils.js';
+import {isPromise} from '../src/shared/utils.tsx';
 
 // @ts-expect-error -- React uses CJS
 export * from 'react';

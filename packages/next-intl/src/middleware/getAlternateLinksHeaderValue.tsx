@@ -1,12 +1,12 @@
 import type {NextRequest} from 'next/server.js';
-import type {ResolvedRoutingConfig} from '../routing/config.js';
+import type {ResolvedRoutingConfig} from '../routing/config.tsx';
 import type {
   DomainsConfig,
   LocalePrefixMode,
   Locales,
   Pathnames
-} from '../routing/types.js';
-import {normalizeTrailingSlash} from '../shared/utils.js';
+} from '../routing/types.tsx';
+import {normalizeTrailingSlash} from '../shared/utils.tsx';
 import {
   applyBasePath,
   formatTemplatePathname,
@@ -14,7 +14,7 @@ import {
   getLocalePrefixes,
   getNormalizedPathname,
   isLocaleSupportedOnDomain
-} from './utils.js';
+} from './utils.tsx';
 
 /**
  * See https://developers.google.com/search/docs/specialty/international/localized-versions

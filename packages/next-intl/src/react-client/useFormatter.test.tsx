@@ -1,6 +1,6 @@
 import {render, screen} from '@testing-library/react';
 import {expect, it} from 'vitest';
-import {NextIntlClientProvider, useFormatter} from './index.js';
+import {NextIntlClientProvider, useFormatter} from './index.tsx';
 
 function Component() {
   const format = useFormatter();

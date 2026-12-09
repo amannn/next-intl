@@ -9,17 +9,17 @@ import {
   type RoutingConfigLocalizedNavigation,
   type RoutingConfigSharedNavigation,
   receiveRoutingConfig
-} from '../../routing/config.js';
+} from '../../routing/config.tsx';
 import type {
   DomainsConfig,
   LocalePrefixMode,
   Locales,
   Pathnames
-} from '../../routing/types.js';
-import type {ParametersExceptFirst} from '../../shared/types.js';
-import use from '../../shared/use.js';
-import {isLocalizableHref, isPromise} from '../../shared/utils.js';
-import BaseLink from './BaseLink.js';
+} from '../../routing/types.tsx';
+import type {ParametersExceptFirst} from '../../shared/types.tsx';
+import use from '../../shared/use.tsx';
+import {isLocalizableHref, isPromise} from '../../shared/utils.tsx';
+import BaseLink from './BaseLink.tsx';
 import {
   type HrefOrHrefWithParams,
   type HrefOrUrlObjectWithParams,
@@ -29,7 +29,7 @@ import {
   normalizeNameOrNameWithParams,
   serializeSearchParams,
   validateReceivedConfig
-} from './utils.js';
+} from './utils.tsx';
 
 type PromiseOrValue<Type> = Type | Promise<Type>;
 

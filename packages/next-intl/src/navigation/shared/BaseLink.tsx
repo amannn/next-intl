@@ -9,8 +9,8 @@ import {
   forwardRef
 } from 'react';
 import {type Locale, useLocale} from 'use-intl';
-import type {InitializedLocaleCookieConfig} from '../../routing/config.js';
-import syncLocaleCookie from './syncLocaleCookie.js';
+import type {InitializedLocaleCookieConfig} from '../../routing/config.tsx';
+import syncLocaleCookie from './syncLocaleCookie.tsx';
 
 type NextLinkProps = Omit<ComponentProps<'a'>, keyof LinkProps> &
   Omit<LinkProps, 'locale'>;

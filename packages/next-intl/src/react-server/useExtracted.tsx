@@ -1,5 +1,5 @@
-import getServerExtractor from '../server/react-server/getServerExtractor.js';
-import useConfig from './useConfig.js';
+import getServerExtractor from '../server/react-server/getServerExtractor.tsx';
+import useConfig from './useConfig.tsx';
 
 export default function useExtracted(
   namespace?: string

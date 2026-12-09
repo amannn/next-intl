@@ -1,21 +1,21 @@
 import {type NextRequest, NextResponse} from 'next/server.js';
-import {type RoutingConfig, receiveRoutingConfig} from '../routing/config.js';
+import {type RoutingConfig, receiveRoutingConfig} from '../routing/config.tsx';
 import type {
   DomainsConfig,
   LocalePrefixMode,
   Locales,
   Pathnames
-} from '../routing/types.js';
-import {HEADER_LOCALE_NAME} from '../shared/constants.js';
+} from '../routing/types.tsx';
+import {HEADER_LOCALE_NAME} from '../shared/constants.tsx';
 import {
   getLocalePrefix,
   getLocalizedTemplate,
   matchesPathname,
   normalizeTrailingSlash
-} from '../shared/utils.js';
-import getAlternateLinksHeaderValue from './getAlternateLinksHeaderValue.js';
-import resolveLocale from './resolveLocale.js';
-import syncCookie from './syncCookie.js';
+} from '../shared/utils.tsx';
+import getAlternateLinksHeaderValue from './getAlternateLinksHeaderValue.tsx';
+import resolveLocale from './resolveLocale.tsx';
+import syncCookie from './syncCookie.tsx';
 import {
   applyBasePath,
   decodePathname,
@@ -28,7 +28,7 @@ import {
   getPathnameMatch,
   isLocaleSupportedOnDomain,
   sanitizePathname
-} from './utils.js';
+} from './utils.tsx';
 
 export default function createMiddleware<
   const AppLocales extends Locales,

@@ -1,5 +1,5 @@
 import {expect, it} from 'vitest';
-import setNestedProperty from './setNestedProperty.js';
+import setNestedProperty from './setNestedProperty.tsx';
 
 it('rejects __proto__ segments (prototype pollution)', () => {
   expect(() => setNestedProperty({}, '__proto__.polluted', 'x')).toThrow(

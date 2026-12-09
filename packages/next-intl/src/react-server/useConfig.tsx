@@ -1,5 +1,5 @@
-import getConfig from '../server/react-server/getConfig.js';
-import use from '../shared/use.js';
+import getConfig from '../server/react-server/getConfig.tsx';
+import use from '../shared/use.tsx';
 
 function useHook<Value>(hookName: string, promise: Promise<Value>) {
   try {

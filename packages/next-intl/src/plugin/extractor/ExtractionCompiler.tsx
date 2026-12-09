@@ -1,7 +1,7 @@
 import {MessageExtractor} from '@eloqnt/extractor/_internal';
-import type {ExtractorConfig} from '../../extractor/types.js';
-import CatalogManager from './CatalogManager.js';
-import type {SourceFileEvent} from './SourceFileEvents.js';
+import type {ExtractorConfig} from '../../extractor/types.tsx';
+import CatalogManager from './CatalogManager.tsx';
+import type {SourceFileEvent} from './SourceFileEvents.tsx';
 
 /** Extraction for `next dev`, see `CatalogManager`. */
 export default class ExtractionCompiler implements Disposable {

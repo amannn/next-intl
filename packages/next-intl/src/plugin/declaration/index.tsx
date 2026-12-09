@@ -1,1 +1,1 @@
-export {default} from './createMessagesDeclaration.js';
+export {default} from './createMessagesDeclaration.tsx';

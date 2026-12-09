@@ -1,6 +1,6 @@
 import {render, screen} from '@testing-library/react';
 import {expect, it, vi} from 'vitest';
-import {NextIntlClientProvider, useTranslations} from './index.js';
+import {NextIntlClientProvider, useTranslations} from './index.tsx';
 
 function Component() {
   const t = useTranslations('Component');

@@ -1,13 +1,13 @@
 import type {ParsedUrlQueryInput} from 'node:querystring';
 import type {UrlObject} from 'url';
 import type {Locale} from 'use-intl';
-import type {ResolvedRoutingConfig} from '../../routing/config.js';
+import type {ResolvedRoutingConfig} from '../../routing/config.tsx';
 import type {
   DomainsConfig,
   LocalePrefixMode,
   Locales,
   Pathnames
-} from '../../routing/types.js';
+} from '../../routing/types.tsx';
 import {
   getLocalePrefix,
   getLocalizedTemplate,
@@ -16,8 +16,8 @@ import {
   matchesPathname,
   normalizeTrailingSlash,
   prefixPathname
-} from '../../shared/utils.js';
-import type StrictParams from './StrictParams.js';
+} from '../../shared/utils.tsx';
+import type StrictParams from './StrictParams.tsx';
 
 type SearchParamValue = ParsedUrlQueryInput[keyof ParsedUrlQueryInput];
 

@@ -1,11 +1,11 @@
 import type {NextConfig} from 'next';
-import normalizeExtractorConfig from '../extractor/normalizeExtractorConfig.js';
-import type {ExtractorConfig} from '../extractor/types.js';
-import createMessagesDeclaration from './declaration/index.js';
-import initExtractionCompiler from './extractor/initExtractionCompiler.js';
-import getNextConfig from './getNextConfig.js';
-import type {PluginConfig} from './types.js';
-import {warn} from './utils.js';
+import normalizeExtractorConfig from '../extractor/normalizeExtractorConfig.tsx';
+import type {ExtractorConfig} from '../extractor/types.tsx';
+import createMessagesDeclaration from './declaration/index.tsx';
+import initExtractionCompiler from './extractor/initExtractionCompiler.tsx';
+import getNextConfig from './getNextConfig.tsx';
+import type {PluginConfig} from './types.tsx';
+import {warn} from './utils.tsx';
 
 function initPlugin(
   pluginConfig: PluginConfig,

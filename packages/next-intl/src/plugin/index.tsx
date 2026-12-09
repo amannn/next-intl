@@ -1,1 +1,1 @@
-export {default} from './createNextIntlPlugin.js';
+export {default} from './createNextIntlPlugin.tsx';

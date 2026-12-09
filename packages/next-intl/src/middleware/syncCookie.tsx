@@ -3,15 +3,15 @@ import type {Locale} from 'use-intl';
 import type {
   InitializedLocaleCookieConfig,
   ResolvedRoutingConfig
-} from '../routing/config.js';
+} from '../routing/config.tsx';
 import type {
   DomainConfig,
   DomainsConfig,
   LocalePrefixMode,
   Locales,
   Pathnames
-} from '../routing/types.js';
-import {getAcceptLanguageLocale} from './resolveLocale.js';
+} from '../routing/types.tsx';
+import {getAcceptLanguageLocale} from './resolveLocale.tsx';
 
 export default function syncCookie<
   AppLocales extends Locales,

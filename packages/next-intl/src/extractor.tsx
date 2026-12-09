@@ -1,1 +1,1 @@
-export * from './extractor/index.js';
+export * from './extractor/index.tsx';

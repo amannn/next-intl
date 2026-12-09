@@ -2,7 +2,7 @@ import getRuntimeConfig from 'next-intl/config';
 import type {
   GetRequestConfigParams,
   RequestConfig
-} from './getRequestConfig.js';
+} from './getRequestConfig.tsx';
 
 export default getRuntimeConfig as unknown as (
   params: GetRequestConfigParams

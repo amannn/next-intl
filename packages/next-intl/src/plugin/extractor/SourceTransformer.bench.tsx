@@ -1,5 +1,5 @@
 import {bench} from 'vitest';
-import SourceTransformer from './SourceTransformer.js';
+import SourceTransformer from './SourceTransformer.tsx';
 
 const testCode = `
   import {useExtracted} from 'next-intl';

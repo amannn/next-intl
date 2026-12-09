@@ -1,7 +1,7 @@
 import {cache} from 'react';
 import type {Locale, createFormatter} from 'use-intl/core';
-import getConfig from './getConfig.js';
-import getServerFormatter from './getServerFormatter.js';
+import getConfig from './getConfig.tsx';
+import getServerFormatter from './getServerFormatter.tsx';
 
 async function getFormatterCachedImpl(locale?: Locale) {
   const config = await getConfig(locale);

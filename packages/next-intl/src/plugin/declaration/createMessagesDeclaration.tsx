@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
-import {once, throwError} from '../utils.js';
-import watchFile from '../watchFile.js';
+import {once, throwError} from '../utils.tsx';
+import watchFile from '../watchFile.tsx';
 
 const runOnce = once('_NEXT_INTL_COMPILE_MESSAGES');
 

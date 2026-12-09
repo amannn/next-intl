@@ -1,6 +1,6 @@
 /* oxlint-disable no-unused-vars */
 import {describe, it} from 'vitest';
-import type {DomainConfig, LocalePrefix} from './types.js';
+import type {DomainConfig, LocalePrefix} from './types.tsx';
 
 describe('LocalePrefix', () => {
   it('does not require a type param for simple values', () => {
