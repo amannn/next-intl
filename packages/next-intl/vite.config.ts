@@ -48,7 +48,7 @@ export default defineConfig({
             {
               // Because:
               // - Avoid hardcoding the `locale` param
-              // - Prepare for a new API in Next.js to read params deeply
+              // - Consumers should use next/root-params instead
               // - Avoid issues with `dynamicIO`
               name: 'next/navigation.js',
               importNames: ['useParams']
