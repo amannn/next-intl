@@ -24,7 +24,6 @@ export default function getLintConfig({
       typeAware: true,
       denyWarnings: true,
       reportUnusedDisableDirectives: 'error',
-      respectEslintDisableDirectives: false,
       ...options
     },
     rules: {
