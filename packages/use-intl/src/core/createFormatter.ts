@@ -391,7 +391,7 @@ export default function createFormatter(props: Props) {
               : richValues.get(part.value) || part.value
           );
       },
-      () => serializedValue.join()
+      () => String(serializedValue)
     );
   }
 
