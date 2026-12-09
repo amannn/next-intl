@@ -33,16 +33,7 @@
       "outputs": ["dist/**"]
     },
     "lint": {
-      "dependsOn": ["^build"]
-    },
-    "next-intl#lint": {
       "dependsOn": ["^build", "build"]
-    },
-    "use-intl#lint": {
-      "dependsOn": ["^build", "build"]
-    },
-    "example-app-router-playground#lint": {
-      "dependsOn": ["example-app-router-playground#build"]
     },
     "test": {
       "dependsOn": ["build"]

@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "lint": "next typegen && vp lint && prettier src --check && eloqnt lint",
+    "lint": "vp lint && prettier src --check && eloqnt lint",
     "test": "pnpm run test:playwright && pnpm run test:jest",
     "test:playwright": "playwright test",
     "test:jest": "jest",
