@@ -1,12 +1,13 @@
 {
-  "extends": "tools/tsconfig.node.json",
+  "extends": "tools/tsconfig.base.json",
   "include": ["src"],
   "compilerOptions": {
+    "lib": ["ES2024"],
+    "verbatimModuleSyntax": true,
     "paths": {
       "@eloqnt/config": ["../config/src/index.ts"],
       "@eloqnt/messages/_internal": ["../messages/src/_internal.ts"],
       "@eloqnt/messages/_internal-codec": ["../messages/src/_internal-codec.ts"]
-    },
-    "noUncheckedIndexedAccess": false
+    }
   }
 }

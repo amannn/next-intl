@@ -1,7 +1,10 @@
 {
-  "extends": "./tsconfig.node.json",
+  "extends": "./tsconfig.base.json",
   "include": ["src"],
   "compilerOptions": {
+    "lib": ["ES2024"],
+    "verbatimModuleSyntax": true,
+    "noUncheckedIndexedAccess": true,
     "allowImportingTsExtensions": true,
     "erasableSyntaxOnly": true
   }

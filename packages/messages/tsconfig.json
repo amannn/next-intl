@@ -1,10 +1,11 @@
 {
-  "extends": "tools/tsconfig.node.json",
+  "extends": "tools/tsconfig.base.json",
   "include": ["src"],
   "compilerOptions": {
+    "lib": ["ES2024"],
+    "verbatimModuleSyntax": true,
     "paths": {
       "@eloqnt/config": ["../config/src/index.ts"]
-    },
-    "noUncheckedIndexedAccess": false
+    }
   }
 }

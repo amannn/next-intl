@@ -1,4 +1,8 @@
 {
-  "extends": "tools/tsconfig.react.json",
-  "include": ["src", "test", "__mocks__", "types", "next-env.d.ts"]
+  "extends": "tools/tsconfig.base.json",
+  "include": ["src", "test", "__mocks__", "types", "next-env.d.ts"],
+  "compilerOptions": {
+    "lib": ["dom", "esnext"],
+    "jsx": "react-jsx"
+  }
 }
