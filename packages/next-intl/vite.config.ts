@@ -40,8 +40,7 @@ const stripNextImportExtension = {
 
 export default defineConfig({
   lint: getPackageLintConfig({
-    // Shims for consumers on `moduleResolution: 'node'`, not valid under
-    // this package's tsconfig
+    // Entry points for `moduleResolution: 'node'`
     ignorePatterns: ['/*.d.ts', '/extractor/*.d.ts'],
     rules: {
       'no-restricted-imports': [
