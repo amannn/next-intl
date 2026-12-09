@@ -2,7 +2,7 @@
   "extends": "tools/tsconfig.base.json",
   "include": ["src", "test"],
   "compilerOptions": {
-    "lib": ["dom", "esnext"],
-    "jsx": "react-jsx"
+    "lib": ["ES2024", "dom"],
+    "noUncheckedIndexedAccess": false
   }
 }

@@ -1,9 +1,4 @@
 {
   "extends": "tools/tsconfig.base.json",
-  "include": ["src"],
-  "compilerOptions": {
-    "lib": ["ES2024"],
-    "verbatimModuleSyntax": true,
-    "noUncheckedIndexedAccess": true
-  }
+  "include": ["src"]
 }
