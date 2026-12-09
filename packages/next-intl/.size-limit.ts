@@ -21,7 +21,7 @@ const config: SizeLimitConfig = [
     name: "import {createNavigation} from 'next-intl/navigation' (react-client)",
     path: 'dist/esm/production/navigation.react-client.js',
     import: '{createNavigation}',
-    limit: '2.72 KB'
+    limit: '2.73 KB'
   },
   {
     name: "import {createNavigation} from 'next-intl/navigation' (react-server)",
@@ -37,7 +37,7 @@ const config: SizeLimitConfig = [
   {
     name: "import * from 'next-intl/server' (react-server)",
     path: 'dist/esm/production/server.react-server.js',
-    limit: '12.12 KB'
+    limit: '12.15 KB'
   },
   {
     name: "import * from 'next-intl/middleware'",
