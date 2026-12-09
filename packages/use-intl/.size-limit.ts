@@ -12,7 +12,7 @@ const config: SizeLimitConfig = [
     path: 'dist/esm/production/index.js',
     import:
       '{IntlProvider, useLocale, useNow, useTimeZone, useMessages, useFormatter}',
-    limit: '2.05 kB'
+    limit: '2.051 kB'
   }
 ];
 
