@@ -3,7 +3,6 @@
   "include": ["src", "test", "types"],
   "compilerOptions": {
     "lib": ["ES2024", "dom"],
-    "noUncheckedIndexedAccess": false,
     "erasableSyntaxOnly": false
   }
 }

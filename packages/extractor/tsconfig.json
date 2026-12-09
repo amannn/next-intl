@@ -2,7 +2,6 @@
   "extends": "tools/tsconfig.base.json",
   "include": ["src"],
   "compilerOptions": {
-    "noUncheckedIndexedAccess": false,
     "paths": {
       "@eloqnt/config": ["../config/src/index.ts"],
       "@eloqnt/messages/_internal": ["../messages/src/_internal.ts"],

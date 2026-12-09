@@ -1,7 +1,6 @@
 {
   "compilerOptions": {
     "strict": true,
-    "noUncheckedIndexedAccess": true,
     "erasableSyntaxOnly": true,
     "allowImportingTsExtensions": true,
     "target": "ES2020",
