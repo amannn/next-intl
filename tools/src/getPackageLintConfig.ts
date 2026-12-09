@@ -20,6 +20,12 @@ export default function getPackageLintConfig({
         'ignorePackages',
         {js: 'never', checkTypeImports: true}
       ],
+      // `.tsx` only for files with JSX, so framework-agnostic code stays
+      // recognizable
+      'react/jsx-filename-extension': [
+        'error',
+        {allow: 'as-needed', extensions: ['.tsx']}
+      ],
       // Type-only imports and exports have to be marked as such, so that
       // bundlers can drop them without leaving side-effect imports behind
       'typescript/consistent-type-imports': 'error',
