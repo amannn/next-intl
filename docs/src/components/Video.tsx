@@ -1,4 +1,4 @@
-/* eslint-disable jsx-a11y/media-has-caption */
+/* oxlint-disable jsx-a11y/media-has-caption */
 import clsx from 'clsx';
 import {ComponentProps, useEffect, useRef, useState} from 'react';
 import useIsMobile from '../hooks/useIsMobile';

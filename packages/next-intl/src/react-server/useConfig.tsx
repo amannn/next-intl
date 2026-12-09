@@ -3,7 +3,7 @@ import use from '../shared/use.js';
 
 function useHook<Value>(hookName: string, promise: Promise<Value>) {
   try {
-    // eslint-disable-next-line react/rules-of-hooks -- Catches the error React throws when called in an async component
+    // oxlint-disable-next-line react/rules-of-hooks -- Catches the error React throws when called in an async component
     return use(promise);
   } catch (error: any) {
     if (

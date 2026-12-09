@@ -22,7 +22,8 @@ export default function getLintConfig({
     options: {
       typeAware: true,
       denyWarnings: true,
-      reportUnusedDisableDirectives: 'error'
+      reportUnusedDisableDirectives: 'error',
+      respectEslintDisableDirectives: false
     },
     rules: {
       // Not in Oxlint's default category

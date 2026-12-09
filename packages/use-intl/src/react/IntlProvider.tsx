@@ -28,7 +28,7 @@ export default function IntlProvider({
   // long-running apps with a persistent `IntlProvider` at the root,
   // this can reduce the memory footprint (e.g. in React Native).
   const cache = useMemo(() => {
-    // eslint-disable-next-line no-unused-expressions
+    // oxlint-disable-next-line no-unused-expressions
     locale;
     return prevContext?.cache || createCache();
   }, [locale, prevContext?.cache]);

@@ -31,7 +31,7 @@ export default function createNavigation<
         AppDomains
       >
 ) {
-  // eslint-disable-next-line no-unused-vars
+  // oxlint-disable-next-line no-unused-vars
   const {config, ...fns} = createSharedNavigationFns(getServerLocale, routing);
 
   function notSupported(hookName: string) {

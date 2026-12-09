@@ -1,4 +1,4 @@
-/* eslint-disable no-unused-vars */
+/* oxlint-disable no-unused-vars */
 import {describe, it} from 'vitest';
 import type {DomainConfig, LocalePrefix} from './types.js';
 

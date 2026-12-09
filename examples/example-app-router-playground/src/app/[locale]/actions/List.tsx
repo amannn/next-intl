@@ -18,7 +18,7 @@ export default function List({getNextItem, title}: Props) {
   }
 
   useEffect(() => {
-    // eslint-disable-next-line react/set-state-in-effect
+    // oxlint-disable-next-line react/set-state-in-effect
     setIsMounted(true);
   }, []);
 

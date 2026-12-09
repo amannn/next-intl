@@ -158,7 +158,7 @@ describe('type safety', () => {
         messages
       });
 
-      // eslint-disable-next-line no-unused-expressions
+      // oxlint-disable-next-line no-unused-expressions
       () => {
         // @ts-expect-error
         t('unknown');
@@ -172,7 +172,7 @@ describe('type safety', () => {
     });
 
     it('disallows invalid namespaces', () => {
-      // eslint-disable-next-line no-unused-expressions
+      // oxlint-disable-next-line no-unused-expressions
       () => {
         createTranslator<typeof messages>({
           locale: 'en',
@@ -190,7 +190,7 @@ describe('type safety', () => {
         namespace: 'Home'
       });
 
-      // eslint-disable-next-line no-unused-expressions
+      // oxlint-disable-next-line no-unused-expressions
       () => {
         // @ts-expect-error
         t('unknown');
@@ -206,7 +206,7 @@ describe('type safety', () => {
 
   describe('keys, untyped', () => {
     it('allows any namespace', () => {
-      // eslint-disable-next-line no-unused-expressions
+      // oxlint-disable-next-line no-unused-expressions
       () => {
         createTranslator({
           locale: 'en',
@@ -217,7 +217,7 @@ describe('type safety', () => {
     });
 
     it('allows any key', () => {
-      // eslint-disable-next-line no-unused-expressions
+      // oxlint-disable-next-line no-unused-expressions
       () => {
         const t = createTranslator({
           locale: 'en',
@@ -241,7 +241,7 @@ describe('type safety', () => {
 
       t('msg', {name: 'Jane'});
 
-      // eslint-disable-next-line no-unused-expressions
+      // oxlint-disable-next-line no-unused-expressions
       () => {
         // @ts-expect-error
         t('msg', {unknown: 'Jane'});
@@ -253,7 +253,7 @@ describe('type safety', () => {
     it('restricts non-string values', () => {
       const t = translateMessage('{param}');
 
-      // eslint-disable-next-line no-unused-expressions
+      // oxlint-disable-next-line no-unused-expressions
       () => {
         // @ts-expect-error -- should use {param, number} instead
         t('msg', {param: 1.5});
@@ -280,7 +280,7 @@ describe('type safety', () => {
       const t = translateMessage('Percentage: {value, number, percent}');
       t('msg', {value: 1.5});
 
-      // eslint-disable-next-line no-unused-expressions
+      // oxlint-disable-next-line no-unused-expressions
       () => {
         // @ts-expect-error
         t('msg', {value: 'test'});
@@ -291,7 +291,7 @@ describe('type safety', () => {
       const t = translateMessage('Big integer: {value, number}');
       t('msg', {value: 123456789123456789123456n});
 
-      // eslint-disable-next-line no-unused-expressions
+      // oxlint-disable-next-line no-unused-expressions
       () => {
         // @ts-expect-error
         t('msg', {value: 'test'});
@@ -302,7 +302,7 @@ describe('type safety', () => {
       const t = translateMessage('Date: {date, date, full}');
       t('msg', {date: new Date('2024-07-09T07:06:03.320Z')});
 
-      // eslint-disable-next-line no-unused-expressions
+      // oxlint-disable-next-line no-unused-expressions
       () => {
         // @ts-expect-error
         t('msg', {date: '2024-07-09T07:06:03.320Z'});
@@ -312,7 +312,7 @@ describe('type safety', () => {
     it('restricts numbers in dates', () => {
       const t = translateMessage('Date: {date, date, full}');
 
-      // eslint-disable-next-line no-unused-expressions
+      // oxlint-disable-next-line no-unused-expressions
       () => {
         // @ts-expect-error
         t('msg', {date: 1.5});
@@ -326,7 +326,7 @@ describe('type safety', () => {
 
       t('msg', {count: 0});
 
-      // eslint-disable-next-line no-unused-expressions
+      // oxlint-disable-next-line no-unused-expressions
       () => {
         // @ts-expect-error
         t('msg', {unknown: 1.5});
@@ -342,7 +342,7 @@ describe('type safety', () => {
 
       t('msg', {year: 1});
 
-      // eslint-disable-next-line no-unused-expressions
+      // oxlint-disable-next-line no-unused-expressions
       () => {
         // @ts-expect-error
         t('msg', {unknown: 1});
@@ -358,7 +358,7 @@ describe('type safety', () => {
 
       t('msg', {gender: 'female'});
 
-      // eslint-disable-next-line no-unused-expressions
+      // oxlint-disable-next-line no-unused-expressions
       () => {
         // @ts-expect-error
         t('msg', {unknown: 'female'});
@@ -382,7 +382,7 @@ describe('type safety', () => {
       t('msg', {foo: 'one', one: 'One', two: 'Two'}); // …but `two` is also allowed
       t('msg', {foo: 'two', two: 'Two'});
 
-      // eslint-disable-next-line no-unused-expressions
+      // oxlint-disable-next-line no-unused-expressions
       () => {
         // @ts-expect-error
         t('msg', {foo: 'unknown' as string, other: 'Other'});
@@ -398,7 +398,7 @@ describe('type safety', () => {
         '{count, select, 0 {zero} 1 {one} other {other}}'
       );
 
-      // eslint-disable-next-line no-unused-expressions
+      // oxlint-disable-next-line no-unused-expressions
       () => {
         // @ts-expect-error
         t('msg', {count: 1.5});
@@ -408,7 +408,7 @@ describe('type safety', () => {
     it('restricts booleans in selects', () => {
       const t = translateMessage('{bool, select, true {true} false {false}}');
 
-      // eslint-disable-next-line no-unused-expressions
+      // oxlint-disable-next-line no-unused-expressions
       () => {
         // @ts-expect-error
         t('msg', {bool: true});
@@ -422,7 +422,7 @@ describe('type safety', () => {
 
       t('msg');
 
-      // eslint-disable-next-line no-unused-expressions
+      // oxlint-disable-next-line no-unused-expressions
       () => {
         // @ts-expect-error
         t('msg', {name: 'Jane'});
@@ -457,7 +457,7 @@ describe('type safety', () => {
       t.rich('msg', {guidelines: (chunks) => <p>{chunks}</p>});
       t.markup('msg', {guidelines: (chunks) => `<p>${chunks}</p>`});
 
-      // eslint-disable-next-line no-unused-expressions
+      // oxlint-disable-next-line no-unused-expressions
       () => {
         // @ts-expect-error
         t.rich('msg', {guidelines: 'test'});
@@ -484,7 +484,7 @@ describe('type safety', () => {
         very: (chunks) => `<i>${chunks}</i>`
       });
 
-      // eslint-disable-next-line no-unused-expressions
+      // oxlint-disable-next-line no-unused-expressions
       () => {
         // @ts-expect-error
         t.rich('msg', {important: (chunks) => <p>{chunks}</p>});
@@ -508,7 +508,7 @@ describe('type safety', () => {
         user: (chunks) => <p>{chunks}</p>
       });
 
-      // eslint-disable-next-line no-unused-expressions
+      // oxlint-disable-next-line no-unused-expressions
       () => {
         // @ts-expect-error
         t.rich('msg', {
@@ -554,7 +554,7 @@ describe('type safety', () => {
         t.has('simpleRichText');
         t.has('nestedRichText');
 
-        // eslint-disable-next-line no-unused-expressions
+        // oxlint-disable-next-line no-unused-expressions
         () => {
           // @ts-expect-error
           t.has('simpleParam', {name: 'Jane'});
@@ -582,7 +582,7 @@ describe('type safety', () => {
         t.raw('simpleRichText');
         t.raw('nestedRichText');
 
-        // eslint-disable-next-line no-unused-expressions
+        // oxlint-disable-next-line no-unused-expressions
         () => {
           // @ts-expect-error
           t.raw('simpleParam', {name: 'Jane'});
@@ -610,7 +610,7 @@ describe('type safety', () => {
         messages: messages as Messages
       });
 
-      // eslint-disable-next-line no-unused-expressions
+      // oxlint-disable-next-line no-unused-expressions
       () => {
         t('param');
         t.rich('param');
@@ -626,7 +626,7 @@ describe('type safety', () => {
         messages: messages as Messages
       });
 
-      // eslint-disable-next-line no-unused-expressions
+      // oxlint-disable-next-line no-unused-expressions
       () => {
         t('param', {unknown: 'Jane'});
         t.rich('param', {unknown: 'Jane', p: (chunks) => <p>{chunks}</p>});
@@ -640,7 +640,7 @@ describe('type safety', () => {
         messages: messages as Messages
       });
 
-      // eslint-disable-next-line no-unused-expressions
+      // oxlint-disable-next-line no-unused-expressions
       () => {
         // @ts-expect-error
         t('param', {p: (chunks) => <p>{chunks}</p>});
