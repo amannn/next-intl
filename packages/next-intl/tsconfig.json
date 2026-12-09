@@ -2,7 +2,6 @@
   "include": ["src", "test", "__mocks__", "types", "next-env.d.ts"],
   "compilerOptions": {
     "strict": true,
-    "forceConsistentCasingInFileNames": true,
     "lib": ["dom", "esnext"],
     "types": ["node"],
     "target": "ES2020",

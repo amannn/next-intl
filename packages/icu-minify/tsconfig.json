@@ -2,7 +2,6 @@
   "include": ["src", "test"],
   "compilerOptions": {
     "strict": true,
-    "forceConsistentCasingInFileNames": true,
     "lib": ["dom", "esnext"],
     "types": ["node"],
     "target": "ES2020",
