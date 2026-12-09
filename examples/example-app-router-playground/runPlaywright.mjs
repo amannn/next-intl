@@ -11,6 +11,7 @@ const useCases = [
 ];
 
 for (const useCase of useCases) {
+  // oxlint-disable-next-line no-console
   console.log(`Running tests for use case: ${useCase}`);
 
   const command = `NEXT_PUBLIC_USE_CASE=${useCase} pnpm build && NEXT_PUBLIC_USE_CASE=${useCase} TEST_MATCH=${useCase}.spec.ts playwright test`;
