@@ -38,7 +38,6 @@ export default function getLintConfig({
       // Off until the code that existed before these rules is fixed
       'react/immutability': 'off',
       'react/purity': 'off',
-      'typescript/no-floating-promises': 'off',
       'typescript/unbound-method': 'off',
       ...rules
     },

@@ -32,7 +32,7 @@ export default function Video({
     if (!video) return;
 
     if (isPlaying) {
-      video.play();
+      void video.play();
     } else {
       video.pause();
     }

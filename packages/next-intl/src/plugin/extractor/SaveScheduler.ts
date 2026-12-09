@@ -25,7 +25,7 @@ export default class SaveScheduler<Value> implements Disposable {
 
       if (!this.isSaving && !this.saveTimeout) {
         // Not currently saving and no scheduled save, save immediately
-        this.executeSave();
+        void this.executeSave();
       } else if (this.saveTimeout) {
         // A save is already scheduled, reschedule to debounce
         this.scheduleSave();
@@ -43,7 +43,7 @@ export default class SaveScheduler<Value> implements Disposable {
 
     this.saveTimeout = setTimeout(() => {
       this.saveTimeout = undefined;
-      this.executeSave();
+      void this.executeSave();
     }, this.delayMs);
   }
 

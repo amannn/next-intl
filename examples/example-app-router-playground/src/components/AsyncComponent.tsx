@@ -27,7 +27,7 @@ export async function TypeTest() {
   t('unknown');
 
   // @ts-expect-error
-  t.rich('unknown');
+  void t.rich('unknown');
 
   // @ts-expect-error
   t.markup('unknown');

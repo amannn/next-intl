@@ -13,7 +13,7 @@ export default function AlgoliaSearch() {
       indexName="next-intl-vercel"
       navigator={{
         navigate({itemUrl}) {
-          Router.push(itemUrl);
+          void Router.push(itemUrl);
         }
       }}
       transformItems={(items) =>

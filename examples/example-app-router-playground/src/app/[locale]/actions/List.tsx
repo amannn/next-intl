@@ -11,10 +11,9 @@ export default function List({getNextItem, title}: Props) {
   const [isMounted, setIsMounted] = useState(false);
   const [items, setItems] = useState<Array<ReactNode>>([]);
 
-  function onAddItem() {
-    getNextItem(items.length).then((item) => {
-      setItems([...items, item]);
-    });
+  async function onAddItem() {
+    const item = await getNextItem(items.length);
+    setItems([...items, item]);
   }
 
   useEffect(() => {
