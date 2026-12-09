@@ -1,9 +1,11 @@
+import type {OxlintConfig} from 'vite-plus/lint';
+
 /**
  * Base `vp lint` config: Oxlint's defaults plus React rules, with type-aware
- * linting. A `lint` block in a package's `vite.config.ts` replaces the root
- * one instead of merging with it, so every config builds on this. Plugins,
- * ignore patterns, options and rules passed in are added to the defaults,
- * other keys replace them.
+ * linting and type checking. A `lint` block in a package's `vite.config.ts`
+ * replaces the root one instead of merging with it, so every config builds on
+ * this. Plugins, ignore patterns, options and rules passed in are added to the
+ * defaults, other keys replace them.
  */
 export default function getLintConfig({
   plugins = [],
@@ -11,7 +13,7 @@ export default function getLintConfig({
   options,
   rules,
   ...rest
-} = {}) {
+}: OxlintConfig = {}): OxlintConfig {
   return {
     plugins: ['eslint', 'typescript', 'unicorn', 'oxc', 'react', ...plugins],
     ignorePatterns: [
@@ -22,6 +24,7 @@ export default function getLintConfig({
     ],
     options: {
       typeAware: true,
+      typeCheck: true,
       denyWarnings: true,
       reportUnusedDisableDirectives: 'error',
       ...options

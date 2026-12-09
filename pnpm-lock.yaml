@@ -507,6 +507,12 @@ importers:
       '@playwright/test':
         specifier: ^1.65.1
         version: 1.65.1
+      '@types/node':
+        specifier: ^20.19.43
+        version: 20.19.43
+      vite-plus:
+        specifier: ^1.9.0
+        version: 1.9.0(@arethetypeswrong/core@0.18.5)(@edge-runtime/vm@5.0.0)(@opentelemetry/api@1.9.0)(@types/node@20.19.43)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.2)(jiti@2.7.0)(jsdom@20.0.3(supports-color@8.1.1))(playwright@1.65.1)(publint@0.3.25)(terser@5.51.4)(typescript@6.0.3)(vite@8.4.1(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vitest@5.1.2)(yaml@2.9.1)
 
   examples/example-app-router:
     dependencies:
@@ -1253,6 +1259,9 @@ importers:
 
   tools:
     devDependencies:
+      '@types/node':
+        specifier: ^22.0.0
+        version: 22.20.5
       vite-plus:
         specifier: ^1.9.0
         version: 1.9.0(@arethetypeswrong/core@0.18.5)(@edge-runtime/vm@5.0.0)(@opentelemetry/api@1.9.0)(@types/node@22.20.5)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.2)(jiti@2.7.0)(jsdom@20.0.3(supports-color@8.1.1))(playwright@1.65.1)(publint@0.3.25)(terser@5.51.4)(typescript@6.0.3)(vite@8.4.1(@types/node@22.20.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vitest@5.1.2)(yaml@2.9.1)

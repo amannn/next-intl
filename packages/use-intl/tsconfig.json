@@ -1,16 +1,9 @@
 {
+  "extends": "tools/tsconfig.base.json",
   "include": ["src", "test", "types"],
   "compilerOptions": {
-    "strict": true,
-    "lib": ["dom", "esnext"],
-    "types": ["node"],
-    "target": "ES2020",
-    "declaration": true,
-    "rootDir": ".",
-    "module": "NodeNext",
-    "moduleResolution": "NodeNext",
-    "jsx": "react-jsx",
-    "skipLibCheck": true,
-    "noEmit": true
+    "lib": ["ES2024", "dom"],
+    "noUncheckedIndexedAccess": false,
+    "erasableSyntaxOnly": false
   }
 }

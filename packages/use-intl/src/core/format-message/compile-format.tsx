@@ -98,13 +98,7 @@ export default function formatMessage(
     cache.message[cacheKey] = messageFormat;
   }
 
-  const formattedMessage = messageFormat.format(
-    // @ts-expect-error `intl-messageformat` expects a different format
-    // for rich text elements since a recent minor update. This
-    // needs to be evaluated in detail, possibly also in regard
-    // to be able to format to parts.
-    values
-  );
+  const formattedMessage = messageFormat.format(values);
 
   // Limit the function signature to return strings or React elements
   return isValidElement(formattedMessage) ||
