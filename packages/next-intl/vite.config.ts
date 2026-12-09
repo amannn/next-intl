@@ -40,6 +40,9 @@ const stripNextImportExtension = {
 
 export default defineConfig({
   lint: getPackageLintConfig({
+    // Entry points for `moduleResolution: 'node'`, these point at the build
+    // output
+    ignorePatterns: ['/*.d.ts', '/extractor/*.d.ts'],
     rules: {
       'no-restricted-imports': [
         'error',

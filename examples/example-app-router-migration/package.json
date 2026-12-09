@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "lint": "vp lint && prettier src --check",
+    "lint": "next typegen && vp lint && prettier src --check",
     "test": "echo 'No tests yet'",
     "build": "next build",
     "start": "next start"

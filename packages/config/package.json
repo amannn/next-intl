@@ -28,7 +28,7 @@
   },
   "scripts": {
     "build": "vp pack",
-    "lint": "vp lint && tsc --noEmit && pnpm run lint:prettier",
+    "lint": "vp lint && pnpm run lint:prettier",
     "lint:prettier": "prettier src --check",
     "prepublishOnly": "turbo build"
   },

@@ -124,6 +124,7 @@ describe('compileLocalizedPathname', () => {
     expect(() =>
       compileLocalizedPathname<Locales, '/test/[one]/[two]'>({
         locale: 'en',
+        // @ts-expect-error -- No overload matches because of the missing param
         pathname: '/test/[one]/[two]',
         pathnames,
         // @ts-expect-error -- Purposefully miss a param

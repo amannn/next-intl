@@ -4,6 +4,8 @@ import getPackConfig from './getPackConfig.js';
  * Two `vp pack` configs for a published package: `development` keeps the
  * output readable, `production` is minified and emits the types. Consumers
  * pick one via the `development` export condition.
+ *
+ * @param {import('vite-plus/pack').PackUserConfig} options
  */
 export default function getPackConfigs({entry, ...rest}) {
   return ['development', 'production'].map((env) => {

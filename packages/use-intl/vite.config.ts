@@ -3,6 +3,9 @@ import {defineConfig} from 'vite-plus';
 
 export default defineConfig({
   lint: getPackageLintConfig({
+    // Entry points for `moduleResolution: 'node'`, these point at the build
+    // output
+    ignorePatterns: ['/*.d.ts', '/format-message/*.d.ts'],
     // Off until the existing classes declare their member accessibility
     rules: {'typescript/explicit-member-accessibility': 'off'}
   }),

@@ -3,6 +3,8 @@ import getLintConfig from './getLintConfig.js';
 /**
  * `vp lint` config for a published package: the base config plus stricter
  * rules for how modules import each other.
+ *
+ * @param {import('vite-plus/lint').OxlintConfig} [config]
  */
 export default function getPackageLintConfig({rules, ...rest} = {}) {
   return getLintConfig({
