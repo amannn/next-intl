@@ -42,7 +42,7 @@ Now, you're all set and you can work on individual packages.
 
 There are currently two test setups:
 
-1. Packages use [Vitest](https://vitest.dev/)
+1. Packages use [Vitest](https://vitest.dev/) (via `vp test`)
 2. Examples use [Playwright](https://playwright.dev/)
 
 In either case, you can focus individual tests during development via `it.only`.
