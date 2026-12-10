@@ -20,18 +20,18 @@ const testCode = `
   }
 `;
 
-function transform(sourceMap: boolean) {
+function transform(params: {sourceMap: boolean}) {
   const transformer = new SourceTransformer({
     isDevelopment: true,
     projectRoot: '/project',
-    sourceMap
+    sourceMap: params.sourceMap
   });
   return transformer.transform('/project/test.tsx', testCode);
 }
 
 test('transform', async ({bench}) => {
   await bench.compare(
-    bench('without source maps', () => transform(false)),
-    bench('with source maps', () => transform(true))
+    bench('without source maps', () => transform({sourceMap: false})),
+    bench('with source maps', () => transform({sourceMap: true}))
   );
 });
