@@ -4,12 +4,12 @@ import {
   type MessageFormatElement,
   type NumberElement,
   type NumberSkeleton,
+  parse,
   type PluralElement as PluralElementBase,
   type SelectElement,
-  TYPE,
   type TagElement,
   type TimeElement,
-  parse
+  TYPE
 } from '@formatjs/icu-messageformat-parser';
 import {
   type CompiledMessage,

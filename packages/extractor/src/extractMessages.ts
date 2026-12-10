@@ -2,11 +2,11 @@ import fs from 'fs/promises';
 import {
   CatalogPersister,
   type ExtractorMessage,
-  type Locale,
-  UserError,
   getFormatExtension,
   getMessagesFiles,
-  resolveCodec
+  type Locale,
+  resolveCodec,
+  UserError
 } from '@eloqnt/messages/_internal';
 import {
   aggregateMessage,

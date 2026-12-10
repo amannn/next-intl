@@ -1,4 +1,4 @@
-import {type ReactNode, cloneElement, isValidElement} from 'react';
+import {cloneElement, isValidElement, type ReactNode} from 'react';
 import formatMessage from 'use-intl/format-message';
 import type AbstractIntlMessages from './AbstractIntlMessages.ts';
 import type {Locale} from './AppConfig.ts';

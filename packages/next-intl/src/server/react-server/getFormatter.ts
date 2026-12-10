@@ -1,5 +1,5 @@
 import {cache} from 'react';
-import type {Locale, createFormatter} from 'use-intl/core';
+import type {createFormatter, Locale} from 'use-intl/core';
 import getConfig from './getConfig.ts';
 import getServerFormatter from './getServerFormatter.ts';
 

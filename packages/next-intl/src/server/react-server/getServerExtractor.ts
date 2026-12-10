@@ -1,4 +1,4 @@
-import {type ReactNode, cache} from 'react';
+import {cache, type ReactNode} from 'react';
 import type {createTranslator} from 'use-intl/core';
 import type {_useExtracted as useExtractedType} from 'use-intl/react';
 import getServerTranslator from './getServerTranslator.ts';

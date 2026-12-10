@@ -1,13 +1,13 @@
 import {render, screen} from '@testing-library/react';
 import {
-  RedirectType,
   permanentRedirect as nextPermanentRedirect,
-  redirect as nextRedirect
+  redirect as nextRedirect,
+  RedirectType
 } from 'next/navigation.js';
 import {renderToString} from 'react-dom/server';
 import {type Locale, useLocale} from 'use-intl';
 import {beforeEach, describe, expect, it, vi} from 'vitest';
-import {type DomainsConfig, type Pathnames, defineRouting} from '../routing.ts';
+import {defineRouting, type DomainsConfig, type Pathnames} from '../routing.ts';
 import createNavigationClient from './react-client/createNavigation.ts';
 import createNavigationServer from './react-server/createNavigation.ts';
 import getServerLocale from './react-server/getServerLocale.ts';

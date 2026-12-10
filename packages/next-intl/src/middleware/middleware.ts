@@ -1,5 +1,5 @@
 import {type NextRequest, NextResponse} from 'next/server.js';
-import {type RoutingConfig, receiveRoutingConfig} from '../routing/config.ts';
+import {receiveRoutingConfig, type RoutingConfig} from '../routing/config.ts';
 import type {DomainsConfig, LocalePrefixMode, Locales, Pathnames} from '../routing/types.ts';
 import {HEADER_LOCALE_NAME} from '../shared/constants.ts';
 import {

@@ -11,8 +11,8 @@ import {
   getLocalePrefix,
   getLocalizedTemplate,
   getSortedPathnames,
-  matchTemplate,
   matchesPathname,
+  matchTemplate,
   normalizeTrailingSlash,
   prefixPathname
 } from '../shared/utils.ts';

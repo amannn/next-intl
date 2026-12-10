@@ -1,10 +1,10 @@
 import {cache} from 'react';
 import {
-  type IntlConfig,
-  type Locale,
   _createCache,
   _createIntlFormatters,
-  initializeConfig
+  initializeConfig,
+  type IntlConfig,
+  type Locale
 } from 'use-intl/core';
 import {isPromise} from '../../shared/utils.ts';
 import createRequestConfig from './createRequestConfig.ts';

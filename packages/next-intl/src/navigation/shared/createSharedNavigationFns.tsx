@@ -6,9 +6,9 @@ import {
 import {type ComponentProps, type DOMAttributes, forwardRef} from 'react';
 import type {Locale} from 'use-intl';
 import {
+  receiveRoutingConfig,
   type RoutingConfigLocalizedNavigation,
-  type RoutingConfigSharedNavigation,
-  receiveRoutingConfig
+  type RoutingConfigSharedNavigation
 } from '../../routing/config.ts';
 import type {DomainsConfig, LocalePrefixMode, Locales, Pathnames} from '../../routing/types.ts';
 import type {ParametersExceptFirst} from '../../shared/types.ts';
@@ -16,12 +16,12 @@ import use from '../../shared/use.ts';
 import {isLocalizableHref, isPromise} from '../../shared/utils.ts';
 import BaseLink from './BaseLink.tsx';
 import {
-  type HrefOrHrefWithParams,
-  type HrefOrUrlObjectWithParams,
-  type QueryParams,
   applyPathnamePrefix,
   compileLocalizedPathname,
+  type HrefOrHrefWithParams,
+  type HrefOrUrlObjectWithParams,
   normalizeNameOrNameWithParams,
+  type QueryParams,
   serializeSearchParams,
   validateReceivedConfig
 } from './utils.ts';

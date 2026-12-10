@@ -3,9 +3,9 @@
 import {RequestCookies} from 'next/dist/compiled/@edge-runtime/cookies';
 import {NextRequest, NextResponse} from 'next/server.js';
 import {pathToRegexp} from 'path-to-regexp';
-import {type Mock, afterEach, beforeEach, describe, expect, it, vi} from 'vitest';
+import {afterEach, beforeEach, describe, expect, it, type Mock, vi} from 'vitest';
 import createMiddleware from '../middleware.ts';
-import {type Pathnames, defineRouting} from '../routing.ts';
+import {defineRouting, type Pathnames} from '../routing.ts';
 
 const COOKIE_LOCALE_NAME = 'NEXT_LOCALE';
 

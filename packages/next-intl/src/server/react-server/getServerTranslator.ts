@@ -1,5 +1,5 @@
 import {cache} from 'react';
-import {type Messages, type NamespaceKeys, type NestedKeyOf, createTranslator} from 'use-intl/core';
+import {createTranslator, type Messages, type NamespaceKeys, type NestedKeyOf} from 'use-intl/core';
 
 function getServerTranslatorImpl<
   NestedKey extends NamespaceKeys<Messages, NestedKeyOf<Messages>> = never

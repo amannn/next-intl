@@ -1,5 +1,5 @@
 import {cache} from 'react';
-import type {Locale, Messages, NamespaceKeys, NestedKeyOf, createTranslator} from 'use-intl/core';
+import type {createTranslator, Locale, Messages, NamespaceKeys, NestedKeyOf} from 'use-intl/core';
 import getConfig from './getConfig.ts';
 import getServerTranslator from './getServerTranslator.ts';
 

@@ -1,5 +1,5 @@
 import {fileURLToPath} from 'url';
-import {getPackConfig, getPackageLintConfig} from 'tools';
+import {getPackageLintConfig, getPackConfig} from 'tools';
 import {defineConfig} from 'vite-plus';
 
 export default defineConfig({

@@ -1,4 +1,4 @@
-import {type Browser, type Response, chromium, expect, test as it} from '@playwright/test';
+import {type Browser, chromium, expect, test as it, type Response} from '@playwright/test';
 
 function getAlternateLinks(response: Response) {
   return response

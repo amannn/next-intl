@@ -29,7 +29,7 @@ export default function getLintConfig({
       'react/rules-of-hooks': 'error',
       'eslint/no-console': ['error', {allow: ['warn', 'error']}],
       // Oxfmt sorts the import declarations, this sorts the names inside them
-      'eslint/sort-imports': ['error', {ignoreDeclarationSort: true}],
+      'eslint/sort-imports': ['error', {ignoreDeclarationSort: true, ignoreCase: true}],
       'typescript/no-unnecessary-condition': [
         'error',
         {allowConstantLoopConditions: 'only-allowed-literals'}

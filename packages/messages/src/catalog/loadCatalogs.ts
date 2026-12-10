@@ -4,11 +4,11 @@ import type {ExtractorMessage, Locale, MessagesPathEntry} from '../types.ts';
 import UserError from '../UserError.ts';
 import {addNamespacePrefix} from './namespacePrefix.ts';
 import {
+  createLocaleCodes,
+  discoverFiles,
   type LocaleCodes,
   type ParsedPathEntry,
   type ParsedTemplate,
-  createLocaleCodes,
-  discoverFiles,
   parsePathEntry,
   resolveBaseDir,
   substituteTemplate

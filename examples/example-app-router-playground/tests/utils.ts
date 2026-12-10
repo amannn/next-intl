@@ -1,4 +1,4 @@
-import {APIResponse, Page, expect} from '@playwright/test';
+import {APIResponse, expect, Page} from '@playwright/test';
 
 export async function getAlternateLinks(response: APIResponse) {
   return (

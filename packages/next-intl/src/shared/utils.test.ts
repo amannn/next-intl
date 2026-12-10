@@ -2,8 +2,8 @@ import {beforeEach, describe, expect, it} from 'vitest';
 import {
   getSortedPathnames,
   hasPathnamePrefixed,
-  matchTemplate,
   matchesPathname,
+  matchTemplate,
   normalizeTrailingSlash,
   prefixPathname,
   unprefixPathname

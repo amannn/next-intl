@@ -3,7 +3,7 @@ import type {FormatNames, Locale} from './AppConfig.ts';
 import type DateTimeFormatOptions from './DateTimeFormatOptions.ts';
 import {defaultOnError} from './defaults.ts';
 import type Formats from './Formats.ts';
-import {type Formatters, type IntlCache, createCache, createIntlFormatters} from './formatters.ts';
+import {createCache, createIntlFormatters, type Formatters, type IntlCache} from './formatters.ts';
 import IntlError from './IntlError.ts';
 import IntlErrorCode from './IntlErrorCode.ts';
 import type NumberFormatOptions from './NumberFormatOptions.ts';

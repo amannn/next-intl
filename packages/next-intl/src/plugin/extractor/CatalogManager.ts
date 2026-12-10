@@ -1,32 +1,32 @@
 import fs from 'fs/promises';
 import path from 'path';
 import {
-  type MessageExtractor,
-  type SourceExtractedMessage,
-  SourceFileScanner,
   aggregateMessage,
   describeParseFailures,
   fillUnownedFields,
   getLocaleMessages,
   getSrcPaths,
   groupSourceMessagesById,
-  isExtractorOwnedKey
+  isExtractorOwnedKey,
+  type MessageExtractor,
+  type SourceExtractedMessage,
+  SourceFileScanner
 } from '@eloqnt/extractor/_internal';
 import {
   CatalogPersister,
   type ExtractorCodec,
   type ExtractorMessage,
-  type Locale,
   getFormatExtension,
+  type Locale,
   resolveCodec
 } from '@eloqnt/messages/_internal';
 import type {ExtractorConfig} from '../../extractor/types.ts';
 import CatalogLocales from './CatalogLocales.ts';
 import SaveScheduler from './SaveScheduler.ts';
 import {
-  type SourceFileEvent,
   expandDirectoryDeleteEvents,
-  normalizeEvents
+  normalizeEvents,
+  type SourceFileEvent
 } from './SourceFileEvents.ts';
 
 /**

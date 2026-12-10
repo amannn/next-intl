@@ -1,4 +1,4 @@
-import {type Page, expect, test as it} from '@playwright/test';
+import {expect, test as it, type Page} from '@playwright/test';
 
 // The cookie is expected to be updated via the middleware
 // in this case, purely based on document requests

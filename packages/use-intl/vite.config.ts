@@ -1,4 +1,4 @@
-import {getPackConfigs, getPackageLintConfig} from 'tools';
+import {getPackageLintConfig, getPackConfigs} from 'tools';
 import {defineConfig} from 'vite-plus';
 
 export default defineConfig({

@@ -1,5 +1,5 @@
 import {type ReactNode, useContext, useMemo} from 'react';
-import {type Formatters, createCache, createIntlFormatters} from '../core/formatters.ts';
+import {createCache, createIntlFormatters, type Formatters} from '../core/formatters.ts';
 import initializeConfig from '../core/initializeConfig.ts';
 import type IntlConfig from '../core/IntlConfig.ts';
 import IntlContext from './IntlContext.ts';

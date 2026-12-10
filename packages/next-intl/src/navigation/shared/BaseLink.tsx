@@ -1,7 +1,7 @@
 'use client';
 
 import NextLink, {type LinkProps} from 'next/link.js';
-import {type ComponentProps, type MouseEvent, type ReactNode, type Ref, forwardRef} from 'react';
+import {type ComponentProps, forwardRef, type MouseEvent, type ReactNode, type Ref} from 'react';
 import {type Locale, useLocale} from 'use-intl';
 import type {InitializedLocaleCookieConfig} from '../../routing/config.ts';
 import syncLocaleCookie from './syncLocaleCookie.ts';

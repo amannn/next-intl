@@ -1,4 +1,4 @@
-import {Formats, IntlErrorCode, hasLocale} from 'next-intl';
+import {Formats, hasLocale, IntlErrorCode} from 'next-intl';
 import {getRequestConfig} from 'next-intl/server';
 import {headers} from 'next/headers';
 import {notFound} from 'next/navigation';

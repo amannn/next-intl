@@ -2,7 +2,7 @@ import type {ReactNode} from 'react';
 import createTranslatorImpl from './createTranslatorImpl.ts';
 import {defaultGetMessageFallback, defaultOnError} from './defaults.ts';
 import type Formats from './Formats.ts';
-import {type Formatters, type IntlCache, createCache, createIntlFormatters} from './formatters.ts';
+import {createCache, createIntlFormatters, type Formatters, type IntlCache} from './formatters.ts';
 import type ICUArgs from './ICUArgs.ts';
 import type ICUTags from './ICUTags.ts';
 import type IntlConfig from './IntlConfig.ts';

@@ -1,4 +1,4 @@
-import {type Page, expect, test as it} from '@playwright/test';
+import {expect, test as it, type Page} from '@playwright/test';
 
 function getLocaleCookieValue(page: Page) {
   // The router of Next.js keeps the DOM of previously visited
