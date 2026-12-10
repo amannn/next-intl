@@ -1,11 +1,7 @@
 import {type ReactNode, useContext, useMemo} from 'react';
-import type IntlConfig from '../core/IntlConfig.ts';
-import {
-  type Formatters,
-  createCache,
-  createIntlFormatters
-} from '../core/formatters.ts';
+import {type Formatters, createCache, createIntlFormatters} from '../core/formatters.ts';
 import initializeConfig from '../core/initializeConfig.ts';
+import type IntlConfig from '../core/IntlConfig.ts';
 import IntlContext from './IntlContext.ts';
 
 type Props = IntlConfig & {
@@ -50,8 +46,7 @@ export default function IntlProvider({
       ...initializeConfig({
         locale, // (required by provider)
         formats: formats === undefined ? prevContext?.formats : formats,
-        getMessageFallback:
-          getMessageFallback || prevContext?.getMessageFallback,
+        getMessageFallback: getMessageFallback || prevContext?.getMessageFallback,
         messages: messages === undefined ? prevContext?.messages : messages,
         now: now || prevContext?.now,
         onError: onError || prevContext?.onError,

@@ -1,11 +1,6 @@
 import type {NextRequest} from 'next/server.js';
 import type {ResolvedRoutingConfig} from '../routing/config.ts';
-import type {
-  DomainsConfig,
-  LocalePrefixMode,
-  Locales,
-  Pathnames
-} from '../routing/types.ts';
+import type {DomainsConfig, LocalePrefixMode, Locales, Pathnames} from '../routing/types.ts';
 import {normalizeTrailingSlash} from '../shared/utils.ts';
 import {
   applyBasePath,
@@ -32,12 +27,7 @@ export default function getAlternateLinksHeaderValue<
   routing
 }: {
   routing: Omit<
-    ResolvedRoutingConfig<
-      AppLocales,
-      AppLocalePrefixMode,
-      AppPathnames,
-      AppDomains
-    >,
+    ResolvedRoutingConfig<AppLocales, AppLocalePrefixMode, AppPathnames, AppDomains>,
     'pathnames'
   >;
   request: NextRequest;
@@ -55,8 +45,7 @@ export default function getAlternateLinksHeaderValue<
     normalizedUrl.port = '';
     normalizedUrl.host = host;
   }
-  normalizedUrl.protocol =
-    request.headers.get('x-forwarded-proto') ?? normalizedUrl.protocol;
+  normalizedUrl.protocol = request.headers.get('x-forwarded-proto') ?? normalizedUrl.protocol;
 
   normalizedUrl.pathname = getNormalizedPathname(
     normalizedUrl.pathname,
@@ -105,9 +94,7 @@ export default function getAlternateLinksHeaderValue<
     let url: URL;
 
     if (routing.domains) {
-      const domainConfigs = routing.domains.filter((cur) =>
-        isLocaleSupportedOnDomain(locale, cur)
-      );
+      const domainConfigs = routing.domains.filter((cur) => isLocaleSupportedOnDomain(locale, cur));
 
       return domainConfigs.map((domainConfig) => {
         url = new URL(normalizedUrl);
@@ -119,8 +106,7 @@ export default function getAlternateLinksHeaderValue<
         url.pathname = getLocalizedPathname(normalizedUrl.pathname, locale);
 
         // Use domain-specific localePrefix mode if available
-        const domainMode =
-          domainConfig.localePrefix || routing.localePrefix.mode;
+        const domainMode = domainConfig.localePrefix || routing.localePrefix.mode;
 
         if (locale !== domainConfig.defaultLocale || domainMode === 'always') {
           url.pathname = prefixPathname(url.pathname);
@@ -136,10 +122,7 @@ export default function getAlternateLinksHeaderValue<
         pathname = normalizedUrl.pathname;
       }
 
-      if (
-        locale !== routing.defaultLocale ||
-        routing.localePrefix.mode === 'always'
-      ) {
+      if (locale !== routing.defaultLocale || routing.localePrefix.mode === 'always') {
         pathname = prefixPathname(pathname);
       }
       url = new URL(pathname, normalizedUrl);
@@ -153,10 +136,7 @@ export default function getAlternateLinksHeaderValue<
     // For domain-based routing there is no reasonable x-default
     !routing.domains || routing.domains.length === 0;
   if (shouldAddXDefault) {
-    const localizedPathname = getLocalizedPathname(
-      normalizedUrl.pathname,
-      routing.defaultLocale
-    );
+    const localizedPathname = getLocalizedPathname(normalizedUrl.pathname, routing.defaultLocale);
     if (localizedPathname) {
       const url = new URL(localizedPathname, normalizedUrl);
       links.push(getAlternateEntry(url, 'x-default'));

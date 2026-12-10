@@ -6,10 +6,7 @@ import getPackConfig from './getPackConfig.ts';
  * output readable, `production` is minified and emits the types. Consumers
  * pick one via the `development` export condition.
  */
-export default function getPackConfigs({
-  entry,
-  ...rest
-}: PackUserConfig): Array<PackUserConfig> {
+export default function getPackConfigs({entry, ...rest}: PackUserConfig): Array<PackUserConfig> {
   return ['development', 'production'].map((env) => {
     const isProduction = env === 'production';
     return getPackConfig({

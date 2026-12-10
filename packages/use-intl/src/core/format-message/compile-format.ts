@@ -1,15 +1,12 @@
 import {IntlMessageFormat} from 'intl-messageformat';
 import {isValidElement} from 'react';
+import convertFormatsToIntlMessageFormat from '../convertFormatsToIntlMessageFormat.ts';
 import IntlError from '../IntlError.ts';
 import IntlErrorCode from '../IntlErrorCode.ts';
 import type {RichTranslationValues} from '../TranslationValues.ts';
-import convertFormatsToIntlMessageFormat from '../convertFormatsToIntlMessageFormat.ts';
 import type {FormatMessage} from './types.ts';
 
-function getPlainMessage(
-  candidate: string,
-  values?: RichTranslationValues
-): string | undefined {
+function getPlainMessage(candidate: string, values?: RichTranslationValues): string | undefined {
   // To improve runtime performance, only compile message if:
   return (
     // 1. Values are provided
@@ -59,13 +56,7 @@ export default function formatMessage(
   const {cache, formats, formatters, globalFormats, locale, timeZone} = options;
 
   // Only stringify the inputs to avoid serializing the converted formats on every call
-  const cacheKey = JSON.stringify([
-    message,
-    locale,
-    timeZone,
-    globalFormats,
-    formats
-  ]);
+  const cacheKey = JSON.stringify([message, locale, timeZone, globalFormats, formats]);
 
   let messageFormat = cache.message[cacheKey];
   if (!messageFormat) {

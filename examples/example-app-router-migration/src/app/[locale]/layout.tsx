@@ -1,9 +1,7 @@
 import {NextIntlClientProvider} from 'next-intl';
 import {getLocale} from 'next-intl/server';
 
-export default async function LocaleLayout({
-  children
-}: LayoutProps<'/[locale]'>) {
+export default async function LocaleLayout({children}: LayoutProps<'/[locale]'>) {
   const locale = await getLocale();
 
   return (

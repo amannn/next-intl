@@ -1,7 +1,7 @@
 import fs from 'fs/promises';
 import path from 'path';
-import UserError from '../UserError.ts';
 import type {ExtractorMessage, Locale, MessagesPathEntry} from '../types.ts';
+import UserError from '../UserError.ts';
 import {addNamespacePrefix} from './namespacePrefix.ts';
 import {
   type LocaleCodes,
@@ -13,10 +13,7 @@ import {
   resolveBaseDir,
   substituteTemplate
 } from './pathTemplate.ts';
-import readCatalogFile, {
-  readIfExists,
-  toDecodeError
-} from './readCatalogFile.ts';
+import readCatalogFile, {readIfExists, toDecodeError} from './readCatalogFile.ts';
 import type {
   Catalog,
   CatalogGroup,
@@ -64,18 +61,8 @@ type Discovery = {
  * group wins. A missing target file becomes an empty catalog; a missing
  * source catalog is an error.
  */
-export default async function loadCatalogs(
-  options: LoadCatalogsOptions
-): Promise<LoadedCatalogs> {
-  const {
-    messagesPath,
-    sourceLocale,
-    locales,
-    codes,
-    rootDir,
-    extension,
-    codecFactory
-  } = options;
+export default async function loadCatalogs(options: LoadCatalogsOptions): Promise<LoadedCatalogs> {
+  const {messagesPath, sourceLocale, locales, codes, rootDir, extension, codecFactory} = options;
   // Every instance the factory creates shares the layout of this probe
   const codecKind = codecFactory().file === 'shared' ? 'shared' : 'separate';
   // Spelled-out locales let the code check name what a mapping would shadow.
@@ -85,9 +72,9 @@ export default async function loadCatalogs(
     Array.isArray(locales) ? [sourceLocale, ...locales] : undefined
   );
 
-  const entries = (
-    Array.isArray(messagesPath) ? messagesPath : [messagesPath]
-  ).map((entry) => parsePathEntry(entry, codecKind));
+  const entries = (Array.isArray(messagesPath) ? messagesPath : [messagesPath]).map((entry) =>
+    parsePathEntry(entry, codecKind)
+  );
 
   if (codecKind === 'shared') {
     return loadSharedGroups({
@@ -196,15 +183,7 @@ async function loadSharedGroups(input: {
   localeCodes: LocaleCodes;
   codecFactory(): MessagesCodec;
 }): Promise<LoadedCatalogs> {
-  const {
-    entries,
-    sourceLocale,
-    locales,
-    rootDir,
-    extension,
-    localeCodes,
-    codecFactory
-  } = input;
+  const {entries, sourceLocale, locales, rootDir, extension, localeCodes, codecFactory} = input;
 
   type SharedRead = {
     template: ParsedTemplate;
@@ -312,10 +291,7 @@ function assertOneFilePerLocale(matches: Array<Match>, rootDir: string): void {
       throw new UserError(`Two files resolve to the locale "${locale}"`, {
         details: {
           heading: 'Both matched:',
-          items: [
-            path.relative(rootDir, existing),
-            path.relative(rootDir, filePath)
-          ]
+          items: [path.relative(rootDir, existing), path.relative(rootDir, filePath)]
         },
         hint: 'A messages.codes entry maps one of them to a locale the other already covers. Give that locale a code no other locale writes.'
       });
@@ -328,10 +304,7 @@ function assertOneFilePerLocale(matches: Array<Match>, rootDir: string): void {
  * A mapped code that collides with another locale's tag (or mapped code)
  * would make a matched file ambiguous.
  */
-function assertUnambiguousCodes(
-  allowed: Set<string>,
-  localeCodes: LocaleCodes
-): void {
+function assertUnambiguousCodes(allowed: Set<string>, localeCodes: LocaleCodes): void {
   const byCode = new Map<string, string>();
   for (const locale of allowed) {
     const code = localeCodes.toCode(locale);
@@ -360,9 +333,7 @@ function templateForLocale(
 
 /** The user-facing string identifying an entry in errors and reports. */
 function entryDisplayPath(entry: ParsedPathEntry): string {
-  return entry.kind === 'template'
-    ? entry.template.source
-    : entry.targets.source;
+  return entry.kind === 'template' ? entry.template.source : entry.targets.source;
 }
 
 async function buildGroups(input: {
@@ -374,15 +345,7 @@ async function buildGroups(input: {
   extension: string;
   localeCodes: LocaleCodes;
 }): Promise<Array<CatalogGroup>> {
-  const {
-    discoveries,
-    allowed,
-    sourceLocale,
-    codecFactory,
-    rootDir,
-    extension,
-    localeCodes
-  } = input;
+  const {discoveries, allowed, sourceLocale, codecFactory, rootDir, extension, localeCodes} = input;
   const groups: Array<CatalogGroup> = [];
 
   for (const {entry, matches} of discoveries) {
@@ -432,10 +395,7 @@ async function buildGroups(input: {
 }
 
 /** Merges one locale's catalog across groups (later groups win), or `undefined` if no group has it. */
-function mergeLocale(
-  groups: Array<CatalogGroup>,
-  locale: string
-): Catalog | undefined {
+function mergeLocale(groups: Array<CatalogGroup>, locale: string): Catalog | undefined {
   let byId: Map<string, ExtractorMessage> | undefined;
   let file: string | undefined;
   for (const group of groups) {
@@ -472,22 +432,17 @@ async function missingSourceError(input: {
   /** Shared files that were read (shared-file formats only). */
   sharedFiles?: Array<string>;
 }): Promise<UserError> {
-  const {entries, rootDir, sourceLocale, extension, localeCodes, sharedFiles} =
-    input;
+  const {entries, rootDir, sourceLocale, extension, localeCodes, sharedFiles} = input;
 
   // Shared files exist but none holds the source locale, so the fix is inside
   // the files (or in the config), not a file to create
   if (sharedFiles && sharedFiles.length > 0) {
     const files = sharedFiles.map((file) => path.relative(rootDir, file));
-    return new UserError(
-      `No messages found for source locale "${sourceLocale}"`,
-      {
-        code: 'MISSING_SOURCE_CATALOG',
-        details:
-          files.length === 1 ? files[0] : {heading: 'Looked in:', items: files},
-        hint: `Add messages for "${sourceLocale}", or set messages.sourceLocale to a locale your messages file contains.`
-      }
-    );
+    return new UserError(`No messages found for source locale "${sourceLocale}"`, {
+      code: 'MISSING_SOURCE_CATALOG',
+      details: files.length === 1 ? files[0] : {heading: 'Looked in:', items: files},
+      hint: `Add messages for "${sourceLocale}", or set messages.sourceLocale to a locale your messages file contains.`
+    });
   }
 
   // For a split entry the source path itself is the file to create, so the
@@ -499,9 +454,7 @@ async function missingSourceError(input: {
     path.relative(rootDir, resolveBaseDir(template, rootDir))
   );
   const present = await Promise.all(
-    sourceTemplates.map((template) =>
-      isDirectory(resolveBaseDir(template, rootDir))
-    )
+    sourceTemplates.map((template) => isDirectory(resolveBaseDir(template, rootDir)))
   );
 
   // A representative on-disk filename for the hint: the source locale

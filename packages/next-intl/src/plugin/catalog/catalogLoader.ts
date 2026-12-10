@@ -22,10 +22,7 @@ type CompiledMessageCacheEntry = {
   messageValue: string;
 };
 
-const messageCacheByCatalog = new Map<
-  string,
-  Map<string, CompiledMessageCacheEntry>
->();
+const messageCacheByCatalog = new Map<string, Map<string, CompiledMessageCacheEntry>>();
 
 function getMessageCache(catalogId: string) {
   let cache = messageCacheByCatalog.get(catalogId);
@@ -90,18 +87,14 @@ export default function catalogLoader(
 function warnIfToJSONStringProvided(codec: ExtractorCodec) {
   if (hasWarnedAboutToJSONString || !codec.toJSONString) return;
   hasWarnedAboutToJSONString = true;
-  console.warn(
-    '`toJSONString` is deprecated and no longer needed, please remove it.'
-  );
+  console.warn('`toJSONString` is deprecated and no longer needed, please remove it.');
 }
 
 /**
  * Builds a nested messages object from decoded messages, mirroring the shape
  * produced by `precompileMessages` but keeping the raw message strings.
  */
-function buildMessages(
-  messages: Array<ExtractorMessage>
-): Record<string, unknown> {
+function buildMessages(messages: Array<ExtractorMessage>): Record<string, unknown> {
   const result = Object.create(null) as Record<string, unknown>;
   for (const message of messages) {
     assertStringMessage(message);

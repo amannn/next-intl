@@ -1,29 +1,40 @@
 {
   "name": "use-intl",
   "version": "4.16.2",
-  "sideEffects": false,
+  "description": "Internationalization (i18n) for React",
+  "keywords": [
+    "format",
+    "formatting",
+    "i18n",
+    "internationalization",
+    "intl",
+    "localization",
+    "react",
+    "translate",
+    "translation"
+  ],
+  "homepage": "https://next-intl.dev",
+  "license": "MIT",
   "author": "Jan Amann <jan@amann.work>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/amannn/next-intl.git"
+  },
   "funding": [
     {
       "type": "individual",
       "url": "https://github.com/sponsors/amannn"
     }
   ],
-  "description": "Internationalization (i18n) for React",
-  "license": "MIT",
-  "homepage": "https://next-intl.dev",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/amannn/next-intl.git"
-  },
-  "scripts": {
-    "build": "vp pack",
-    "test": "TZ=Europe/Berlin vitest",
-    "lint": "vp lint && vp fmt --check",
-    "prepublishOnly": "turbo build",
-    "size": "size-limit"
-  },
+  "files": [
+    "dist",
+    "core.d.ts",
+    "react.d.ts",
+    "format-message.d.ts",
+    "format-message"
+  ],
   "type": "module",
+  "sideEffects": false,
   "main": "./dist/esm/production/index.js",
   "typings": "./dist/esm/production/index.d.ts",
   "exports": {
@@ -53,38 +64,18 @@
       "default": "./dist/esm/production/format-message/format-only.js"
     }
   },
-  "files": [
-    "dist",
-    "core.d.ts",
-    "react.d.ts",
-    "format-message.d.ts",
-    "format-message"
-  ],
-  "keywords": [
-    "react",
-    "intl",
-    "i18n",
-    "internationalization",
-    "localization",
-    "translate",
-    "translation",
-    "format",
-    "formatting"
-  ],
+  "scripts": {
+    "build": "vp pack",
+    "test": "TZ=Europe/Berlin vitest",
+    "lint": "vp lint && vp fmt --check",
+    "prepublishOnly": "turbo build",
+    "size": "size-limit"
+  },
   "dependencies": {
     "@eloqnt/icu-minify": "workspace:^",
     "@formatjs/fast-memoize": "^3.1.0",
     "@schummar/icu-type-parser": "1.21.5",
     "intl-messageformat": "^11.1.0 || ^12.0.0"
-  },
-  "peerDependencies": {
-    "@types/react": "^17.0.0 || ^18.0.0 || ^19.0.0",
-    "react": "^17.0.0 || ^18.0.0 || >=19.0.0-rc <19.0.0 || ^19.0.0"
-  },
-  "peerDependenciesMeta": {
-    "@types/react": {
-      "optional": true
-    }
   },
   "devDependencies": {
     "@arethetypeswrong/core": "^0.18.5",
@@ -103,5 +94,14 @@
     "typescript": "^6.0.3",
     "vite-plus": "^1.9.0",
     "vitest": "^3.2.7"
+  },
+  "peerDependencies": {
+    "@types/react": "^17.0.0 || ^18.0.0 || ^19.0.0",
+    "react": "^17.0.0 || ^18.0.0 || >=19.0.0-rc <19.0.0 || ^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@types/react": {
+      "optional": true
+    }
   }
 }

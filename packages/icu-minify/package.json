@@ -1,32 +1,35 @@
 {
   "name": "@eloqnt/icu-minify",
   "version": "4.16.1",
-  "sideEffects": false,
+  "description": "ICU message format compiler with a <1KB runtime bundle footprint",
+  "keywords": [
+    "compiler",
+    "i18n",
+    "icu",
+    "internationalization",
+    "messageformat",
+    "minify"
+  ],
+  "homepage": "https://next-intl.dev",
+  "license": "MIT",
   "author": "Jan Amann <jan@amann.work>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/amannn/next-intl.git"
+  },
   "funding": [
     {
       "type": "individual",
       "url": "https://github.com/sponsors/amannn"
     }
   ],
-  "description": "ICU message format compiler with a <1KB runtime bundle footprint",
-  "license": "MIT",
-  "homepage": "https://next-intl.dev",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/amannn/next-intl.git"
-  },
-  "publishConfig": {
-    "access": "public"
-  },
-  "scripts": {
-    "build": "vp pack",
-    "test": "TZ=Europe/Berlin vitest",
-    "lint": "vp lint && vp fmt --check",
-    "prepublishOnly": "turbo build",
-    "size": "size-limit"
-  },
+  "files": [
+    "dist",
+    "compile.d.ts",
+    "format.d.ts"
+  ],
   "type": "module",
+  "sideEffects": false,
   "exports": {
     "./compile": {
       "types": "./dist/esm/production/compile.d.ts",
@@ -39,19 +42,16 @@
       "default": "./dist/esm/production/format.js"
     }
   },
-  "files": [
-    "dist",
-    "compile.d.ts",
-    "format.d.ts"
-  ],
-  "keywords": [
-    "icu",
-    "messageformat",
-    "i18n",
-    "internationalization",
-    "compiler",
-    "minify"
-  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "vp pack",
+    "test": "TZ=Europe/Berlin vitest",
+    "lint": "vp lint && vp fmt --check",
+    "prepublishOnly": "turbo build",
+    "size": "size-limit"
+  },
   "dependencies": {
     "@formatjs/icu-messageformat-parser": "^3.4.0"
   },

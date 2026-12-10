@@ -3,10 +3,7 @@ import {assertLocaleCookieValue, getAlternateLinks} from './utils';
 
 const describe = it.describe;
 
-function getPageLoadTracker(
-  context: BrowserContext,
-  pathnameWithSearch: string
-) {
+function getPageLoadTracker(context: BrowserContext, pathnameWithSearch: string) {
   const state = {numPageLoads: 0};
 
   context.on('response', (response) => {
@@ -14,10 +11,7 @@ function getPageLoadTracker(
     const curPathnameWithSearch = url.pathname + url.search;
     const contentType = response.headers()['content-type'] || '';
 
-    if (
-      curPathnameWithSearch === pathnameWithSearch &&
-      contentType.includes('text/html')
-    ) {
+    if (curPathnameWithSearch === pathnameWithSearch && contentType.includes('text/html')) {
       state.numPageLoads++;
     }
   });
@@ -29,21 +23,15 @@ it('handles unknown locales', async ({page}) => {
   const response = await page.goto('/unknown');
   expect(response?.status()).toBe(404);
   await expect(page).toHaveURL('/unknown');
-  await expect(
-    page.getByRole('heading', {name: 'This page was not found (404)'})
-  ).toBeVisible();
+  await expect(page.getByRole('heading', {name: 'This page was not found (404)'})).toBeVisible();
 });
 
-it('handles pathnames that are not matched by the middleware', async ({
-  page
-}) => {
+it('handles pathnames that are not matched by the middleware', async ({page}) => {
   const response = await page.goto('/unknown.txt');
   expect(response?.status()).toBe(404);
 });
 
-it('redirects to a matched locale at the root for non-default locales', async ({
-  browser
-}) => {
+it('redirects to a matched locale at the root for non-default locales', async ({browser}) => {
   const context = await browser.newContext({locale: 'de'});
   const page = await context.newPage();
 
@@ -52,9 +40,7 @@ it('redirects to a matched locale at the root for non-default locales', async ({
   page.getByRole('heading', {name: 'Start'});
 });
 
-it('redirects to a matched locale for an invalid cased non-default locale', async ({
-  browser
-}) => {
+it('redirects to a matched locale for an invalid cased non-default locale', async ({browser}) => {
   const context = await browser.newContext({locale: 'de'});
   const page = await context.newPage();
 
@@ -74,9 +60,7 @@ it('redirects to a matched locale for an invalid cased non-default locale in a n
   page.getByRole('heading', {name: 'Verschachtelt'});
 });
 
-it('redirects to a matched locale for an invalid cased default locale', async ({
-  browser
-}) => {
+it('redirects to a matched locale for an invalid cased default locale', async ({browser}) => {
   const context = await browser.newContext({locale: 'en'});
   const page = await context.newPage();
 
@@ -106,9 +90,7 @@ it('redirects a prefixed pathname for the default locale to the unprefixed versi
   expect(response.headers().location).toEqual('/');
 });
 
-it('redirects a more specific locale to a more generic one', async ({
-  browser
-}) => {
+it('redirects a more specific locale to a more generic one', async ({browser}) => {
   const context = await browser.newContext({locale: 'de-DE'});
   const page = await context.newPage();
 
@@ -117,9 +99,7 @@ it('redirects a more specific locale to a more generic one', async ({
   page.getByRole('heading', {name: 'Start'});
 });
 
-it('does not redirect on the root if the default locale is matched', async ({
-  page
-}) => {
+it('does not redirect on the root if the default locale is matched', async ({page}) => {
   await page.goto('/');
   await expect(page).toHaveURL('/');
   page.getByRole('heading', {name: 'Home'});
@@ -146,22 +126,16 @@ it('redirects unprefixed paths for non-default locales', async ({browser}) => {
   page.getByRole('heading', {name: 'Verschachtelt'});
 });
 
-it('prioritizes static routes over dynamic routes for the default locale', async ({
-  page
-}) => {
+it('prioritizes static routes over dynamic routes for the default locale', async ({page}) => {
   await page.goto('/news/just-in');
   await expect(page).toHaveURL('/news/just-in');
   await expect(page.getByRole('heading', {name: 'Just In'})).toBeVisible();
 });
 
-it('prioritizes static routes over dynamic routes for non-default locales', async ({
-  page
-}) => {
+it('prioritizes static routes over dynamic routes for non-default locales', async ({page}) => {
   await page.goto('/de/neuigkeiten/aktuell');
   await expect(page).toHaveURL('/de/neuigkeiten/aktuell');
-  await expect(
-    page.getByRole('heading', {name: 'Gerade eingetroffen'})
-  ).toBeVisible();
+  await expect(page.getByRole('heading', {name: 'Gerade eingetroffen'})).toBeVisible();
 });
 
 it('sets the `path` for the cookie', async ({page}) => {
@@ -203,9 +177,7 @@ it('can be used to localize the page', async ({page}) => {
   page.locator('text=Das ist die Startseite.');
 });
 
-it('can pass internationalized labels to a client component', async ({
-  page
-}) => {
+it('can pass internationalized labels to a client component', async ({page}) => {
   await page.goto('/en');
   const element = page.getByTestId('MessagesAsPropsCount');
   await expect(element).toHaveText(/Current count: 0/);
@@ -224,9 +196,7 @@ it('can use next-intl on the client side', async ({page}) => {
 it('can use rich text', async ({page}) => {
   await page.goto('/en');
   const element = page.getByTestId('RichText');
-  expect(await element.innerHTML()).toBe(
-    'This is a <b style="font-weight:bold">rich</b> text.'
-  );
+  expect(await element.innerHTML()).toBe('This is a <b style="font-weight:bold">rich</b> text.');
 });
 
 it('can use raw text', async ({page}) => {
@@ -238,9 +208,7 @@ it('can use raw text', async ({page}) => {
 it('can use `getMessageFallback`', async ({page}) => {
   await page.goto('/en');
   const element = page.getByTestId('MissingMessage');
-  expect(await element.innerHTML()).toBe(
-    '`getMessageFallback` called for Index.missing'
-  );
+  expect(await element.innerHTML()).toBe('`getMessageFallback` called for Index.missing');
 });
 
 it('can use the core library', async ({page}) => {
@@ -251,14 +219,8 @@ it('can use the core library', async ({page}) => {
 
 it('can use `Link` on the server', async ({page}) => {
   await page.goto('/');
-  await expect(page.getByRole('link', {name: /^Home$/})).toHaveAttribute(
-    'href',
-    '/'
-  );
-  await expect(page.getByRole('link', {name: 'Nested page'})).toHaveAttribute(
-    'href',
-    '/nested'
-  );
+  await expect(page.getByRole('link', {name: /^Home$/})).toHaveAttribute('href', '/');
+  await expect(page.getByRole('link', {name: 'Nested page'})).toHaveAttribute('href', '/nested');
 });
 
 it('can use `Link` with an object as `href`', async ({page}) => {
@@ -333,84 +295,56 @@ it('keeps the locale cookie updated when changing the locale and uses soft navig
   expect(tracker.numPageLoads).toBe(1);
 });
 
-it('can use `Link` in client components without using a provider', async ({
-  page
-}) => {
+it('can use `Link` in client components without using a provider', async ({page}) => {
   await page.goto('/');
-  await expect(
-    page.getByRole('link', {name: 'Link on client without provider'})
-  ).toHaveAttribute('href', '/');
+  await expect(page.getByRole('link', {name: 'Link on client without provider'})).toHaveAttribute(
+    'href',
+    '/'
+  );
 
   await page.goto('/de');
-  await expect(
-    page.getByRole('link', {name: 'Link on client without provider'})
-  ).toHaveAttribute('href', '/de');
+  await expect(page.getByRole('link', {name: 'Link on client without provider'})).toHaveAttribute(
+    'href',
+    '/de'
+  );
 });
 
 it('can use `Link` on the client', async ({page}) => {
   await page.goto('/client');
-  await expect(page.getByRole('link', {name: 'Go to home'})).toHaveAttribute(
-    'href',
-    '/'
-  );
+  await expect(page.getByRole('link', {name: 'Go to home'})).toHaveAttribute('href', '/');
 
   await page.goto('/de/client');
-  await expect(page.getByRole('link', {name: 'Go to home'})).toHaveAttribute(
-    'href',
-    '/de'
-  );
+  await expect(page.getByRole('link', {name: 'Go to home'})).toHaveAttribute('href', '/de');
 });
 
 it('prefixes as necessary with `Link`', async ({page}) => {
   await page.goto('/');
-  await expect(page.getByRole('link', {name: /^Home$/})).toHaveAttribute(
-    'href',
-    '/'
-  );
-  await expect(page.getByRole('link', {name: 'Client page'})).toHaveAttribute(
-    'href',
-    '/client'
-  );
-  await expect(
-    page.getByRole('link', {name: 'Switch to German'})
-  ).toHaveAttribute('href', '/de');
+  await expect(page.getByRole('link', {name: /^Home$/})).toHaveAttribute('href', '/');
+  await expect(page.getByRole('link', {name: 'Client page'})).toHaveAttribute('href', '/client');
+  await expect(page.getByRole('link', {name: 'Switch to German'})).toHaveAttribute('href', '/de');
 
   await page.goto('/en');
-  await expect(page.getByRole('link', {name: /^Home$/})).toHaveAttribute(
-    'href',
-    '/'
-  );
-  await expect(page.getByRole('link', {name: 'Client page'})).toHaveAttribute(
-    'href',
-    '/client'
-  );
-  await expect(
-    page.getByRole('link', {name: 'Switch to German'})
-  ).toHaveAttribute('href', '/de');
+  await expect(page.getByRole('link', {name: /^Home$/})).toHaveAttribute('href', '/');
+  await expect(page.getByRole('link', {name: 'Client page'})).toHaveAttribute('href', '/client');
+  await expect(page.getByRole('link', {name: 'Switch to German'})).toHaveAttribute('href', '/de');
 
   await page.goto('/de');
-  await expect(page.getByRole('link', {name: /^Start$/})).toHaveAttribute(
-    'href',
-    '/de'
-  );
+  await expect(page.getByRole('link', {name: /^Start$/})).toHaveAttribute('href', '/de');
   await expect(page.getByRole('link', {name: 'Client-Seite'})).toHaveAttribute(
     'href',
     '/de/client'
   );
-  await expect(
-    page.getByRole('link', {name: 'Zu Englisch wechseln'})
-  ).toHaveAttribute('href', '/en');
+  await expect(page.getByRole('link', {name: 'Zu Englisch wechseln'})).toHaveAttribute(
+    'href',
+    '/en'
+  );
 });
 
-it('supports a consistent `now` value across the server and client', async ({
-  page
-}) => {
+it('supports a consistent `now` value across the server and client', async ({page}) => {
   await page.goto('/en/client');
 
   const serverDate = await page.getByTestId('NowFromServer').textContent();
-  const serverDateDelayed = await page
-    .getByTestId('NowFromServerDelayed')
-    .textContent();
+  const serverDateDelayed = await page.getByTestId('NowFromServerDelayed').textContent();
   const clientDate = await page.getByTestId('NowFromClient').textContent();
 
   expect(serverDate).toBe(serverDateDelayed);
@@ -439,9 +373,7 @@ it('can use `usePathname` to get internal pathnames', async ({page}) => {
   await expect(page.getByTestId('UnlocalizedPathname')).toHaveText('/nested');
 });
 
-it('returns the correct value from `usePathname` in the initial render', async ({
-  request
-}) => {
+it('returns the correct value from `usePathname` in the initial render', async ({request}) => {
   expect(await (await request.get('/client')).text()).toContain(
     '<p data-testid="UnlocalizedPathname">/client</p>'
   );
@@ -466,9 +398,7 @@ it('can use `redirect` in Client Components', async ({page}) => {
   await expect(page).toHaveURL('/de/client');
 });
 
-it('can navigate between sibling pages that share a parent layout', async ({
-  page
-}) => {
+it('can navigate between sibling pages that share a parent layout', async ({page}) => {
   await page.goto('/nested');
   await page.getByRole('link', {name: 'Client page'}).click();
   await expect(page).toHaveURL('/client');
@@ -512,17 +442,13 @@ it('automatically inherits a time zone and locale on the client side when using 
 it('keeps search params for directly matched pages', async ({page}) => {
   await page.goto('/de?param=true');
   await expect(page).toHaveURL('/de?param=true');
-  await expect(page.getByTestId('SearchParams')).toHaveText(
-    '{ "param": "true" }'
-  );
+  await expect(page.getByTestId('SearchParams')).toHaveText('{ "param": "true" }');
 });
 
 it('keeps search params for rewrites', async ({page}) => {
   await page.goto('/?param=true');
   await expect(page).toHaveURL('/?param=true');
-  await expect(page.getByTestId('SearchParams')).toHaveText(
-    '{ "param": "true" }'
-  );
+  await expect(page.getByTestId('SearchParams')).toHaveText('{ "param": "true" }');
 });
 
 it('keeps search params for redirects', async ({browser}) => {
@@ -531,9 +457,7 @@ it('keeps search params for redirects', async ({browser}) => {
 
   await page.goto('/?param=true');
   await expect(page).toHaveURL('/de?param=true');
-  await expect(page.getByTestId('SearchParams')).toHaveText(
-    '{ "param": "true" }'
-  );
+  await expect(page.getByTestId('SearchParams')).toHaveText('{ "param": "true" }');
 });
 
 it('sets alternate links', async ({request}) => {
@@ -633,20 +557,12 @@ it('populates metadata', async ({page}) => {
     'content',
     new Date().getFullYear().toString()
   );
-  await expect(page.locator('meta[name="timeZone"]')).toHaveAttribute(
-    'content',
-    'Europe/Vienna'
-  );
+  await expect(page.locator('meta[name="timeZone"]')).toHaveAttribute('content', 'Europe/Vienna');
 });
 
-it('supports opengraph images for the default locale', async ({
-  page,
-  request
-}) => {
+it('supports opengraph images for the default locale', async ({page, request}) => {
   await page.goto('/');
-  const ogImage = await page
-    .locator('meta[property="og:image"]')
-    .getAttribute('content');
+  const ogImage = await page.locator('meta[property="og:image"]').getAttribute('content');
   expect(ogImage).toBeTruthy();
   const ogImageUrl = new URL(ogImage!);
   expect(ogImageUrl.pathname).toBe('/en/opengraph-image');
@@ -654,14 +570,9 @@ it('supports opengraph images for the default locale', async ({
   expect(result.ok()).toBe(true);
 });
 
-it('supports opengraph images for a locale with a custom prefix', async ({
-  page,
-  request
-}) => {
+it('supports opengraph images for a locale with a custom prefix', async ({page, request}) => {
   await page.goto('/spain');
-  const ogImage = await page
-    .locator('meta[property="og:image"]')
-    .getAttribute('content');
+  const ogImage = await page.locator('meta[property="og:image"]').getAttribute('content');
   expect(ogImage).toBeTruthy();
   const ogImageUrl = new URL(ogImage!);
   expect(ogImageUrl.pathname).toBe('/es/opengraph-image');
@@ -677,17 +588,11 @@ it('can use async APIs in async components', async ({page}) => {
   expect(await element1.innerHTML()).toContain('This is a <b>rich</b> text.');
   element1.getByText('Markup with <b>bold content</b>');
 
-  page
-    .getByTestId('AsyncComponentWithoutNamespace')
-    .getByText('AsyncComponent');
+  page.getByTestId('AsyncComponentWithoutNamespace').getByText('AsyncComponent');
 
-  page
-    .getByTestId('AsyncComponentWithNamespaceAndLocale')
-    .getByText('AsyncComponent');
+  page.getByTestId('AsyncComponentWithNamespaceAndLocale').getByText('AsyncComponent');
 
-  page
-    .getByTestId('AsyncComponentWithoutNamespaceAndLocale')
-    .getByText('AsyncComponent');
+  page.getByTestId('AsyncComponentWithoutNamespaceAndLocale').getByText('AsyncComponent');
 });
 
 it('supports custom prefixes', async ({page}) => {
@@ -702,9 +607,7 @@ it('supports custom prefixes', async ({page}) => {
 
 it('can use `getPahname` to define a canonical link', async ({page}) => {
   async function getCanonicalPathname() {
-    const href = await page
-      .locator('link[rel="canonical"]')
-      .getAttribute('href');
+    const href = await page.locator('link[rel="canonical"]').getAttribute('href');
     return new URL(href!).pathname;
   }
 
@@ -762,9 +665,7 @@ it('can use additional rewrites in the middleware', async ({browser}) => {
 });
 
 // https://github.com/radix-ui/primitives/issues/3165
-it.skip('provides a `Link` that works with Radix Primitives', async ({
-  page
-}) => {
+it.skip('provides a `Link` that works with Radix Primitives', async ({page}) => {
   await page.goto('/');
   await page.getByRole('button', {name: 'Toggle dropdown'}).click();
   await page.keyboard.press('ArrowDown');
@@ -773,17 +674,13 @@ it.skip('provides a `Link` that works with Radix Primitives', async ({
 });
 
 describe('encoding of non-ASCII characters in URLs', () => {
-  it('renders a page with encoded characters in the pathname', async ({
-    page
-  }) => {
+  it('renders a page with encoded characters in the pathname', async ({page}) => {
     await page.goto('/ja/' + encodeURIComponent('ネスト'));
     await expect(page).toHaveURL('/ja/%E3%83%8D%E3%82%B9%E3%83%88');
     page.getByRole('heading', {name: 'ネステッド'});
   });
 
-  it('renders a page with non-encoded characters in the pathname', async ({
-    page
-  }) => {
+  it('renders a page with non-encoded characters in the pathname', async ({page}) => {
     await page.goto('/ja/ネスト');
     await expect(page).toHaveURL('/ja/%E3%83%8D%E3%82%B9%E3%83%88');
     page.getByRole('heading', {name: 'ネステッド'});
@@ -792,10 +689,7 @@ describe('encoding of non-ASCII characters in URLs', () => {
   it('can use `Link` to go to an encoded pathname', async ({page}) => {
     await page.goto('/ja/client');
     const link = page.getByRole('link', {name: 'Go to nested'});
-    await expect(link).toHaveAttribute(
-      'href',
-      '/ja/%E3%83%8D%E3%82%B9%E3%83%88'
-    );
+    await expect(link).toHaveAttribute('href', '/ja/%E3%83%8D%E3%82%B9%E3%83%88');
     await link.click();
     await expect(page).toHaveURL('/ja/%E3%83%8D%E3%82%B9%E3%83%88');
     page.getByRole('heading', {name: 'ネステッド'});
@@ -803,9 +697,7 @@ describe('encoding of non-ASCII characters in URLs', () => {
 
   it('can use `useRouter` to go to an encoded pathname', async ({page}) => {
     await page.goto('/ja/client');
-    await page
-      .getByRole('button', {name: 'Go to nested (with router)'})
-      .click();
+    await page.getByRole('button', {name: 'Go to nested (with router)'}).click();
     await expect(page).toHaveURL('/ja/%E3%83%8D%E3%82%B9%E3%83%88');
     page.getByRole('heading', {name: 'ネステッド'});
   });
@@ -827,17 +719,13 @@ describe('handling of foreign characters', () => {
   it('handles encoded search params', async ({page}) => {
     await page.goto('/ja?param=テスト');
     await expect(page).toHaveURL('/ja?param=テスト');
-    await expect(page.getByTestId('SearchParams')).toHaveText(
-      '{ "param": "テスト" }'
-    );
+    await expect(page.getByTestId('SearchParams')).toHaveText('{ "param": "テスト" }');
   });
 
   it('handles decoded search params', async ({page}) => {
     await page.goto('/ja?param=%E3%83%86%E3%82%B9%E3%83%88');
     await expect(page).toHaveURL('/ja?param=テスト');
-    await expect(page.getByTestId('SearchParams')).toHaveText(
-      '{ "param": "テスト" }'
-    );
+    await expect(page.getByTestId('SearchParams')).toHaveText('{ "param": "テスト" }');
   });
 
   it('handles encoded localized pathnames', async ({page}) => {

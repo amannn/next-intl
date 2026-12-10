@@ -27,11 +27,7 @@ describe('performance', () => {
 
   function App({locale}: {locale: Locale}) {
     return (
-      <IntlProvider
-        locale={locale}
-        messages={{message: '{date, date}'}}
-        timeZone="Europe/Berlin"
-      >
+      <IntlProvider locale={locale} messages={{message: '{date, date}'}} timeZone="Europe/Berlin">
         <Component />
       </IntlProvider>
     );

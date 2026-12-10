@@ -1,7 +1,7 @@
-import {expect, it} from 'vitest';
 import {NextIntlClientProvider} from 'next-intl';
-import Counter from './Counter';
 import {renderToString} from 'react-dom/server';
+import {expect, it} from 'vitest';
+import Counter from './Counter';
 
 it('renders', () => {
   expect(

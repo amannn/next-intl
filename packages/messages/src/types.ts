@@ -13,9 +13,7 @@ type SharedSeparateFileCodec = Extract<
 export type ExtractorMessageReference = ExtractorMessage['references'][number];
 
 /** An aggregated message that can be read from or written to a catalog. */
-export type ExtractorMessage = ReturnType<
-  SharedSeparateFileCodec['decode']
->[number];
+export type ExtractorMessage = ReturnType<SharedSeparateFileCodec['decode']>[number];
 
 /**
  * A folder with one file per locale, a template with `{locale}` or `{code}`,

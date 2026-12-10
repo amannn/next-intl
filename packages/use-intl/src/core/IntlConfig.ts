@@ -24,11 +24,7 @@ type IntlConfig = {
   /** Will be called when a message couldn't be resolved or formatting it led to
    * an error. This defaults to `${namespace}.${key}` You can use this to
    * customize what will be rendered in this case. */
-  getMessageFallback?(info: {
-    error: IntlError;
-    key: string;
-    namespace?: string;
-  }): string;
+  getMessageFallback?(info: {error: IntlError; key: string; namespace?: string}): string;
   /**
    * Providing this value will have two effects:
    * 1. It will be used as the default for the `now` argument of

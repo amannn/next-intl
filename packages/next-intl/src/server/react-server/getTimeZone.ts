@@ -8,8 +8,6 @@ async function getTimeZoneCachedImpl(locale?: Locale) {
 }
 const getTimeZoneCached = cache(getTimeZoneCachedImpl);
 
-export default async function getTimeZone(opts?: {
-  locale?: Locale;
-}): Promise<Timezone> {
+export default async function getTimeZone(opts?: {locale?: Locale}): Promise<Timezone> {
   return getTimeZoneCached(opts?.locale);
 }

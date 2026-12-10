@@ -10,9 +10,7 @@ export default function Navigation() {
       <NavigationLink href="/client">{t('client')}</NavigationLink>
       <NavigationLink href="/about">{t('about')}</NavigationLink>
       <NavigationLink href="/nested">{t('nested')}</NavigationLink>
-      <NavigationLink
-        href={{pathname: '/news/[articleId]', params: {articleId: 3}}}
-      >
+      <NavigationLink href={{pathname: '/news/[articleId]', params: {articleId: 3}}}>
         {t('newsArticle', {articleId: String(3)})}
       </NavigationLink>
     </nav>

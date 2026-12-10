@@ -6,12 +6,12 @@ export const config = {
 };
 
 export default async function OG(req: Request) {
-  const interSemiBold = await fetch(
-    new URL('./Inter-SemiBold.otf', import.meta.url)
-  ).then((res) => res.arrayBuffer());
-  const interRegular = await fetch(
-    new URL('./Inter-Regular.otf', import.meta.url)
-  ).then((res) => res.arrayBuffer());
+  const interSemiBold = await fetch(new URL('./Inter-SemiBold.otf', import.meta.url)).then((res) =>
+    res.arrayBuffer()
+  );
+  const interRegular = await fetch(new URL('./Inter-Regular.otf', import.meta.url)).then((res) =>
+    res.arrayBuffer()
+  );
 
   const {searchParams} = new URL(req.url);
   let title = siteConfig.title,
@@ -61,13 +61,7 @@ export default async function OG(req: Request) {
               stroke="#008FD6"
               strokeWidth="5.4"
             />
-            <circle
-              cx="95.561"
-              cy="99.097"
-              fill="#008FD6"
-              fillRule="nonzero"
-              r="2.699"
-            />
+            <circle cx="95.561" cy="99.097" fill="#008FD6" fillRule="nonzero" r="2.699" />
             <path
               d="M8.847 28.785c16.248-1.974 32.318-2.949 48.211-2.923 15.893.025 31.156 1.05 45.789 3.073"
               stroke="#008FD6"

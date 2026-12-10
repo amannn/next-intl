@@ -22,11 +22,7 @@ export type {CompiledMessage} from './types.ts';
 // Could potentially share this with `use-intl` if we had a shared package for both
 export type FormatValues<RichTextElement = unknown> = Record<
   string,
-  | string
-  | number
-  | boolean
-  | Date
-  | ((chunks: Array<string | RichTextElement>) => RichTextElement)
+  string | number | boolean | Date | ((chunks: Array<string | RichTextElement>) => RichTextElement)
 >;
 
 export type Formats = {
@@ -45,12 +41,8 @@ export type FormatOptions = {
     getDateTimeFormat(
       ...args: ConstructorParameters<typeof Intl.DateTimeFormat>
     ): Intl.DateTimeFormat;
-    getNumberFormat(
-      ...args: ConstructorParameters<typeof Intl.NumberFormat>
-    ): Intl.NumberFormat;
-    getPluralRules(
-      ...args: ConstructorParameters<typeof Intl.PluralRules>
-    ): Intl.PluralRules;
+    getNumberFormat(...args: ConstructorParameters<typeof Intl.NumberFormat>): Intl.NumberFormat;
+    getPluralRules(...args: ConstructorParameters<typeof Intl.PluralRules>): Intl.PluralRules;
   };
   timeZone?: string;
 };
@@ -66,9 +58,7 @@ export default function format<RichTextElement = string>(
     return message;
   }
 
-  const result = optimizeResult(
-    formatNodes(message, locale, values, options, undefined)
-  );
+  const result = optimizeResult(formatNodes(message, locale, values, options, undefined));
   // Empty strings are dropped while merging, but tag handlers still expect
   // `[]` for empty content (like `intl-messageformat`)
   return Array.isArray(result) && result.length === 0 ? '' : result;
@@ -116,9 +106,7 @@ function formatNode<RichTextElement>(
       throw new Error('# used outside of plural context');
     }
     const pluralCtx = rawPluralCtx as PluralContext;
-    return options.formatters
-      .getNumberFormat(pluralCtx.locale)
-      .format(pluralCtx.value);
+    return options.formatters.getNumberFormat(pluralCtx.locale).format(pluralCtx.value);
   }
 
   const [name, type, ...rest] = node;
@@ -156,43 +144,16 @@ function formatNode<RichTextElement>(
   // Typed nodes: ["name", TYPE, ...]
   switch (type) {
     case TYPE_SELECT:
-      return formatSelect(
-        name,
-        rest[0] as SelectOptions,
-        locale,
-        values,
-        options,
-        rawPluralCtx
-      );
+      return formatSelect(name, rest[0] as SelectOptions, locale, values, options, rawPluralCtx);
 
     case TYPE_PLURAL:
-      return formatPlural(
-        name,
-        rest[0] as PluralOptions,
-        locale,
-        values,
-        options,
-        'cardinal'
-      );
+      return formatPlural(name, rest[0] as PluralOptions, locale, values, options, 'cardinal');
 
     case TYPE_SELECTORDINAL:
-      return formatPlural(
-        name,
-        rest[0] as PluralOptions,
-        locale,
-        values,
-        options,
-        'ordinal'
-      );
+      return formatPlural(name, rest[0] as PluralOptions, locale, values, options, 'ordinal');
 
     case TYPE_NUMBER:
-      return formatNumberValue(
-        name,
-        rest[0] as NumberStyle | undefined,
-        locale,
-        values,
-        options
-      );
+      return formatNumberValue(name, rest[0] as NumberStyle | undefined, locale, values, options);
 
     case TYPE_DATE:
       return formatDateTimeValue(
@@ -243,18 +204,13 @@ function formatSelect<RichTextElement>(
   const value = String(getValue(values, name));
   // Precompiled messages are loaded via `JSON.parse`, which restores the
   // prototype that `compile` leaves out, so inherited keys must be skipped
-  const branch: CompiledNode | undefined = {}.hasOwnProperty.call(
-    options,
-    value
-  )
+  const branch: CompiledNode | undefined = {}.hasOwnProperty.call(options, value)
     ? options[value]
     : options.other;
 
   // oxlint-disable-next-line typescript/no-unnecessary-condition -- Messages can lack a branch the types assume to exist
   if (process.env.NODE_ENV !== 'production' && branch === undefined) {
-    throw new Error(
-      `No matching branch for select "${name}" with value "${value}"`
-    );
+    throw new Error(`No matching branch for select "${name}" with value "${value}"`);
   }
 
   return formatBranch(branch, locale, values, formatOptions, pluralCtx);
@@ -271,9 +227,7 @@ function formatPlural<RichTextElement>(
   const rawValue = getValue(values, name);
 
   if (process.env.NODE_ENV !== 'production' && typeof rawValue !== 'number') {
-    throw new Error(
-      `Expected number for plural argument "${name}", got ${typeof rawValue}`
-    );
+    throw new Error(`Expected number for plural argument "${name}", got ${typeof rawValue}`);
   }
   const value = rawValue as number;
 
@@ -293,9 +247,7 @@ function formatPlural<RichTextElement>(
 
   // oxlint-disable-next-line typescript/no-unnecessary-condition -- Messages can lack a branch the types assume to exist
   if (process.env.NODE_ENV !== 'production' && branch === undefined) {
-    throw new Error(
-      `No matching branch for plural "${name}" with category "${category}"`
-    );
+    throw new Error(`No matching branch for plural "${name}" with category "${category}"`);
   }
 
   return formatBranch(branch, locale, values, formatOptions, {value, locale});
@@ -316,13 +268,7 @@ function formatBranch<RichTextElement>(
   }
   // Branch is an array - either a single complex node wrapped in array, or multiple nodes
   // formatNodes handles both correctly via formatNode's tag detection
-  return formatNodes(
-    branch as Array<CompiledNode>,
-    locale,
-    values,
-    formatOptions,
-    pluralCtx
-  );
+  return formatNodes(branch as Array<CompiledNode>, locale, values, formatOptions, pluralCtx);
 }
 
 function formatNumberValue<RichTextElement>(
@@ -334,9 +280,7 @@ function formatNumberValue<RichTextElement>(
 ): string {
   const rawValue = getValue(values, name);
   if (process.env.NODE_ENV !== 'production' && typeof rawValue !== 'number') {
-    throw new Error(
-      `Expected number for argument "${name}", got ${typeof rawValue}`
-    );
+    throw new Error(`Expected number for argument "${name}", got ${typeof rawValue}`);
   }
   const value = rawValue as number;
   const opts = getNumberFormatOptions(style, formatOptions);
@@ -353,9 +297,7 @@ function formatDateTimeValue<RichTextElement>(
 ): string {
   const rawValue = getValue(values, name);
   if (process.env.NODE_ENV !== 'production' && !(rawValue instanceof Date)) {
-    throw new Error(
-      `Expected Date for argument "${name}", got ${typeof rawValue}`
-    );
+    throw new Error(`Expected Date for argument "${name}", got ${typeof rawValue}`);
   }
   const date = rawValue as Date;
   const baseOpts = getDateTimeFormatOptions(style, type, formatOptions);
@@ -417,23 +359,12 @@ function formatTag<RichTextElement>(
 ): string | RichTextElement | Array<string | RichTextElement> {
   const rawHandler = getValue(values, name);
 
-  if (
-    process.env.NODE_ENV !== 'production' &&
-    typeof rawHandler !== 'function'
-  ) {
+  if (process.env.NODE_ENV !== 'production' && typeof rawHandler !== 'function') {
     throw new Error(`Expected function for tag handler "${name}"`);
   }
-  const handler = rawHandler as (
-    chunks: Array<string | RichTextElement>
-  ) => RichTextElement;
+  const handler = rawHandler as (chunks: Array<string | RichTextElement>) => RichTextElement;
 
-  const formattedChildren = formatNodes(
-    children,
-    locale,
-    values,
-    formatOptions,
-    pluralCtx
-  );
+  const formattedChildren = formatNodes(children, locale, values, formatOptions, pluralCtx);
   const optimized = optimizeResult(formattedChildren);
   const childArray = Array.isArray(optimized) ? optimized : [optimized];
   return handler(childArray);

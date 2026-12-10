@@ -18,13 +18,7 @@ export default function Logo() {
             stroke="var(--logo-color)"
             strokeWidth="5.4"
           />
-          <circle
-            cx="95.561"
-            cy="99.097"
-            fill="var(--logo-color)"
-            fillRule="nonzero"
-            r="2.699"
-          />
+          <circle cx="95.561" cy="99.097" fill="var(--logo-color)" fillRule="nonzero" r="2.699" />
           <path
             d="M8.847 28.785c16.248-1.974 32.318-2.949 48.211-2.923 15.893.025 31.156 1.05 45.789 3.073"
             stroke="var(--logo-color)"

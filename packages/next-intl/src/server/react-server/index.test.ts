@@ -2,19 +2,11 @@
 
 import {describe, expect, it, vi} from 'vitest';
 import {HEADER_LOCALE_NAME} from '../../shared/constants.ts';
-import {
-  getFormatter,
-  getMessages,
-  getNow,
-  getTimeZone,
-  getTranslations
-} from './index.ts';
+import {getFormatter, getMessages, getNow, getTimeZone, getTranslations} from './index.ts';
 
 vi.mock('next-intl/config', () => ({
   default: async () =>
-    (
-      (await vi.importActual('../../../src/server/react-server')) as any
-    ).getRequestConfig({
+    ((await vi.importActual('../../../src/server/react-server')) as any).getRequestConfig({
       locale: 'en',
       now: new Date('2020-01-01T00:00:00.000Z'),
       timeZone: 'Europe/London',
@@ -89,16 +81,12 @@ describe('getTranslations', () => {
 describe('getFormatter', () => {
   it('works with an implicit locale', async () => {
     const format = await getFormatter();
-    expect(format.dateTime(new Date('2020-01-01T00:00:00.000Z'))).toBe(
-      '1/1/2020'
-    );
+    expect(format.dateTime(new Date('2020-01-01T00:00:00.000Z'))).toBe('1/1/2020');
   });
 
   it('can format a date', async () => {
     const format = await getFormatter({locale: 'en'});
-    expect(format.dateTime(new Date('2020-01-01T00:00:00.000Z'))).toBe(
-      '1/1/2020'
-    );
+    expect(format.dateTime(new Date('2020-01-01T00:00:00.000Z'))).toBe('1/1/2020');
   });
 
   // oxlint-disable-next-line no-unused-vars
@@ -120,9 +108,7 @@ describe('getNow', () => {
   });
 
   it('returns the current time', async () => {
-    expect((await getNow({locale: 'en'})).toISOString()).toBe(
-      '2020-01-01T00:00:00.000Z'
-    );
+    expect((await getNow({locale: 'en'})).toISOString()).toBe('2020-01-01T00:00:00.000Z');
   });
 
   // oxlint-disable-next-line no-unused-vars

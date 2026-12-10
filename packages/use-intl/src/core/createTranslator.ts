@@ -1,27 +1,13 @@
 import type {ReactNode} from 'react';
+import createTranslatorImpl from './createTranslatorImpl.ts';
+import {defaultGetMessageFallback, defaultOnError} from './defaults.ts';
 import type Formats from './Formats.ts';
+import {type Formatters, type IntlCache, createCache, createIntlFormatters} from './formatters.ts';
 import type ICUArgs from './ICUArgs.ts';
 import type ICUTags from './ICUTags.ts';
 import type IntlConfig from './IntlConfig.ts';
-import type {
-  MessageKeys,
-  NamespaceKeys,
-  NestedKeyOf,
-  NestedValueOf
-} from './MessageKeys.ts';
-import type {
-  MarkupTagsFunction,
-  RichTagsFunction,
-  TranslationValues
-} from './TranslationValues.ts';
-import createTranslatorImpl from './createTranslatorImpl.ts';
-import {defaultGetMessageFallback, defaultOnError} from './defaults.ts';
-import {
-  type Formatters,
-  type IntlCache,
-  createCache,
-  createIntlFormatters
-} from './formatters.ts';
+import type {MessageKeys, NamespaceKeys, NestedKeyOf, NestedValueOf} from './MessageKeys.ts';
+import type {MarkupTagsFunction, RichTagsFunction, TranslationValues} from './TranslationValues.ts';
 import type {Prettify} from './types.ts';
 
 type ICUArgsWithTags<
@@ -46,15 +32,10 @@ export type TranslateArgs<
 > =
   // If an unknown string is passed, allow any values
   string extends Value
-    ? [
-        values?: Record<string, TranslationValues[string] | TagsFn>,
-        formats?: Formats
-      ]
-    : (
-          Value extends any
-            ? (key: ICUArgsWithTags<Value, TagsFn>) => void
-            : never
-        ) extends (key: infer Args) => void
+    ? [values?: Record<string, TranslationValues[string] | TagsFn>, formats?: Formats]
+    : (Value extends any ? (key: ICUArgsWithTags<Value, TagsFn>) => void : never) extends (
+          key: infer Args
+        ) => void
       ? OnlyOptional<Args> extends true
         ? [values?: undefined, formats?: Formats]
         : [values: Prettify<Args>, formats?: Formats]
@@ -66,29 +47,17 @@ type IntlMessages = Record<string, any>;
 
 type NamespacedMessageKeys<
   TranslatorMessages extends IntlMessages,
-  Namespace extends NamespaceKeys<
-    TranslatorMessages,
-    NestedKeyOf<TranslatorMessages>
-  > = never
+  Namespace extends NamespaceKeys<TranslatorMessages, NestedKeyOf<TranslatorMessages>> = never
 > = MessageKeys<
-  NestedValueOf<
-    {'!': TranslatorMessages},
-    [Namespace] extends [never] ? '!' : `!.${Namespace}`
-  >,
+  NestedValueOf<{'!': TranslatorMessages}, [Namespace] extends [never] ? '!' : `!.${Namespace}`>,
   NestedKeyOf<
-    NestedValueOf<
-      {'!': TranslatorMessages},
-      [Namespace] extends [never] ? '!' : `!.${Namespace}`
-    >
+    NestedValueOf<{'!': TranslatorMessages}, [Namespace] extends [never] ? '!' : `!.${Namespace}`>
   >
 >;
 
 type NamespacedValue<
   TranslatorMessages extends IntlMessages,
-  Namespace extends NamespaceKeys<
-    TranslatorMessages,
-    NestedKeyOf<TranslatorMessages>
-  >,
+  Namespace extends NamespaceKeys<TranslatorMessages, NestedKeyOf<TranslatorMessages>>,
   TargetKey extends NamespacedMessageKeys<TranslatorMessages, Namespace>
 > = NestedValueOf<
   TranslatorMessages,
@@ -100,17 +69,12 @@ type NamespacedValue<
  */
 export type Translator<
   TranslatorMessages extends IntlMessages = IntlMessages,
-  Namespace extends NamespaceKeys<
-    TranslatorMessages,
-    NestedKeyOf<TranslatorMessages>
-  > = never
+  Namespace extends NamespaceKeys<TranslatorMessages, NestedKeyOf<TranslatorMessages>> = never
 > = {
   // Default invocation
   <TargetKey extends NamespacedMessageKeys<TranslatorMessages, Namespace>>(
     key: TargetKey,
-    ...args: TranslateArgs<
-      NamespacedValue<TranslatorMessages, Namespace, TargetKey>
-    >
+    ...args: TranslateArgs<NamespacedValue<TranslatorMessages, Namespace, TargetKey>>
   ): string;
 
   // `rich`
@@ -123,9 +87,7 @@ export type Translator<
   ): ReactNode;
 
   // `markup`
-  markup<
-    TargetKey extends NamespacedMessageKeys<TranslatorMessages, Namespace>
-  >(
+  markup<TargetKey extends NamespacedMessageKeys<TranslatorMessages, Namespace>>(
     key: TargetKey,
     ...args: TranslateArgs<
       NamespacedValue<TranslatorMessages, Namespace, TargetKey>,
@@ -134,9 +96,7 @@ export type Translator<
   ): string;
 
   // `raw`
-  raw<TargetKey extends NamespacedMessageKeys<TranslatorMessages, Namespace>>(
-    key: TargetKey
-  ): any;
+  raw<TargetKey extends NamespacedMessageKeys<TranslatorMessages, Namespace>>(key: TargetKey): any;
 
   // `has`
   has<TargetKey extends NamespacedMessageKeys<TranslatorMessages, Namespace>>(
@@ -154,10 +114,7 @@ export type Translator<
  */
 export default function createTranslator<
   const TranslatorMessages extends IntlMessages,
-  const Namespace extends NamespaceKeys<
-    TranslatorMessages,
-    NestedKeyOf<TranslatorMessages>
-  > = never
+  const Namespace extends NamespaceKeys<TranslatorMessages, NestedKeyOf<TranslatorMessages>> = never
 >({
   _cache = createCache(),
   _formatters = createIntlFormatters(_cache),

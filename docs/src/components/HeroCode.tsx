@@ -15,9 +15,7 @@ function CodeTab({
     <button
       className={clsx(
         'flex items-center rounded-md px-4 py-2 text-sm font-medium transition-colors',
-        active
-          ? 'bg-slate-800 text-white'
-          : 'bg-slate-800/40 text-slate-500 hover:bg-slate-800'
+        active ? 'bg-slate-800 text-white' : 'bg-slate-800/40 text-slate-500 hover:bg-slate-800'
       )}
       onClick={onClick}
       type="button"
@@ -271,12 +269,7 @@ export default function HeroCode() {
       <div className="relative rounded-md bg-[#0A101F]/80 ring-1 ring-white/10 backdrop-blur">
         <div className="absolute -top-px right-10 h-px w-1/2 bg-gradient-to-r from-sky-300/0 via-sky-300/40 to-sky-300/0" />
         <div className="p-4">
-          <svg
-            aria-hidden="true"
-            className="h-2.5 w-auto"
-            fill="none"
-            viewBox="0 0 42 10"
-          >
+          <svg aria-hidden="true" className="h-2.5 w-auto" fill="none" viewBox="0 0 42 10">
             <circle className="fill-slate-800" cx={5} cy={5} r="4.5" />
             <circle className="fill-slate-800" cx={21} cy={5} r="4.5" />
             <circle className="fill-slate-800" cx={37} cy={5} r="4.5" />
@@ -293,9 +286,7 @@ export default function HeroCode() {
             ))}
           </div>
           <div className="mt-6 flex items-start lg:min-h-[275px] lg:w-[684px]">
-            <pre className="ml-[-16px] flex overflow-x-auto px-0">
-              {files[fileIndex].code}
-            </pre>
+            <pre className="ml-[-16px] flex overflow-x-auto px-0">{files[fileIndex].code}</pre>
           </div>
         </div>
       </div>

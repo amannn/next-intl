@@ -1,6 +1,6 @@
-import {headers} from 'next/headers';
 import {Formats, hasLocale, IntlErrorCode} from 'next-intl';
 import {getRequestConfig} from 'next-intl/server';
+import {headers} from 'next/headers';
 import {notFound} from 'next/navigation';
 import * as rootParams from 'next/root-params';
 import defaultMessages from '../../messages/en.json';
@@ -44,8 +44,7 @@ export default getRequestConfig(async ({locale}) => {
 
   const now = (await headers()).get('x-now');
   const timeZone = (await headers()).get('x-time-zone') ?? 'Europe/Vienna';
-  const localeMessages = (await import(`../../messages/${locale}.json`))
-    .default;
+  const localeMessages = (await import(`../../messages/${locale}.json`)).default;
   const messages = {...defaultMessages, ...localeMessages};
 
   return {

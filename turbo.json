@@ -26,10 +26,7 @@
       "outputs": ["dist/**"]
     },
     "@eloqnt/extractor#build": {
-      "dependsOn": [
-        "@eloqnt/messages#build",
-        "@eloqnt/swc-plugin-extractor#build"
-      ],
+      "dependsOn": ["@eloqnt/messages#build", "@eloqnt/swc-plugin-extractor#build"],
       "outputs": ["dist/**"]
     },
     "lint": {

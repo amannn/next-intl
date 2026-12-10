@@ -4,11 +4,7 @@ export default async function AsyncComponentWithNamespaceAndLocale() {
   const locale = await getLocale();
   const t = await getTranslations({locale, namespace: 'AsyncComponent'});
 
-  return (
-    <div data-testid="AsyncComponentWithoutNamespaceAndLocale">
-      {t('basic')}
-    </div>
-  );
+  return <div data-testid="AsyncComponentWithoutNamespaceAndLocale">{t('basic')}</div>;
 }
 
 export async function TypeTest() {

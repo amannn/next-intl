@@ -38,11 +38,11 @@ export async function normalizeEvents(
   let expandedCreateEvents: Array<SourceFileEvent> = [];
   if (directoryCreatePaths.length > 0) {
     try {
-      const sourceFiles =
-        await SourceFileScanner.getSourceFiles(directoryCreatePaths);
-      expandedCreateEvents = Array.from(sourceFiles).map(
-        (filePath): SourceFileEvent => ({type: 'create', path: filePath})
-      );
+      const sourceFiles = await SourceFileScanner.getSourceFiles(directoryCreatePaths);
+      expandedCreateEvents = Array.from(sourceFiles).map((filePath): SourceFileEvent => ({
+        type: 'create',
+        path: filePath
+      }));
     } catch {
       // Directories might have been deleted or are inaccessible
     }

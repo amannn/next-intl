@@ -23,9 +23,7 @@ export async function generateMetadata({
   };
 }
 
-export default function NewsArticle(
-  props: PageProps<'/[locale]/news/[articleId]'>
-) {
+export default function NewsArticle(props: PageProps<'/[locale]/news/[articleId]'>) {
   const {articleId} = use(props.params);
   const v2 = use(props.searchParams).v2 === 'true';
   const t = useTranslations('NewsArticle');

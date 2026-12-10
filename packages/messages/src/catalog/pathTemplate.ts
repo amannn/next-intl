@@ -1,7 +1,7 @@
 import fs from 'fs/promises';
 import path from 'path';
-import UserError from '../UserError.ts';
 import type {Locale, MessagesPathEntry} from '../types.ts';
+import UserError from '../UserError.ts';
 
 const TOKEN_NAMES = ['locale', 'code', 'namespace'] as const;
 type TokenName = (typeof TOKEN_NAMES)[number];
@@ -77,9 +77,7 @@ export function createLocaleCodes(
     // `locales: 'infer'`, a code that merely reads like a locale is no reason
     // to refuse the mapping, since most are the only thing naming their files.
     if (code !== locale && knownLocales) {
-      const shadowed = knownLocales.find(
-        (other) => other !== locale && toCode(other) === code
-      );
+      const shadowed = knownLocales.find((other) => other !== locale && toCode(other) === code);
       if (shadowed !== undefined) {
         throw new UserError(
           `messages.codes maps "${locale}" to "${code}", which is how "${shadowed}" is already written`,
@@ -108,19 +106,13 @@ export function parsePathEntry(
   if (typeof entry === 'string') {
     return {
       kind: 'template',
-      template: parseTemplate(
-        entry,
-        codecKind === 'shared' ? 'shared' : 'standalone'
-      )
+      template: parseTemplate(entry, codecKind === 'shared' ? 'shared' : 'standalone')
     };
   }
   if (codecKind === 'shared') {
-    throw new UserError(
-      "messages.path can't split source and targets with a shared-file format",
-      {
-        hint: 'The shared file holds every locale. Point messages.path at the file itself, without a placeholder.'
-      }
-    );
+    throw new UserError("messages.path can't split source and targets with a shared-file format", {
+      hint: 'The shared file holds every locale. Point messages.path at the file itself, without a placeholder.'
+    });
   }
   const source = parseTemplate(entry.source, 'source');
   const targets = parseTemplate(entry.targets, 'targets');
@@ -136,9 +128,7 @@ export function parsePathEntry(
 }
 
 export function hasToken(template: ParsedTemplate, name: TokenName): boolean {
-  return template.segments.some(
-    (segment) => segment.kind === 'capture' && segment.name === name
-  );
+  return template.segments.some((segment) => segment.kind === 'capture' && segment.name === name);
 }
 
 /**
@@ -160,23 +150,17 @@ function parseTemplate(source: string, role: TemplateRole): ParsedTemplate {
     segments.push(segment);
     if (segment.kind !== 'capture') continue;
     if (seen.has(segment.name)) {
-      throw new UserError(
-        `messages.path "${source}" uses {${segment.name}} more than once`,
-        {
-          hint: 'Use each token once, so a captured value maps back to a single path.'
-        }
-      );
+      throw new UserError(`messages.path "${source}" uses {${segment.name}} more than once`, {
+        hint: 'Use each token once, so a captured value maps back to a single path.'
+      });
     }
     if (
       (segment.name === 'locale' && seen.has('code')) ||
       (segment.name === 'code' && seen.has('locale'))
     ) {
-      throw new UserError(
-        `messages.path "${source}" uses both {locale} and {code}`,
-        {
-          hint: 'Use one of the two, {code} is {locale} mapped through messages.codes.'
-        }
-      );
+      throw new UserError(`messages.path "${source}" uses both {locale} and {code}`, {
+        hint: 'Use one of the two, {code} is {locale} mapped through messages.codes.'
+      });
     }
     seen.add(segment.name);
   }
@@ -193,28 +177,21 @@ function parseTemplate(source: string, role: TemplateRole): ParsedTemplate {
   }
 
   if (role === 'source' && hasLocaleAxis) {
-    throw new UserError(
-      `The source path "${source}" must not contain {locale} or {code}`,
-      {
-        hint: 'The source path is the source locale’s file, the placeholder belongs in `targets`.'
-      }
-    );
+    throw new UserError(`The source path "${source}" must not contain {locale} or {code}`, {
+      hint: 'The source path is the source locale’s file, the placeholder belongs in `targets`.'
+    });
   }
 
   if (role === 'targets' && !hasLocaleAxis) {
-    throw new UserError(
-      `The targets template "${source}" needs {locale} or {code}`,
-      {hint: 'The placeholder maps each target locale to its own file.'}
-    );
+    throw new UserError(`The targets template "${source}" needs {locale} or {code}`, {
+      hint: 'The placeholder maps each target locale to its own file.'
+    });
   }
 
   if (role === 'standalone' && seen.has('namespace') && !hasLocaleAxis) {
-    throw new UserError(
-      `messages.path "${source}" captures {namespace} but no locale`,
-      {
-        hint: 'Add a {locale} or {code} token so each messages file maps to a specific locale.'
-      }
-    );
+    throw new UserError(`messages.path "${source}" captures {namespace} but no locale`, {
+      hint: 'Add a {locale} or {code} token so each messages file maps to a specific locale.'
+    });
   }
 
   if (role === 'standalone' && !hasLocaleAxis) {
@@ -253,12 +230,9 @@ function parseSegment(text: string, fullSource: string): Segment {
 
     const name = text.slice(i + 1, close);
     if (!TOKEN_NAMES.includes(name as TokenName)) {
-      throw new UserError(
-        `Unknown token "{${name}}" in messages.path "${fullSource}"`,
-        {
-          hint: `Use one of the supported tokens (${TOKEN_NAMES.map((n) => `{${n}}`).join(', ')}), or remove the placeholder if you meant a literal path.`
-        }
-      );
+      throw new UserError(`Unknown token "{${name}}" in messages.path "${fullSource}"`, {
+        hint: `Use one of the supported tokens (${TOKEN_NAMES.map((n) => `{${n}}`).join(', ')}), or remove the placeholder if you meant a literal path.`
+      });
     }
 
     if (capture) {
@@ -416,17 +390,11 @@ function applyCapture(
 }
 
 /** Matches `prefix<value>suffix`, returning the non-empty value or `null`. */
-function matchCapture(
-  segment: {prefix: string; suffix: string},
-  text: string
-): string | null {
+function matchCapture(segment: {prefix: string; suffix: string}, text: string): string | null {
   if (!text.startsWith(segment.prefix) || !text.endsWith(segment.suffix)) {
     return null;
   }
-  const value = text.slice(
-    segment.prefix.length,
-    text.length - segment.suffix.length
-  );
+  const value = text.slice(segment.prefix.length, text.length - segment.suffix.length);
   return value.length > 0 ? value : null;
 }
 
@@ -434,10 +402,7 @@ function matchCapture(
  * The directory the template walks from, for errors that need to point at
  * something stable (e.g. a missing messages folder).
  */
-export function resolveBaseDir(
-  template: ParsedTemplate,
-  rootDir: string
-): string {
+export function resolveBaseDir(template: ParsedTemplate, rootDir: string): string {
   const literalPrefix: Array<string> = [];
   // The last segment names the file itself, never a directory, so a fully
   // literal template (a split entry's source path) must not fold it in

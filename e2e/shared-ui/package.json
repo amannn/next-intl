@@ -10,16 +10,16 @@
     "build": "node extractMessages.mjs",
     "lint": "vp lint && vp fmt --check"
   },
-  "peerDependencies": {
-    "next-intl": "workspace:*",
-    "react": "^19.0.0"
-  },
   "devDependencies": {
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "next-intl": "workspace:*",
     "typescript": "^6.0.3",
     "vite-plus": "^1.9.0"
+  },
+  "peerDependencies": {
+    "next-intl": "workspace:*",
+    "react": "^19.0.0"
   },
   "engines": {
     "node": ">=22.18.0"

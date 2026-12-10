@@ -18,9 +18,7 @@ const formats = {
 
 export default formats;
 
-function isBuiltInFormat(
-  format: MessagesFormat
-): format is BuiltInMessagesFormat {
+function isBuiltInFormat(format: MessagesFormat): format is BuiltInMessagesFormat {
   return typeof format === 'string' && format in formats;
 }
 
@@ -43,16 +41,13 @@ export async function resolveCodec(
     // A codec that starts with `.` or a filesystem root is a file path;
     // everything else reads as a package specifier, mirroring how imports
     // distinguish the two. Packages resolve from the project's dependencies.
-    const isPath =
-      format.codec.startsWith('.') || path.isAbsolute(format.codec);
+    const isPath = format.codec.startsWith('.') || path.isAbsolute(format.codec);
     let resolvedPath;
     if (isPath) {
       resolvedPath = path.resolve(projectRoot, format.codec);
     } else {
       try {
-        resolvedPath = createRequire(path.join(projectRoot, 'noop.js')).resolve(
-          format.codec
-        );
+        resolvedPath = createRequire(path.join(projectRoot, 'noop.js')).resolve(format.codec);
       } catch (error) {
         throw new UserError(
           `Could not resolve the codec package "${format.codec}". Is it installed?\n${String(error)}`
@@ -64,9 +59,7 @@ export async function resolveCodec(
     try {
       module = await import(pathToFileURL(resolvedPath).href);
     } catch (error) {
-      throw new UserError(
-        `Could not load codec from "${resolvedPath}".\n${String(error)}`
-      );
+      throw new UserError(`Could not load codec from "${resolvedPath}".\n${String(error)}`);
     }
 
     const factory = module.default;

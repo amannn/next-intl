@@ -10,14 +10,7 @@ import type {
 
 type CookieAttributes = Pick<
   NonNullable<Parameters<typeof NextResponse.prototype.cookies.set>['2']>,
-  | 'maxAge'
-  | 'domain'
-  | 'partitioned'
-  | 'path'
-  | 'priority'
-  | 'sameSite'
-  | 'secure'
-  | 'name'
+  'maxAge' | 'domain' | 'partitioned' | 'path' | 'priority' | 'sameSite' | 'secure' | 'name'
   // Not:
   // - 'httpOnly' (the client side needs to read the cookie)
   // - 'value' (only the middleware knows this)
@@ -90,12 +83,7 @@ export type RoutingConfigSharedNavigation<
   RoutingConfig<AppLocales, AppLocalePrefixMode, never, AppDomains>,
   'defaultLocale' | 'locales' | 'pathnames'
 > &
-  Partial<
-    Pick<
-      RoutingConfig<AppLocales, never, never, AppDomains>,
-      'defaultLocale' | 'locales'
-    >
-  >;
+  Partial<Pick<RoutingConfig<AppLocales, never, never, AppDomains>, 'defaultLocale' | 'locales'>>;
 
 export type RoutingConfigLocalizedNavigation<
   AppLocales extends Locales,
@@ -107,10 +95,7 @@ export type RoutingConfigLocalizedNavigation<
   'defaultLocale' | 'pathnames'
 > &
   Partial<
-    Pick<
-      RoutingConfig<AppLocales, AppLocalePrefixMode, AppPathnames, AppDomains>,
-      'defaultLocale'
-    >
+    Pick<RoutingConfig<AppLocales, AppLocalePrefixMode, AppPathnames, AppDomains>, 'defaultLocale'>
   > & {
     pathnames: AppPathnames;
   };
@@ -135,9 +120,7 @@ export function receiveRoutingConfig<
   AppLocalePrefixMode extends LocalePrefixMode,
   AppPathnames extends Pathnames<AppLocales> | undefined,
   AppDomains extends DomainsConfig<AppLocales> | undefined,
-  Config extends Partial<
-    RoutingConfig<AppLocales, AppLocalePrefixMode, AppPathnames, AppDomains>
-  >
+  Config extends Partial<RoutingConfig<AppLocales, AppLocalePrefixMode, AppPathnames, AppDomains>>
 >(input: Config) {
   return {
     ...(input as Omit<
@@ -168,10 +151,7 @@ function receiveLocaleCookie(
 
 export type InitializedLocaleCookieConfig = false | LocaleCookieConfig;
 
-export type LocaleCookieConfig = Omit<
-  CookieAttributes,
-  'name' | 'maxAge' | 'sameSite'
-> &
+export type LocaleCookieConfig = Omit<CookieAttributes, 'name' | 'maxAge' | 'sameSite'> &
   Required<Pick<CookieAttributes, 'name' | 'sameSite'>>;
 
 function receiveLocalePrefixConfig<
@@ -179,8 +159,6 @@ function receiveLocalePrefixConfig<
   AppLocalePrefixMode extends LocalePrefixMode
 >(localePrefix?: LocalePrefix<AppLocales, AppLocalePrefixMode>) {
   return (
-    typeof localePrefix === 'object'
-      ? localePrefix
-      : {mode: localePrefix || 'always'}
+    typeof localePrefix === 'object' ? localePrefix : {mode: localePrefix || 'always'}
   ) as LocalePrefixConfigVerbose<AppLocales, AppLocalePrefixMode>;
 }

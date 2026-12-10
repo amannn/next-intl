@@ -1,5 +1,5 @@
-import type IntlConfig from './IntlConfig.ts';
 import {defaultGetMessageFallback, defaultOnError} from './defaults.ts';
+import type IntlConfig from './IntlConfig.ts';
 import validateMessages from './validateMessages.ts';
 
 /**
@@ -11,8 +11,7 @@ export default function initializeConfig<
   Props extends IntlConfig
 >({formats, getMessageFallback, messages, onError, ...rest}: Props) {
   const finalOnError = onError || defaultOnError;
-  const finalGetMessageFallback =
-    getMessageFallback || defaultGetMessageFallback;
+  const finalGetMessageFallback = getMessageFallback || defaultGetMessageFallback;
 
   if (process.env.NODE_ENV !== 'production') {
     if (messages) {
@@ -22,10 +21,8 @@ export default function initializeConfig<
 
   return {
     ...rest,
-    formats: (formats || undefined) as
-      NonNullable<IntlConfig['formats']> | undefined,
-    messages: (messages || undefined) as
-      NonNullable<IntlConfig['messages']> | undefined,
+    formats: (formats || undefined) as NonNullable<IntlConfig['formats']> | undefined,
+    messages: (messages || undefined) as NonNullable<IntlConfig['messages']> | undefined,
     onError: finalOnError,
     getMessageFallback: finalGetMessageFallback
   };

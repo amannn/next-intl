@@ -17,7 +17,7 @@
 }
 
 .DocSearch-Button {
-  @apply rounded-md md:min-w-[200px] hover:text-[var(--docsearch-muted-color)];
+  @apply rounded-md hover:text-[var(--docsearch-muted-color)] md:min-w-[200px];
 }
 
 .DocSearch-Button-Key {
@@ -33,7 +33,7 @@
 }
 
 .DocSearch-Search-Icon {
-  @apply md:scale-75 dark:text-white;
+  @apply dark:text-white md:scale-75;
 }
 
 .DocSearch-Form {
@@ -45,7 +45,7 @@
 }
 
 .DocSearch-Button {
-  @apply bg-transparent dark:md:bg-slate-800 md:bg-slate-100;
+  @apply bg-transparent md:bg-slate-100 dark:md:bg-slate-800;
 }
 
 .navbar-home {

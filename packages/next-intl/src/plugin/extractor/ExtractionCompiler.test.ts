@@ -6,9 +6,7 @@ import BaseExtractionCompiler from './ExtractionCompiler.ts';
 
 // Stands in for `SourceFileWatcher`, which forwards watcher events to `update`
 class ExtractionCompiler extends BaseExtractionCompiler {
-  public constructor(
-    ...args: ConstructorParameters<typeof BaseExtractionCompiler>
-  ) {
+  public constructor(...args: ConstructorParameters<typeof BaseExtractionCompiler>) {
     super(...args);
     for (const srcPath of this.getSrcPaths()) {
       watcherCallbacks.set(srcPath, (err, events) => this.update(events));
@@ -88,10 +86,7 @@ describe('json format', {timeout: 20_000}, () => {
     expect(vi.mocked(fs.mkdir)).toHaveBeenCalledWith('messages', {
       recursive: true
     });
-    expect(vi.mocked(fs.writeFile)).toHaveBeenCalledWith(
-      'messages/en.json',
-      expect.any(String)
-    );
+    expect(vi.mocked(fs.writeFile)).toHaveBeenCalledWith('messages/en.json', expect.any(String));
     expect(JSON.parse(filesystem.project.messages!['en.json'])).toEqual({
       '-YJVTi': 'Hey!'
     });
@@ -122,9 +117,12 @@ describe('json format', {timeout: 20_000}, () => {
     using compiler = createCompiler();
     await compiler.extractAll();
 
-    expect(
-      Object.values(JSON.parse(filesystem.project.messages!['en.json']))
-    ).toEqual(['From mts', 'From cts', 'From mjs', 'From cjs']);
+    expect(Object.values(JSON.parse(filesystem.project.messages!['en.json']))).toEqual([
+      'From mts',
+      'From cts',
+      'From mjs',
+      'From cjs'
+    ]);
   });
 
   it('does not rewrite catalogs whose content is unchanged', async () => {
@@ -373,9 +371,7 @@ describe('json format', {timeout: 20_000}, () => {
     const readCallsBeforeRename = vi.mocked(fs.readFile).mock.calls.length;
     simulateFileEvent('/project/messages', 'rename', 'de.json');
     await vi.waitFor(() =>
-      expect(vi.mocked(fs.readFile).mock.calls.length).toBeGreaterThan(
-        readCallsBeforeRename
-      )
+      expect(vi.mocked(fs.readFile).mock.calls.length).toBeGreaterThan(readCallsBeforeRename)
     );
 
     await simulateSourceFileUpdate(
@@ -526,9 +522,7 @@ describe('json format', {timeout: 20_000}, () => {
     delete (filesystem.project.src as any).legacy;
     fileTimestamps.delete('/project/src/legacy/Invalid.tsx');
     const callback = watcherCallbacks.get('/project/src')!;
-    await Promise.resolve(
-      callback(null, [{type: 'delete', path: '/project/src/legacy'}])
-    );
+    await Promise.resolve(callback(null, [{type: 'delete', path: '/project/src/legacy'}]));
     await waitForWriteFileCalls(1);
 
     expect(JSON.parse(filesystem.project.messages['en.json'])).toEqual({
@@ -561,9 +555,7 @@ describe('json format', {timeout: 20_000}, () => {
     filesystem.project.messages['fr.json'] = '{"HovSZ7": "Message valide"}';
     simulateFileEvent('/project/messages', 'rename', 'fr.json');
     await vi.waitFor(() =>
-      expect(vi.mocked(fs.readFile).mock.calls.length).toBeGreaterThan(
-        readCallsBefore
-      )
+      expect(vi.mocked(fs.readFile).mock.calls.length).toBeGreaterThan(readCallsBefore)
     );
     expect(vi.mocked(fs.writeFile)).not.toHaveBeenCalled();
 
@@ -612,8 +604,7 @@ describe('po format', {timeout: 20_000}, () => {
   }
 
   it('normalizes Windows path separators in references', async () => {
-    filesystem.project.src['Greeting.tsx'] =
-      `import {useExtracted} from 'next-intl';
+    filesystem.project.src['Greeting.tsx'] = `import {useExtracted} from 'next-intl';
     function Greeting() {
       const t = useExtracted();
       return <div>{t('Hey!')}</div>;
@@ -763,9 +754,7 @@ describe('po format', {timeout: 20_000}, () => {
 
     // Reference to component-a.tsx is written
     await waitForWriteFileCalls(2);
-    expect(vi.mocked(fs.writeFile).mock.calls.at(-1)?.[1]).toContain(
-      'src/component-a.tsx'
-    );
+    expect(vi.mocked(fs.writeFile).mock.calls.at(-1)?.[1]).toContain('src/component-a.tsx');
 
     await simulateSourceFileCreate('/project/src/component-b.tsx', file);
     await simulateSourceFileDelete('/project/src/component-a.tsx');
@@ -829,9 +818,7 @@ describe('po format', {timeout: 20_000}, () => {
 
     // Reference to component-a.tsx is written
     await waitForWriteFileCalls(2);
-    expect(vi.mocked(fs.writeFile).mock.calls.at(-1)?.[1]).toContain(
-      'src/component-a.tsx'
-    );
+    expect(vi.mocked(fs.writeFile).mock.calls.at(-1)?.[1]).toContain('src/component-a.tsx');
 
     await simulateSourceFileDelete('/project/src/component-a.tsx');
     await simulateSourceFileCreate('/project/src/component-b.tsx', file);
@@ -1072,17 +1059,11 @@ describe('po format', {timeout: 20_000}, () => {
       const initial = getLastWrite();
       expect(getMsgids(initial)).toEqual(['Save', 'Cancel']);
 
-      await simulateSourceFileUpdate(
-        '/project/src/Dialog.tsx',
-        createDialog('Save!', 'Cancel')
-      );
+      await simulateSourceFileUpdate('/project/src/Dialog.tsx', createDialog('Save!', 'Cancel'));
       await waitForWriteFileCalls(2);
       expect(getMsgids(getLastWrite())).toEqual(['Save!', 'Cancel']);
 
-      await simulateSourceFileUpdate(
-        '/project/src/Dialog.tsx',
-        createDialog('Save', 'Cancel')
-      );
+      await simulateSourceFileUpdate('/project/src/Dialog.tsx', createDialog('Save', 'Cancel'));
       await waitForWriteFileCalls(3);
       expect(getLastWrite()).toEqual(initial);
     });
@@ -1095,10 +1076,7 @@ describe('po format', {timeout: 20_000}, () => {
       await waitForWriteFileCalls(1);
       expect(getMsgids(getLastWrite())).toEqual(['Save', 'Cancel']);
 
-      await simulateSourceFileUpdate(
-        '/project/src/Dialog.tsx',
-        createDialog('Cancel', 'Save')
-      );
+      await simulateSourceFileUpdate('/project/src/Dialog.tsx', createDialog('Cancel', 'Save'));
       await waitForWriteFileCalls(2);
       expect(getMsgids(getLastWrite())).toEqual(['Cancel', 'Save']);
     });
@@ -1632,9 +1610,7 @@ msgstr ""
     readFileInterceptors.set('de.po', () => readFilePromise);
 
     using compiler = createCompiler();
-    await vi.waitFor(() =>
-      expect(watcherCallbacks.has('/project/src')).toBe(true)
-    );
+    await vi.waitFor(() => expect(watcherCallbacks.has('/project/src')).toBe(true));
 
     const ioError = new Error('EACCES: permission denied');
     (ioError as NodeJS.ErrnoException).code = 'EACCES';
@@ -1754,10 +1730,7 @@ msgstr "Hallo!"`
     });
 
     // Simulate external file modification (translation tool writes to file)
-    simulateManualFileEdit(
-      'messages/de.po',
-      filesystem.project.messages!['de.po']
-    );
+    simulateManualFileEdit('messages/de.po', filesystem.project.messages!['de.po']);
 
     // Trigger a source file update to ensure save happens
     await simulateSourceFileUpdate(
@@ -1812,9 +1785,7 @@ msgstr "Hallo!"`
       fileTimestamps.delete('/project/src/components/Button.tsx');
 
       const callback = watcherCallbacks.get('/project/src')!;
-      await Promise.resolve(
-        callback(null, [{type: 'delete', path: '/project/src/components'}])
-      );
+      await Promise.resolve(callback(null, [{type: 'delete', path: '/project/src/components'}]));
 
       await waitForWriteFileCalls(2);
       expect(vi.mocked(fs.writeFile).mock.calls.at(-1)).toMatchInlineSnapshot(`
@@ -2184,16 +2155,11 @@ function createFile(componentName: string, message: string) {
     `;
 }
 
-function waitForWriteFileCalls(
-  length: number,
-  opts: {atLeast?: boolean; timeout?: number} = {}
-) {
+function waitForWriteFileCalls(length: number, opts: {atLeast?: boolean; timeout?: number} = {}) {
   return vi.waitFor(
     () => {
       if (opts.atLeast) {
-        expect(
-          vi.mocked(fs.writeFile).mock.calls.length
-        ).toBeGreaterThanOrEqual(length);
+        expect(vi.mocked(fs.writeFile).mock.calls.length).toBeGreaterThanOrEqual(length);
       } else {
         expect(vi.mocked(fs.writeFile).mock.calls.length).toBe(length);
       }
@@ -2332,8 +2298,7 @@ function getDirectoryContents(obj: any, dirPath: string): Array<string> {
 }
 
 const fileTimestamps = new Map<string, Date>();
-const watchCallbacks: Map<string, (event: string, filename: string) => void> =
-  new Map();
+const watchCallbacks: Map<string, (event: string, filename: string) => void> = new Map();
 const mockWatchers: Map<string, {close(): void}> = new Map();
 const readFileInterceptors = new Map<string, () => Promise<void>>();
 const pendingWrites = new Map<string, string>();
@@ -2345,11 +2310,7 @@ const watcherCallbacks: Map<
   ) => Promise<void>
 > = new Map();
 
-function simulateFileEvent(
-  dirPath: string,
-  event: 'rename',
-  filename: string
-): void {
+function simulateFileEvent(dirPath: string, event: 'rename', filename: string): void {
   // Try multiple path variations
   const pathsToTry = [
     dirPath,
@@ -2369,11 +2330,7 @@ function simulateFileEvent(
   if (!callback && watchCallbacks.size > 0) {
     const dirName = path.basename(dirPath);
     for (const [key, cb] of watchCallbacks.entries()) {
-      if (
-        key.includes(dirName) ||
-        key.endsWith(dirPath) ||
-        dirPath.includes(key)
-      ) {
+      if (key.includes(dirName) || key.endsWith(dirPath) || dirPath.includes(key)) {
         callback = cb;
         break;
       }
@@ -2389,10 +2346,7 @@ function simulateFileEvent(
   }
 }
 
-async function simulateSourceFileCreate(
-  filePath: string,
-  content: string
-): Promise<void> {
+async function simulateSourceFileCreate(filePath: string, content: string): Promise<void> {
   setNestedValue(filesystem, filePath, content);
   fileTimestamps.set(filePath, new Date());
 
@@ -2411,18 +2365,13 @@ async function simulateSourceFileCreate(
   for (const testPath of pathsToTry) {
     const callback = watcherCallbacks.get(testPath);
     if (callback) {
-      await Promise.resolve(
-        callback(null, [{type: 'create', path: normalizedPath}])
-      );
+      await Promise.resolve(callback(null, [{type: 'create', path: normalizedPath}]));
       return;
     }
   }
 }
 
-async function simulateSourceFileUpdate(
-  filePath: string,
-  content: string
-): Promise<void> {
+async function simulateSourceFileUpdate(filePath: string, content: string): Promise<void> {
   setNestedValue(filesystem, filePath, content);
   fileTimestamps.set(filePath, new Date());
 
@@ -2441,9 +2390,7 @@ async function simulateSourceFileUpdate(
   for (const testPath of pathsToTry) {
     const callback = watcherCallbacks.get(testPath);
     if (callback) {
-      await Promise.resolve(
-        callback(null, [{type: 'update', path: normalizedPath}])
-      );
+      await Promise.resolve(callback(null, [{type: 'update', path: normalizedPath}]));
       return;
     }
   }
@@ -2454,10 +2401,7 @@ async function simulateSourceFileDelete(filePath: string): Promise<void> {
   const dirPath = path.dirname(normalizedPath);
 
   // Remove from filesystem
-  const pathParts = normalizedPath
-    .replace(/^\//, '')
-    .split('/')
-    .filter(Boolean);
+  const pathParts = normalizedPath.replace(/^\//, '').split('/').filter(Boolean);
   let current: any = filesystem;
   for (let i = 0; i < pathParts.length - 1; i++) {
     if (current[pathParts[i]]) {
@@ -2481,9 +2425,7 @@ async function simulateSourceFileDelete(filePath: string): Promise<void> {
   for (const testPath of pathsToTry) {
     const callback = watcherCallbacks.get(testPath);
     if (callback) {
-      await Promise.resolve(
-        callback(null, [{type: 'delete', path: normalizedPath}])
-      );
+      await Promise.resolve(callback(null, [{type: 'delete', path: normalizedPath}]));
       return;
     }
   }
@@ -2590,9 +2532,7 @@ vi.mock('fs/promises', () => ({
       pendingWrites.delete(fromPath);
       if (content === undefined) throw createENOENTError(fromPath);
       // Report the write under its final path to keep assertions readable
-      const call = vi
-        .mocked(fs.writeFile)
-        .mock.calls.find((args) => args[0] === fromPath);
+      const call = vi.mocked(fs.writeFile).mock.calls.find((args) => args[0] === fromPath);
       if (call) call[0] = toPath;
       setNestedValue(filesystem, toPath, content);
       fileTimestamps.set(toPath, new Date());

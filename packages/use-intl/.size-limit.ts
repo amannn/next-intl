@@ -10,8 +10,7 @@ const config: SizeLimitConfig = [
   {
     name: "import {IntlProvider, useLocale, useNow, useTimeZone, useMessages, useFormatter} from 'use-intl' (production)",
     path: 'dist/esm/production/index.js',
-    import:
-      '{IntlProvider, useLocale, useNow, useTimeZone, useMessages, useFormatter}',
+    import: '{IntlProvider, useLocale, useNow, useTimeZone, useMessages, useFormatter}',
     limit: '2.05 kB'
   }
 ];

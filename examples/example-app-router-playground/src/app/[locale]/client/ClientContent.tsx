@@ -19,18 +19,12 @@ export default function ClientContent() {
         <Link href="/nested">Go to nested (with link)</Link>
       </p>
       <p>
-        <button onClick={() => router.push('/nested')}>
-          Go to nested (with router)
-        </button>
+        <button onClick={() => router.push('/nested')}>Go to nested (with router)</button>
       </p>
       <p data-testid="UnlocalizedPathname">{usePathname()}</p>
       <p data-testid="TimeZone">{timeZone}</p>
       <p data-testid="Locale">{locale}</p>
-      <button
-        onClick={() =>
-          router.replace('/client', {locale: locale === 'en' ? 'de' : 'en'})
-        }
-      >
+      <button onClick={() => router.replace('/client', {locale: locale === 'en' ? 'de' : 'en'})}>
         Switch to {locale === 'en' ? 'de' : 'en'}
       </button>
     </>

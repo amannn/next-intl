@@ -20,21 +20,12 @@ export default async function saveGroupLocales(options: {
   /** For a separate file no catalog was decoded from. */
   codecFactory(): MessagesCodec;
 }): Promise<void> {
-  const {
-    group,
-    updates,
-    sourceLocale,
-    sourceMessagesById = new Map(),
-    codecFactory
-  } = options;
+  const {group, updates, sourceLocale, sourceMessagesById = new Map(), codecFactory} = options;
   if (updates.length === 0) return;
 
   if (group.shared) {
     const messagesByLocale = Object.fromEntries(
-      updates.map(({locale, messages}) => [
-        locale,
-        stripNamespacePrefix(messages, group.namespace)
-      ])
+      updates.map(({locale, messages}) => [locale, stripNamespacePrefix(messages, group.namespace)])
     );
     const content = group.shared.codec.encodeAll(messagesByLocale, {
       sourceLocale

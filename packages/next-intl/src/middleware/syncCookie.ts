@@ -1,9 +1,6 @@
 import type {NextRequest, NextResponse} from 'next/server.js';
 import type {Locale} from 'use-intl';
-import type {
-  InitializedLocaleCookieConfig,
-  ResolvedRoutingConfig
-} from '../routing/config.ts';
+import type {InitializedLocaleCookieConfig, ResolvedRoutingConfig} from '../routing/config.ts';
 import type {
   DomainConfig,
   DomainsConfig,
@@ -23,12 +20,7 @@ export default function syncCookie<
   response: NextResponse,
   locale: Locale,
   routing: Pick<
-    ResolvedRoutingConfig<
-      AppLocales,
-      AppLocalePrefixMode,
-      AppPathnames,
-      AppDomains
-    >,
+    ResolvedRoutingConfig<AppLocales, AppLocalePrefixMode, AppPathnames, AppDomains>,
     'locales' | 'defaultLocale'
   > & {
     localeCookie: InitializedLocaleCookieConfig;
@@ -54,8 +46,7 @@ export default function syncCookie<
 
   const {name, ...rest} = routing.localeCookie;
   const hasLocaleCookie = request.cookies.has(name);
-  const hasOutdatedCookie =
-    hasLocaleCookie && request.cookies.get(name)?.value !== locale;
+  const hasOutdatedCookie = hasLocaleCookie && request.cookies.get(name)?.value !== locale;
 
   if (hasOutdatedCookie) {
     response.cookies.set(name, locale, {

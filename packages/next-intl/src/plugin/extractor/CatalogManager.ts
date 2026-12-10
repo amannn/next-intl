@@ -65,10 +65,8 @@ export default class CatalogManager implements Disposable {
    * This potentially also includes outdated ones that were initially available,
    * but are not used anymore. This allows to restore them if they are used again.
    **/
-  private translationsByTargetLocale: Map<
-    Locale,
-    Map</* ID */ string, ExtractorMessage>
-  > = new Map();
+  private translationsByTargetLocale: Map<Locale, Map</* ID */ string, ExtractorMessage>> =
+    new Map();
 
   private lastWriteByLocale: Map<Locale, Date | undefined> = new Map();
 
@@ -115,10 +113,7 @@ export default class CatalogManager implements Disposable {
 
   private async getCodec(): Promise<ExtractorCodec> {
     if (!this.codec) {
-      this.codec = await resolveCodec(
-        this.config.messages.format,
-        this.projectRoot
-      );
+      this.codec = await resolveCodec(this.config.messages.format, this.projectRoot);
     }
     return this.codec;
   }
@@ -129,8 +124,7 @@ export default class CatalogManager implements Disposable {
     } else {
       const extension = getFormatExtension(this.config.messages.format);
       this.persister = new CatalogPersister({
-        getFilePath: (locale) =>
-          path.join(this.config.extract.path, locale + extension),
+        getFilePath: (locale) => path.join(this.config.extract.path, locale + extension),
         codec: await this.getCodec(),
         sourceLocale: this.config.extract.sourceLocale,
         warn: this.warn
@@ -173,9 +167,7 @@ export default class CatalogManager implements Disposable {
     this.loadCatalogsPromise = this.loadTargetMessages();
     await this.loadCatalogsPromise;
 
-    const sourceFiles = Array.from(
-      await SourceFileScanner.getSourceFiles(this.getSrcPaths())
-    )
+    const sourceFiles = Array.from(await SourceFileScanner.getSourceFiles(this.getSrcPaths()))
       // Stable file order keeps catalog ties independent of processing timing
       .toSorted((a, b) => a.localeCompare(b, 'en'));
     const extractedFiles = await Promise.all(
@@ -210,9 +202,7 @@ export default class CatalogManager implements Disposable {
   private async loadSourceMessages(): Promise<Map<string, ExtractorMessage>> {
     // Load source catalog to hydrate metadata (e.g. flags) later without
     // treating catalog entries as source of truth.
-    const diskMessages = await this.loadLocaleMessages(
-      this.config.extract.sourceLocale
-    );
+    const diskMessages = await this.loadLocaleMessages(this.config.extract.sourceLocale);
     const byId = new Map<string, ExtractorMessage>();
     for (const diskMessage of diskMessages) {
       byId.set(diskMessage.id, diskMessage);
@@ -220,9 +210,7 @@ export default class CatalogManager implements Disposable {
     return byId;
   }
 
-  private async loadLocaleMessages(
-    locale: Locale
-  ): Promise<Array<ExtractorMessage>> {
+  private async loadLocaleMessages(locale: Locale): Promise<Array<ExtractorMessage>> {
     const persister = await this.getPersister();
     const messages = await persister.read(locale);
     const fileTime = await persister.getLastModified(locale);
@@ -232,9 +220,7 @@ export default class CatalogManager implements Disposable {
 
   private async loadTargetMessages() {
     const targetLocales = await this.getTargetLocales();
-    await Promise.all(
-      targetLocales.map((locale) => this.reloadLocaleCatalog(locale))
-    );
+    await Promise.all(targetLocales.map((locale) => this.reloadLocaleCatalog(locale)));
   }
 
   private async reloadLocaleCatalog(locale: Locale): Promise<void> {
@@ -261,8 +247,7 @@ export default class CatalogManager implements Disposable {
       // if we read empty (likely a write in progress by an external tool
       // that causes the file to temporarily be empty)
       const existingTranslations = this.translationsByTargetLocale.get(locale);
-      const hasExistingTranslations =
-        existingTranslations && existingTranslations.size > 0;
+      const hasExistingTranslations = existingTranslations && existingTranslations.size > 0;
 
       if (diskMessages.length > 0) {
         // We got content from disk, replace with it
@@ -281,9 +266,7 @@ export default class CatalogManager implements Disposable {
     }
   }
 
-  private mergeSourceDiskMetadata(
-    diskMessages: Map<string, ExtractorMessage>
-  ): void {
+  private mergeSourceDiskMetadata(diskMessages: Map<string, ExtractorMessage>): void {
     for (const [id, diskMessage] of diskMessages) {
       const existing = this.messagesById.get(id);
       if (existing) fillUnownedFields(existing, diskMessage);
@@ -299,10 +282,7 @@ export default class CatalogManager implements Disposable {
     if ('error' in result) return false;
 
     const wasUnparsed = this.unparsedFiles.delete(absoluteFilePath);
-    const hasChanged = this.applyFileMessages(
-      absoluteFilePath,
-      result.messages
-    );
+    const hasChanged = this.applyFileMessages(absoluteFilePath, result.messages);
 
     // Saving was paused for this file, so catch up now
     return hasChanged || (wasUnparsed && this.unparsedFiles.size === 0);
@@ -334,10 +314,7 @@ export default class CatalogManager implements Disposable {
   ): boolean {
     const prevFileMessages = this.sourceMessagesByFile.get(absoluteFilePath);
     const nextFileMessages = groupSourceMessagesById(messages);
-    const affectedIds = new Set([
-      ...(prevFileMessages?.keys() ?? []),
-      ...nextFileMessages.keys()
-    ]);
+    const affectedIds = new Set([...(prevFileMessages?.keys() ?? []), ...nextFileMessages.keys()]);
 
     if (nextFileMessages.size > 0) {
       this.sourceMessagesByFile.set(absoluteFilePath, nextFileMessages);
@@ -370,27 +347,19 @@ export default class CatalogManager implements Disposable {
       this.rebuildMessageById(id);
     }
 
-    const changed = this.haveMessagesChangedForFile(
-      prevFileMessages,
-      nextFileMessages
-    );
+    const changed = this.haveMessagesChangedForFile(prevFileMessages, nextFileMessages);
     return changed;
   }
 
   private rebuildMessageById(id: string): void {
-    const sourceMessages = Array.from(
-      this.sourceMessagesById.get(id)?.values() ?? []
-    ).flat();
+    const sourceMessages = Array.from(this.sourceMessagesById.get(id)?.values() ?? []).flat();
 
     if (sourceMessages.length === 0) {
       this.messagesById.delete(id);
       return;
     }
 
-    this.messagesById.set(
-      id,
-      aggregateMessage(id, sourceMessages, this.messagesById.get(id))
-    );
+    this.messagesById.set(id, aggregateMessage(id, sourceMessages, this.messagesById.get(id)));
   }
 
   private haveMessagesChangedForFile(
@@ -414,12 +383,7 @@ export default class CatalogManager implements Disposable {
         return true;
       }
 
-      if (
-        !this.areSourceMessageArraysEqual(
-          prevSourceMessages,
-          nextSourceMessages
-        )
-      ) {
+      if (!this.areSourceMessageArraysEqual(prevSourceMessages, nextSourceMessages)) {
         return true; // Early exit on first difference
       }
     }
@@ -433,9 +397,7 @@ export default class CatalogManager implements Disposable {
   ): boolean {
     return (
       messages1.length === messages2.length &&
-      messages1.every((message, index) =>
-        this.areSourceMessagesEqual(message, messages2[index])
-      )
+      messages1.every((message, index) => this.areSourceMessagesEqual(message, messages2[index]))
     );
   }
 
@@ -483,13 +445,10 @@ export default class CatalogManager implements Disposable {
       ? this.messagesById
       : this.translationsByTargetLocale.get(locale);
 
-    await persister.write(
-      getLocaleMessages(this.messagesById, localeMessages, isSourceLocale),
-      {
-        locale,
-        sourceMessagesById: this.messagesById
-      }
-    );
+    await persister.write(getLocaleMessages(this.messagesById, localeMessages, isSourceLocale), {
+      locale,
+      sourceMessagesById: this.messagesById
+    });
 
     // Update timestamps
     const newTime = await persister.getLastModified(locale);
@@ -537,9 +496,7 @@ export default class CatalogManager implements Disposable {
       ...this.unparsedFiles
     ]);
     // Stable file order keeps catalog ties independent of event timing.
-    for (const event of expandedEvents.toSorted((a, b) =>
-      a.path.localeCompare(b.path, 'en')
-    )) {
+    for (const event of expandedEvents.toSorted((a, b) => a.path.localeCompare(b.path, 'en'))) {
       const hasChanged = await this.processFile(event.path);
       changed ||= hasChanged;
     }

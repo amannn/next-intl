@@ -5,12 +5,7 @@ import type {
   RoutingConfigLocalizedNavigation,
   RoutingConfigSharedNavigation
 } from '../../routing/config.ts';
-import type {
-  DomainsConfig,
-  LocalePrefixMode,
-  Locales,
-  Pathnames
-} from '../../routing/types.ts';
+import type {DomainsConfig, LocalePrefixMode, Locales, Pathnames} from '../../routing/types.ts';
 import createSharedNavigationFns from '../shared/createSharedNavigationFns.tsx';
 import syncLocaleCookie from '../shared/syncLocaleCookie.ts';
 import {getRoute} from '../shared/utils.ts';
@@ -23,28 +18,13 @@ export default function createNavigation<
   const AppDomains extends DomainsConfig<AppLocales> = never
 >(
   routing?: [AppPathnames] extends [never]
-    ? | RoutingConfigSharedNavigation<
-          AppLocales,
-          AppLocalePrefixMode,
-          AppDomains
-        >
-      | undefined
-    : RoutingConfigLocalizedNavigation<
-        AppLocales,
-        AppLocalePrefixMode,
-        AppPathnames,
-        AppDomains
-      >
+    ? RoutingConfigSharedNavigation<AppLocales, AppLocalePrefixMode, AppDomains> | undefined
+    : RoutingConfigLocalizedNavigation<AppLocales, AppLocalePrefixMode, AppPathnames, AppDomains>
 ) {
-  const {Link, config, getPathname, ...redirects} = createSharedNavigationFns(
-    useLocale,
-    routing
-  );
+  const {Link, config, getPathname, ...redirects} = createSharedNavigationFns(useLocale, routing);
 
   /** @see https://next-intl.dev/docs/routing/navigation#usepathname */
-  function usePathname(): [AppPathnames] extends [never]
-    ? string
-    : keyof AppPathnames {
+  function usePathname(): [AppPathnames] extends [never] ? string : keyof AppPathnames {
     const pathname = useBasePathname(config);
     const locale = useLocale();
 
@@ -70,10 +50,9 @@ export default function createNavigation<
     const curLocale = useLocale();
 
     return useMemo(() => {
-      function createHandler<
-        Options,
-        Fn extends (href: string, options?: Options) => void
-      >(fn: Fn) {
+      function createHandler<Options, Fn extends (href: string, options?: Options) => void>(
+        fn: Fn
+      ) {
         return function handler(
           href: Parameters<typeof getPathname>[0]['href'],
           options?: Partial<Options> & {locale?: Locale}
@@ -107,20 +86,15 @@ export default function createNavigation<
       return {
         ...router,
         /** @see https://next-intl.dev/docs/routing/navigation#userouter */
-        push: createHandler<
-          Parameters<typeof router.push>[1],
-          typeof router.push
-        >(router.push),
+        push: createHandler<Parameters<typeof router.push>[1], typeof router.push>(router.push),
         /** @see https://next-intl.dev/docs/routing/navigation#userouter */
-        replace: createHandler<
-          Parameters<typeof router.replace>[1],
-          typeof router.replace
-        >(router.replace),
+        replace: createHandler<Parameters<typeof router.replace>[1], typeof router.replace>(
+          router.replace
+        ),
         /** @see https://next-intl.dev/docs/routing/navigation#userouter */
-        prefetch: createHandler<
-          Parameters<typeof router.prefetch>[1],
-          typeof router.prefetch
-        >(router.prefetch)
+        prefetch: createHandler<Parameters<typeof router.prefetch>[1], typeof router.prefetch>(
+          router.prefetch
+        )
       };
     }, [curLocale, router]);
   }

@@ -82,9 +82,7 @@ describe('getNormalizedPathname', () => {
 
 describe('getRouteParams', () => {
   it('returns undefined for non-matching paths', () => {
-    expect(
-      getRouteParams('/users/[userId]-[userName]', '/posts/42')
-    ).toBeUndefined();
+    expect(getRouteParams('/users/[userId]-[userName]', '/posts/42')).toBeUndefined();
     expect(getRouteParams('/users/[userId]', '/posts/42')).toBeUndefined();
     expect(
       getRouteParams('/users/[userId]/posts/[postId]', '/users/23/comments/42')
@@ -92,24 +90,26 @@ describe('getRouteParams', () => {
   });
 
   it('returns an object with parameters for matching paths', () => {
-    expect(
-      getRouteParams('/users/[userId]-[userName]', '/users/23-jane')
-    ).toEqual({userId: '23', userName: 'jane'});
+    expect(getRouteParams('/users/[userId]-[userName]', '/users/23-jane')).toEqual({
+      userId: '23',
+      userName: 'jane'
+    });
     expect(getRouteParams('/users/[userId]', '/users/23')).toEqual({
       userId: '23'
     });
-    expect(
-      getRouteParams('/users/[userId]/posts/[postId]', '/users/23/posts/42')
-    ).toEqual({userId: '23', postId: '42'});
+    expect(getRouteParams('/users/[userId]/posts/[postId]', '/users/23/posts/42')).toEqual({
+      userId: '23',
+      postId: '42'
+    });
   });
 
   it('assigns values of a segment with several params next to other params', () => {
-    expect(
-      getRouteParams(
-        '/[category]/v[major]-[minor]/[...rest]',
-        '/shoes/v1-2/a/b'
-      )
-    ).toEqual({category: 'shoes', major: '1', minor: '2', '...rest': 'a/b'});
+    expect(getRouteParams('/[category]/v[major]-[minor]/[...rest]', '/shoes/v1-2/a/b')).toEqual({
+      category: 'shoes',
+      major: '1',
+      minor: '2',
+      '...rest': 'a/b'
+    });
   });
 
   it('handles special characters in parameter values', () => {
@@ -122,19 +122,11 @@ describe('getRouteParams', () => {
   });
 
   it('handles arrays', () => {
-    expect(
-      getRouteParams(
-        '/categories/[...categories]',
-        '/categories/clothing/t-shirts'
-      )
-    ).toEqual({
+    expect(getRouteParams('/categories/[...categories]', '/categories/clothing/t-shirts')).toEqual({
       '...categories': 'clothing/t-shirts'
     });
     expect(
-      getRouteParams(
-        '/categories/[[...categories]]',
-        '/categories/clothing/t-shirts'
-      )
+      getRouteParams('/categories/[[...categories]]', '/categories/clothing/t-shirts')
     ).toEqual({
       '...categories': 'clothing/t-shirts'
     });
@@ -149,9 +141,7 @@ describe('getRouteParams', () => {
 describe('formatPathname', () => {
   it('returns the template if no params are provided', () => {
     expect(formatPathnameTemplate('/users')).toBe('/users');
-    expect(formatPathnameTemplate('/users/[userId]-[userName]')).toBe(
-      '/users/[userId]-[userName]'
-    );
+    expect(formatPathnameTemplate('/users/[userId]-[userName]')).toBe('/users/[userId]-[userName]');
     expect(formatPathnameTemplate('/users/[userId]/posts/[postId]')).toBe(
       '/users/[userId]/posts/[postId]'
     );
@@ -164,9 +154,7 @@ describe('formatPathname', () => {
         userName: 'jane'
       })
     ).toBe('/users/23-jane');
-    expect(formatPathnameTemplate('/users/[userId]', {userId: '23'})).toBe(
-      '/users/23'
-    );
+    expect(formatPathnameTemplate('/users/[userId]', {userId: '23'})).toBe('/users/23');
     expect(
       formatPathnameTemplate('/users/[userId]/posts/[postId]', {
         userId: '23',
@@ -183,9 +171,9 @@ describe('formatPathname', () => {
         extra: 'param'
       })
     ).toBe('/users/23-jane');
-    expect(
-      formatPathnameTemplate('/users/[userId]', {userId: '23', extra: 'param'})
-    ).toBe('/users/23');
+    expect(formatPathnameTemplate('/users/[userId]', {userId: '23', extra: 'param'})).toBe(
+      '/users/23'
+    );
     expect(
       formatPathnameTemplate('/users/[userId]/posts/[postId]', {
         userId: '23',
@@ -196,21 +184,17 @@ describe('formatPathname', () => {
   });
 
   it('does not encode special characters in parameter values', () => {
-    expect(
-      formatPathnameTemplate('/users/[userId]', {userId: '23%20jane'})
-    ).toBe('/users/23%20jane');
-    expect(formatPathnameTemplate('/users/[userId]', {userId: '23/42'})).toBe(
-      '/users/23/42'
+    expect(formatPathnameTemplate('/users/[userId]', {userId: '23%20jane'})).toBe(
+      '/users/23%20jane'
     );
+    expect(formatPathnameTemplate('/users/[userId]', {userId: '23/42'})).toBe('/users/23/42');
   });
 
   it('fills optional catch-all segments', () => {
-    expect(
-      formatPathnameTemplate('/categories/[[...slug]]', {'...slug': 'a/b'})
-    ).toBe('/categories/a/b');
-    expect(
-      formatPathnameTemplate('/categories/[[...slug]]', {'...slug': ''})
-    ).toBe('/categories/');
+    expect(formatPathnameTemplate('/categories/[[...slug]]', {'...slug': 'a/b'})).toBe(
+      '/categories/a/b'
+    );
+    expect(formatPathnameTemplate('/categories/[[...slug]]', {'...slug': ''})).toBe('/categories/');
   });
 
   it('does not substitute placeholders that come from parameter values', () => {
@@ -224,12 +208,8 @@ describe('formatPathname', () => {
   });
 
   it('keeps `$` patterns in parameter values literally', () => {
-    expect(formatPathnameTemplate('/users/[userId]', {userId: 'a$&b'})).toBe(
-      '/users/a$&b'
-    );
-    expect(formatPathnameTemplate('/users/[userId]', {userId: "$'`$1"})).toBe(
-      "/users/$'`$1"
-    );
+    expect(formatPathnameTemplate('/users/[userId]', {userId: 'a$&b'})).toBe('/users/a$&b');
+    expect(formatPathnameTemplate('/users/[userId]', {userId: "$'`$1"})).toBe("/users/$'`$1");
   });
 });
 
@@ -262,10 +242,7 @@ describe('getInternalTemplate', () => {
   });
 
   it('prefers a template from the current locale', () => {
-    expect(getInternalTemplate(pathnames, '/external/2', 'it')).toEqual([
-      'it',
-      '/internal/[id]'
-    ]);
+    expect(getInternalTemplate(pathnames, '/external/2', 'it')).toEqual(['it', '/internal/[id]']);
   });
 
   it('prefers a static internal pathname over an overlapping dynamic one when the dynamic route is declared first', () => {
@@ -278,9 +255,10 @@ describe('getInternalTemplate', () => {
       }
     };
 
-    expect(
-      getInternalTemplate(pathnamesDynamicFirst, '/news/just-in', 'de')
-    ).toEqual([undefined, '/news/just-in']);
+    expect(getInternalTemplate(pathnamesDynamicFirst, '/news/just-in', 'de')).toEqual([
+      undefined,
+      '/news/just-in'
+    ]);
   });
 
   it('prefers a static internal pathname over an overlapping dynamic one when the static route is declared first', () => {
@@ -293,9 +271,10 @@ describe('getInternalTemplate', () => {
       }
     };
 
-    expect(
-      getInternalTemplate(pathnamesStaticFirst, '/news/just-in', 'de')
-    ).toEqual([undefined, '/news/just-in']);
+    expect(getInternalTemplate(pathnamesStaticFirst, '/news/just-in', 'de')).toEqual([
+      undefined,
+      '/news/just-in'
+    ]);
   });
 });
 
@@ -321,9 +300,7 @@ describe('getPathnameMatch', () => {
   });
 
   it('does not confuse unrelated parts of the pathname with a locale', () => {
-    expect(
-      getPathnameMatch('/de/ats', ['de', 'de-at'], {mode: 'always'})
-    ).toEqual({
+    expect(getPathnameMatch('/de/ats', ['de', 'de-at'], {mode: 'always'})).toEqual({
       locale: 'de',
       prefix: '/de',
       exact: true,

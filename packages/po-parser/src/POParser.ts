@@ -77,9 +77,7 @@ export default class POParser {
         if (line.startsWith(POParser.QUOTE)) {
           const rawMetaLine = POParser.extractQuotedString(line, state);
           const metaLine = POParser.unescape(rawMetaLine);
-          const cleaned = metaLine.endsWith('\n')
-            ? metaLine.slice(0, -1)
-            : metaLine;
+          const cleaned = metaLine.endsWith('\n') ? metaLine.slice(0, -1) : metaLine;
 
           const separatorIndex = cleaned.indexOf(POParser.META_SEPARATOR);
           if (separatorIndex > 0) {
@@ -88,10 +86,7 @@ export default class POParser {
             meta[key] = value;
           }
         } else {
-          POParser.throwWithLine(
-            'Encountered unexpected non-quoted metadata line',
-            line
-          );
+          POParser.throwWithLine('Encountered unexpected non-quoted metadata line', line);
         }
       } else {
         // Unsupported comment types
@@ -102,18 +97,13 @@ export default class POParser {
           );
         }
         if (POParser.lineStartsWithPrefix(line, POParser.COMMENTS.PREVIOUS)) {
-          POParser.throwWithLine(
-            'Previous string key comments (#|) are not supported',
-            line
-          );
+          POParser.throwWithLine('Previous string key comments (#|) are not supported', line);
         }
 
         // Flag comments
         if (POParser.lineStartsWithPrefix(line, POParser.COMMENTS.FLAG)) {
           entry = POParser.ensureEntry(entry);
-          const flagsText = line
-            .substring(POParser.COMMENTS.FLAG.length)
-            .trim();
+          const flagsText = line.substring(POParser.COMMENTS.FLAG.length).trim();
           entry.flags = flagsText
             .split(',')
             .map((flag) => flag.trim())
@@ -147,18 +137,14 @@ export default class POParser {
         // Extracted comments
         if (POParser.lineStartsWithPrefix(line, POParser.COMMENTS.EXTRACTED)) {
           entry = POParser.ensureEntry(entry);
-          const comment = line
-            .substring(POParser.COMMENTS.EXTRACTED.length)
-            .trim();
+          const comment = line.substring(POParser.COMMENTS.EXTRACTED.length).trim();
           entry.extractedComments ??= [];
           entry.extractedComments.push(comment);
           continue;
         }
 
         // Check for unsupported features
-        if (
-          POParser.lineStartsWithPrefix(line, POParser.KEYWORDS.MSGID_PLURAL)
-        ) {
+        if (POParser.lineStartsWithPrefix(line, POParser.KEYWORDS.MSGID_PLURAL)) {
           POParser.throwWithLine(
             'Plural forms (msgid_plural) are not supported, use ICU pluralization instead',
             line
@@ -182,10 +168,7 @@ export default class POParser {
         if (POParser.lineStartsWithPrefix(line, POParser.KEYWORDS.MSGID)) {
           entry = POParser.ensureEntry(entry);
           entry.msgid = POParser.unescape(
-            POParser.extractQuotedString(
-              line.substring(POParser.KEYWORDS.MSGID.length + 1),
-              state
-            )
+            POParser.extractQuotedString(line.substring(POParser.KEYWORDS.MSGID.length + 1), state)
           );
           lastKeyword = 'msgid';
 
@@ -201,10 +184,7 @@ export default class POParser {
         if (POParser.lineStartsWithPrefix(line, POParser.KEYWORDS.MSGSTR)) {
           entry = POParser.ensureEntry(entry);
           entry.msgstr = POParser.unescape(
-            POParser.extractQuotedString(
-              line.substring(POParser.KEYWORDS.MSGSTR.length + 1),
-              state
-            )
+            POParser.extractQuotedString(line.substring(POParser.KEYWORDS.MSGSTR.length + 1), state)
           );
           lastKeyword = 'msgstr';
 
@@ -221,9 +201,7 @@ export default class POParser {
           if (!entry || !lastKeyword || entry[lastKeyword] == null) {
             POParser.throwWithLine('Encountered unexpected quoted line', line);
           }
-          entry[lastKeyword] += POParser.unescape(
-            POParser.extractQuotedString(line, state)
-          );
+          entry[lastKeyword] += POParser.unescape(POParser.extractQuotedString(line, state));
         }
       }
     }
@@ -239,10 +217,7 @@ export default class POParser {
     };
   }
 
-  private static isMetaEntry(
-    entry: Partial<Entry>,
-    messages: Array<Entry>
-  ): boolean {
+  private static isMetaEntry(entry: Partial<Entry>, messages: Array<Entry>): boolean {
     return messages.length === 0 && entry.msgid === '' && entry.msgstr === '';
   }
 
@@ -251,12 +226,8 @@ export default class POParser {
 
     // Metadata
     if (catalog.meta) {
-      lines.push(
-        `${POParser.KEYWORDS.MSGID} ${POParser.QUOTE}${POParser.QUOTE}`
-      );
-      lines.push(
-        `${POParser.KEYWORDS.MSGSTR} ${POParser.QUOTE}${POParser.QUOTE}`
-      );
+      lines.push(`${POParser.KEYWORDS.MSGID} ${POParser.QUOTE}${POParser.QUOTE}`);
+      lines.push(`${POParser.KEYWORDS.MSGSTR} ${POParser.QUOTE}${POParser.QUOTE}`);
       for (const [key, value] of Object.entries(catalog.meta)) {
         lines.push(
           `${POParser.QUOTE}${key}${POParser.META_SEPARATOR} ${POParser.escape(
@@ -290,11 +261,7 @@ export default class POParser {
         }
 
         if (entry.flags && entry.flags.length > 0) {
-          lines.push(
-            `${POParser.COMMENTS.FLAG} ${entry.flags.join(
-              POParser.FLAG_SEPARATOR
-            )}`
-          );
+          lines.push(`${POParser.COMMENTS.FLAG} ${entry.flags.join(POParser.FLAG_SEPARATOR)}`);
         }
 
         if (entry.msgctxt) {
@@ -339,17 +306,13 @@ export default class POParser {
     return content.split('\n');
   }
 
-  private static ensureEntry(
-    entry: Partial<Entry> | undefined
-  ): Partial<Entry> {
+  private static ensureEntry(entry: Partial<Entry> | undefined): Partial<Entry> {
     return entry || {};
   }
 
   private static finishEntry(entry: Partial<Entry>): Entry {
     if (entry.msgid == null || entry.msgstr == null) {
-      throw new Error(
-        'Incomplete message entry: both msgid and msgstr are required'
-      );
+      throw new Error('Incomplete message entry: both msgid and msgstr are required');
     }
 
     return {

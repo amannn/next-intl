@@ -16,12 +16,7 @@ export default function getLintConfig({
 }: OxlintConfig = {}): OxlintConfig {
   return {
     plugins: ['eslint', 'typescript', 'unicorn', 'oxc', 'react', ...plugins],
-    ignorePatterns: [
-      '**/dist/**',
-      '**/.next/**',
-      '**/next-env.d.ts',
-      ...ignorePatterns
-    ],
+    ignorePatterns: ['**/dist/**', '**/.next/**', '**/next-env.d.ts', ...ignorePatterns],
     options: {
       typeAware: true,
       typeCheck: true,

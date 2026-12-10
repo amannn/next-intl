@@ -8,14 +8,9 @@ type Return = ReturnType<typeof getServerExtractor>;
 // Call signature 1: `getExtracted(namespace)`
 function getExtractedImpl(namespace?: string): Promise<Return>;
 // Call signature 2: `getExtracted({locale, namespace})`
-function getExtractedImpl(opts?: {
-  locale: Locale;
-  namespace?: string;
-}): Promise<Return>;
+function getExtractedImpl(opts?: {locale: Locale; namespace?: string}): Promise<Return>;
 // Implementation
-async function getExtractedImpl(
-  namespaceOrOpts?: string | {locale: Locale; namespace?: string}
-) {
+async function getExtractedImpl(namespaceOrOpts?: string | {locale: Locale; namespace?: string}) {
   let namespace: string | undefined;
   let locale: Locale | undefined;
 

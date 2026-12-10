@@ -24,9 +24,7 @@ function getServerExtractorImpl(
     );
   }
 
-  function translateFn(
-    ...[message, values, formats]: Parameters<Return>
-  ): string {
+  function translateFn(...[message, values, formats]: Parameters<Return>): string {
     return t(
       undefined,
       values,

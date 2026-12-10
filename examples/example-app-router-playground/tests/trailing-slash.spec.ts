@@ -19,12 +19,10 @@ it('redirects a localized pathname correctly', async ({request}) => {
 });
 
 it('redirects a page with a missing trailing slash', async ({request}) => {
-  expect((await request.get('/de', {maxRedirects: 0})).headers().location).toBe(
-    '/de/'
+  expect((await request.get('/de', {maxRedirects: 0})).headers().location).toBe('/de/');
+  expect((await request.get('/de/client', {maxRedirects: 0})).headers().location).toBe(
+    '/de/client/'
   );
-  expect(
-    (await request.get('/de/client', {maxRedirects: 0})).headers().location
-  ).toBe('/de/client/');
 });
 
 it('renders page content', async ({page}) => {
@@ -41,9 +39,10 @@ it('renders links correctly', async ({page}) => {
     'href',
     '/de/client/'
   );
-  await expect(
-    page.getByRole('link', {name: 'Verschachtelte Seite'})
-  ).toHaveAttribute('href', '/de/verschachtelt/');
+  await expect(page.getByRole('link', {name: 'Verschachtelte Seite'})).toHaveAttribute(
+    'href',
+    '/de/verschachtelt/'
+  );
 });
 
 it('returns alternate links correctly', async ({request}) => {

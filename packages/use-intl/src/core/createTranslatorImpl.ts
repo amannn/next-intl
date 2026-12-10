@@ -1,14 +1,11 @@
 import type AbstractIntlMessages from './AbstractIntlMessages.ts';
-import type {InitializedIntlConfig} from './IntlConfig.ts';
-import type {NestedKeyOf} from './MessageKeys.ts';
 import createBaseTranslator from './createBaseTranslator.ts';
 import type {Formatters, IntlCache} from './formatters.ts';
+import type {InitializedIntlConfig} from './IntlConfig.ts';
+import type {NestedKeyOf} from './MessageKeys.ts';
 import resolveNamespace from './resolveNamespace.ts';
 
-export type CreateTranslatorImplProps<Messages> = Omit<
-  InitializedIntlConfig,
-  'messages'
-> & {
+export type CreateTranslatorImplProps<Messages> = Omit<InitializedIntlConfig, 'messages'> & {
   namespace: string;
   messages: Messages;
   formatters: Formatters;
@@ -18,10 +15,7 @@ export type CreateTranslatorImplProps<Messages> = Omit<
 export default function createTranslatorImpl<
   Messages extends AbstractIntlMessages,
   NestedKey extends NestedKeyOf<Messages>
->(
-  {messages, namespace, ...rest}: CreateTranslatorImplProps<Messages>,
-  namespacePrefix: string
-) {
+>({messages, namespace, ...rest}: CreateTranslatorImplProps<Messages>, namespacePrefix: string) {
   // The `namespacePrefix` is part of the type system.
   // See the comment in the function invocation.
   messages = messages[namespacePrefix] as Messages;

@@ -140,10 +140,7 @@ const input = {
   'two.one.one': '2.1.1'
 };
 
-const output = Object.entries(input).reduce(
-  (acc, [key, value]) => set(acc, key, value),
-  {}
-);
+const output = Object.entries(input).reduce((acc, [key, value]) => set(acc, key, value), {});
 ```
 
 **Output:**
@@ -387,9 +384,7 @@ If you need to combine shared tags with values from your component, you can merg
 ```js
 function UserPage({username}) {
   const t = useTranslations('UserPage');
-  return (
-    <RichText>{(tags) => t.rich('description', {...tags, username})}</RichText>
-  );
+  return <RichText>{(tags) => t.rich('description', {...tags, username})}</RichText>;
 }
 ```
 

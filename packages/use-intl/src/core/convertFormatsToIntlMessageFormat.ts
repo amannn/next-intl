@@ -1,7 +1,4 @@
-import {
-  type Formats as IntlFormats,
-  IntlMessageFormat
-} from 'intl-messageformat';
+import {type Formats as IntlFormats, IntlMessageFormat} from 'intl-messageformat';
 import type Formats from './Formats.ts';
 import type TimeZone from './TimeZone.ts';
 
@@ -17,12 +14,8 @@ export default function convertFormatsToIntlMessageFormat(
   inlineFormats?: Formats,
   timeZone?: TimeZone
 ): Partial<IntlFormats> {
-  const mfDateDefaults = IntlMessageFormat.formats.date as NonNullable<
-    Formats['dateTime']
-  >;
-  const mfTimeDefaults = IntlMessageFormat.formats.time as NonNullable<
-    Formats['dateTime']
-  >;
+  const mfDateDefaults = IntlMessageFormat.formats.date as NonNullable<Formats['dateTime']>;
+  const mfTimeDefaults = IntlMessageFormat.formats.time as NonNullable<Formats['dateTime']>;
 
   const dateTimeFormats = {
     ...globalFormats?.dateTime,

@@ -1,6 +1,6 @@
-import {routing} from './i18n/routing';
 import createMiddleware from 'next-intl/middleware';
 import {NextRequest, NextResponse} from 'next/server';
+import {routing} from './i18n/routing';
 
 export default async function middleware(request: NextRequest) {
   const handleI18nRouting = createMiddleware(routing);
@@ -15,10 +15,9 @@ export default async function middleware(request: NextRequest) {
     const pathname = '/' + rest.join('/');
 
     if (pathname === '/about' && request.cookies.get('v2')?.value === 'true') {
-      response = NextResponse.rewrite(
-        new URL(`/${locale}/about/v2`, request.url),
-        {headers: response.headers}
-      );
+      response = NextResponse.rewrite(new URL(`/${locale}/about/v2`, request.url), {
+        headers: response.headers
+      });
     }
   }
 

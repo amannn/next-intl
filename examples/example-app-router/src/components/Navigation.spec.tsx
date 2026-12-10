@@ -21,10 +21,7 @@ jest.mock('next/navigation', () => ({
 
 it('renders', () => {
   render(
-    <NextIntlClientProvider
-      locale="en"
-      messages={pick(messages, ['Navigation', 'LocaleSwitcher'])}
-    >
+    <NextIntlClientProvider locale="en" messages={pick(messages, ['Navigation', 'LocaleSwitcher'])}>
       <Navigation />
     </NextIntlClientProvider>
   );

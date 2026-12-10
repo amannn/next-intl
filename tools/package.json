@@ -1,16 +1,16 @@
 {
   "name": "tools",
-  "private": true,
-  "type": "module",
   "version": "1.0.0",
+  "private": true,
   "description": "Shared tools for the repo",
+  "keywords": [],
+  "license": "MIT",
+  "author": "Jan Amann",
+  "type": "module",
   "main": "src/index.ts",
   "scripts": {
     "lint": "vp lint && vp fmt --check"
   },
-  "keywords": [],
-  "author": "Jan Amann",
-  "license": "MIT",
   "devDependencies": {
     "@types/node": "^22.0.0",
     "vite-plus": "^1.9.0"

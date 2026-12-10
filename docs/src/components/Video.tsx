@@ -3,10 +3,7 @@ import clsx from 'clsx';
 import {ComponentProps, useEffect, useRef, useState} from 'react';
 import useIsMobile from '../hooks/useIsMobile';
 
-export default function Video({
-  className,
-  ...props
-}: Omit<ComponentProps<'video'>, 'controls'>) {
+export default function Video({className, ...props}: Omit<ComponentProps<'video'>, 'controls'>) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const isMobile = useIsMobile();
@@ -78,18 +75,12 @@ export default function Video({
           aria-label={isPlaying ? 'Pause video' : 'Play video'}
           className={clsx(
             'absolute inset-0 flex items-center justify-center rounded-lg bg-black/10 transition-all hover:bg-black/20',
-            isPlaying
-              ? 'transition-duration-500 opacity-0'
-              : 'transition-duration-200 opacity-100'
+            isPlaying ? 'transition-duration-500 opacity-0' : 'transition-duration-200 opacity-100'
           )}
           onClick={onTogglePlay}
           type="button"
         >
-          <svg
-            className="h-16 w-16 text-white"
-            fill="currentColor"
-            viewBox="0 0 24 24"
-          >
+          <svg className="h-16 w-16 text-white" fill="currentColor" viewBox="0 0 24 24">
             <path d="M8 5v14l11-7z" />
           </svg>
         </button>

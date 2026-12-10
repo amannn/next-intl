@@ -7,9 +7,7 @@ vi.mock('use-intl/core');
 
 vi.mock('next-intl/config', () => ({
   default: async () =>
-    (
-      (await vi.importActual('../../../src/server/react-server')) as any
-    ).getRequestConfig({
+    ((await vi.importActual('../../../src/server/react-server')) as any).getRequestConfig({
       locale: 'en',
       timeZone: 'Europe/London',
       messages: {

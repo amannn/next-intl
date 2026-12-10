@@ -9,9 +9,7 @@ async function getLocaleCookieValue(page: Page) {
   return cookies.find((cur) => cur.name === 'NEXT_LOCALE')?.value;
 }
 
-it('can switch the locale and update the cookie without JavaScript', async ({
-  page
-}) => {
+it('can switch the locale and update the cookie without JavaScript', async ({page}) => {
   await page.goto('/');
   await expect(page.getByTestId('locale')).toHaveText('en');
   expect(await getLocaleCookieValue(page)).toBeUndefined();

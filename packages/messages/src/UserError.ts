@@ -22,6 +22,8 @@ export default class UserError extends Error {
 }
 
 export type UserErrorCode =
-  'MALFORMED_CATALOG' | 'MESSAGES_DIR_NOT_FOUND' | 'MISSING_SOURCE_CATALOG';
+  | 'MALFORMED_CATALOG'
+  | 'MESSAGES_DIR_NOT_FOUND'
+  | 'MISSING_SOURCE_CATALOG';
 
 export type UserErrorDetails = string | {heading: string; items: Array<string>};

@@ -13,9 +13,7 @@ let watcher: SourceFileWatcher | undefined;
 
 const runOnce = once('_NEXT_INTL_EXTRACT');
 
-export default function initExtractionCompiler(
-  extractorConfig?: ExtractorConfig
-) {
+export default function initExtractionCompiler(extractorConfig?: ExtractorConfig) {
   if (!extractorConfig || !hasLocalesToExtract(extractorConfig)) {
     return;
   }
@@ -59,9 +57,7 @@ export default function initExtractionCompiler(
 
       extraction = watcherReady.then(() => target.extractAll());
     } else {
-      extraction = extractMessages(extractorConfig, {projectRoot, warn}).then(
-        () => {}
-      );
+      extraction = extractMessages(extractorConfig, {projectRoot, warn}).then(() => {});
     }
 
     // Fire-and-forget: Start extraction, don't block config return.
@@ -74,9 +70,7 @@ export default function initExtractionCompiler(
       // Next.js exits with 0 once the build is done, so failing loudly here is
       // the only way to keep a build from passing with outdated catalogs
       extraction.catch((error: unknown) => {
-        console.error(
-          formatMessage(error instanceof Error ? error.message : String(error))
-        );
+        console.error(formatMessage(error instanceof Error ? error.message : String(error)));
         process.exit(1);
       });
     } else {

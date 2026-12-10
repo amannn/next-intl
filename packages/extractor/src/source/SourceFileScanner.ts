@@ -25,14 +25,10 @@ export default class SourceFileScanner {
     return acc;
   }
 
-  public static async getSourceFiles(
-    srcPaths: Array<string>
-  ): Promise<Set<string>> {
+  public static async getSourceFiles(srcPaths: Array<string>): Promise<Set<string>> {
     const files = (
       await Promise.all(
-        srcPaths.map((srcPath) =>
-          SourceFileScanner.walkSourceFiles(srcPath, srcPaths)
-        )
+        srcPaths.map((srcPath) => SourceFileScanner.walkSourceFiles(srcPath, srcPaths))
       )
     ).flat();
     return new Set(files);

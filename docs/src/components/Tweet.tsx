@@ -1,11 +1,6 @@
 'use client';
 
-import {
-  EmbeddedTweet,
-  TweetNotFound,
-  TweetSkeleton,
-  useTweet
-} from 'react-tweet';
+import {EmbeddedTweet, TweetNotFound, TweetSkeleton, useTweet} from 'react-tweet';
 import type {Tweet as TweetData} from 'react-tweet/api';
 
 type Props = {

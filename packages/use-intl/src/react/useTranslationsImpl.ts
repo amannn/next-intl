@@ -1,9 +1,9 @@
 import {useMemo} from 'react';
-import type AbstractIntlMessages from '../core/AbstractIntlMessages.ts';
-import type {NestedKeyOf} from '../core/MessageKeys.ts';
-import createBaseTranslator from '../core/createBaseTranslator.ts';
-import resolveNamespace from '../core/resolveNamespace.ts';
 import {IntlError, IntlErrorCode} from '../core.ts';
+import type AbstractIntlMessages from '../core/AbstractIntlMessages.ts';
+import createBaseTranslator from '../core/createBaseTranslator.ts';
+import type {NestedKeyOf} from '../core/MessageKeys.ts';
+import resolveNamespace from '../core/resolveNamespace.ts';
 import useIntlContext from './useIntlContext.ts';
 
 let hasWarnedForMissingTimezone = false;
@@ -12,11 +12,7 @@ const isServer = typeof window === 'undefined';
 export default function useTranslationsImpl<
   Messages extends AbstractIntlMessages,
   NestedKey extends NestedKeyOf<Messages>
->(
-  allMessagesPrefixed: Messages,
-  namespacePrefixed: NestedKey,
-  namespacePrefix: string
-) {
+>(allMessagesPrefixed: Messages, namespacePrefixed: NestedKey, namespacePrefix: string) {
   const {
     cache,
     formats: globalFormats,
@@ -30,10 +26,7 @@ export default function useTranslationsImpl<
   // The `namespacePrefix` is part of the type system.
   // See the comment in the hook invocation.
   const allMessages = allMessagesPrefixed[namespacePrefix] as Messages;
-  const namespace = resolveNamespace(
-    namespacePrefixed,
-    namespacePrefix
-  ) as NestedKey;
+  const namespace = resolveNamespace(namespacePrefixed, namespacePrefix) as NestedKey;
 
   if (!timeZone && !hasWarnedForMissingTimezone && isServer) {
     // oxlint-disable-next-line react/globals

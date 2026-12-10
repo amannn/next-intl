@@ -9,9 +9,7 @@ function stripTrailingSlash(dirPath: string): string {
   }
 }
 
-export function normalizeMessagesCatalogPaths(
-  messagesPath: string | Array<string>
-): Array<string> {
+export function normalizeMessagesCatalogPaths(messagesPath: string | Array<string>): Array<string> {
   const rawPaths = Array.isArray(messagesPath) ? messagesPath : [messagesPath];
   return rawPaths
     .map((dirPath) => stripTrailingSlash(String(dirPath).trim()))
@@ -34,9 +32,7 @@ export default function normalizeExtractorConfig(
 
   if (extract !== undefined && extract !== true) {
     if (extract.sourceLocale) {
-      warn(
-        '`extract.sourceLocale` is deprecated in favor of `messages.sourceLocale`.'
-      );
+      warn('`extract.sourceLocale` is deprecated in favor of `messages.sourceLocale`.');
       sourceLocale = extract.sourceLocale;
     }
 

@@ -48,14 +48,10 @@ describe('bare directory (default layout)', () => {
     });
 
     expect(catalogs.map((catalog) => catalog.locale)).toEqual(['en', 'de']);
-    expect(catalogs[0].messages.map((message) => message.id)).toEqual([
-      'greeting'
-    ]);
+    expect(catalogs[0].messages.map((message) => message.id)).toEqual(['greeting']);
     expect(groups).toHaveLength(1);
     expect(groups[0].namespace).toBeUndefined();
-    expect(groups[0].resolveFile('fr')).toBe(
-      join(tmp.path, 'messages/fr.json')
-    );
+    expect(groups[0].resolveFile('fr')).toBe(join(tmp.path, 'messages/fr.json'));
   });
 });
 
@@ -78,14 +74,9 @@ describe('{locale}/{namespace} template', () => {
       'common.greeting'
     ]);
     expect(groups).toHaveLength(2);
-    expect(groups.map((group) => group.namespace!).sort()).toEqual([
-      'auth',
-      'common'
-    ]);
+    expect(groups.map((group) => group.namespace!).sort()).toEqual(['auth', 'common']);
     const commonGroup = groups.find((group) => group.namespace === 'common')!;
-    expect(commonGroup.resolveFile('fr')).toBe(
-      join(tmp.path, 'locales/fr/common.json')
-    );
+    expect(commonGroup.resolveFile('fr')).toBe(join(tmp.path, 'locales/fr/common.json'));
   });
 });
 
@@ -106,14 +97,9 @@ describe('{namespace}/{locale} template', () => {
       'auth.login',
       'common.greeting'
     ]);
-    expect(groups.map((group) => group.namespace!).sort()).toEqual([
-      'auth',
-      'common'
-    ]);
+    expect(groups.map((group) => group.namespace!).sort()).toEqual(['auth', 'common']);
     const authGroup = groups.find((group) => group.namespace === 'auth')!;
-    expect(authGroup.resolveFile('de')).toBe(
-      join(tmp.path, 'messages/auth/de.json')
-    );
+    expect(authGroup.resolveFile('de')).toBe(join(tmp.path, 'messages/auth/de.json'));
   });
 });
 
@@ -134,9 +120,7 @@ describe('template with a literal-suffixed capture', () => {
     });
 
     expect(catalogs.map((catalog) => catalog.locale)).toEqual(['en', 'de']);
-    expect(catalogs[0].messages.map((message) => message.id)).toEqual([
-      'welcome'
-    ]);
+    expect(catalogs[0].messages.map((message) => message.id)).toEqual(['welcome']);
     expect(groups).toHaveLength(1);
     expect(groups[0].namespace).toBeUndefined();
     expect(groups[0].resolveFile('fr')).toBe(
@@ -163,12 +147,8 @@ describe('split source/targets entries', () => {
     expect(catalogs.map((catalog) => catalog.locale)).toEqual(['en', 'de']);
     expect(catalogs[0].file).toBe(join(tmp.path, 'i18n/Messages.json'));
     expect(groups).toHaveLength(1);
-    expect(groups[0].resolveFile('en')).toBe(
-      join(tmp.path, 'i18n/Messages.json')
-    );
-    expect(groups[0].resolveFile('fr')).toBe(
-      join(tmp.path, 'i18n/Messages_fr.json')
-    );
+    expect(groups[0].resolveFile('en')).toBe(join(tmp.path, 'i18n/Messages.json'));
+    expect(groups[0].resolveFile('fr')).toBe(join(tmp.path, 'i18n/Messages_fr.json'));
   });
 
   it('prefers the source path when a target file resolves to the source locale', async () => {
@@ -207,17 +187,9 @@ describe('{code} token with messages.codes', () => {
       rootDir: tmp.path
     });
 
-    expect(catalogs.map((catalog) => catalog.locale).sort()).toEqual([
-      'de-AT',
-      'en',
-      'fr'
-    ]);
-    expect(groups[0].resolveFile('de-AT')).toBe(
-      join(tmp.path, 'res/values-de-rAT/strings.json')
-    );
-    expect(groups[0].resolveFile('fr')).toBe(
-      join(tmp.path, 'res/values-fr/strings.json')
-    );
+    expect(catalogs.map((catalog) => catalog.locale).sort()).toEqual(['de-AT', 'en', 'fr']);
+    expect(groups[0].resolveFile('de-AT')).toBe(join(tmp.path, 'res/values-de-rAT/strings.json'));
+    expect(groups[0].resolveFile('fr')).toBe(join(tmp.path, 'res/values-fr/strings.json'));
   });
 });
 
@@ -290,10 +262,7 @@ describe('shared-file codec', () => {
       'auth.login',
       'main.title'
     ]);
-    expect(groups.map((group) => group.namespace!).sort()).toEqual([
-      'auth',
-      'main'
-    ]);
+    expect(groups.map((group) => group.namespace!).sort()).toEqual(['auth', 'main']);
   });
 
   it('rejects a locale placeholder in the path', async () => {
@@ -351,9 +320,7 @@ describe('shared-file codec', () => {
 });
 
 describe('error handling', () => {
-  async function loadError(
-    options: Parameters<typeof loadCatalogGroups>[0]
-  ): Promise<UserError> {
+  async function loadError(options: Parameters<typeof loadCatalogGroups>[0]): Promise<UserError> {
     try {
       await loadCatalogGroups(options);
     } catch (error) {
@@ -594,9 +561,7 @@ describe('Windows-style separators', () => {
     });
 
     expect(catalogs.map((catalog) => catalog.locale)).toEqual(['en', 'de']);
-    expect(groups[0].resolveFile('fr')).toBe(
-      join(tmp.path, 'messages/fr.json')
-    );
+    expect(groups[0].resolveFile('fr')).toBe(join(tmp.path, 'messages/fr.json'));
   });
 
   it('normalizes backslash templates with tokens', async () => {
@@ -610,12 +575,8 @@ describe('Windows-style separators', () => {
       rootDir: tmp.path
     });
 
-    expect(catalogs[0].messages.map((message) => message.id)).toEqual([
-      'common.greeting'
-    ]);
-    expect(groups[0].resolveFile('fr')).toBe(
-      join(tmp.path, 'locales/fr/common.json')
-    );
+    expect(catalogs[0].messages.map((message) => message.id)).toEqual(['common.greeting']);
+    expect(groups[0].resolveFile('fr')).toBe(join(tmp.path, 'locales/fr/common.json'));
   });
 });
 
@@ -632,9 +593,7 @@ describe('absolute templates', () => {
     });
 
     expect(catalogs.map((catalog) => catalog.locale)).toEqual(['en', 'de']);
-    expect(groups[0].resolveFile('fr')).toBe(
-      join(tmp.path, 'locales/fr/common.json')
-    );
+    expect(groups[0].resolveFile('fr')).toBe(join(tmp.path, 'locales/fr/common.json'));
   });
 });
 
@@ -686,9 +645,7 @@ describe('write/discover round-trip', () => {
         locales: second.catalogs.map((catalog) => catalog.locale).sort()
       }).toEqual({template, locales: ['en', 'pt-BR', 'zh-Hans']});
       const ids = new Set(
-        second.catalogs.flatMap((catalog) =>
-          catalog.messages.map((message) => message.id)
-        )
+        second.catalogs.flatMap((catalog) => catalog.messages.map((message) => message.id))
       );
       expect({template, ids: [...ids]}).toEqual({
         template,

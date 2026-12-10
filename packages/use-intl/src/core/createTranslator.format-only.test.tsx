@@ -2,10 +2,10 @@ import compile from '@eloqnt/icu-minify/compile';
 import {IntlMessageFormat} from 'intl-messageformat';
 import {type ReactElement, isValidElement} from 'react';
 import {describe, expect, it, vi} from 'vitest';
-import type IntlError from './IntlError.ts';
-import IntlErrorCode from './IntlErrorCode.ts';
 import convertFormatsToIntlMessageFormat from './convertFormatsToIntlMessageFormat.ts';
 import createTranslator from './createTranslator.ts';
+import type IntlError from './IntlError.ts';
+import IntlErrorCode from './IntlErrorCode.ts';
 
 vi.mock('use-intl/format-message', async () => {
   const formatOnly = await import('./format-message/format-only.ts');
@@ -17,10 +17,7 @@ vi.mock('use-intl/format-message', async () => {
 
 function getTranslator(
   message: string,
-  opts: Omit<
-    Parameters<typeof createTranslator>[0],
-    'locale' | 'messages' | 'namespace'
-  > = {}
+  opts: Omit<Parameters<typeof createTranslator>[0], 'locale' | 'messages' | 'namespace'> = {}
 ) {
   return createTranslator({
     locale: 'en',
@@ -255,9 +252,7 @@ describe('error handling', () => {
     const result = t('message');
 
     const error: IntlError = onError.mock.calls[0][0];
-    expect(error.message).toBe(
-      'FORMATTING_ERROR: Missing value for argument "value"'
-    );
+    expect(error.message).toBe('FORMATTING_ERROR: Missing value for argument "value"');
     expect(error.code).toBe(IntlErrorCode.FORMATTING_ERROR);
 
     expect(result).toBe('message');

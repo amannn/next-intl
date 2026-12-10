@@ -77,9 +77,7 @@ for (const navigation of ['Link', 'useRouter'] as const) {
       await page.unrouteAll({behavior: 'wait'});
     }
 
-    await expect(page).toHaveURL(
-      navigation === 'Link' ? '/base/path/de' : '/base/path/de/client'
-    );
+    await expect(page).toHaveURL(navigation === 'Link' ? '/base/path/de' : '/base/path/de/client');
   });
 }
 
@@ -88,13 +86,9 @@ it('omits a base path from usePathname', async ({page}) => {
   await expect(page.getByTestId('UnlocalizedPathname')).toHaveText('/client');
 });
 
-it('returns the correct canonical URL when using getPathname', async ({
-  page
-}) => {
+it('returns the correct canonical URL when using getPathname', async ({page}) => {
   async function getCanonicalPathname() {
-    const href = await page
-      .locator('link[rel="canonical"]')
-      .getAttribute('href');
+    const href = await page.locator('link[rel="canonical"]').getAttribute('href');
     return new URL(href!).pathname;
   }
 
@@ -102,7 +96,5 @@ it('returns the correct canonical URL when using getPathname', async ({
   await expect(getCanonicalPathname()).resolves.toBe('/base/path/news/1');
 
   await page.goto('/base/path/de/neuigkeiten/1');
-  await expect(getCanonicalPathname()).resolves.toBe(
-    '/base/path/de/neuigkeiten/1'
-  );
+  await expect(getCanonicalPathname()).resolves.toBe('/base/path/de/neuigkeiten/1');
 });

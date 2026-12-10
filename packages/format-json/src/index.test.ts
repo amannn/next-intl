@@ -29,10 +29,7 @@ const stress = {
   ['__proto__']: 'A key named proto'
 };
 
-function encodeBack(
-  codec: ReturnType<typeof createJsonCodec>,
-  messages: Array<Message>
-): string {
+function encodeBack(codec: ReturnType<typeof createJsonCodec>, messages: Array<Message>): string {
   return codec.encode(messages, {
     locale: 'en',
     sourceMessagesById: new Map()
@@ -120,13 +117,11 @@ it('reproduces empty arrays and objects on encode', () => {
 
 it('writes a target array it never decoded, inheriting structure from the source', () => {
   const source = createJsonCodec();
-  const sourceMessages = source.decode(
-    '{"items": ["One", "Two"], "object": {"0": "Zero"}}',
-    {locale: 'en', sourceLocale: 'en'}
-  );
-  const sourceMessagesById = new Map(
-    sourceMessages.map((message) => [message.id, message])
-  );
+  const sourceMessages = source.decode('{"items": ["One", "Two"], "object": {"0": "Zero"}}', {
+    locale: 'en',
+    sourceLocale: 'en'
+  });
+  const sourceMessagesById = new Map(sourceMessages.map((message) => [message.id, message]));
 
   // A fresh target file: the merge rebuilds translations without segments, so
   // encode must take the shape from the source messages.
@@ -151,9 +146,7 @@ it('resolves a structure conflict toward the source shape on write', () => {
     locale: 'en',
     sourceLocale: 'en'
   });
-  const sourceMessagesById = new Map(
-    sourceMessages.map((message) => [message.id, message])
-  );
+  const sourceMessagesById = new Map(sourceMessages.map((message) => [message.id, message]));
 
   // The target held `a` as a plain string; writing the translated elements
   // follows the source's structure and the conflicting leaf is dropped.
@@ -179,9 +172,7 @@ it('drops retained values whose path runs through an array of the source shape',
     locale: 'en',
     sourceLocale: 'en'
   });
-  const sourceMessagesById = new Map(
-    sourceMessages.map((message) => [message.id, message])
-  );
+  const sourceMessagesById = new Map(sourceMessages.map((message) => [message.id, message]));
 
   const target = createJsonCodec();
   target.decode('{"list": {"__proto__": {"__proto__": {"polluted": {}}}}}', {
@@ -266,9 +257,9 @@ it('keeps decoded order for messages without references', () => {
 it('treats a blank file as an empty catalog', () => {
   const codec = createJsonCodec();
   expect(codec.decode('\n', {locale: 'fr', sourceLocale: 'en'})).toEqual([]);
-  const output = codec.encode(
-    [{id: 'title', message: '', description: [], references: []}],
-    {locale: 'fr', sourceMessagesById: new Map()}
-  );
+  const output = codec.encode([{id: 'title', message: '', description: [], references: []}], {
+    locale: 'fr',
+    sourceMessagesById: new Map()
+  });
   expect(output).toBe('{\n  "title": ""\n}\n');
 });

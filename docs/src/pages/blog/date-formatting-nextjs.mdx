@@ -253,11 +253,7 @@ type Props = {
   locale: string;
 };
 
-export default function BlogPostPublishedDate({
-  published,
-  timeZone,
-  locale
-}: Props) {
+export default function BlogPostPublishedDate({published, timeZone, locale}: Props) {
   return <p>{format(published, timeZone, 'MMM d, yyyy', {locale})}</p>;
 }
 ```

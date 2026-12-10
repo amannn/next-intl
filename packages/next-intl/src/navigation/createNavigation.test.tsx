@@ -141,9 +141,7 @@ describe.each([
       });
 
       it('accepts search params and hashes as part of the pathname', () => {
-        const markup = renderToString(
-          <Link href="/about?foo=bar#top">About</Link>
-        );
+        const markup = renderToString(<Link href="/about?foo=bar#top">About</Link>);
         expect(markup).toContain('href="/en/about?foo=bar#top"');
       });
 
@@ -175,9 +173,9 @@ describe.each([
             About
           </Link>
         );
-        expect(
-          screen.getByRole('link', {name: 'About'}).getAttribute('href')
-        ).toBe('//www.test.de/about?foo=bar');
+        expect(screen.getByRole('link', {name: 'About'}).getAttribute('href')).toBe(
+          '//www.test.de/about?foo=bar'
+        );
       });
 
       it('handles params', () => {
@@ -186,9 +184,9 @@ describe.each([
             About
           </Link>
         );
-        expect(
-          screen.getByRole('link', {name: 'About'}).getAttribute('href')
-        ).toBe('/de/news/launch-party-3');
+        expect(screen.getByRole('link', {name: 'About'}).getAttribute('href')).toBe(
+          '/de/news/launch-party-3'
+        );
       });
 
       it('handles relative links correctly', () => {
@@ -197,9 +195,7 @@ describe.each([
       });
 
       it('handles external links correctly', () => {
-        const markup = renderToString(
-          <Link href="https://example.com/test">Test</Link>
-        );
+        const markup = renderToString(<Link href="https://example.com/test">Test</Link>);
         expect(markup).toContain('href="https://example.com/test"');
       });
 
@@ -308,9 +304,9 @@ describe.each([
 
       it('handles external pathnames', () => {
         // Not really useful, but we silently support this
-        expect(
-          getPathname({locale: 'en', href: 'https://example.com/about'})
-        ).toBe('https://example.com/about');
+        expect(getPathname({locale: 'en', href: 'https://example.com/about'})).toBe(
+          'https://example.com/about'
+        );
       });
 
       it('does not allow to pass a domain', () => {
@@ -349,13 +345,8 @@ describe.each([
       });
 
       it('forwards a redirect type', () => {
-        runInRender(() =>
-          redirectFn({href: '/', locale: 'en'}, RedirectType.push)
-        );
-        expect(nextRedirectFn).toHaveBeenLastCalledWith(
-          '/en',
-          RedirectType.push
-        );
+        runInRender(() => redirectFn({href: '/', locale: 'en'}, RedirectType.push));
+        expect(nextRedirectFn).toHaveBeenLastCalledWith('/en', RedirectType.push);
       });
 
       it('can redirect to a different locale', () => {
@@ -509,12 +500,10 @@ describe.each([
       });
 
       it('renders an object href', () => {
-        render(
-          <Link href={{pathname: '/about', query: {foo: 'bar'}}}>About</Link>
+        render(<Link href={{pathname: '/about', query: {foo: 'bar'}}}>About</Link>);
+        expect(screen.getByRole('link', {name: 'About'}).getAttribute('href')).toBe(
+          '/en/about?foo=bar'
         );
-        expect(
-          screen.getByRole('link', {name: 'About'}).getAttribute('href')
-        ).toBe('/en/about?foo=bar');
       });
 
       it('handles params', () => {
@@ -532,9 +521,9 @@ describe.each([
             About
           </Link>
         );
-        expect(
-          screen.getByRole('link', {name: 'About'}).getAttribute('href')
-        ).toBe('/de/neuigkeiten/launch-party-3');
+        expect(screen.getByRole('link', {name: 'About'}).getAttribute('href')).toBe(
+          '/de/neuigkeiten/launch-party-3'
+        );
       });
 
       it('handles UTF-8 encoded pathnames', () => {
@@ -695,9 +684,7 @@ describe.each([
             locale: 'en'
           })
         );
-        expect(nextRedirectFn).toHaveBeenLastCalledWith(
-          '/en/news/launch-party-3?foo=bar'
-        );
+        expect(nextRedirectFn).toHaveBeenLastCalledWith('/en/news/launch-party-3?foo=bar');
       });
 
       it('cannot be called with an arbitrary pathname', () => {
@@ -708,13 +695,8 @@ describe.each([
       });
 
       it('forwards a redirect type', () => {
-        runInRender(() =>
-          redirectFn({href: '/', locale: 'en'}, RedirectType.push)
-        );
-        expect(nextRedirectFn).toHaveBeenLastCalledWith(
-          '/en',
-          RedirectType.push
-        );
+        runInRender(() => redirectFn({href: '/', locale: 'en'}, RedirectType.push));
+        expect(nextRedirectFn).toHaveBeenLastCalledWith('/en', RedirectType.push);
       });
 
       it('can handle relative pathnames', () => {
@@ -755,9 +737,7 @@ describe.each([
 
     describe('createNavigation', () => {
       it('errors when no `defaultLocale` is set', () => {
-        expect(
-          () => void createNavigation({localePrefix: 'as-needed'})
-        ).toThrowError(
+        expect(() => void createNavigation({localePrefix: 'as-needed'})).toThrowError(
           "`localePrefix: 'as-needed' requires a `defaultLocale`."
         );
       });
@@ -795,12 +775,10 @@ describe.each([
       });
 
       it('renders an object href', () => {
-        render(
-          <Link href={{pathname: '/about', query: {foo: 'bar'}}}>About</Link>
+        render(<Link href={{pathname: '/about', query: {foo: 'bar'}}}>About</Link>);
+        expect(screen.getByRole('link', {name: 'About'}).getAttribute('href')).toBe(
+          '/about?foo=bar'
         );
-        expect(
-          screen.getByRole('link', {name: 'About'}).getAttribute('href')
-        ).toBe('/about?foo=bar');
       });
 
       it('handles params', () => {
@@ -809,9 +787,9 @@ describe.each([
             About
           </Link>
         );
-        expect(
-          screen.getByRole('link', {name: 'About'}).getAttribute('href')
-        ).toBe('/de/news/launch-party-3');
+        expect(screen.getByRole('link', {name: 'About'}).getAttribute('href')).toBe(
+          '/de/news/launch-party-3'
+        );
       });
 
       it('handles relative links correctly on the initial render', () => {
@@ -849,9 +827,7 @@ describe.each([
       });
 
       it('can force a prefix for the default locale', () => {
-        expect(
-          getPathname({locale: 'en', href: '/about', forcePrefix: true})
-        ).toBe('/en/about');
+        expect(getPathname({locale: 'en', href: '/about', forcePrefix: true})).toBe('/en/about');
       });
     });
 
@@ -870,16 +846,12 @@ describe.each([
       });
 
       it('forwards a redirect type', () => {
-        runInRender(() =>
-          redirectFn({href: '/', locale: 'en'}, RedirectType.push)
-        );
+        runInRender(() => redirectFn({href: '/', locale: 'en'}, RedirectType.push));
         expect(nextRedirectFn).toHaveBeenLastCalledWith('/', RedirectType.push);
       });
 
       it('can force a prefix for the default locale', () => {
-        runInRender(() =>
-          redirectFn({href: '/', locale: 'en', forcePrefix: true})
-        );
+        runInRender(() => redirectFn({href: '/', locale: 'en', forcePrefix: true}));
         expect(nextRedirectFn).toHaveBeenLastCalledWith('/en');
       });
     });
@@ -909,23 +881,17 @@ describe.each([
       it('renders a prefix when currently on a secondary locale', () => {
         mockCurrentLocale('de');
         render(<Link href="/about">About</Link>);
-        expect(
-          screen.getByRole('link', {name: 'About'}).getAttribute('href')
-        ).toBe('/eu/de/about');
+        expect(screen.getByRole('link', {name: 'About'}).getAttribute('href')).toBe('/eu/de/about');
       });
     });
 
     describe('getPathname', () => {
       it('adds a prefix for the default locale', () => {
-        expect(getPathname({locale: 'en', href: '/about'})).toBe(
-          '/us/en/about'
-        );
+        expect(getPathname({locale: 'en', href: '/about'})).toBe('/us/en/about');
       });
 
       it('adds a prefix for a secondary locale', () => {
-        expect(getPathname({locale: 'de', href: '/about'})).toBe(
-          '/eu/de/about'
-        );
+        expect(getPathname({locale: 'de', href: '/about'})).toBe('/eu/de/about');
       });
     });
 
@@ -962,9 +928,7 @@ describe.each([
       it('renders a prefix eventually on the client side', () => {
         mockLocation({host: 'example.com'});
         render(<Link href="/about">About</Link>);
-        expect(
-          screen.getByRole('link', {name: 'About'}).getAttribute('href')
-        ).toBe('/en/about');
+        expect(screen.getByRole('link', {name: 'About'}).getAttribute('href')).toBe('/en/about');
       });
     });
 
@@ -1017,9 +981,7 @@ describe.each([
       it('does not render a prefix eventually on the client side for the default locale of the given domain', () => {
         mockLocation({host: 'example.com'});
         render(<Link href="/about">About</Link>);
-        expect(
-          screen.getByRole('link', {name: 'About'}).getAttribute('href')
-        ).toBe('/about');
+        expect(screen.getByRole('link', {name: 'About'}).getAttribute('href')).toBe('/about');
       });
 
       it('renders a prefix when when linking to a secondary locale on an unknown domain', () => {
@@ -1029,27 +991,21 @@ describe.each([
             Über uns
           </Link>
         );
-        expect(
-          screen.getByRole('link', {name: 'Über uns'}).getAttribute('href')
-        ).toBe('/de/about');
+        expect(screen.getByRole('link', {name: 'Über uns'}).getAttribute('href')).toBe('/de/about');
       });
 
       it('renders a prefix when currently on a secondary locale', () => {
         mockLocation({host: 'example.de'});
         mockCurrentLocale('ja');
         render(<Link href="/about">About</Link>);
-        expect(
-          screen.getByRole('link', {name: 'About'}).getAttribute('href')
-        ).toBe('/ja/about');
+        expect(screen.getByRole('link', {name: 'About'}).getAttribute('href')).toBe('/ja/about');
       });
 
       it('does not render a prefix when currently on a domain with a different default locale', () => {
         mockLocation({host: 'example.de'});
         mockCurrentLocale('de');
         render(<Link href="/about">About</Link>);
-        expect(
-          screen.getByRole('link', {name: 'About'}).getAttribute('href')
-        ).toBe('/about');
+        expect(screen.getByRole('link', {name: 'About'}).getAttribute('href')).toBe('/about');
       });
 
       it('renders a prefix when currently on a secondary locale and linking to the default locale', () => {
@@ -1064,12 +1020,10 @@ describe.each([
       });
 
       it('accepts search params', () => {
-        render(
-          <Link href={{pathname: '/about', query: {foo: 'bar'}}}>Test</Link>
+        render(<Link href={{pathname: '/about', query: {foo: 'bar'}}}>Test</Link>);
+        expect(screen.getByRole('link', {name: 'Test'}).getAttribute('href')).toBe(
+          '/about?foo=bar'
         );
-        expect(
-          screen.getByRole('link', {name: 'Test'}).getAttribute('href')
-        ).toBe('/about?foo=bar');
       });
     });
 
@@ -1127,12 +1081,10 @@ describe.each([
 
     describe('Link', () => {
       it('accepts search params', () => {
-        render(
-          <Link href={{pathname: '/about', query: {foo: 'bar'}}}>Test</Link>
+        render(<Link href={{pathname: '/about', query: {foo: 'bar'}}}>Test</Link>);
+        expect(screen.getByRole('link', {name: 'Test'}).getAttribute('href')).toBe(
+          '/about?foo=bar'
         );
-        expect(
-          screen.getByRole('link', {name: 'Test'}).getAttribute('href')
-        ).toBe('/about?foo=bar');
       });
     });
 
@@ -1141,9 +1093,7 @@ describe.each([
       ['permanentRedirect', permanentRedirect, nextPermanentRedirect]
     ])('%s', (_, redirectFn, nextRedirectFn) => {
       it('accepts search params', () => {
-        runInRender(() =>
-          redirectFn({href: {pathname: '/', query: {foo: 'bar'}}, locale: 'en'})
-        );
+        runInRender(() => redirectFn({href: {pathname: '/', query: {foo: 'bar'}}, locale: 'en'}));
         expect(nextRedirectFn).toHaveBeenLastCalledWith('/?foo=bar');
       });
     });
@@ -1205,9 +1155,7 @@ describe.each([
       });
 
       it('can force a prefix', () => {
-        expect(
-          getPathname({locale: 'en', href: '/about', forcePrefix: true})
-        ).toBe('/en/about');
+        expect(getPathname({locale: 'en', href: '/about', forcePrefix: true})).toBe('/en/about');
       });
     });
 
@@ -1221,16 +1169,12 @@ describe.each([
       });
 
       it('forwards a redirect type', () => {
-        runInRender(() =>
-          redirectFn({href: '/', locale: 'en'}, RedirectType.push)
-        );
+        runInRender(() => redirectFn({href: '/', locale: 'en'}, RedirectType.push));
         expect(nextRedirectFn).toHaveBeenLastCalledWith('/', RedirectType.push);
       });
 
       it('can force a prefix', () => {
-        runInRender(() =>
-          redirectFn({href: '/', locale: 'en', forcePrefix: true})
-        );
+        runInRender(() => redirectFn({href: '/', locale: 'en', forcePrefix: true}));
         expect(nextRedirectFn).toHaveBeenLastCalledWith('/en');
       });
     });

@@ -17,12 +17,7 @@ import {
 import MessageExtractor from './extractor/MessageExtractor.ts';
 import SourceFileScanner from './source/SourceFileScanner.ts';
 import type {ExtractorConfig, SourceExtractedMessage} from './types.ts';
-import {
-  describeParseFailures,
-  getDefaultProjectRoot,
-  getSrcPaths,
-  localeCompare
-} from './utils.ts';
+import {describeParseFailures, getDefaultProjectRoot, getSrcPaths, localeCompare} from './utils.ts';
 
 type ExtractMessagesResult = {
   messageCount: number;
@@ -59,15 +54,10 @@ export default async function extractMessages(
   // truth for everything else
   const sourceDiskMessages = await persister.read(sourceLocale);
 
-  const targetLocales = Array.from(files.keys()).filter(
-    (locale) => locale !== sourceLocale
-  );
+  const targetLocales = Array.from(files.keys()).filter((locale) => locale !== sourceLocale);
   const translationsByLocale = new Map(
     await Promise.all(
-      targetLocales.map(
-        async (locale) =>
-          [locale, mapById(await persister.read(locale))] as const
-      )
+      targetLocales.map(async (locale) => [locale, mapById(await persister.read(locale))] as const)
     )
   );
 
@@ -117,20 +107,16 @@ export default async function extractMessages(
     if (message) fillUnownedFields(message, diskMessage);
   }
 
-  const sourceUpdated = await persister.write(
-    getLocaleMessages(messagesById, messagesById, true),
-    {locale: sourceLocale, sourceMessagesById: messagesById}
-  );
+  const sourceUpdated = await persister.write(getLocaleMessages(messagesById, messagesById, true), {
+    locale: sourceLocale,
+    sourceMessagesById: messagesById
+  });
   const targetsUpdated = await Promise.all(
     targetLocales.map((locale) =>
-      persister.write(
-        getLocaleMessages(
-          messagesById,
-          translationsByLocale.get(locale),
-          false
-        ),
-        {locale, sourceMessagesById: messagesById}
-      )
+      persister.write(getLocaleMessages(messagesById, translationsByLocale.get(locale), false), {
+        locale,
+        sourceMessagesById: messagesById
+      })
     )
   );
 
@@ -144,9 +130,7 @@ export default async function extractMessages(
   };
 }
 
-function mapById(
-  messages: Array<ExtractorMessage>
-): Map<string, ExtractorMessage> {
+function mapById(messages: Array<ExtractorMessage>): Map<string, ExtractorMessage> {
   return new Map(messages.map((message) => [message.id, message]));
 }
 

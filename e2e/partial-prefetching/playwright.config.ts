@@ -1,9 +1,7 @@
 import {defineConfig, devices} from '@playwright/test';
 import {reserveSharedPlaywrightDevPort} from 'e2e-utils/playwright-dev-port';
 
-const port = await reserveSharedPlaywrightDevPort(
-  'PW_E2E_PARTIAL_PREFETCHING_PORT'
-);
+const port = await reserveSharedPlaywrightDevPort('PW_E2E_PARTIAL_PREFETCHING_PORT');
 
 export default defineConfig({
   testDir: './tests',

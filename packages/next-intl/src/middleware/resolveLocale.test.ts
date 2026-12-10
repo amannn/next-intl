@@ -8,9 +8,7 @@ describe('getAcceptLanguageLocale', () => {
     });
     const locales = ['en', 'de'];
     const defaultLocale = 'de';
-    expect(
-      getAcceptLanguageLocale(requestHeaders, locales, defaultLocale)
-    ).toBe('en');
+    expect(getAcceptLanguageLocale(requestHeaders, locales, defaultLocale)).toBe('en');
   });
 
   it('resolves a locale with a different region to one that matches at least the language', () => {
@@ -19,9 +17,7 @@ describe('getAcceptLanguageLocale', () => {
     });
     const locales = ['en-US', 'de-DE'];
     const defaultLocale = 'de-DE';
-    expect(
-      getAcceptLanguageLocale(requestHeaders, locales, defaultLocale)
-    ).toBe('en-US');
+    expect(getAcceptLanguageLocale(requestHeaders, locales, defaultLocale)).toBe('en-US');
   });
 
   it('returns the locale exactly as configured', () => {
@@ -30,9 +26,7 @@ describe('getAcceptLanguageLocale', () => {
     });
     const locales = ['en', 'en-gb', 'de-at', 'pt'];
     const defaultLocale = 'en';
-    expect(
-      getAcceptLanguageLocale(requestHeaders, locales, defaultLocale)
-    ).toBe('de-at');
+    expect(getAcceptLanguageLocale(requestHeaders, locales, defaultLocale)).toBe('de-at');
   });
 
   it('resolves the most specific locale, even if it is defined after a more generic one', () => {
@@ -42,9 +36,7 @@ describe('getAcceptLanguageLocale', () => {
     });
     const locales = ['en', 'de', 'de-DE'];
     const defaultLocale = 'de';
-    expect(
-      getAcceptLanguageLocale(requestHeaders, locales, defaultLocale)
-    ).toBe('de-DE');
+    expect(getAcceptLanguageLocale(requestHeaders, locales, defaultLocale)).toBe('de-DE');
   });
 
   it('ignores private tags in available locales', () => {
@@ -54,8 +46,6 @@ describe('getAcceptLanguageLocale', () => {
     });
     const locales = ['en-x-p1', 'de-x-p2'];
     const defaultLocale = 'en-x-p1';
-    expect(
-      getAcceptLanguageLocale(requestHeaders, locales, defaultLocale)
-    ).toBe('en-x-p1');
+    expect(getAcceptLanguageLocale(requestHeaders, locales, defaultLocale)).toBe('en-x-p1');
   });
 });

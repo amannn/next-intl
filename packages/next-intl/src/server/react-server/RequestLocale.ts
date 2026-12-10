@@ -19,10 +19,7 @@ async function getLocaleFromHeaderImpl(): Promise<Locale | undefined> {
   try {
     locale = (await getHeaders()).get(HEADER_LOCALE_NAME) || undefined;
   } catch (error) {
-    if (
-      error instanceof Error &&
-      (error as any).digest === 'DYNAMIC_SERVER_USAGE'
-    ) {
+    if (error instanceof Error && (error as any).digest === 'DYNAMIC_SERVER_USAGE') {
       const wrappedError = new Error(
         'Usage of next-intl APIs in Server Components currently opts into dynamic rendering. This limitation will eventually be lifted, but as a stopgap solution, you can use the `setRequestLocale` API to enable static rendering, see https://next-intl.dev/docs/routing/setup#static-rendering',
         {cause: error}

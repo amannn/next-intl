@@ -3,14 +3,7 @@ import createFormatter from '../core/createFormatter.ts';
 import useIntlContext from './useIntlContext.ts';
 
 export default function useFormatter(): ReturnType<typeof createFormatter> {
-  const {
-    formats,
-    formatters,
-    locale,
-    now: globalNow,
-    onError,
-    timeZone
-  } = useIntlContext();
+  const {formats, formatters, locale, now: globalNow, onError, timeZone} = useIntlContext();
 
   return useMemo(
     () =>

@@ -15,17 +15,10 @@ export default function getPackageLintConfig({
     rules: {
       // Relative imports point to the `.ts` source file, `vp pack` writes the
       // published import paths
-      'import/extensions': [
-        'error',
-        'ignorePackages',
-        {js: 'never', checkTypeImports: true}
-      ],
+      'import/extensions': ['error', 'ignorePackages', {js: 'never', checkTypeImports: true}],
       // `.tsx` only for files with JSX, so framework-agnostic code stays
       // recognizable
-      'react/jsx-filename-extension': [
-        'error',
-        {allow: 'as-needed', extensions: ['.tsx']}
-      ],
+      'react/jsx-filename-extension': ['error', {allow: 'as-needed', extensions: ['.tsx']}],
       // Type-only imports and exports have to be marked as such, so that
       // bundlers can drop them without leaving side-effect imports behind
       'typescript/consistent-type-imports': 'error',

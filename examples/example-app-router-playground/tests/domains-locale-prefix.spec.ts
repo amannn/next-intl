@@ -1,10 +1,4 @@
-import {
-  type Browser,
-  type Response,
-  chromium,
-  expect,
-  test as it
-} from '@playwright/test';
+import {type Browser, type Response, chromium, expect, test as it} from '@playwright/test';
 
 function getAlternateLinks(response: Response) {
   return response
@@ -18,9 +12,7 @@ function createBrowser(...domains: string[]) {
   return chromium.launch({
     args: [
       '--host-resolver-rules=' +
-        domains
-          .map((domain) => 'MAP ' + domain + ' 127.0.0.1:' + process.env.PORT)
-          .join(',')
+        domains.map((domain) => 'MAP ' + domain + ' 127.0.0.1:' + process.env.PORT).join(',')
     ]
   });
 }
@@ -77,15 +69,15 @@ it.describe('never.example.com (localePrefix: never)', () => {
     const page = await createPage(browser, 'nl');
 
     await page.goto('http://never.example.com');
-    await expect(
-      page.getByRole('link', {name: 'Home', exact: true})
-    ).toHaveAttribute('href', '/');
-    await expect(
-      page.getByRole('link', {name: 'Client pagina'})
-    ).toHaveAttribute('href', '/client');
-    await expect(
-      page.getByRole('link', {name: 'Geneste pagina'})
-    ).toHaveAttribute('href', '/genest');
+    await expect(page.getByRole('link', {name: 'Home', exact: true})).toHaveAttribute('href', '/');
+    await expect(page.getByRole('link', {name: 'Client pagina'})).toHaveAttribute(
+      'href',
+      '/client'
+    );
+    await expect(page.getByRole('link', {name: 'Geneste pagina'})).toHaveAttribute(
+      'href',
+      '/genest'
+    );
 
     await page.close();
   });
@@ -130,14 +122,10 @@ it.describe('never.example.com (localePrefix: never)', () => {
     const page = await createPage(browser, 'nl');
 
     const response = await page.goto('http://never.example.com');
-    expect((await response!.headerValue('link')) ?? '').not.toContain(
-      'hreflang'
-    );
+    expect((await response!.headerValue('link')) ?? '').not.toContain('hreflang');
 
     const response2 = await page.goto('http://never.example.com/genest');
-    expect((await response2!.headerValue('link')) ?? '').not.toContain(
-      'hreflang'
-    );
+    expect((await response2!.headerValue('link')) ?? '').not.toContain('hreflang');
 
     await page.close();
   });
@@ -192,9 +180,7 @@ it.describe('always.example.com (localePrefix: always)', () => {
 
     await page.goto('http://always.example.com/de/verschachtelt');
     await expect(page).toHaveURL('http://always.example.com/de/verschachtelt');
-    await expect(
-      page.getByRole('heading', {name: 'Verschachtelt'})
-    ).toBeVisible();
+    await expect(page.getByRole('heading', {name: 'Verschachtelt'})).toBeVisible();
 
     await page.goto('http://always.example.com/en/nested');
     await expect(page).toHaveURL('http://always.example.com/en/nested');
@@ -207,23 +193,23 @@ it.describe('always.example.com (localePrefix: always)', () => {
     const page = await createPage(browser, 'de');
 
     await page.goto('http://always.example.com');
-    await expect(page.getByRole('link', {name: 'Start'})).toHaveAttribute(
+    await expect(page.getByRole('link', {name: 'Start'})).toHaveAttribute('href', '/de');
+    await expect(page.getByRole('link', {name: 'Client-Seite'})).toHaveAttribute(
       'href',
-      '/de'
+      '/de/client'
     );
-    await expect(
-      page.getByRole('link', {name: 'Client-Seite'})
-    ).toHaveAttribute('href', '/de/client');
-    await expect(
-      page.getByRole('link', {name: 'Verschachtelte Seite'})
-    ).toHaveAttribute('href', '/de/verschachtelt');
+    await expect(page.getByRole('link', {name: 'Verschachtelte Seite'})).toHaveAttribute(
+      'href',
+      '/de/verschachtelt'
+    );
 
     // Switch to non-default locale
     await page.getByRole('link', {name: 'Zu Englisch wechseln'}).click();
     await expect(page).toHaveURL('http://always.example.com/en');
-    await expect(
-      page.getByRole('link', {name: 'Home', exact: true})
-    ).toHaveAttribute('href', '/en');
+    await expect(page.getByRole('link', {name: 'Home', exact: true})).toHaveAttribute(
+      'href',
+      '/en'
+    );
     await expect(page.getByRole('link', {name: 'Nested page'})).toHaveAttribute(
       'href',
       '/en/nested'
@@ -273,12 +259,8 @@ it.describe('always.example.com (localePrefix: always)', () => {
 
     const response = await page.goto('http://always.example.com');
     const links = getAlternateLinks(response!);
-    expect(links).toContain(
-      '<http://always.example.com/de>; rel="alternate"; hreflang="de"'
-    );
-    expect(links).toContain(
-      '<http://always.example.com/en>; rel="alternate"; hreflang="en"'
-    );
+    expect(links).toContain('<http://always.example.com/de>; rel="alternate"; hreflang="de"');
+    expect(links).toContain('<http://always.example.com/en>; rel="alternate"; hreflang="en"');
 
     await page.close();
   });
@@ -286,9 +268,7 @@ it.describe('always.example.com (localePrefix: always)', () => {
   it('sets alternate links for localized pathnames', async () => {
     const page = await createPage(browser, 'de');
 
-    const response = await page.goto(
-      'http://always.example.com/de/verschachtelt'
-    );
+    const response = await page.goto('http://always.example.com/de/verschachtelt');
     const links = getAlternateLinks(response!);
     expect(links).toContain(
       '<http://always.example.com/de/verschachtelt>; rel="alternate"; hreflang="de"'
@@ -353,23 +333,20 @@ it.describe('as-needed.example.com (localePrefix: as-needed)', () => {
     await page.goto('http://as-needed.example.com');
 
     // Default locale links — no prefix
-    await expect(
-      page.getByRole('link', {name: '家', exact: true})
-    ).toHaveAttribute('href', '/');
-    await expect(
-      page.getByRole('link', {name: 'ネストされたページ'})
-    ).toHaveAttribute('href', '/%E3%83%8D%E3%82%B9%E3%83%88');
+    await expect(page.getByRole('link', {name: '家', exact: true})).toHaveAttribute('href', '/');
+    await expect(page.getByRole('link', {name: 'ネストされたページ'})).toHaveAttribute(
+      'href',
+      '/%E3%83%8D%E3%82%B9%E3%83%88'
+    );
 
     // Switch to non-default locale — custom prefix
     await page.getByRole('link', {name: 'Switch to Spanish'}).click();
     await expect(page).toHaveURL('http://as-needed.example.com/spain');
-    await expect(page.getByRole('link', {name: 'Inicio'})).toHaveAttribute(
+    await expect(page.getByRole('link', {name: 'Inicio'})).toHaveAttribute('href', '/spain');
+    await expect(page.getByRole('link', {name: 'Página anidada'})).toHaveAttribute(
       'href',
-      '/spain'
+      '/spain/anidada'
     );
-    await expect(
-      page.getByRole('link', {name: 'Página anidada'})
-    ).toHaveAttribute('href', '/spain/anidada');
 
     await page.close();
   });
@@ -424,12 +401,8 @@ it.describe('as-needed.example.com (localePrefix: as-needed)', () => {
 
     const response = await page.goto('http://as-needed.example.com');
     const links = getAlternateLinks(response!);
-    expect(links).toContain(
-      '<http://as-needed.example.com/>; rel="alternate"; hreflang="ja"'
-    );
-    expect(links).toContain(
-      '<http://as-needed.example.com/spain>; rel="alternate"; hreflang="es"'
-    );
+    expect(links).toContain('<http://as-needed.example.com/>; rel="alternate"; hreflang="ja"');
+    expect(links).toContain('<http://as-needed.example.com/spain>; rel="alternate"; hreflang="es"');
 
     await page.close();
   });
@@ -460,10 +433,7 @@ it.describe('as-needed.example.com (localePrefix: as-needed)', () => {
     await expect(page).toHaveURL('http://as-needed.example.com/spain/anidada');
     await expect(page.getByRole('heading', {name: 'Anidada'})).toBeVisible();
 
-    await expect(page.getByRole('link', {name: 'Inicio'})).toHaveAttribute(
-      'href',
-      '/spain'
-    );
+    await expect(page.getByRole('link', {name: 'Inicio'})).toHaveAttribute('href', '/spain');
 
     await page.close();
   });

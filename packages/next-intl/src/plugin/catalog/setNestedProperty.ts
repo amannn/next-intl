@@ -1,8 +1,4 @@
-const FORBIDDEN_OBJECT_KEYS = new Set([
-  '__proto__',
-  'constructor',
-  'prototype'
-]);
+const FORBIDDEN_OBJECT_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 
 function isForbiddenObjectKey(key: string): boolean {
   return FORBIDDEN_OBJECT_KEYS.has(key);

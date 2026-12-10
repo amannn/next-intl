@@ -127,19 +127,17 @@ t('Hello, {name}!', {name: 'John'});
 **Cardinal pluralization**
 
 ```tsx
-t(
-  'You have {count, plural, =0 {no followers yet} =1 {one follower} other {# followers}}.',
-  {count: 3580}
-);
+t('You have {count, plural, =0 {no followers yet} =1 {one follower} other {# followers}}.', {
+  count: 3580
+});
 ```
 
 **Ordinal pluralization**
 
 ```tsx
-t(
-  "It's your {year, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} birthday!",
-  {year: 22}
-);
+t("It's your {year, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} birthday!", {
+  year: 22
+});
 ```
 
 **Select values**
@@ -462,7 +460,7 @@ It might be personal preference, but a JSX-based approach can also become quite 
 <t.rich>
   Visit
   <Link
-    className="underline text-blue-600 hover:text-blue-800 font-semibold transition-colors"
+    className="font-semibold text-blue-600 underline transition-colors hover:text-blue-800"
     to="/users/jane"
   >
     {(await getUser()).name}'s profile
@@ -475,7 +473,7 @@ t('Visit <link>{name}‘s profile</link> to learn more', {
   name: (await getUser()).name,
   link: (chunks) => (
     <Link
-      className="underline text-blue-600 hover:text-blue-800 font-semibold transition-colors"
+      className="font-semibold text-blue-600 underline transition-colors hover:text-blue-800"
       to="/users/jane"
     >
       {chunks}

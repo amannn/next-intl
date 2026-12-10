@@ -20,12 +20,8 @@ export type FormatNames = AppConfig extends {
       displayName: AppFormats extends {displayName: infer AppDisplayNameFormats}
         ? keyof AppDisplayNameFormats
         : string;
-      list: AppFormats extends {list: infer AppListFormats}
-        ? keyof AppListFormats
-        : string;
-      number: AppFormats extends {number: infer AppNumberFormats}
-        ? keyof AppNumberFormats
-        : string;
+      list: AppFormats extends {list: infer AppListFormats} ? keyof AppListFormats : string;
+      number: AppFormats extends {number: infer AppNumberFormats} ? keyof AppNumberFormats : string;
     }
   : {
       dateTime: string;

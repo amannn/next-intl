@@ -1,6 +1,6 @@
 import type {Messages} from '../core/AppConfig.ts';
-import type {NamespaceKeys, NestedKeyOf} from '../core/MessageKeys.ts';
 import type createTranslator from '../core/createTranslator.ts';
+import type {NamespaceKeys, NestedKeyOf} from '../core/MessageKeys.ts';
 import useIntlContext from './useIntlContext.ts';
 import useTranslationsImpl from './useTranslationsImpl.ts';
 
@@ -14,9 +14,7 @@ import useTranslationsImpl from './useTranslationsImpl.ts';
  */
 export default function useTranslations<
   NestedKey extends NamespaceKeys<Messages, NestedKeyOf<Messages>> = never
->(
-  namespace?: NestedKey
-): ReturnType<typeof createTranslator<Messages, NestedKey>> {
+>(namespace?: NestedKey): ReturnType<typeof createTranslator<Messages, NestedKey>> {
   const context = useIntlContext();
   const messages = context.messages as Messages;
 
@@ -24,10 +22,7 @@ export default function useTranslations<
   // namespace works correctly. See https://stackoverflow.com/a/71529575/343045
   // The prefix ("!") is arbitrary.
   // @ts-expect-error Use the explicit annotation instead
-  return useTranslationsImpl<
-    {'!': Messages},
-    [NestedKey] extends [never] ? '!' : `!.${NestedKey}`
-  >(
+  return useTranslationsImpl<{'!': Messages}, [NestedKey] extends [never] ? '!' : `!.${NestedKey}`>(
     {'!': messages},
     // @ts-expect-error
     namespace ? `!.${namespace}` : '!',

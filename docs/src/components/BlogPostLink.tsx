@@ -9,13 +9,7 @@ type Props = Omit<ComponentProps<typeof Link>, 'children'> & {
   type?: 'article' | 'video';
 };
 
-export default function BlogPostLink({
-  author,
-  date,
-  title,
-  type,
-  ...rest
-}: Props) {
+export default function BlogPostLink({author, date, title, type, ...rest}: Props) {
   return (
     <div>
       <Link className="inline-block py-2 after:!hidden" {...rest}>

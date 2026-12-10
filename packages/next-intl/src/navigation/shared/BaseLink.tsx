@@ -1,19 +1,12 @@
 'use client';
 
 import NextLink, {type LinkProps} from 'next/link.js';
-import {
-  type ComponentProps,
-  type MouseEvent,
-  type ReactNode,
-  type Ref,
-  forwardRef
-} from 'react';
+import {type ComponentProps, type MouseEvent, type ReactNode, type Ref, forwardRef} from 'react';
 import {type Locale, useLocale} from 'use-intl';
 import type {InitializedLocaleCookieConfig} from '../../routing/config.ts';
 import syncLocaleCookie from './syncLocaleCookie.ts';
 
-type NextLinkProps = Omit<ComponentProps<'a'>, keyof LinkProps> &
-  Omit<LinkProps, 'locale'>;
+type NextLinkProps = Omit<ComponentProps<'a'>, keyof LinkProps> & Omit<LinkProps, 'locale'>;
 
 type Props = NextLinkProps & {
   locale?: Locale;
@@ -56,21 +49,10 @@ function LocaleChangingLink({
     );
   }
 
-  return (
-    <Link
-      ref={linkRef}
-      hrefLang={locale}
-      onClick={onLinkClick}
-      prefetch={false}
-      {...rest}
-    />
-  );
+  return <Link ref={linkRef} hrefLang={locale} onClick={onLinkClick} prefetch={false} {...rest} />;
 }
 
-function BaseLink(
-  {locale, localeCookie, ...rest}: Props,
-  ref: Ref<HTMLAnchorElement>
-) {
+function BaseLink({locale, localeCookie, ...rest}: Props, ref: Ref<HTMLAnchorElement>) {
   const curLocale = useLocale();
   const isChangingLocale = locale != null && locale !== curLocale;
 

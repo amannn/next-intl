@@ -1,5 +1,5 @@
-import UserError from '../UserError.ts';
 import type {Locale, MessagesPathEntry} from '../types.ts';
+import UserError from '../UserError.ts';
 import {
   createLocaleCodes,
   discoverFiles,
@@ -36,9 +36,7 @@ export default async function getMessagesFiles(params: {
 
   function getFilePath(locale: Locale) {
     return substituteTemplate(
-      entry.kind === 'split' && locale === sourceLocale
-        ? entry.source
-        : targets,
+      entry.kind === 'split' && locale === sourceLocale ? entry.source : targets,
       {locale, namespace: undefined},
       rootDir,
       extension,

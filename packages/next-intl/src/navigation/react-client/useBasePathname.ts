@@ -1,11 +1,7 @@
 import {usePathname as useNextPathname} from 'next/navigation.js';
 import {useMemo} from 'react';
 import {useLocale} from 'use-intl';
-import type {
-  LocalePrefixConfigVerbose,
-  LocalePrefixMode,
-  Locales
-} from '../../routing/types.ts';
+import type {LocalePrefixConfigVerbose, LocalePrefixMode, Locales} from '../../routing/types.ts';
 import {
   getLocaleAsPrefix,
   getLocalePrefix,
@@ -29,9 +25,7 @@ export default function useBasePathname<
   // - A base path is stripped from the result
   // - Rewrites *are* taken into account (i.e. the pathname
   //   that the user sees in the browser is returned)
-  const pathname = useNextPathname() as ReturnType<
-    typeof useNextPathname
-  > | null;
+  const pathname = useNextPathname() as ReturnType<typeof useNextPathname> | null;
 
   const locale = useLocale();
 
@@ -45,10 +39,7 @@ export default function useBasePathname<
 
     if (isPathnamePrefixed) {
       unlocalizedPathname = unprefixPathname(pathname, prefix);
-    } else if (
-      config.localePrefix.mode !== 'never' &&
-      config.localePrefix.prefixes
-    ) {
+    } else if (config.localePrefix.mode !== 'never' && config.localePrefix.prefixes) {
       // Workaround for https://github.com/vercel/next.js/issues/73085
       const localeAsPrefix = getLocaleAsPrefix(locale);
       if (hasPathnamePrefixed(localeAsPrefix, pathname)) {

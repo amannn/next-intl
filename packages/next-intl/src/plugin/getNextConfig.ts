@@ -19,12 +19,7 @@ import {throwError} from './utils.ts';
 
 const require = createRequire(import.meta.url);
 function withExtensions(localPath: string) {
-  return [
-    `${localPath}.ts`,
-    `${localPath}.tsx`,
-    `${localPath}.js`,
-    `${localPath}.jsx`
-  ];
+  return [`${localPath}.ts`, `${localPath}.tsx`, `${localPath}.js`, `${localPath}.jsx`];
 }
 
 function normalizeTurbopackAliasPath(pathname: string) {
@@ -73,9 +68,7 @@ function resolveI18nPath(providedPath?: string, cwd?: string) {
     // if `next.config.ts` is read by a non-Next.js process.
     // https://github.com/amannn/next-intl/discussions/2209#discussioncomment-15650927
     if (isDevelopmentOrNextBuild && !pathExists(providedPath)) {
-      throwError(
-        `Could not find i18n config at ${providedPath}, please provide a valid path.`
-      );
+      throwError(`Could not find i18n config at ${providedPath}, please provide a valid path.`);
     }
     return providedPath;
   } else {
@@ -120,17 +113,13 @@ export default function getNextConfig(
   let messageLoadPaths: Array<string> = [];
 
   if (pluginConfig.experimental?.messages) {
-    messageLoadPaths = normalizeMessagesCatalogPaths(
-      pluginConfig.experimental.messages.path
-    );
+    messageLoadPaths = normalizeMessagesCatalogPaths(pluginConfig.experimental.messages.path);
   }
 
   function getExtractMessagesLoaderConfig(config: ExtractorConfig) {
     return {
       loader: 'next-intl/extractor/extractionLoader',
-      options: pruneUndefined(
-        config satisfies ExtractorConfig
-      ) as TurbopackLoaderOptions
+      options: pruneUndefined(config satisfies ExtractorConfig) as TurbopackLoaderOptions
     };
   }
 
@@ -139,9 +128,7 @@ export default function getNextConfig(
     const messages = experimental.messages!;
     // Normalization enforces a source locale before extraction runs.
     const sourceLocale = (messages.sourceLocale ??
-      (typeof experimental.extract === 'object'
-        ? experimental.extract.sourceLocale
-        : undefined))!;
+      (typeof experimental.extract === 'object' ? experimental.extract.sourceLocale : undefined))!;
     return {
       loader: 'next-intl/extractor/catalogLoader',
       options: pruneUndefined({
@@ -180,10 +167,7 @@ export default function getNextConfig(
   }
 
   if (shouldConfigureTurbo) {
-    if (
-      pluginConfig.requestConfig &&
-      path.isAbsolute(pluginConfig.requestConfig)
-    ) {
+    if (pluginConfig.requestConfig && path.isAbsolute(pluginConfig.requestConfig)) {
       throwError(
         "Turbopack support for next-intl currently does not support absolute paths, please provide a relative one (e.g. './src/i18n/config.ts').\n\nFound: " +
           pluginConfig.requestConfig
@@ -213,8 +197,7 @@ export default function getNextConfig(
         formatOnlyPath = `./${formatOnlyPath}`;
       }
 
-      resolveAlias['use-intl/format-message'] =
-        normalizeTurbopackAliasPath(formatOnlyPath);
+      resolveAlias['use-intl/format-message'] = normalizeTurbopackAliasPath(formatOnlyPath);
     }
 
     // Add loaders
@@ -227,9 +210,7 @@ export default function getNextConfig(
       }
       rules ??= getTurboRules();
       addTurboRule(rules!, `*.{${SourceFileFilter.EXTENSIONS.join(',')}}`, {
-        loaders: [
-          getExtractMessagesLoaderConfig(extractorConfig as ExtractorConfig)
-        ],
+        loaders: [getExtractMessagesLoaderConfig(extractorConfig as ExtractorConfig)],
         condition: {
           // We don't filter for `path` here to allow transformation
           // of `useExtracted` calls in external packages (e.g. monorepos)
@@ -244,9 +225,7 @@ export default function getNextConfig(
         throwError('Message catalog loading requires Next.js 16 or higher.');
       }
       rules ??= getTurboRules();
-      const extension = getFormatExtension(
-        pluginConfig.experimental.messages.format
-      );
+      const extension = getFormatExtension(pluginConfig.experimental.messages.format);
       addTurboRule(rules!, `*${extension}`, {
         loaders: [getCatalogLoaderConfig()],
         condition: {
@@ -294,20 +273,18 @@ export default function getNextConfig(
 
       // Assign alias for `next-intl/config`
       // (Webpack requires absolute paths)
-      (config.resolve.alias as Record<string, string>)['next-intl/config'] =
-        path.resolve(
-          config.context!,
-          resolveI18nPath(pluginConfig.requestConfig, config.context)
-        );
+      (config.resolve.alias as Record<string, string>)['next-intl/config'] = path.resolve(
+        config.context!,
+        resolveI18nPath(pluginConfig.requestConfig, config.context)
+      );
 
       // Add alias for precompiled message formatting
       if (pluginConfig.experimental?.messages?.precompile) {
         // Use require.resolve to get the actual file path, since
         // bundlers don't properly resolve package subpath exports
         // when used as alias targets
-        (config.resolve.alias as Record<string, string>)[
-          'use-intl/format-message'
-        ] = require.resolve('use-intl/format-message/format-only');
+        (config.resolve.alias as Record<string, string>)['use-intl/format-message'] =
+          require.resolve('use-intl/format-message/format-only');
       }
 
       // Add loader for extractor
@@ -316,9 +293,7 @@ export default function getNextConfig(
         if (!config.module.rules) config.module.rules = [];
         config.module.rules.push({
           test: new RegExp(`\\.(${SourceFileFilter.EXTENSIONS.join('|')})$`),
-          use: [
-            getExtractMessagesLoaderConfig(extractorConfig as ExtractorConfig)
-          ]
+          use: [getExtractMessagesLoaderConfig(extractorConfig as ExtractorConfig)]
         });
       }
 
@@ -326,14 +301,10 @@ export default function getNextConfig(
       if (pluginConfig.experimental?.messages) {
         if (!config.module) config.module = {};
         if (!config.module.rules) config.module.rules = [];
-        const extension = getFormatExtension(
-          pluginConfig.experimental.messages.format
-        );
+        const extension = getFormatExtension(pluginConfig.experimental.messages.format);
         config.module.rules.push({
           test: new RegExp(`${extension.replace(/\./g, '\\.')}$`),
-          include: messageLoadPaths.map((dirPath) =>
-            path.resolve(config.context!, dirPath)
-          ),
+          include: messageLoadPaths.map((dirPath) => path.resolve(config.context!, dirPath)),
           use: [getCatalogLoaderConfig()],
           type: 'javascript/auto'
         });

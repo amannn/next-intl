@@ -33,18 +33,12 @@ export default class CatalogPersister {
     try {
       content = await fs.readFile(filePath, 'utf8');
     } catch (error) {
-      if (
-        error &&
-        typeof error === 'object' &&
-        'code' in error &&
-        error.code === 'ENOENT'
-      ) {
+      if (error && typeof error === 'object' && 'code' in error && error.code === 'ENOENT') {
         return [];
       }
-      throw new Error(
-        `Error while reading ${this.getDisplayPath(locale)}:\n> ${String(error)}`,
-        {cause: error}
-      );
+      throw new Error(`Error while reading ${this.getDisplayPath(locale)}:\n> ${String(error)}`, {
+        cause: error
+      });
     }
     try {
       const messages = this.codec.decode(content, {
@@ -54,10 +48,9 @@ export default class CatalogPersister {
       assertNoArrayMessages(messages);
       return messages;
     } catch (error) {
-      throw new Error(
-        `Error while decoding ${this.getDisplayPath(locale)}:\n> ${String(error)}`,
-        {cause: error}
-      );
+      throw new Error(`Error while decoding ${this.getDisplayPath(locale)}:\n> ${String(error)}`, {
+        cause: error
+      });
     }
   }
 
@@ -74,9 +67,7 @@ export default class CatalogPersister {
 
     // Skip unchanged catalogs to avoid needless file system writes, which
     // would otherwise trigger watchers and bundler recompilation
-    const currentContent = await fs
-      .readFile(filePath, 'utf8')
-      .catch(() => undefined);
+    const currentContent = await fs.readFile(filePath, 'utf8').catch(() => undefined);
     if (currentContent === content) return false;
 
     // Write to a temporary file first and move it into place, so that
@@ -114,9 +105,7 @@ function assertNoArrayMessages(messages: Array<ExtractorMessage>): void {
   for (const message of messages) {
     const segments = message.segments;
     if (!Array.isArray(segments)) continue;
-    const firstIndex = segments.findIndex(
-      (segment) => typeof segment === 'number'
-    );
+    const firstIndex = segments.findIndex((segment) => typeof segment === 'number');
     if (firstIndex === -1) continue;
     const arrayPath = segments.slice(0, firstIndex).join('.');
     throw new Error(

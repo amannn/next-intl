@@ -20,9 +20,7 @@ export function createJsonCatalogUtils(messagesDir: string) {
               return null;
             }
           },
-          opts?.timeout
-            ? {timeout: opts.timeout}
-            : {intervals: [100, 200, 500], timeout: 15_000}
+          opts?.timeout ? {timeout: opts.timeout} : {intervals: [100, 200, 500], timeout: 15_000}
         )
         .toMatchObject(expected);
       const content = await fs.readFile(filePath, 'utf-8');
@@ -46,9 +44,7 @@ export function createJsonCatalogUtils(messagesDir: string) {
               return false;
             }
           },
-          opts?.timeout
-            ? {timeout: opts.timeout}
-            : {intervals: [100, 200, 500], timeout: 15_000}
+          opts?.timeout ? {timeout: opts.timeout} : {intervals: [100, 200, 500], timeout: 15_000}
         )
         .toBe(true);
       const content = await fs.readFile(filePath, 'utf-8');

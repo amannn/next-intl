@@ -35,12 +35,7 @@ export default function CopyToClipboard({
   const IconToUse = isCopied ? CheckIcon : CopyIcon;
 
   return (
-    <Button
-      onClick={handleClick}
-      title="Copy code"
-      variant="outline"
-      {...props}
-    >
+    <Button onClick={handleClick} title="Copy code" variant="outline" {...props}>
       <IconToUse className="nextra-copy-icon" height="16" />
     </Button>
   );
