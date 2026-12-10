@@ -2,7 +2,7 @@ import {render, screen} from '@testing-library/react';
 import {parseISO} from 'date-fns';
 import type {ComponentProps, ReactElement, ReactNode} from 'react';
 import {type SpyImpl, spyOn} from 'tinyspy';
-import {beforeEach, describe, expect, it, vi} from 'vitest';
+import {beforeEach, describe, expect, it, vi} from 'vite-plus/test';
 import {
   type DateTimeFormatOptions,
   type IntlError,

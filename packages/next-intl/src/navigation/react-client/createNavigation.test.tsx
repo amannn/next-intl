@@ -1,7 +1,7 @@
 import {fireEvent, render, screen} from '@testing-library/react';
 import {usePathname as useNextPathname, useRouter as useNextRouter} from 'next/navigation.js';
 import {type Locale, useLocale} from 'use-intl';
-import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest';
+import {afterEach, beforeEach, describe, expect, it, vi} from 'vite-plus/test';
 import type {DomainsConfig, Pathnames} from '../../routing.ts';
 import createNavigation from './createNavigation.ts';
 

@@ -1,5 +1,5 @@
 import {cache} from 'react';
-import {beforeEach, describe, expect, it, vi} from 'vitest';
+import {beforeEach, describe, expect, it, vi} from 'vite-plus/test';
 import {createTranslator, useTranslations} from './index.ts';
 import {renderToStream} from './testUtils.tsx';
 

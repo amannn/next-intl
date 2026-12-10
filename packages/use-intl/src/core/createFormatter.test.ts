@@ -1,5 +1,5 @@
 import {parseISO} from 'date-fns';
-import {describe, expect, it, vi} from 'vitest';
+import {describe, expect, it, vi} from 'vite-plus/test';
 import createFormatter from './createFormatter.ts';
 
 describe('dateTime', () => {

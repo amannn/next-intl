@@ -1,4 +1,4 @@
-import {bench} from 'vitest';
+import {test} from 'vite-plus/test';
 import SourceTransformer from './SourceTransformer.ts';
 
 const testCode = `
@@ -20,22 +20,18 @@ const testCode = `
   }
 `;
 
-bench('transform without source maps', async () => {
+function transform(params: {sourceMap: boolean}) {
   const transformer = new SourceTransformer({
     isDevelopment: true,
     projectRoot: '/project',
-    sourceMap: false
+    sourceMap: params.sourceMap
   });
+  return transformer.transform('/project/test.tsx', testCode);
+}
 
-  await transformer.transform('/project/test.tsx', testCode);
-});
-
-bench('transform with source maps', async () => {
-  const transformer = new SourceTransformer({
-    isDevelopment: true,
-    projectRoot: '/project',
-    sourceMap: true
-  });
-
-  await transformer.transform('/project/test.tsx', testCode);
+test('transform', async ({bench}) => {
+  await bench.compare(
+    bench('without source maps', () => transform({sourceMap: false})),
+    bench('with source maps', () => transform({sourceMap: true}))
+  );
 });

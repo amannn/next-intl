@@ -1,6 +1,6 @@
 import {render, screen} from '@testing-library/react';
 import type {ComponentProps, ReactNode} from 'react';
-import {describe, expect, it, vi} from 'vitest';
+import {describe, expect, it, vi} from 'vite-plus/test';
 import IntlProvider from './IntlProvider.tsx';
 import useExtracted from './useExtracted.ts';
 

@@ -1,6 +1,6 @@
 import {render, waitFor} from '@testing-library/react';
 import {parseISO} from 'date-fns';
-import {expect, it} from 'vitest';
+import {expect, it} from 'vite-plus/test';
 import IntlProvider from './IntlProvider.tsx';
 import useNow from './useNow.ts';
 

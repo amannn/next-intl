@@ -2,7 +2,7 @@ import {render, renderHook, screen} from '@testing-library/react';
 import {parseISO} from 'date-fns';
 import {IntlMessageFormat} from 'intl-messageformat';
 import type {ComponentProps, PropsWithChildren, ReactNode} from 'react';
-import {beforeEach, describe, expect, it, vi} from 'vitest';
+import {describe, expect, it, vi} from 'vite-plus/test';
 import {
   type Formats,
   type IntlError,
@@ -936,30 +936,6 @@ describe('performance', () => {
   const MockIntlMessageFormat: typeof IntlMessageFormat & {
     invocationsByMessage: Record<string, number>;
   } = IntlMessageFormat as any;
-
-  beforeEach(() => {
-    vi.mock('intl-messageformat', async (original) => {
-      const ActualIntlMessageFormat: typeof IntlMessageFormat = ((await original()) as any)
-        .IntlMessageFormat;
-
-      return {
-        IntlMessageFormat: class MockIntlMessageFormatImpl extends ActualIntlMessageFormat {
-          public static invocationsByMessage: Record<string, number> = {};
-
-          constructor(...[message, ...rest]: ConstructorParameters<typeof IntlMessageFormat>) {
-            if (typeof message !== 'string') {
-              throw new Error('Unsupported invocation for testing.');
-            }
-
-            super(message, ...rest);
-
-            MockIntlMessageFormatImpl.invocationsByMessage[message] ||= 0;
-            MockIntlMessageFormatImpl.invocationsByMessage[message]++;
-          }
-        }
-      };
-    });
-  });
 
   it('caches message formats for component instances', () => {
     let renderCount = 0;

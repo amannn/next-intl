@@ -1,7 +1,7 @@
 // @vitest-environment edge-runtime
 
 import {NextRequest} from 'next/server.js';
-import {afterEach, beforeEach, describe, expect, it} from 'vitest';
+import {afterEach, beforeEach, describe, expect, it} from 'vite-plus/test';
 import type {Pathnames} from '../routing.ts';
 import {receiveRoutingConfig} from '../routing/config.ts';
 import getAlternateLinksHeaderValue from './getAlternateLinksHeaderValue.ts';

@@ -1,5 +1,5 @@
 import {render, screen} from '@testing-library/react';
-import {expect, it, vi} from 'vitest';
+import {expect, it, vi} from 'vite-plus/test';
 import {NextIntlClientProvider, useTranslations} from './index.ts';
 
 function Component() {

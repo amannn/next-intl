@@ -47,7 +47,7 @@
   },
   "scripts": {
     "build": "vp pack",
-    "test": "TZ=Europe/Berlin vitest",
+    "test": "vp test",
     "lint": "vp lint && vp fmt --check",
     "prepublishOnly": "turbo build",
     "size": "size-limit"
@@ -63,7 +63,6 @@
     "size-limit": "^11.2.0",
     "tools": "workspace:^",
     "typescript": "^6.0.3",
-    "vite-plus": "^1.9.0",
-    "vitest": "^3.2.7"
+    "vite-plus": "^1.9.0"
   }
 }

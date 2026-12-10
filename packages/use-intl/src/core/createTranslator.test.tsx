@@ -1,7 +1,7 @@
 /* oxlint-disable typescript/no-floating-promises -- `t.rich` returns a `ReactNode`, which includes promises */
 import {isValidElement} from 'react';
 import {renderToString} from 'react-dom/server';
-import {describe, expect, it, vi} from 'vitest';
+import {describe, expect, it, vi} from 'vite-plus/test';
 import type {Messages} from './AppConfig.ts';
 import createTranslator from './createTranslator.ts';
 import type IntlError from './IntlError.ts';

@@ -6,7 +6,7 @@ import {
 } from 'next/navigation.js';
 import {renderToString} from 'react-dom/server';
 import {type Locale, useLocale} from 'use-intl';
-import {beforeEach, describe, expect, it, vi} from 'vitest';
+import {beforeEach, describe, expect, it, vi} from 'vite-plus/test';
 import {defineRouting, type DomainsConfig, type Pathnames} from '../routing.ts';
 import createNavigationClient from './react-client/createNavigation.ts';
 import createNavigationServer from './react-server/createNavigation.ts';

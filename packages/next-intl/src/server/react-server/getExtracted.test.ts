@@ -1,5 +1,5 @@
 /* oxlint-disable no-unused-expressions */
-import {describe, it} from 'vitest';
+import {describe, it} from 'vite-plus/test';
 import getExtracted from './getExtracted.ts';
 
 describe('type tests', () => {
