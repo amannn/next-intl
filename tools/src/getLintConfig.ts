@@ -33,10 +33,12 @@ export default function getLintConfig({
       // Not in Oxlint's default category
       'react/rules-of-hooks': 'error',
       'eslint/no-console': ['error', {allow: ['warn', 'error']}],
-      'typescript/no-unnecessary-condition': 'error',
+      'typescript/no-unnecessary-condition': [
+        'error',
+        {allowConstantLoopConditions: 'only-allowed-literals'}
+      ],
 
-      // Flags callbacks typed with method syntax (e.g. `onError?(error): void`)
-      // when they are destructured, although none of them uses `this`
+      // False positives for destructured callbacks typed with method syntax
       'typescript/unbound-method': 'off',
       ...rules
     },
