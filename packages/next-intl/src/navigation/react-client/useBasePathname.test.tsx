@@ -1,7 +1,7 @@
 import {render, screen} from '@testing-library/react';
 import {usePathname as useNextPathname} from 'next/navigation.js';
 import {useLocale} from 'use-intl';
-import {beforeEach, describe, expect, it, vi} from 'vitest';
+import {beforeEach, describe, expect, it, vi} from 'vite-plus/test';
 import {NextIntlClientProvider} from '../../index.react-client.ts';
 import useBasePathname from './useBasePathname.ts';
 

@@ -3,7 +3,7 @@
 import {RequestCookies} from 'next/dist/compiled/@edge-runtime/cookies';
 import {NextRequest, NextResponse} from 'next/server.js';
 import {pathToRegexp} from 'path-to-regexp';
-import {afterEach, beforeEach, describe, expect, it, type Mock, vi} from 'vitest';
+import {afterEach, beforeEach, describe, expect, it, type Mock, vi} from 'vite-plus/test';
 import createMiddleware from '../middleware.ts';
 import {defineRouting, type Pathnames} from '../routing.ts';
 

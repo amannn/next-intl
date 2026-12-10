@@ -1,4 +1,4 @@
-import {expect, it, vi} from 'vitest';
+import {expect, it, vi} from 'vite-plus/test';
 import {getLocale, getMessages, getTimeZone} from '../server.react-server.ts';
 import getConfigNow from '../server/react-server/getConfigNow.ts';
 import getFormats from '../server/react-server/getFormats.ts';

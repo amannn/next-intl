@@ -1,5 +1,5 @@
 /* oxlint-disable no-unused-vars */
-import {describe, it} from 'vitest';
+import {describe, it} from 'vite-plus/test';
 import type {DomainConfig, LocalePrefix} from './types.ts';
 
 describe('LocalePrefix', () => {

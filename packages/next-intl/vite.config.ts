@@ -1,3 +1,4 @@
+import {fileURLToPath} from 'url';
 import {getPackageLintConfig, getPackConfigs} from 'tools';
 import {defineConfig} from 'vite-plus';
 
@@ -38,7 +39,23 @@ const stripNextImportExtension = {
   }
 };
 
+function resolveSource(relativePath: string) {
+  return fileURLToPath(new URL(relativePath, import.meta.url));
+}
+
 export default defineConfig({
+  test: {
+    environment: 'jsdom',
+    setupFiles: './test/setup.ts',
+    env: {TZ: 'Europe/Berlin'},
+    // Run against the source so module mocks (e.g. `fs/promises`) also apply
+    // to the code that lives in the shared extraction packages
+    alias: {
+      '@eloqnt/extractor/_internal': resolveSource('../extractor/src/_internal.ts'),
+      '@eloqnt/messages/_internal': resolveSource('../messages/src/_internal.ts'),
+      '@eloqnt/messages/_internal-codec': resolveSource('../messages/src/_internal-codec.ts')
+    }
+  },
   lint: getPackageLintConfig({
     // Entry points for `moduleResolution: 'node'`
     ignorePatterns: ['/*.d.ts', '/extractor/*.d.ts'],

@@ -1,5 +1,5 @@
 import {createTranslator} from 'use-intl/core';
-import {expect, it, vi} from 'vitest';
+import {expect, it, vi} from 'vite-plus/test';
 import getTranslations from './getTranslations.ts';
 
 vi.mock('react');

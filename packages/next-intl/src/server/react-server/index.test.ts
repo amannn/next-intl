@@ -1,6 +1,6 @@
 // @vitest-environment edge-runtime
 
-import {describe, expect, it, vi} from 'vitest';
+import {describe, expect, it, vi} from 'vite-plus/test';
 import {HEADER_LOCALE_NAME} from '../../shared/constants.ts';
 import {getFormatter, getMessages, getNow, getTimeZone, getTranslations} from './index.ts';
 

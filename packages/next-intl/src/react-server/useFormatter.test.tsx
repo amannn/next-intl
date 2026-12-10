@@ -1,4 +1,4 @@
-import {describe, expect, it, vi} from 'vitest';
+import {describe, expect, it, vi} from 'vite-plus/test';
 import getDefaultNow from '../server/react-server/getDefaultNow.ts';
 import {renderToStream} from './testUtils.tsx';
 import useFormatter from './useFormatter.ts';

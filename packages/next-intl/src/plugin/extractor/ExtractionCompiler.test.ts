@@ -1,7 +1,7 @@
 // @vitest-environment node
 import fs from 'fs/promises';
 import path from 'path';
-import {beforeEach, describe, expect, it, vi} from 'vitest';
+import {beforeEach, describe, expect, it, vi} from 'vite-plus/test';
 import BaseExtractionCompiler from './ExtractionCompiler.ts';
 
 // Stands in for `SourceFileWatcher`, which forwards watcher events to `update`

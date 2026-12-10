@@ -1,5 +1,5 @@
 import {UserError} from '@eloqnt/messages/_internal-codec';
-import {expect, it} from 'vitest';
+import {expect, it} from 'vite-plus/test';
 import prefixUserError from './prefixUserError.ts';
 
 it('formats user errors like errors thrown by next-intl itself', () => {
