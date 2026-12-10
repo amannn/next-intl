@@ -250,8 +250,7 @@ function formatSelect<RichTextElement>(
     ? options[value]
     : options.other;
 
-  // Messages can lack a branch the types assume to exist
-  // oxlint-disable-next-line typescript/no-unnecessary-condition
+  // oxlint-disable-next-line typescript/no-unnecessary-condition -- Messages can lack a branch the types assume to exist
   if (process.env.NODE_ENV !== 'production' && branch === undefined) {
     throw new Error(
       `No matching branch for select "${name}" with value "${value}"`
@@ -292,8 +291,7 @@ function formatPlural<RichTextElement>(
     .select(value);
   const branch: CompiledNode | undefined = options[category] ?? options.other;
 
-  // Messages can lack a branch the types assume to exist
-  // oxlint-disable-next-line typescript/no-unnecessary-condition
+  // oxlint-disable-next-line typescript/no-unnecessary-condition -- Messages can lack a branch the types assume to exist
   if (process.env.NODE_ENV !== 'production' && branch === undefined) {
     throw new Error(
       `No matching branch for plural "${name}" with category "${category}"`

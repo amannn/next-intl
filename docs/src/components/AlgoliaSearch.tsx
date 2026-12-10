@@ -29,11 +29,10 @@ export default function AlgoliaSearch() {
               ...item._snippetResult,
               hierarchy: {
                 ...item._snippetResult.hierarchy,
-                // Algolia records can lack hierarchy levels that the types require
                 lvl1: {
-                  // oxlint-disable-next-line typescript/no-unnecessary-condition
+                  // oxlint-disable-next-line typescript/no-unnecessary-condition -- Algolia records can lack levels that the types require
                   ...item._snippetResult.hierarchy?.lvl1,
-                  // oxlint-disable-next-line typescript/no-unnecessary-condition
+                  // oxlint-disable-next-line typescript/no-unnecessary-condition -- Algolia records can lack levels that the types require
                   value: item._snippetResult.hierarchy?.lvl1?.value?.replace(
                     TITLE_TEMPLATE_SUFFIX,
                     ''

@@ -97,8 +97,7 @@ function getMessagesOrError<Messages extends AbstractIntlMessages>(
       ? resolvePath(locale, messages, namespace)
       : messages;
 
-    // A namespace can point to an empty message
-    // oxlint-disable-next-line typescript/no-unnecessary-condition
+    // oxlint-disable-next-line typescript/no-unnecessary-condition -- A namespace can point to an empty message
     if (!retrievedMessages) {
       throw new Error(
         process.env.NODE_ENV !== 'production'

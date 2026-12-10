@@ -1,5 +1,4 @@
-// Type tests that are never rendered
-/* oxlint-disable react/purity */
+/* oxlint-disable react/purity -- Type tests that are never rendered */
 import {useFormatter} from 'next-intl';
 import {getFormatter} from 'next-intl/server';
 

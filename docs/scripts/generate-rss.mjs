@@ -37,8 +37,7 @@ function parseBlogPostLinks(mdx) {
     let attrMatch;
     while ((attrMatch = attrRE.exec(propsStr))) {
       const key = attrMatch[1];
-      // Groups that did not match are `undefined`
-      // oxlint-disable-next-line typescript/no-unnecessary-condition
+      // oxlint-disable-next-line typescript/no-unnecessary-condition -- Groups that did not match are `undefined`
       const value = (attrMatch[2] ?? attrMatch[3] ?? "").trim();
       props[key] = value;
     }

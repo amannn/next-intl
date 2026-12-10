@@ -1,5 +1,4 @@
-// `t.rich` returns a `ReactNode`, which includes promises
-/* oxlint-disable typescript/no-floating-promises */
+/* oxlint-disable typescript/no-floating-promises -- `t.rich` returns a `ReactNode`, which includes promises */
 import {isValidElement} from 'react';
 import {renderToString} from 'react-dom/server';
 import {describe, expect, it, vi} from 'vitest';
