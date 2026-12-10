@@ -38,11 +38,7 @@ export default function UserTestimonial({
     >
       {bgUrlBright && <BgImage className="dark:hidden" src={bgUrlBright} />}
       {bgUrlDark && (
-        <BgImage
-          blendMode={blendModeDark}
-          className="hidden dark:block"
-          src={bgUrlDark}
-        />
+        <BgImage blendMode={blendModeDark} className="hidden dark:block" src={bgUrlDark} />
       )}
       {featured && (
         <div
@@ -50,12 +46,7 @@ export default function UserTestimonial({
           style={{boxShadow: 'rgba(255,255,255,0.15) 0px 0px 190px 140px'}}
         />
       )}
-      <div
-        className={clsx(
-          'relative mt-auto flex flex-col gap-4',
-          featured && 'pt-20'
-        )}
-      >
+      <div className={clsx('relative mt-auto flex flex-col gap-4', featured && 'pt-20')}>
         <div>
           <div className="flex items-center">
             <Image
@@ -66,9 +57,7 @@ export default function UserTestimonial({
               width={48}
             />
             <div className="ml-3">
-              <h3 className="font-semibold text-slate-900 dark:text-white">
-                {userName}
-              </h3>
+              <h3 className="font-semibold text-slate-900 dark:text-white">{userName}</h3>
               <p className="text-slate-600 dark:text-slate-400">{position}</p>
             </div>
           </div>
@@ -82,12 +71,7 @@ export default function UserTestimonial({
         </div>
         {linkTitle && (
           <div className="mt-auto">
-            <a
-              className="group inline-block"
-              href={href}
-              rel="noreferrer"
-              target="_blank"
-            >
+            <a className="group inline-block" href={href} rel="noreferrer" target="_blank">
               <span
                 className={clsx(
                   'font-semibold dark:text-white',

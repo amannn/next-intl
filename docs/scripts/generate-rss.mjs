@@ -1,7 +1,7 @@
 import {readFileSync, writeFileSync} from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
-import config from '../src/config.js'
+import {dirname, join} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import config from '../src/config.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -17,7 +17,7 @@ const IMAGE_URL = `${SITE_URL}/api/og-image?params=${encodeURIComponent(
     title: 'Blog',
     subtitle: DESCRIPTION
   })
-)}`
+)}`;
 
 function parseBlogPostLinks(mdx) {
   const results = [];
@@ -38,7 +38,7 @@ function parseBlogPostLinks(mdx) {
     while ((attrMatch = attrRE.exec(propsStr))) {
       const key = attrMatch[1];
       // oxlint-disable-next-line typescript/no-unnecessary-condition -- Groups that did not match are `undefined`
-      const value = (attrMatch[2] ?? attrMatch[3] ?? "").trim();
+      const value = (attrMatch[2] ?? attrMatch[3] ?? '').trim();
       props[key] = value;
     }
 
@@ -48,7 +48,7 @@ function parseBlogPostLinks(mdx) {
         href: props.href,
         title: props.title,
         date: props.date,
-        author: props.author,
+        author: props.author
       });
     }
   }
@@ -60,14 +60,7 @@ function parseBlogPostLinks(mdx) {
  * Dynamically discover and parse blog posts from MDX files
  */
 function getBlogPosts() {
-  const blogIndexPath = join(
-    __dirname,
-    '..',
-    'src',
-    'pages',
-    'blog',
-    'index.mdx'
-  );
+  const blogIndexPath = join(__dirname, '..', 'src', 'pages', 'blog', 'index.mdx');
   const mdx = readFileSync(blogIndexPath, 'utf8');
   const posts = parseBlogPostLinks(mdx);
 
@@ -96,24 +89,28 @@ function rfc822Date(d) {
  *  - link is resolved from href (preferred) or `/blog/${slug}`
  */
 export function generateRSS(blogPosts) {
-  const itemsXml = blogPosts.map((post) => {
-    const path = post.href ?? (post.slug ? `/blog/${post.slug}` : '');
-    const link = path.startsWith('http') ? path : `${SITE_URL}${path}`;
-    const pubDate = rfc822Date(post.date);
-    const title = xmlEscape(post.title ?? '');
-    const desc = post.description
-      ? `\n      <description><![CDATA[${post.description}]]></description>`
-      : '';
-    const author = post.author ? `\n      <dc:creator>${xmlEscape(post.author)}</dc:creator>` : '';
+  const itemsXml = blogPosts
+    .map((post) => {
+      const path = post.href ?? (post.slug ? `/blog/${post.slug}` : '');
+      const link = path.startsWith('http') ? path : `${SITE_URL}${path}`;
+      const pubDate = rfc822Date(post.date);
+      const title = xmlEscape(post.title ?? '');
+      const desc = post.description
+        ? `\n      <description><![CDATA[${post.description}]]></description>`
+        : '';
+      const author = post.author
+        ? `\n      <dc:creator>${xmlEscape(post.author)}</dc:creator>`
+        : '';
 
-    return `
+      return `
     <item>
       <title>${title}</title>
       <link>${xmlEscape(link)}</link>
       <guid isPermaLink="true">${xmlEscape(link)}</guid>
       <pubDate>${pubDate}</pubDate>${author}${desc}
     </item>`;
-  }).join('');
+    })
+    .join('');
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
@@ -135,7 +132,7 @@ export function generateRSS(blogPosts) {
 
   const outputPath = join(__dirname, '..', 'public', 'feed.xml');
   writeFileSync(outputPath, xml, 'utf8');
-  return { outputPath, xml };
+  return {outputPath, xml};
 }
 
 const blogPosts = getBlogPosts();

@@ -13,9 +13,7 @@ it('clears the router cache when changing the locale', async ({page}) => {
   await page.getByRole('link', {name: 'Client page'}).click();
   await expectDocumentLang('en');
   await expect(page).toHaveURL('/client');
-  await expect(
-    page.getByText('This page hydrates on the client side.')
-  ).toBeAttached();
+  await expect(page.getByText('This page hydrates on the client side.')).toBeAttached();
   await assertLocaleCookieValue(page, undefined);
 
   await page.getByRole('link', {name: 'Go to home'}).click();

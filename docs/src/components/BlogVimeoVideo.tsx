@@ -11,10 +11,7 @@ export default function BlogVimeoVideo({className, src, title}: Props) {
   return (
     <>
       <div
-        className={clsx(
-          'relative w-full overflow-hidden rounded-lg shadow-lg',
-          className
-        )}
+        className={clsx('relative w-full overflow-hidden rounded-lg shadow-lg', className)}
         style={{padding: '56.25% 0 0 0'}}
       >
         <iframe
@@ -26,10 +23,7 @@ export default function BlogVimeoVideo({className, src, title}: Props) {
           title={title}
         />
       </div>
-      <Script
-        src="https://player.vimeo.com/api/player.js"
-        strategy="lazyOnload"
-      />
+      <Script src="https://player.vimeo.com/api/player.js" strategy="lazyOnload" />
     </>
   );
 }

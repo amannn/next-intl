@@ -2,22 +2,20 @@ import fs from 'fs/promises';
 import path from 'path';
 import {fileURLToPath} from 'url';
 import {expect, test as it} from '@playwright/test';
-import {createJsonCatalogUtils} from './catalog-utils.js';
 import {withTempEdit, withTempFile, withTempRemove} from 'e2e-utils/temp-files';
+import {createJsonCatalogUtils} from './catalog-utils.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const APP_ROOT = path.join(__dirname, '..');
 const MESSAGES_DIR = path.join(APP_ROOT, 'messages');
 
-const {expectCatalog, expectCatalogPredicate} =
-  createJsonCatalogUtils(MESSAGES_DIR);
+const {expectCatalog, expectCatalogPredicate} = createJsonCatalogUtils(MESSAGES_DIR);
 
 const withTempEditApp = (filePath: string, content: string) =>
   withTempEdit(APP_ROOT, filePath, content);
 const withTempFileApp = (filePath: string, content: string) =>
   withTempFile(APP_ROOT, filePath, content);
-const withTempRemoveApp = (filePath: string) =>
-  withTempRemove(APP_ROOT, filePath);
+const withTempRemoveApp = (filePath: string) => withTempRemove(APP_ROOT, filePath);
 
 it('extracts newly referenced messages in components', async ({page}) => {
   await page.goto('/');
@@ -61,9 +59,7 @@ it('writes to newly added catalog file', async ({page}) => {
   expect(fr['NhX4DJ']).toBe('');
 });
 
-it('preserves manual translations in target catalogs when adding new messages', async ({
-  page
-}) => {
+it('preserves manual translations in target catalogs when adding new messages', async ({page}) => {
   await page.goto('/');
   await expectCatalog('en.json', {'-YJVTi': 'Hey!', NhX4DJ: 'Hello'});
 
@@ -136,9 +132,7 @@ export default function Greeting() {
     .toBe(true);
 });
 
-it('removes translations when all messages removed from a file', async ({
-  page
-}) => {
+it('removes translations when all messages removed from a file', async ({page}) => {
   await page.goto('/');
   await expectCatalog('en.json', {'-YJVTi': 'Hey!', NhX4DJ: 'Hello'});
 
@@ -170,9 +164,7 @@ export default function Footer() {
   expect(en['NhX4DJ']).toBe('Hello');
 });
 
-it('preserves messages when removed from one file but still used in another', async ({
-  page
-}) => {
+it('preserves messages when removed from one file but still used in another', async ({page}) => {
   await page.goto('/');
   await expectCatalog('en.json', {'-YJVTi': 'Hey!'});
 
@@ -191,9 +183,7 @@ export default function Greeting() {
   expect(en['-YJVTi']).toBe('Hey!');
 });
 
-it('restores previous translations when messages are added back', async ({
-  page
-}) => {
+it('restores previous translations when messages are added back', async ({page}) => {
   await page.goto('/');
   await expectCatalog('en.json', {'-YJVTi': 'Hey!', NhX4DJ: 'Hello'});
   await expectCatalog('de.json', {'-YJVTi': '', NhX4DJ: 'Hallo'});

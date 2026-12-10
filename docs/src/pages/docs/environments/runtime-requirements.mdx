@@ -50,8 +50,7 @@ function IntlPolyfills() {
     <Script
       strategy="beforeInteractive"
       src={
-        'https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=' +
-        polyfills.join(',')
+        'https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=' + polyfills.join(',')
       }
     />
   );
@@ -59,8 +58,8 @@ function IntlPolyfills() {
 ```
 
 <Callout type="warning">
-  Note that the polyfill service doesn't support every locale. You can find a
-  list of the available polyfills in the [`polyfill-service`
+  Note that the polyfill service doesn't support every locale. You can find a list of the available
+  polyfills in the [`polyfill-service`
   repository](https://github.com/cdnjs/polyfill-service/tree/main/polyfill-libraries/3.101.0/polyfills/__dist)
   (e.g. search for `Intl.DateTimeFormat.~locale.de-AT`).
 </Callout>

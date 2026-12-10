@@ -8,9 +8,7 @@ it('handles i18n routing', async ({page}) => {
   await page.goto('/de');
   await page.goto('/');
   await expect(page).toHaveURL('/de');
-  await page
-    .getByRole('combobox', {name: 'Sprache ändern'})
-    .selectOption({value: 'en'});
+  await page.getByRole('combobox', {name: 'Sprache ändern'}).selectOption({value: 'en'});
 
   await expect(page).toHaveURL('/en');
   page.getByRole('heading', {name: 'next-intl example'});
@@ -24,9 +22,7 @@ it('handles not found pages', async ({page}) => {
   page.getByRole('heading', {name: 'Seite nicht gefunden'});
 });
 
-it("handles not found pages for routes that don't match the middleware", async ({
-  page
-}) => {
+it("handles not found pages for routes that don't match the middleware", async ({page}) => {
   await page.goto('/test.png');
   page.getByRole('heading', {name: 'This page could not be found.'});
 
@@ -36,9 +32,7 @@ it("handles not found pages for routes that don't match the middleware", async (
 
 it('sets caching headers', async ({request}) => {
   for (const pathname of ['/en', '/en/pathnames', '/de', '/de/pfadnamen']) {
-    expect((await request.get(pathname)).headers()['cache-control']).toContain(
-      's-maxage=31536000'
-    );
+    expect((await request.get(pathname)).headers()['cache-control']).toContain('s-maxage=31536000');
   }
 });
 
@@ -66,23 +60,17 @@ it('sets a cookie when necessary', async ({page}) => {
   const response = await page.goto('/en');
   expect(await response?.headerValue('set-cookie')).toBe(null);
 
-  await page
-    .getByRole('combobox', {name: 'Change language'})
-    .selectOption({value: 'de'});
+  await page.getByRole('combobox', {name: 'Change language'}).selectOption({value: 'de'});
   await expect(page).toHaveURL('/de');
   await expect.poll(getCookieValue).toBe('NEXT_LOCALE=de');
 
-  await page
-    .getByRole('combobox', {name: 'Sprache ändern'})
-    .selectOption({value: 'en'});
+  await page.getByRole('combobox', {name: 'Sprache ändern'}).selectOption({value: 'en'});
   await expect(page).toHaveURL('/en');
   await expect.poll(getCookieValue).toBe('NEXT_LOCALE=en');
 
   // The Next.js Router cache kicks in here
   // https://nextjs.org/docs/app/building-your-application/caching#router-cache
-  await page
-    .getByRole('combobox', {name: 'Change language'})
-    .selectOption({value: 'de'});
+  await page.getByRole('combobox', {name: 'Change language'}).selectOption({value: 'de'});
   await expect(page).toHaveURL('/de');
   await expect.poll(getCookieValue).toBe('NEXT_LOCALE=de');
 });

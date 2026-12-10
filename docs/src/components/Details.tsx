@@ -20,9 +20,7 @@ export default function Details({children, id, ...rest}: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isCopied, setCopied] = useState(false);
 
-  const OriginalDetails = useMDXComponents().details as (
-    props: Props
-  ) => ReactNode;
+  const OriginalDetails = useMDXComponents().details as (props: Props) => ReactNode;
 
   useEffect(() => {
     // Use cases:
@@ -57,9 +55,7 @@ export default function Details({children, id, ...rest}: Props) {
 
     event.preventDefault();
 
-    const summary = containerRef.current
-      ?.querySelector('summary')
-      ?.textContent.trim();
+    const summary = containerRef.current?.querySelector('summary')?.textContent.trim();
     const url = `${window.location.origin}${window.location.pathname}#${id}`;
     const markdown = summary ? `[${summary}](${url})` : url;
 
@@ -90,12 +86,7 @@ export default function Details({children, id, ...rest}: Props) {
           Copied Markdown link!
         </span>
       )}
-      <OriginalDetails
-        key={key}
-        id={id}
-        open={hasLoadedHash ? isActive : undefined}
-        {...rest}
-      >
+      <OriginalDetails key={key} id={id} open={hasLoadedHash ? isActive : undefined} {...rest}>
         {children}
       </OriginalDetails>
     </div>

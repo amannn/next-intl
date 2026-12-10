@@ -17,10 +17,7 @@ it('works without a provider', () => {
 
 it('works with a provider', () => {
   render(
-    <NextIntlClientProvider
-      locale="en"
-      now={new Date('2021-01-01T00:00:00.000Z')}
-    >
+    <NextIntlClientProvider locale="en" now={new Date('2021-01-01T00:00:00.000Z')}>
       <Component />
     </NextIntlClientProvider>
   );

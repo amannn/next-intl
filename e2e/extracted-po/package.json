@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
-    "lint": "vp lint && prettier . --check",
+    "lint": "vp lint && vp fmt --check",
     "build": "next build",
     "start": "next start",
     "test": "playwright test"
@@ -21,14 +21,8 @@
     "@playwright/test": "^1.65.1",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
-    "prettier": "^3.10.1",
     "typescript": "^6.0.3",
     "vite-plus": "^1.9.0"
-  },
-  "prettier": {
-    "singleQuote": true,
-    "bracketSpacing": false,
-    "trailingComma": "none"
   },
   "engines": {
     "node": ">=22.18.0"

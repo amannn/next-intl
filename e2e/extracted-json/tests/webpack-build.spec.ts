@@ -13,15 +13,11 @@ it('builds with webpack when source maps are enabled', async () => {
 
   // Next.js 16 uses `.next/dev` for the dev server, so this doesn't
   // interfere with the dev server that the other tests use
-  const result = await promisify(execFile)(
-    'pnpm',
-    ['exec', 'next', 'build', '--webpack'],
-    {
-      cwd: APP_ROOT,
-      env: {...process.env, E2E_WEBPACK_DEVTOOL: 'source-map'},
-      maxBuffer: 10 * 1024 * 1024
-    }
-  ).catch((error: {stdout: string; stderr: string}) => error);
+  const result = await promisify(execFile)('pnpm', ['exec', 'next', 'build', '--webpack'], {
+    cwd: APP_ROOT,
+    env: {...process.env, E2E_WEBPACK_DEVTOOL: 'source-map'},
+    maxBuffer: 10 * 1024 * 1024
+  }).catch((error: {stdout: string; stderr: string}) => error);
 
   expect(result.stderr).not.toContain('Build failed');
   expect(result.stdout).toContain('Compiled successfully');

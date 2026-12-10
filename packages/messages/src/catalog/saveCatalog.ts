@@ -16,22 +16,16 @@ export default async function saveCatalog(options: {
   /** Stripped from each id as `${namespace}.`, so the file holds relative keys. */
   namespace?: string;
 }): Promise<void> {
-  const {
-    file,
-    locale,
-    messages,
-    codec,
-    sourceMessagesById = new Map(),
-    namespace
-  } = options;
+  const {file, locale, messages, codec, sourceMessagesById = new Map(), namespace} = options;
 
   const sourceById =
     namespace === undefined
       ? sourceMessagesById
       : new Map(
-          stripNamespacePrefix([...sourceMessagesById.values()], namespace).map(
-            (message) => [message.id, message]
-          )
+          stripNamespacePrefix([...sourceMessagesById.values()], namespace).map((message) => [
+            message.id,
+            message
+          ])
         );
   const content = codec.encode(stripNamespacePrefix(messages, namespace), {
     locale,

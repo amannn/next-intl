@@ -20,8 +20,6 @@ describe('warnAboutMissingReferences', () => {
     );
 
     expect(warn).toHaveBeenCalledTimes(1);
-    expect(warn).toHaveBeenCalledWith(
-      'Missing file reference for extracted message: b'
-    );
+    expect(warn).toHaveBeenCalledWith('Missing file reference for extracted message: b');
   });
 });

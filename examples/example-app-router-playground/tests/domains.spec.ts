@@ -1,8 +1,6 @@
 import {chromium, expect, test as it} from '@playwright/test';
 
-it('can use config based on the default locale on an unknown domain', async ({
-  page
-}) => {
+it('can use config based on the default locale on an unknown domain', async ({page}) => {
   await page.goto('/');
   await expect(page.getByRole('heading', {name: 'Home'})).toBeVisible();
   await expect(page).toHaveURL('/');

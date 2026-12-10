@@ -14,13 +14,7 @@ type Props = {
   };
 };
 
-export default function Hero({
-  announcement,
-  description,
-  getStarted,
-  title,
-  viewExample
-}: Props) {
+export default function Hero({announcement, description, getStarted, title, viewExample}: Props) {
   return (
     <div className="dark overflow-hidden">
       <div className="relative max-w-full overflow-hidden bg-slate-850 py-16 sm:px-2 lg:px-0 lg:pb-36 lg:pt-56">
@@ -54,9 +48,7 @@ export default function Hero({
                 </div>
               </div>
               {announcement && (
-                <HeroAnnouncement href={announcement.href}>
-                  {announcement.label}
-                </HeroAnnouncement>
+                <HeroAnnouncement href={announcement.href}>{announcement.label}</HeroAnnouncement>
               )}
             </div>
             <div className="max-w-[44rem] xl:-mr-8 2xl:-mr-24">

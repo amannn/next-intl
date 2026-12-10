@@ -9,9 +9,7 @@ vi.mock('./getDefaultNow.ts', () => ({
 
 vi.mock('next-intl/config', () => ({
   default: async () =>
-    (
-      (await vi.importActual('../../../src/server/react-server')) as any
-    ).getRequestConfig({
+    ((await vi.importActual('../../../src/server/react-server')) as any).getRequestConfig({
       locale: 'en'
     })
 }));

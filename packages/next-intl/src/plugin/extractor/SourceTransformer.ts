@@ -18,11 +18,7 @@ export default class SourceTransformer {
   private sourceMap: boolean;
   private compileCache = new LRUCache<{code: string; map?: string}>(750);
 
-  public constructor(opts: {
-    isDevelopment: boolean;
-    projectRoot: string;
-    sourceMap?: boolean;
-  }) {
+  public constructor(opts: {isDevelopment: boolean; projectRoot: string; sourceMap?: boolean}) {
     this.isDevelopment = opts.isDevelopment;
     this.projectRoot = opts.projectRoot;
     this.sourceMap = opts.sourceMap ?? false;
@@ -47,9 +43,7 @@ export default class SourceTransformer {
     // SWC native binding when no files use `useExtracted`.
     const {transform} = await import('@swc/core');
 
-    const filePath = normalizePathToPosix(
-      path.relative(this.projectRoot, absoluteFilePath)
-    );
+    const filePath = normalizePathToPosix(path.relative(this.projectRoot, absoluteFilePath));
     const result = await transform(source, {
       jsc: {
         target: 'esnext',
@@ -57,9 +51,7 @@ export default class SourceTransformer {
           syntax: 'typescript',
           // JSX would make `<T>(x: T) => x` and `<string>value` invalid, so
           // only enable it where it can occur
-          tsx: !TS_EXTENSIONS_WITHOUT_JSX.includes(
-            path.extname(absoluteFilePath)
-          ),
+          tsx: !TS_EXTENSIONS_WITHOUT_JSX.includes(path.extname(absoluteFilePath)),
           decorators: true
         },
         experimental: {
@@ -93,7 +85,5 @@ export default class SourceTransformer {
 // The plugin derives message references from this path, so keep it identical
 // to `@eloqnt/extractor` regardless of the OS
 function normalizePathToPosix(filePath: string): string {
-  return path.posix.normalize(
-    filePath.split(path.win32.sep).join(path.posix.sep)
-  );
+  return path.posix.normalize(filePath.split(path.win32.sep).join(path.posix.sep));
 }

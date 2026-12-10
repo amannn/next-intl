@@ -1,5 +1,5 @@
-import Link from 'next/link';
 import {useLocale, useTranslations} from 'next-intl';
+import Link from 'next/link';
 
 export default function LocaleSwitcher() {
   const t = useTranslations('LocaleSwitcher');

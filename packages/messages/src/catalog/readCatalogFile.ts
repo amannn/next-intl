@@ -1,7 +1,7 @@
 import fs from 'fs/promises';
 import path from 'path';
-import UserError, {type UserErrorCode} from '../UserError.ts';
 import type {Locale} from '../types.ts';
+import UserError, {type UserErrorCode} from '../UserError.ts';
 import {addNamespacePrefix} from './namespacePrefix.ts';
 import type {Catalog, SeparateFileCodec} from './types.ts';
 
@@ -34,9 +34,7 @@ export default async function readCatalogFile(input: {
   };
 }
 
-export async function readIfExists(
-  filePath: string
-): Promise<string | undefined> {
+export async function readIfExists(filePath: string): Promise<string | undefined> {
   try {
     return await fs.readFile(filePath, 'utf8');
   } catch (error) {

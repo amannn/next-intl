@@ -1,19 +1,14 @@
 import type {ReactElement} from 'react';
 import type {FormatNames, Locale} from './AppConfig.ts';
 import type DateTimeFormatOptions from './DateTimeFormatOptions.ts';
+import {defaultOnError} from './defaults.ts';
 import type Formats from './Formats.ts';
+import {createCache, createIntlFormatters, type Formatters, type IntlCache} from './formatters.ts';
 import IntlError from './IntlError.ts';
 import IntlErrorCode from './IntlErrorCode.ts';
 import type NumberFormatOptions from './NumberFormatOptions.ts';
 import type RelativeTimeFormatOptions from './RelativeTimeFormatOptions.ts';
 import type TimeZone from './TimeZone.ts';
-import {defaultOnError} from './defaults.ts';
-import {
-  type Formatters,
-  type IntlCache,
-  createCache,
-  createIntlFormatters
-} from './formatters.ts';
 
 const SECOND = 1;
 const MINUTE = SECOND * 60;
@@ -62,10 +57,7 @@ function resolveRelativeTimeUnit(seconds: number) {
   return 'year';
 }
 
-function calculateRelativeTimeValue(
-  seconds: number,
-  unit: Intl.RelativeTimeFormatUnit
-) {
+function calculateRelativeTimeValue(seconds: number, unit: Intl.RelativeTimeFormatUnit) {
   // We have to round the resulting values, as `Intl.RelativeTimeFormat`
   // will include fractions like '2.1 hours ago'.
   return Math.round(seconds / UNIT_SECONDS[unit]);
@@ -160,9 +152,7 @@ export default function createFormatter(props: Props) {
     try {
       return formatter(options);
     } catch (error) {
-      onError(
-        new IntlError(IntlErrorCode.FORMATTING_ERROR, (error as Error).message)
-      );
+      onError(new IntlError(IntlErrorCode.FORMATTING_ERROR, (error as Error).message));
       return getFallback();
     }
   }
@@ -222,18 +212,13 @@ export default function createFormatter(props: Props) {
       formats?.dateTime,
       (options) => {
         options = applyTimeZone(options);
-        return formatters
-          .getDateTimeFormat(locale, options)
-          .formatRange(start, end);
+        return formatters.getDateTimeFormat(locale, options).formatRange(start, end);
       },
       () => [dateTime(start), dateTime(end)].join(' – ')
     );
   }
 
-  function number(
-    value: number | bigint,
-    options?: NumberFormatOptions
-  ): string;
+  function number(value: number | bigint, options?: NumberFormatOptions): string;
   function number(
     value: number | bigint,
     format?: FormatNames['number'],
@@ -287,8 +272,7 @@ export default function createFormatter(props: Props) {
     nowOrOptions?: RelativeTimeFormatOptions['now'] | RelativeTimeFormatOptions
   ) {
     try {
-      let nowDate: Date | undefined,
-        unit: Intl.RelativeTimeFormatUnit | undefined;
+      let nowDate: Date | undefined, unit: Intl.RelativeTimeFormatUnit | undefined;
       const opts: Intl.RelativeTimeFormatOptions = {};
       if (nowOrOptions instanceof Date || typeof nowOrOptions === 'number') {
         nowDate = new Date(nowOrOptions);
@@ -328,9 +312,7 @@ export default function createFormatter(props: Props) {
       const value = calculateRelativeTimeValue(seconds, unit);
       return formatters.getRelativeTimeFormat(locale, opts).format(value, unit);
     } catch (error) {
-      onError(
-        new IntlError(IntlErrorCode.FORMATTING_ERROR, (error as Error).message)
-      );
+      onError(new IntlError(IntlErrorCode.FORMATTING_ERROR, (error as Error).message));
       return String(date);
     }
   }
@@ -386,19 +368,14 @@ export default function createFormatter(props: Props) {
         return listFormat
           .formatToParts(serializedValue)
           .map((part) =>
-            part.type === 'literal'
-              ? part.value
-              : richValues.get(part.value) || part.value
+            part.type === 'literal' ? part.value : richValues.get(part.value) || part.value
           );
       },
       () => String(serializedValue)
     );
   }
 
-  function displayName(
-    value: string,
-    options: Intl.DisplayNamesOptions
-  ): string;
+  function displayName(value: string, options: Intl.DisplayNamesOptions): string;
   function displayName(
     value: string,
     format: FormatNames['displayName'],

@@ -21,11 +21,7 @@ export type FormResult =
       };
     };
 
-async function submitAction(
-  locale: Locale,
-  prev: unknown,
-  data: FormData
-): Promise<FormResult> {
+async function submitAction(locale: Locale, prev: unknown, data: FormData): Promise<FormResult> {
   'use server';
 
   const values = Object.fromEntries(data.entries());

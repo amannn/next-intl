@@ -1,24 +1,12 @@
 import type {RoutingConfig} from './config.ts';
-import type {
-  DomainsConfig,
-  LocalePrefixMode,
-  Locales,
-  Pathnames
-} from './types.ts';
+import type {DomainsConfig, LocalePrefixMode, Locales, Pathnames} from './types.ts';
 
 export default function defineRouting<
   const AppLocales extends Locales,
   const AppLocalePrefixMode extends LocalePrefixMode = 'always',
   const AppPathnames extends Pathnames<AppLocales> = never,
   const AppDomains extends DomainsConfig<AppLocales> = never
->(
-  config: RoutingConfig<
-    AppLocales,
-    AppLocalePrefixMode,
-    AppPathnames,
-    AppDomains
-  >
-) {
+>(config: RoutingConfig<AppLocales, AppLocalePrefixMode, AppPathnames, AppDomains>) {
   if (process.env.NODE_ENV !== 'production' && config.domains) {
     validateUniqueLocalesPerDomain(config.domains);
   }

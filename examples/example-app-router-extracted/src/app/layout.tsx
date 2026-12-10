@@ -1,9 +1,9 @@
 import {Locale, NextIntlClientProvider} from 'next-intl';
-import {getLocale, getExtracted} from 'next-intl/server';
+import {getExtracted, getLocale} from 'next-intl/server';
+import {Inter} from 'next/font/google';
+import {cookies} from 'next/headers';
 import {ReactNode} from 'react';
 import LocaleSwitcher from './LocaleSwitcher';
-import {cookies} from 'next/headers';
-import {Inter} from 'next/font/google';
 
 const inter = Inter({subsets: ['latin']});
 

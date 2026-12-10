@@ -73,8 +73,7 @@ export default defineCodec(() => {
       }
 
       return (catalog.messages ?? []).map((entry) => {
-        const {extractedComments, msgctxt, msgid, msgstr, references, ...rest} =
-          entry;
+        const {extractedComments, msgctxt, msgid, msgstr, references, ...rest} = entry;
 
         const id =
           shape === 'key-msgctxt'
@@ -93,8 +92,7 @@ export default defineCodec(() => {
             `Found an empty msgstr in the "${context.locale}" messages file, but no source locale is known. An empty msgstr can mean that the translation is missing, or that it matches the source text, and only the source locale tells the two apart. Set \`sourceLocale\` in your config to the locale your source messages are written in.`
           );
         }
-        const isEmptySource =
-          isEmptyMessage && context.locale === context.sourceLocale;
+        const isEmptySource = isEmptyMessage && context.locale === context.sourceLocale;
 
         return {
           ...rest,
@@ -135,9 +133,7 @@ export default defineCodec(() => {
           const hasNamespace = id.includes(NAMESPACE_SEPARATOR);
           return {
             ...rest,
-            msgid: hasNamespace
-              ? id.slice(lastDotIndex + NAMESPACE_SEPARATOR.length)
-              : id,
+            msgid: hasNamespace ? id.slice(lastDotIndex + NAMESPACE_SEPARATOR.length) : id,
             msgstr: text,
             ...(description.length > 0 && {extractedComments: description}),
             ...(hasNamespace && {msgctxt: id.slice(0, lastDotIndex)}),
@@ -149,9 +145,7 @@ export default defineCodec(() => {
 
         // A gettext disambiguator must not become an id in a managed file.
         const context_ =
-          shape === 'gettext' && typeof gettextContext === 'string'
-            ? gettextContext
-            : undefined;
+          shape === 'gettext' && typeof gettextContext === 'string' ? gettextContext : undefined;
         let msgid = context.sourceMessagesById.get(id)?.message;
         if (msgid === undefined) {
           if (shape === 'gettext') {
@@ -165,8 +159,7 @@ export default defineCodec(() => {
         }
 
         // An unchanged empty-source entry writes back as empty.
-        const msgstr =
-          emptySource !== undefined && text === emptySource ? '' : text;
+        const msgstr = emptySource !== undefined && text === emptySource ? '' : text;
 
         let msgctxt;
         if (shape === 'gettext') {
@@ -201,24 +194,17 @@ export default defineCodec(() => {
         if (!refA || !refB) return 0;
         const pathCompare = refA.path.localeCompare(refB.path, 'en');
         if (pathCompare !== 0) return pathCompare;
-        return (
-          (refA.line ?? 0) - (refB.line ?? 0) ||
-          (refA.column ?? 0) - (refB.column ?? 0)
-        );
+        return (refA.line ?? 0) - (refB.line ?? 0) || (refA.column ?? 0) - (refB.column ?? 0);
       }
 
       // Foreign gettext files keep their order and headers untouched.
-      const sorted =
-        shape === 'gettext' ? messages : messages.toSorted(compareByReference);
+      const sorted = shape === 'gettext' ? messages : messages.toSorted(compareByReference);
 
       let meta: Record<string, string>;
       if (shape === 'gettext') {
         // Keep the header's own key order — hoisting `Language` to the front
         // would touch every foreign file on its first write.
-        meta =
-          'Language' in retained
-            ? retained
-            : {Language: context.locale, ...retained};
+        meta = 'Language' in retained ? retained : {Language: context.locale, ...retained};
       } else if (shape === 'id-msgid') {
         meta = {
           Language: context.locale,

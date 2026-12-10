@@ -18,19 +18,13 @@ export type NestedValueOf<
     : never;
 
 export type NamespaceKeys<ObjectType, AllKeys extends string> = {
-  [PropertyPath in AllKeys]: NestedValueOf<
-    ObjectType,
-    PropertyPath
-  > extends string
+  [PropertyPath in AllKeys]: NestedValueOf<ObjectType, PropertyPath> extends string
     ? never
     : PropertyPath;
 }[AllKeys];
 
 export type MessageKeys<ObjectType, AllKeys extends string> = {
-  [PropertyPath in AllKeys]: NestedValueOf<
-    ObjectType,
-    PropertyPath
-  > extends string
+  [PropertyPath in AllKeys]: NestedValueOf<ObjectType, PropertyPath> extends string
     ? PropertyPath
     : never;
 }[AllKeys];

@@ -1,8 +1,5 @@
 import {fireEvent, render, screen} from '@testing-library/react';
-import {
-  usePathname as useNextPathname,
-  useRouter as useNextRouter
-} from 'next/navigation.js';
+import {usePathname as useNextPathname, useRouter as useNextRouter} from 'next/navigation.js';
 import {type Locale, useLocale} from 'use-intl';
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest';
 import type {DomainsConfig, Pathnames} from '../../routing.ts';
@@ -18,18 +15,13 @@ function mockCurrentLocale(locale: Locale) {
   vi.mocked(useLocale).mockImplementation(() => locale);
 }
 
-function mockLocation(
-  location: Partial<typeof window.location>,
-  basePath?: string
-) {
+function mockLocation(location: Partial<typeof window.location>, basePath?: string) {
   delete (global.window as any).location;
   global.window = Object.create(window);
   (global.window as any).location = location;
 
   if (location.pathname) {
-    const pathname = basePath
-      ? location.pathname.replace(basePath, '')
-      : location.pathname;
+    const pathname = basePath ? location.pathname.replace(basePath, '') : location.pathname;
     vi.mocked(useNextPathname).mockReturnValue(pathname);
   }
 }
@@ -172,9 +164,7 @@ describe("localePrefix: 'always'", () => {
 
       it('handles search params via a final string', () => {
         invokeRouter((router) => router[method]('/test?foo=bar'));
-        expect(useNextRouter()[method]).toHaveBeenCalledWith(
-          '/en/test?foo=bar'
-        );
+        expect(useNextRouter()[method]).toHaveBeenCalledWith('/en/test?foo=bar');
       });
 
       it('handles search params via an object', () => {
@@ -184,9 +174,7 @@ describe("localePrefix: 'always'", () => {
             query: {foo: 'bar'}
           })
         );
-        expect(useNextRouter()[method]).toHaveBeenCalledWith(
-          '/en/test?foo=bar'
-        );
+        expect(useNextRouter()[method]).toHaveBeenCalledWith('/en/test?foo=bar');
       });
 
       it('handles search params via string in query', () => {
@@ -196,9 +184,7 @@ describe("localePrefix: 'always'", () => {
             query: '?foo=bar'
           })
         );
-        expect(useNextRouter()[method]).toHaveBeenCalledWith(
-          '/en/test?foo=bar'
-        );
+        expect(useNextRouter()[method]).toHaveBeenCalledWith('/en/test?foo=bar');
 
         invokeRouter((router) =>
           router[method]({
@@ -206,9 +192,7 @@ describe("localePrefix: 'always'", () => {
             query: 'foo=bar'
           })
         );
-        expect(useNextRouter()[method]).toHaveBeenCalledWith(
-          '/en/test?foo=bar'
-        );
+        expect(useNextRouter()[method]).toHaveBeenCalledWith('/en/test?foo=bar');
       });
 
       it('does not append dangling question mark for empty query', () => {
@@ -231,9 +215,7 @@ describe("localePrefix: 'always'", () => {
 
       it('passes through absolute urls', () => {
         invokeRouter((router) => router[method]('https://example.com'));
-        expect(useNextRouter()[method]).toHaveBeenCalledWith(
-          'https://example.com'
-        );
+        expect(useNextRouter()[method]).toHaveBeenCalledWith('https://example.com');
       });
 
       it('passes through relative urls', () => {
@@ -385,22 +367,16 @@ describe.each([false, undefined, null])(
       );
       fireEvent.click(screen.getByRole('link', {name: 'Test'}));
 
-      expect(cookieSpy).toHaveBeenCalledWith(
-        'NEXT_LOCALE=de;sameSite=lax;path=/;'
-      );
+      expect(cookieSpy).toHaveBeenCalledWith('NEXT_LOCALE=de;sameSite=lax;path=/;');
       cookieSpy.mockRestore();
     });
 
     it('omits the flags when switching the locale with `useRouter`', () => {
       const cookieSpy = vi.spyOn(global.document, 'cookie', 'set');
 
-      getInvokeRouter(useRouter)((router) =>
-        router.push('/about', {locale: 'de'})
-      );
+      getInvokeRouter(useRouter)((router) => router.push('/about', {locale: 'de'}));
 
-      expect(cookieSpy).toHaveBeenCalledWith(
-        'NEXT_LOCALE=de;sameSite=lax;path=/;'
-      );
+      expect(cookieSpy).toHaveBeenCalledWith('NEXT_LOCALE=de;sameSite=lax;path=/;');
       cookieSpy.mockRestore();
     });
   }
@@ -484,9 +460,7 @@ describe("localePrefix: 'always', with `pathnames`", () => {
             }
           })
         );
-        expect(useNextRouter()[method]).toHaveBeenCalledWith(
-          '/en/news/launch-party-3'
-        );
+        expect(useNextRouter()[method]).toHaveBeenCalledWith('/en/news/launch-party-3');
       });
 
       it('handles search params', () => {
@@ -498,9 +472,7 @@ describe("localePrefix: 'always', with `pathnames`", () => {
             }
           })
         );
-        expect(useNextRouter()[method]).toHaveBeenCalledWith(
-          '/en/about?foo=bar'
-        );
+        expect(useNextRouter()[method]).toHaveBeenCalledWith('/en/about?foo=bar');
       });
 
       it('handles search params via string in query with pathnames', () => {
@@ -510,9 +482,7 @@ describe("localePrefix: 'always', with `pathnames`", () => {
             query: '?foo=bar'
           })
         );
-        expect(useNextRouter()[method]).toHaveBeenCalledWith(
-          '/en/about?foo=bar'
-        );
+        expect(useNextRouter()[method]).toHaveBeenCalledWith('/en/about?foo=bar');
 
         invokeRouter((router) =>
           router[method]({
@@ -520,9 +490,7 @@ describe("localePrefix: 'always', with `pathnames`", () => {
             query: 'foo=bar'
           })
         );
-        expect(useNextRouter()[method]).toHaveBeenCalledWith(
-          '/en/about?foo=bar'
-        );
+        expect(useNextRouter()[method]).toHaveBeenCalledWith('/en/about?foo=bar');
       });
 
       it('disallows unknown pathnames', () => {
@@ -852,13 +820,9 @@ describe("localePrefix: 'never'", () => {
 
     it('updates the href when the query changes', () => {
       const {rerender} = render(<Link href={{pathname: '/'}}>Test</Link>);
-      expect(
-        screen.getByRole('link', {name: 'Test'}).getAttribute('href')
-      ).toBe('/');
+      expect(screen.getByRole('link', {name: 'Test'}).getAttribute('href')).toBe('/');
       rerender(<Link href={{pathname: '/', query: {foo: 'bar'}}}>Test</Link>);
-      expect(
-        screen.getByRole('link', {name: 'Test'}).getAttribute('href')
-      ).toBe('/?foo=bar');
+      expect(screen.getByRole('link', {name: 'Test'}).getAttribute('href')).toBe('/?foo=bar');
     });
   });
 

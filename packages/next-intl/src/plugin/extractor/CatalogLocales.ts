@@ -4,10 +4,7 @@ import path from 'path';
 import type {Locale} from '@eloqnt/messages/_internal';
 import getTargetLocales from './getTargetLocales.ts';
 
-type LocaleChangeCallback = (params: {
-  added: Array<Locale>;
-  removed: Array<Locale>;
-}) => unknown;
+type LocaleChangeCallback = (params: {added: Array<Locale>; removed: Array<Locale>}) => unknown;
 
 type CatalogLocalesParams = {
   messagesDir: string;
@@ -73,9 +70,7 @@ export default class CatalogLocales {
       {persistent: false, recursive: false},
       (event, filename) => {
         const isCatalogFile =
-          filename != null &&
-          filename.endsWith(this.extension) &&
-          !filename.includes(path.sep);
+          filename != null && filename.endsWith(this.extension) && !filename.includes(path.sep);
 
         if (isCatalogFile) {
           void this.onChange();
@@ -96,12 +91,8 @@ export default class CatalogLocales {
     this.targetLocales = await this.readTargetLocales();
     const newLocalesSet = new Set(this.targetLocales);
 
-    const added = this.targetLocales.filter(
-      (locale) => !oldLocales.has(locale)
-    );
-    const removed = Array.from(oldLocales).filter(
-      (locale) => !newLocalesSet.has(locale)
-    );
+    const added = this.targetLocales.filter((locale) => !oldLocales.has(locale));
+    const removed = Array.from(oldLocales).filter((locale) => !newLocalesSet.has(locale));
 
     if (added.length > 0 || removed.length > 0) {
       for (const callback of this.onChangeCallbacks) {

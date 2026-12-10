@@ -5,9 +5,7 @@ import watchFile from '../watchFile.ts';
 
 const runOnce = once('_NEXT_INTL_COMPILE_MESSAGES');
 
-export default function createMessagesDeclaration(
-  messagesPaths: Array<string>
-) {
+export default function createMessagesDeclaration(messagesPaths: Array<string>) {
   // Instead of running _only_ in certain cases, it's
   // safer to _avoid_ running for certain known cases.
   // https://github.com/amannn/next-intl/issues/2006
@@ -34,9 +32,7 @@ export default function createMessagesDeclaration(
       const fullPath = path.resolve(messagesPath);
 
       if (!fs.existsSync(fullPath)) {
-        throwError(
-          `\`createMessagesDeclaration\` points to a non-existent file: ${fullPath}`
-        );
+        throwError(`\`createMessagesDeclaration\` points to a non-existent file: ${fullPath}`);
       }
       if (!fullPath.endsWith('.json')) {
         throwError(
@@ -69,10 +65,7 @@ function startWatching(messagesPath: string) {
 
 function compileDeclaration(messagesPath: string, async: true): Promise<void>;
 function compileDeclaration(messagesPath: string, async?: false): void;
-function compileDeclaration(
-  messagesPath: string,
-  async = false
-): void | Promise<void> {
+function compileDeclaration(messagesPath: string, async = false): void | Promise<void> {
   const declarationPath = messagesPath.replace(/\.json$/, '.d.json.ts');
 
   function createDeclaration(content: string) {
@@ -86,9 +79,7 @@ export default messages;`;
   if (async) {
     return fs.promises
       .readFile(messagesPath, 'utf-8')
-      .then((content) =>
-        fs.promises.writeFile(declarationPath, createDeclaration(content))
-      );
+      .then((content) => fs.promises.writeFile(declarationPath, createDeclaration(content)));
   }
 
   const content = fs.readFileSync(messagesPath, 'utf-8');

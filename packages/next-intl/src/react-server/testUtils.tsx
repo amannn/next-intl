@@ -14,7 +14,5 @@ async function readStream(stream: ReactDOMServerReadableStream) {
 }
 
 export async function renderToStream(children: ReactNode) {
-  return readStream(
-    await renderToReadableStream(<Suspense>{children}</Suspense>)
-  );
+  return readStream(await renderToReadableStream(<Suspense>{children}</Suspense>));
 }

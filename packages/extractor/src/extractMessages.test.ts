@@ -322,15 +322,15 @@ it('maps locales to codes in the path', async () => {
   expect(JSON.parse(await readFile('res/values-en/strings.json'))).toEqual({
     OpKKos: 'Hello!'
   });
-  expect(
-    JSON.parse(await readFile('res/values-b+es+419/strings.json'))
-  ).toEqual({OpKKos: '¡Hola!'});
+  expect(JSON.parse(await readFile('res/values-b+es+419/strings.json'))).toEqual({
+    OpKKos: '¡Hola!'
+  });
 });
 
 it('rejects a path that splits messages by namespace', async () => {
   await writeFiles({'src/Greeting.tsx': greeting});
 
-  await expect(
-    extract('json', {path: './locales/{locale}/{namespace}'})
-  ).rejects.toThrowError(/doesn't support yet/);
+  await expect(extract('json', {path: './locales/{locale}/{namespace}'})).rejects.toThrowError(
+    /doesn't support yet/
+  );
 });

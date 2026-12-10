@@ -76,9 +76,7 @@ it('round-trips its own shape', () => {
   expect(byId(decoded).get('5VpL9Z')?.message).toBe('Right');
   expect(byId(decoded).get('carousel.next')?.message).toBe('Next');
 
-  expect(reader.encode(decoded, {locale: 'en', sourceMessagesById})).toBe(
-    encoded
-  );
+  expect(reader.encode(decoded, {locale: 'en', sourceMessagesById})).toBe(encoded);
 });
 
 it('keeps a translated catalog keyed by ids, with source text as msgid', () => {
@@ -102,18 +100,16 @@ it('keeps a translated catalog keyed by ids, with source text as msgid', () => {
   );
 
   expect(output).toContain('msgctxt "5VpL9Z"\nmsgid "Right"\nmsgstr "Rechts"');
-  expect(output).toContain(
-    'msgctxt "QM7ITA"\nmsgid "Hello, {name}!"\nmsgstr ""'
-  );
+  expect(output).toContain('msgctxt "QM7ITA"\nmsgid "Hello, {name}!"\nmsgstr ""');
 });
 
 it('throws when a managed entry has no source message', () => {
   const codec = createPoCodec();
   expect(() =>
-    codec.encode(
-      [{id: 'gone42', message: 'Weg', description: [], references: []}],
-      {locale: 'de', sourceMessagesById: new Map()}
-    )
+    codec.encode([{id: 'gone42', message: 'Weg', description: [], references: []}], {
+      locale: 'de',
+      sourceMessagesById: new Map()
+    })
   ).toThrow('Missing source message for id "gone42" while encoding "de".');
 });
 
@@ -138,9 +134,7 @@ msgstr "Weiter"
 
   it('reads it, joining the namespace back into the id', () => {
     const codec = createPoCodec();
-    const decoded = byId(
-      codec.decode(legacyFile, {locale: 'de', sourceLocale: 'en'})
-    );
+    const decoded = byId(codec.decode(legacyFile, {locale: 'de', sourceLocale: 'en'}));
     expect(decoded.get('QM7ITA')?.message).toBe('Hallo, {name}!');
     expect(decoded.get('carousel.next')?.message).toBe('Weiter');
   });
@@ -151,9 +145,7 @@ msgstr "Weiter"
       locale: 'de',
       sourceLocale: 'en'
     });
-    expect(codec.encode(decoded, {locale: 'de', sourceMessagesById})).toBe(
-      legacyFile
-    );
+    expect(codec.encode(decoded, {locale: 'de', sourceMessagesById})).toBe(legacyFile);
   });
 });
 
@@ -180,26 +172,18 @@ msgstr "Following"
 
   it('uses the source text as the id and fills empty source msgstr', () => {
     const codec = createPoCodec();
-    const decoded = byId(
-      codec.decode(gettextSource, {locale: 'en', sourceLocale: 'en'})
-    );
+    const decoded = byId(codec.decode(gettextSource, {locale: 'en', sourceLocale: 'en'}));
 
     const fallback = decoded.get('"{interestsDisplayName}" category (active)');
-    expect(fallback?.message).toBe(
-      '"{interestsDisplayName}" category (active)'
-    );
+    expect(fallback?.message).toBe('"{interestsDisplayName}" category (active)');
     expect(decoded.get('action.Post')?.message).toBe('Post');
     expect(decoded.get('Following')?.message).toBe('Following');
   });
 
   it('keeps an empty msgstr empty in a secondary locale', () => {
     const codec = createPoCodec();
-    const decoded = byId(
-      codec.decode(gettextSource, {locale: 'de', sourceLocale: 'en'})
-    );
-    expect(
-      decoded.get('"{interestsDisplayName}" category (active)')?.message
-    ).toBe('');
+    const decoded = byId(codec.decode(gettextSource, {locale: 'de', sourceLocale: 'en'}));
+    expect(decoded.get('"{interestsDisplayName}" category (active)')?.message).toBe('');
     expect(decoded.get('action.Post')?.message).toBe('');
   });
 
@@ -209,9 +193,9 @@ msgstr "Following"
       locale: 'en',
       sourceLocale: 'en'
     });
-    expect(
-      codec.encode(decoded, {locale: 'en', sourceMessagesById: byId(decoded)})
-    ).toBe(gettextSource);
+    expect(codec.encode(decoded, {locale: 'en', sourceMessagesById: byId(decoded)})).toBe(
+      gettextSource
+    );
   });
 
   it('keeps reference line numbers when the file carries them', () => {
@@ -231,9 +215,7 @@ msgstr "Following"
 `;
     const codec = createPoCodec();
     const decoded = codec.decode(file, {locale: 'en', sourceLocale: 'en'});
-    expect(
-      codec.encode(decoded, {locale: 'en', sourceMessagesById: byId(decoded)})
-    ).toBe(file);
+    expect(codec.encode(decoded, {locale: 'en', sourceMessagesById: byId(decoded)})).toBe(file);
   });
 
   it('writes a changed source message instead of the stale empty msgstr', () => {
@@ -302,9 +284,7 @@ msgstr "Rechts"
 `;
   const decoded = codec.decode(file, {locale: 'de', sourceLocale: 'en'});
   expect(decoded[0]?.flags).toEqual(['fuzzy', 'c-format']);
-  expect(codec.encode(decoded, {locale: 'de', sourceMessagesById})).toContain(
-    '#, fuzzy, c-format'
-  );
+  expect(codec.encode(decoded, {locale: 'de', sourceMessagesById})).toContain('#, fuzzy, c-format');
 });
 
 it('orders messages on the same line by column, whatever the input order', () => {
@@ -324,26 +304,22 @@ it('orders messages on the same line by column, whatever the input order', () =>
   ];
   const context = {
     locale: 'en',
-    sourceMessagesById: new Map(
-      messages.map((message) => [message.id, message])
-    )
+    sourceMessagesById: new Map(messages.map((message) => [message.id, message]))
   };
 
   const output = createPoCodec().encode(messages, context);
   expect(createPoCodec().encode(messages.toReversed(), context)).toBe(output);
-  expect(output.indexOf('msgid "Save"')).toBeLessThan(
-    output.indexOf('msgid "Cancel"')
-  );
+  expect(output.indexOf('msgid "Save"')).toBeLessThan(output.indexOf('msgid "Cancel"'));
   expect(output).toContain('#: src/Dialog.tsx\n');
 });
 
 it('treats a blank file as new', () => {
   const codec = createPoCodec();
   codec.decode('\n', {locale: 'fr', sourceLocale: 'en'});
-  const output = codec.encode(
-    [{id: '5VpL9Z', message: '', description: [], references: []}],
-    {locale: 'fr', sourceMessagesById}
-  );
+  const output = codec.encode([{id: '5VpL9Z', message: '', description: [], references: []}], {
+    locale: 'fr',
+    sourceMessagesById
+  });
   expect(output).toContain('X-Message-Key: msgctxt');
   expect(output).toContain('msgctxt "5VpL9Z"\nmsgid "Right"\nmsgstr ""');
 });
@@ -376,9 +352,9 @@ msgstr "Following"
 `;
 
   it('throws on an empty msgstr it cannot attribute', () => {
-    expect(() =>
-      createPoCodec().decode(emptyMessage, withoutSourceLocale)
-    ).toThrow('Found an empty msgstr in the "en" messages file');
+    expect(() => createPoCodec().decode(emptyMessage, withoutSourceLocale)).toThrow(
+      'Found an empty msgstr in the "en" messages file'
+    );
   });
 
   it('reads a file without an empty msgstr', () => {

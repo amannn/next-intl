@@ -28,9 +28,7 @@ export default class MessageExtractor {
     // SWC native binding when no files use `useExtracted`.
     const {transform} = await import('@swc/core');
 
-    const filePath = normalizePathToPosix(
-      path.relative(this.projectRoot, absoluteFilePath)
-    );
+    const filePath = normalizePathToPosix(path.relative(this.projectRoot, absoluteFilePath));
     const result = await transform(source, {
       jsc: {
         target: 'esnext',
@@ -38,9 +36,7 @@ export default class MessageExtractor {
           syntax: 'typescript',
           // JSX would make `<T>(x: T) => x` and `<string>value` invalid, so
           // only enable it where it can occur
-          tsx: !TS_EXTENSIONS_WITHOUT_JSX.includes(
-            path.extname(absoluteFilePath)
-          ),
+          tsx: !TS_EXTENSIONS_WITHOUT_JSX.includes(path.extname(absoluteFilePath)),
           decorators: true
         },
         experimental: {

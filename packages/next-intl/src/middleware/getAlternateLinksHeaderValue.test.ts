@@ -2,17 +2,14 @@
 
 import {NextRequest} from 'next/server.js';
 import {afterEach, beforeEach, describe, expect, it} from 'vitest';
-import {receiveRoutingConfig} from '../routing/config.ts';
 import type {Pathnames} from '../routing.ts';
+import {receiveRoutingConfig} from '../routing/config.ts';
 import getAlternateLinksHeaderValue from './getAlternateLinksHeaderValue.ts';
 
 describe.each([{basePath: undefined}, {basePath: '/base'}])(
   'basePath: $basePath',
   ({basePath = ''}: {basePath?: string}) => {
-    function getMockRequest(
-      href: string,
-      init?: ConstructorParameters<typeof NextRequest>[1]
-    ) {
+    function getMockRequest(href: string, init?: ConstructorParameters<typeof NextRequest>[1]) {
       const url = new URL(href);
       if (basePath) {
         url.pathname = basePath + url.pathname;
@@ -42,13 +39,9 @@ describe.each([{basePath: undefined}, {basePath: '/base'}])(
           resolvedLocale: 'en'
         }).split(', ')
       ).toEqual([
-        `<https://example.com${
-          basePath || '/'
-        }>; rel="alternate"; hreflang="en"`,
+        `<https://example.com${basePath || '/'}>; rel="alternate"; hreflang="en"`,
         `<https://example.com${basePath}/es>; rel="alternate"; hreflang="es"`,
-        `<https://example.com${
-          basePath || '/'
-        }>; rel="alternate"; hreflang="x-default"`
+        `<https://example.com${basePath || '/'}>; rel="alternate"; hreflang="x-default"`
       ]);
 
       expect(
@@ -107,13 +100,9 @@ describe.each([{basePath: undefined}, {basePath: '/base'}])(
           internalTemplateName: '/'
         }).split(', ')
       ).toEqual([
-        `<https://example.com${
-          basePath || '/'
-        }>; rel="alternate"; hreflang="en"`,
+        `<https://example.com${basePath || '/'}>; rel="alternate"; hreflang="en"`,
         `<https://example.com${basePath}/de>; rel="alternate"; hreflang="de"`,
-        `<https://example.com${
-          basePath || '/'
-        }>; rel="alternate"; hreflang="x-default"`
+        `<https://example.com${basePath || '/'}>; rel="alternate"; hreflang="x-default"`
       ]);
 
       expect(
@@ -204,9 +193,7 @@ describe.each([{basePath: undefined}, {basePath: '/base'}])(
       ).toEqual([
         `<https://example.com${basePath}/en>; rel="alternate"; hreflang="en"`,
         `<https://example.com${basePath}/es>; rel="alternate"; hreflang="es"`,
-        `<https://example.com${
-          basePath || '/'
-        }>; rel="alternate"; hreflang="x-default"`
+        `<https://example.com${basePath || '/'}>; rel="alternate"; hreflang="x-default"`
       ]);
 
       expect(
@@ -259,16 +246,10 @@ describe.each([{basePath: undefined}, {basePath: '/base'}])(
         }).split(', ')
       ].forEach((links) => {
         expect(links).toEqual([
-          `<https://example.com${
-            basePath || '/'
-          }>; rel="alternate"; hreflang="en"`,
-          `<https://example.ca${
-            basePath || '/'
-          }>; rel="alternate"; hreflang="en"`,
+          `<https://example.com${basePath || '/'}>; rel="alternate"; hreflang="en"`,
+          `<https://example.ca${basePath || '/'}>; rel="alternate"; hreflang="en"`,
           `<https://example.com${basePath}/es>; rel="alternate"; hreflang="es"`,
-          `<https://example.es${
-            basePath || '/'
-          }>; rel="alternate"; hreflang="es"`,
+          `<https://example.es${basePath || '/'}>; rel="alternate"; hreflang="es"`,
           `<https://example.com${basePath}/fr>; rel="alternate"; hreflang="fr"`,
           `<https://example.ca${basePath}/fr>; rel="alternate"; hreflang="fr"`
         ]);
@@ -312,9 +293,7 @@ describe.each([{basePath: undefined}, {basePath: '/base'}])(
       expect(
         getAlternateLinksHeaderValue({
           routing,
-          request: getMockRequest(
-            'https://example.com/about?utm_source=newsletter'
-          ),
+          request: getMockRequest('https://example.com/about?utm_source=newsletter'),
           resolvedLocale: 'en'
         }).split(', ')
       ).toEqual([
@@ -453,16 +432,10 @@ describe.each([{basePath: undefined}, {basePath: '/base'}])(
         .map((links) => links.split(', '))
         .forEach((links) => {
           expect(links).toEqual([
-            `<https://en.example.com${
-              basePath || '/'
-            }>; rel="alternate"; hreflang="en"`,
-            `<https://ca.example.com${
-              basePath || '/'
-            }>; rel="alternate"; hreflang="en"`,
+            `<https://en.example.com${basePath || '/'}>; rel="alternate"; hreflang="en"`,
+            `<https://ca.example.com${basePath || '/'}>; rel="alternate"; hreflang="en"`,
             `<https://ca.example.com${basePath}/fr>; rel="alternate"; hreflang="fr"`,
-            `<https://fr.example.com${
-              basePath || '/'
-            }>; rel="alternate"; hreflang="fr"`
+            `<https://fr.example.com${basePath || '/'}>; rel="alternate"; hreflang="fr"`
           ]);
         });
 
@@ -654,9 +627,7 @@ describe.each([{basePath: undefined}, {basePath: '/base'}])(
             resolvedLocale: 'en'
           }).split(', ')
         ).toEqual([
-          `<https://us.example.com${
-            basePath || '/'
-          }>; rel="alternate"; hreflang="en"`,
+          `<https://us.example.com${basePath || '/'}>; rel="alternate"; hreflang="en"`,
           `<https://de.example.com${basePath}/en>; rel="alternate"; hreflang="en"`,
           `<https://de.example.com${basePath}/de>; rel="alternate"; hreflang="de"`
         ]);
@@ -690,13 +661,9 @@ describe.each([{basePath: undefined}, {basePath: '/base'}])(
             resolvedLocale: 'en'
           }).split(', ')
         ).toEqual([
-          `<https://us.example.com${
-            basePath || '/'
-          }>; rel="alternate"; hreflang="en"`,
+          `<https://us.example.com${basePath || '/'}>; rel="alternate"; hreflang="en"`,
           `<https://de.example.com${basePath}/en>; rel="alternate"; hreflang="en"`,
-          `<https://de.example.com${
-            basePath || '/'
-          }>; rel="alternate"; hreflang="de"`
+          `<https://de.example.com${basePath || '/'}>; rel="alternate"; hreflang="de"`
         ]);
       });
 
@@ -730,9 +697,7 @@ describe.each([{basePath: undefined}, {basePath: '/base'}])(
         ).toEqual([
           `<https://us.example.com${basePath}/en>; rel="alternate"; hreflang="en"`,
           `<https://de.example.com${basePath}/en>; rel="alternate"; hreflang="en"`,
-          `<https://de.example.com${
-            basePath || '/'
-          }>; rel="alternate"; hreflang="de"`
+          `<https://de.example.com${basePath || '/'}>; rel="alternate"; hreflang="de"`
         ]);
       });
     });

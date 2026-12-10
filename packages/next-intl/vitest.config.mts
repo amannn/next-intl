@@ -12,15 +12,9 @@ export default defineConfig({
     // Run against the source so module mocks (e.g. `fs/promises`) also apply
     // to the code that lives in the shared extraction packages
     alias: {
-      '@eloqnt/extractor/_internal': resolveSource(
-        '../extractor/src/_internal.ts'
-      ),
-      '@eloqnt/messages/_internal': resolveSource(
-        '../messages/src/_internal.ts'
-      ),
-      '@eloqnt/messages/_internal-codec': resolveSource(
-        '../messages/src/_internal-codec.ts'
-      )
+      '@eloqnt/extractor/_internal': resolveSource('../extractor/src/_internal.ts'),
+      '@eloqnt/messages/_internal': resolveSource('../messages/src/_internal.ts'),
+      '@eloqnt/messages/_internal-codec': resolveSource('../messages/src/_internal-codec.ts')
     }
   }
 });

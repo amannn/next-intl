@@ -1,11 +1,6 @@
 import {type NextRequest, NextResponse} from 'next/server.js';
-import {type RoutingConfig, receiveRoutingConfig} from '../routing/config.ts';
-import type {
-  DomainsConfig,
-  LocalePrefixMode,
-  Locales,
-  Pathnames
-} from '../routing/types.ts';
+import {receiveRoutingConfig, type RoutingConfig} from '../routing/config.ts';
+import type {DomainsConfig, LocalePrefixMode, Locales, Pathnames} from '../routing/types.ts';
 import {HEADER_LOCALE_NAME} from '../shared/constants.ts';
 import {
   getLocalePrefix,
@@ -35,14 +30,7 @@ export default function createMiddleware<
   const AppLocalePrefixMode extends LocalePrefixMode = 'always',
   const AppPathnames extends Pathnames<AppLocales> = never,
   const AppDomains extends DomainsConfig<AppLocales> = never
->(
-  routing: RoutingConfig<
-    AppLocales,
-    AppLocalePrefixMode,
-    AppPathnames,
-    AppDomains
-  >
-) {
+>(routing: RoutingConfig<AppLocales, AppLocalePrefixMode, AppPathnames, AppDomains>) {
   const resolvedRouting = receiveRoutingConfig(routing);
 
   return function middleware(request: NextRequest) {
@@ -80,10 +68,7 @@ export default function createMiddleware<
       const urlObj = new URL(url, request.url);
 
       if (request.nextUrl.basePath) {
-        urlObj.pathname = applyBasePath(
-          urlObj.pathname,
-          request.nextUrl.basePath
-        );
+        urlObj.pathname = applyBasePath(urlObj.pathname, request.nextUrl.basePath);
       }
 
       const headers = new Headers(request.headers);
@@ -105,20 +90,12 @@ export default function createMiddleware<
       urlObj.pathname = normalizeTrailingSlash(urlObj.pathname);
 
       if (domainsConfig.length > 0 && !redirectDomain && domain) {
-        const bestMatchingDomain = getBestMatchingDomain(
-          domain,
-          locale,
-          domainsConfig
-        );
+        const bestMatchingDomain = getBestMatchingDomain(domain, locale, domainsConfig);
         if (bestMatchingDomain) {
           redirectDomain = bestMatchingDomain.domain;
           const redirectDomainMode =
-            bestMatchingDomain.localePrefix ||
-            resolvedRouting.localePrefix.mode;
-          if (
-            bestMatchingDomain.defaultLocale === locale &&
-            redirectDomainMode === 'as-needed'
-          ) {
+            bestMatchingDomain.localePrefix || resolvedRouting.localePrefix.mode;
+          if (bestMatchingDomain.defaultLocale === locale && redirectDomainMode === 'as-needed') {
             urlObj.pathname = getNormalizedPathname(
               urlObj.pathname,
               resolvedRouting.locales,
@@ -132,22 +109,15 @@ export default function createMiddleware<
         urlObj.host = redirectDomain;
 
         if (request.headers.get('x-forwarded-host')) {
-          urlObj.protocol =
-            request.headers.get('x-forwarded-proto') ??
-            request.nextUrl.protocol;
+          urlObj.protocol = request.headers.get('x-forwarded-proto') ?? request.nextUrl.protocol;
 
-          const redirectDomainPort = redirectDomain.split(':')[1] as
-            string | undefined;
-          urlObj.port =
-            redirectDomainPort ?? request.headers.get('x-forwarded-port') ?? '';
+          const redirectDomainPort = redirectDomain.split(':')[1] as string | undefined;
+          urlObj.port = redirectDomainPort ?? request.headers.get('x-forwarded-port') ?? '';
         }
       }
 
       if (request.nextUrl.basePath) {
-        urlObj.pathname = applyBasePath(
-          urlObj.pathname,
-          request.nextUrl.basePath
-        );
+        urlObj.pathname = applyBasePath(urlObj.pathname, request.nextUrl.basePath);
       }
 
       hasRedirected = true;
@@ -169,8 +139,7 @@ export default function createMiddleware<
     const hasLocalePrefix = pathnameMatch != null;
 
     // Use domain-specific localePrefix mode if available, otherwise use global mode
-    const effectiveLocalePrefixMode =
-      domain?.localePrefix || resolvedRouting.localePrefix.mode;
+    const effectiveLocalePrefixMode = domain?.localePrefix || resolvedRouting.localePrefix.mode;
 
     const isUnprefixedRouting =
       effectiveLocalePrefixMode === 'never' ||
@@ -181,8 +150,7 @@ export default function createMiddleware<
     let hasRedirected: boolean | undefined;
 
     let unprefixedInternalPathname = unprefixedExternalPathname;
-    const pathnames = (resolvedRouting as any).pathnames as
-      AppPathnames | undefined;
+    const pathnames = (resolvedRouting as any).pathnames as AppPathnames | undefined;
     if (pathnames) {
       let resolvedTemplateLocale: AppLocales[number] | undefined;
       [resolvedTemplateLocale, internalTemplateName] = getInternalTemplate(
@@ -230,9 +198,7 @@ export default function createMiddleware<
             localeTemplate
           );
 
-          response = redirect(
-            formatPathname(template, localePrefix, request.nextUrl.search)
-          );
+          response = redirect(formatPathname(template, localePrefix, request.nextUrl.search));
         }
       }
     }
@@ -272,20 +238,12 @@ export default function createMiddleware<
 
           if (effectiveLocalePrefixMode === 'never') {
             response = redirect(
-              formatPathname(
-                unprefixedExternalPathname,
-                undefined,
-                request.nextUrl.search
-              )
+              formatPathname(unprefixedExternalPathname, undefined, request.nextUrl.search)
             );
           } else if (pathnameMatch.exact) {
             if (hasMatchedDefaultLocale && isUnprefixedRouting) {
               response = redirect(
-                formatPathname(
-                  unprefixedExternalPathname,
-                  undefined,
-                  request.nextUrl.search
-                )
+                formatPathname(unprefixedExternalPathname, undefined, request.nextUrl.search)
               );
             } else {
               if (resolvedRouting.domains) {
@@ -337,9 +295,7 @@ export default function createMiddleware<
           routing: resolvedRouting,
           internalTemplateName,
           localizedPathnames:
-            internalTemplateName != null && pathnames
-              ? pathnames[internalTemplateName]
-              : undefined,
+            internalTemplateName != null && pathnames ? pathnames[internalTemplateName] : undefined,
           request,
           resolvedLocale: locale
         })

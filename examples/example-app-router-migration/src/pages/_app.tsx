@@ -1,6 +1,6 @@
+import {NextIntlClientProvider} from 'next-intl';
 import {AppProps} from 'next/app';
 import {NextRouter, withRouter} from 'next/router';
-import {NextIntlClientProvider} from 'next-intl';
 
 type Props = AppProps & {
   router: NextRouter;

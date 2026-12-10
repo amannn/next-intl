@@ -6,27 +6,22 @@ import {
 import {type ComponentProps, type DOMAttributes, forwardRef} from 'react';
 import type {Locale} from 'use-intl';
 import {
+  receiveRoutingConfig,
   type RoutingConfigLocalizedNavigation,
-  type RoutingConfigSharedNavigation,
-  receiveRoutingConfig
+  type RoutingConfigSharedNavigation
 } from '../../routing/config.ts';
-import type {
-  DomainsConfig,
-  LocalePrefixMode,
-  Locales,
-  Pathnames
-} from '../../routing/types.ts';
+import type {DomainsConfig, LocalePrefixMode, Locales, Pathnames} from '../../routing/types.ts';
 import type {ParametersExceptFirst} from '../../shared/types.ts';
 import use from '../../shared/use.ts';
 import {isLocalizableHref, isPromise} from '../../shared/utils.ts';
 import BaseLink from './BaseLink.tsx';
 import {
-  type HrefOrHrefWithParams,
-  type HrefOrUrlObjectWithParams,
-  type QueryParams,
   applyPathnamePrefix,
   compileLocalizedPathname,
+  type HrefOrHrefWithParams,
+  type HrefOrUrlObjectWithParams,
   normalizeNameOrNameWithParams,
+  type QueryParams,
   serializeSearchParams,
   validateReceivedConfig
 } from './utils.ts';
@@ -44,18 +39,8 @@ export default function createSharedNavigationFns<
 >(
   getLocale: () => PromiseOrValue<Locale>,
   routing?: [AppPathnames] extends [never]
-    ? | RoutingConfigSharedNavigation<
-          AppLocales,
-          AppLocalePrefixMode,
-          AppDomains
-        >
-      | undefined
-    : RoutingConfigLocalizedNavigation<
-        AppLocales,
-        AppLocalePrefixMode,
-        AppPathnames,
-        AppDomains
-      >
+    ? RoutingConfigSharedNavigation<AppLocales, AppLocalePrefixMode, AppDomains> | undefined
+    : RoutingConfigLocalizedNavigation<AppLocales, AppLocalePrefixMode, AppPathnames, AppDomains>
 ) {
   const config = receiveRoutingConfig(routing || {});
   if (process.env.NODE_ENV !== 'production') {
@@ -74,10 +59,7 @@ export default function createSharedNavigationFns<
     ComponentProps<'a'>,
     keyof NextLinkProps
   > &
-    Omit<
-      NextLinkProps,
-      'href' | 'locale' | keyof DOMAttributes<HTMLAnchorElement>
-    > &
+    Omit<NextLinkProps, 'href' | 'locale' | keyof DOMAttributes<HTMLAnchorElement>> &
     DOMAttributes<HTMLAnchorElement> & {
       /** @see https://next-intl.dev/docs/routing/navigation#link */
       href: [AppPathnames] extends [never]
@@ -121,11 +103,7 @@ export default function createSharedNavigationFns<
       <BaseLink
         ref={ref}
         // @ts-expect-error -- This is ok
-        href={
-          typeof href === 'object'
-            ? {...href, pathname: finalPathname}
-            : finalPathname
-        }
+        href={typeof href === 'object' ? {...href, pathname: finalPathname} : finalPathname}
         locale={locale}
         localeCookie={config.localeCookie}
         {...rest}
@@ -173,9 +151,7 @@ export default function createSharedNavigationFns<
     return applyPathnamePrefix(pathname, locale, config, forcePrefix);
   }
 
-  function getRedirectFn(
-    fn: typeof nextRedirect | typeof nextPermanentRedirect
-  ) {
+  function getRedirectFn(fn: typeof nextRedirect | typeof nextPermanentRedirect) {
     /** @see https://next-intl.dev/docs/routing/navigation#redirect */
     return function redirectFn(
       args: Parameters<typeof getPathname>[0],

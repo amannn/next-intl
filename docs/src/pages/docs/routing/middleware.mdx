@@ -195,14 +195,10 @@ export default async function proxy(request: NextRequest) {
     ).pathname.split('/');
     const pathname = '/' + rest.join('/');
 
-    if (
-      pathname === '/profile' &&
-      request.cookies.get('NEW_PROFILE')?.value === 'true'
-    ) {
-      response = NextResponse.rewrite(
-        new URL(`/${locale}/profile/new`, request.url),
-        {headers: response.headers}
-      );
+    if (pathname === '/profile' && request.cookies.get('NEW_PROFILE')?.value === 'true') {
+      response = NextResponse.rewrite(new URL(`/${locale}/profile/new`, request.url), {
+        headers: response.headers
+      });
     }
   }
 

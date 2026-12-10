@@ -5,8 +5,7 @@ export default getRequestConfig(async () => {
   const store = await cookies();
   const locale = store.get('locale')?.value || 'en';
 
-  const sharedUiMessages = (await import(`e2e-shared-ui/messages/${locale}.po`))
-    .default;
+  const sharedUiMessages = (await import(`e2e-shared-ui/messages/${locale}.po`)).default;
   const appMessages = (await import(`../../messages/${locale}.po`)).default;
   const messages = {
     ...sharedUiMessages,

@@ -20,8 +20,7 @@ To create these APIs, you can call the `createNavigation` function with your `ro
 import {createNavigation} from 'next-intl/navigation';
 import {routing} from './routing';
 
-export const {Link, redirect, usePathname, useRouter, getPathname} =
-  createNavigation(routing);
+export const {Link, redirect, usePathname, useRouter, getPathname} = createNavigation(routing);
 ```
 
 This function is typically called in a central module like [`src/i18n/navigation.ts`](/docs/routing/setup#i18n-navigation) in order to provide easy access to navigation APIs in your components.
@@ -34,11 +33,10 @@ In case you're building an app where locales can be added and removed at runtime
 ```tsx filename="navigation.ts"
 import {createNavigation} from 'next-intl/navigation';
 
-export const {Link, redirect, usePathname, useRouter, getPathname} =
-  createNavigation({
-    // ... potentially other routing
-    // config, but no `locales` ...
-  });
+export const {Link, redirect, usePathname, useRouter, getPathname} = createNavigation({
+  // ... potentially other routing
+  // config, but no `locales` ...
+});
 ```
 
 Note however that the `locales` argument for the middleware is still mandatory. If you need to fetch the available locales at runtime, you can provide the routing configuration for the middleware [dynamically per request](/docs/routing/middleware#composing-other-middlewares).
@@ -96,10 +94,7 @@ import {useSelectedLayoutSegment} from 'next/navigation';
 import {ComponentProps} from 'react';
 import {Link} from '@/i18n/navigation';
 
-export default function NavigationLink({
-  href,
-  ...rest
-}: ComponentProps<typeof Link>) {
+export default function NavigationLink({href, ...rest}: ComponentProps<typeof Link>) {
   const selectedLayoutSegment = useSelectedLayoutSegment();
   const pathname = selectedLayoutSegment ? `/${selectedLayoutSegment}` : '/';
   const isActive = pathname === href;
@@ -340,8 +335,8 @@ redirect({href: '/about', locale: 'en', forcePrefix: true});
 ```
 
 <Callout>
-  [`permanentRedirect`](https://nextjs.org/docs/app/api-reference/functions/permanentRedirect)
-  is supported too.
+  [`permanentRedirect`](https://nextjs.org/docs/app/api-reference/functions/permanentRedirect) is
+  supported too.
 </Callout>
 
 <Details id="redirect-typescript-narrowing">

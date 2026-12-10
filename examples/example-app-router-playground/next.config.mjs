@@ -1,6 +1,6 @@
+import createBundleAnalyzer from '@next/bundle-analyzer';
 import createMDX from '@next/mdx';
 import createNextIntlPlugin from 'next-intl/plugin';
-import createBundleAnalyzer from '@next/bundle-analyzer';
 
 const withNextIntl = createNextIntlPlugin({
   requestConfig: './src/i18n/request.tsx',
@@ -16,8 +16,7 @@ const withBundleAnalyzer = createBundleAnalyzer({
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   trailingSlash: process.env.NEXT_PUBLIC_USE_CASE === 'trailing-slash',
-  basePath:
-    process.env.NEXT_PUBLIC_USE_CASE === 'base-path' ? '/base/path' : undefined,
+  basePath: process.env.NEXT_PUBLIC_USE_CASE === 'base-path' ? '/base/path' : undefined,
   pageExtensions: ['js', 'jsx', 'md', 'mdx', 'ts', 'tsx']
 };
 

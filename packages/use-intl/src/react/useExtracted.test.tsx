@@ -4,9 +4,7 @@ import {describe, expect, it, vi} from 'vitest';
 import IntlProvider from './IntlProvider.tsx';
 import useExtracted from './useExtracted.ts';
 
-function MockProvider(
-  props: Partial<ComponentProps<typeof IntlProvider>> & {children: ReactNode}
-) {
+function MockProvider(props: Partial<ComponentProps<typeof IntlProvider>> & {children: ReactNode}) {
   return (
     <IntlProvider locale="en" {...props}>
       {props.children}

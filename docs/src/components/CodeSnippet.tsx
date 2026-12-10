@@ -7,9 +7,5 @@ type Props = {
 };
 
 export default function CodeSnippet({children}: Props) {
-  return (
-    <code className={clsx('grid px-4 text-sm leading-[1.5em]', styles.root)}>
-      {children}
-    </code>
-  );
+  return <code className={clsx('grid px-4 text-sm leading-[1.5em]', styles.root)}>{children}</code>;
 }

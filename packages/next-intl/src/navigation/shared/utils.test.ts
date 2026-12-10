@@ -1,9 +1,5 @@
 import {afterEach, describe, expect, it} from 'vitest';
-import {
-  compileLocalizedPathname,
-  getBasePath,
-  serializeSearchParams
-} from './utils.ts';
+import {compileLocalizedPathname, getBasePath, serializeSearchParams} from './utils.ts';
 
 describe('serializeSearchParams', () => {
   it('handles strings', () => {
@@ -140,11 +136,7 @@ describe('compileLocalizedPathname', () => {
   });
 
   it('keeps param values with dot segments on the current origin', () => {
-    for (const param of [
-      '..//example.com',
-      '..///example.com',
-      '..\\\\example.com'
-    ]) {
+    for (const param of ['..//example.com', '..///example.com', '..\\\\example.com']) {
       expect(
         compileLocalizedPathname<Locales, '/about/[param]'>({
           locale: 'en',

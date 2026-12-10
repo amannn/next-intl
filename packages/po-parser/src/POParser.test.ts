@@ -479,8 +479,7 @@ msgstr "Line 1\\nLine \\"2\\" with \\\\ tab\\tcarriage\\rreturn plain letters n 
       messages: [
         {
           msgid: 'hello',
-          msgstr:
-            'Line 1\nLine "2" with \\ tab\tcarriage\rreturn plain letters n r t'
+          msgstr: 'Line 1\nLine "2" with \\ tab\tcarriage\rreturn plain letters n r t'
         }
       ]
     });
@@ -674,9 +673,7 @@ msgstr "Hey"`)
 #| msgid +YJVTi
 msgid "+YJVTi"
 msgstr "Hey"`)
-      ).toThrow(
-        'Previous string key comments (#|) are not supported:\n> #| msgid +YJVTi'
-      );
+      ).toThrow('Previous string key comments (#|) are not supported:\n> #| msgid +YJVTi');
     });
 
     it('throws for a quoted line without a preceding keyword', () => {
@@ -751,10 +748,7 @@ describe('serialize', () => {
             msgid: 'save',
             msgstr: 'Save',
             extractedComments: ['Save button tooltip'],
-            references: [
-              {path: 'src/components/Button.tsx'},
-              {path: 'src/pages/Profile.tsx'}
-            ]
+            references: [{path: 'src/components/Button.tsx'}, {path: 'src/pages/Profile.tsx'}]
           }
         ]
       })
@@ -833,9 +827,12 @@ describe('serialize', () => {
       msgstr "Hello"
       "
     `);
-    expect(POParser.parse(serialized).messages?.[0]?.extractedComments).toEqual(
-      ['First line', 'Second line', 'Windows', 'newline']
-    );
+    expect(POParser.parse(serialized).messages?.[0]?.extractedComments).toEqual([
+      'First line',
+      'Second line',
+      'Windows',
+      'newline'
+    ]);
   });
 
   it('serializes nested namespaces correctly', () => {

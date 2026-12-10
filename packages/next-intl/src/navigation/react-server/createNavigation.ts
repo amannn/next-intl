@@ -2,12 +2,7 @@ import type {
   RoutingConfigLocalizedNavigation,
   RoutingConfigSharedNavigation
 } from '../../routing/config.ts';
-import type {
-  DomainsConfig,
-  LocalePrefixMode,
-  Locales,
-  Pathnames
-} from '../../routing/types.ts';
+import type {DomainsConfig, LocalePrefixMode, Locales, Pathnames} from '../../routing/types.ts';
 import createSharedNavigationFns from '../shared/createSharedNavigationFns.tsx';
 import getServerLocale from './getServerLocale.ts';
 
@@ -18,18 +13,8 @@ export default function createNavigation<
   const AppDomains extends DomainsConfig<AppLocales> = never
 >(
   routing?: [AppPathnames] extends [never]
-    ? | RoutingConfigSharedNavigation<
-          AppLocales,
-          AppLocalePrefixMode,
-          AppDomains
-        >
-      | undefined
-    : RoutingConfigLocalizedNavigation<
-        AppLocales,
-        AppLocalePrefixMode,
-        AppPathnames,
-        AppDomains
-      >
+    ? RoutingConfigSharedNavigation<AppLocales, AppLocalePrefixMode, AppDomains> | undefined
+    : RoutingConfigLocalizedNavigation<AppLocales, AppLocalePrefixMode, AppPathnames, AppDomains>
 ) {
   // oxlint-disable-next-line no-unused-vars
   const {config, ...fns} = createSharedNavigationFns(getServerLocale, routing);

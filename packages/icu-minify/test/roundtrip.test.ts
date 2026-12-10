@@ -28,25 +28,19 @@ describe('static text', () => {
   it('handles plain text', () => {
     const compiled = compile('Hello world');
     expect(compiled).toMatchInlineSnapshot(`"Hello world"`);
-    expect(formatMessage(compiled, 'en', {})).toMatchInlineSnapshot(
-      `"Hello world"`
-    );
+    expect(formatMessage(compiled, 'en', {})).toMatchInlineSnapshot(`"Hello world"`);
   });
 
   it('handles whitespace', () => {
     const compiled = compile('  Hello  world  ');
     expect(compiled).toMatchInlineSnapshot(`"  Hello  world  "`);
-    expect(formatMessage(compiled, 'en', {})).toMatchInlineSnapshot(
-      `"  Hello  world  "`
-    );
+    expect(formatMessage(compiled, 'en', {})).toMatchInlineSnapshot(`"  Hello  world  "`);
   });
 
   it('handles unicode content', () => {
     const compiled = compile('こんにちは 🌍');
     expect(compiled).toMatchInlineSnapshot(`"こんにちは 🌍"`);
-    expect(formatMessage(compiled, 'en', {})).toMatchInlineSnapshot(
-      `"こんにちは 🌍"`
-    );
+    expect(formatMessage(compiled, 'en', {})).toMatchInlineSnapshot(`"こんにちは 🌍"`);
   });
 });
 
@@ -72,9 +66,7 @@ describe('escaping', () => {
   it('escapes single quotes', () => {
     const compiled = compile("It''s working");
     expect(compiled).toMatchInlineSnapshot(`"It's working"`);
-    expect(formatMessage(compiled, 'en', {})).toMatchInlineSnapshot(
-      `"It's working"`
-    );
+    expect(formatMessage(compiled, 'en', {})).toMatchInlineSnapshot(`"It's working"`);
   });
 
   it('handles mixed escaped and unescaped', () => {
@@ -87,9 +79,7 @@ describe('escaping', () => {
           ],
         ]
       `);
-    expect(formatMessage(compiled, 'en', {name: 'test'})).toMatchInlineSnapshot(
-      `"{name} is test"`
-    );
+    expect(formatMessage(compiled, 'en', {name: 'test'})).toMatchInlineSnapshot(`"{name} is test"`);
   });
 });
 
@@ -103,9 +93,7 @@ describe('simple arguments', () => {
           ],
         ]
       `);
-    expect(
-      formatMessage(compiled, 'en', {name: 'World'})
-    ).toMatchInlineSnapshot(`"World"`);
+    expect(formatMessage(compiled, 'en', {name: 'World'})).toMatchInlineSnapshot(`"World"`);
   });
 
   it('formats text with an argument', () => {
@@ -118,9 +106,7 @@ describe('simple arguments', () => {
           ],
         ]
       `);
-    expect(
-      formatMessage(compiled, 'en', {name: 'World'})
-    ).toMatchInlineSnapshot(`"Hello World"`);
+    expect(formatMessage(compiled, 'en', {name: 'World'})).toMatchInlineSnapshot(`"Hello World"`);
   });
 
   it('formats multiple arguments', () => {
@@ -136,26 +122,20 @@ describe('simple arguments', () => {
           ],
         ]
       `);
-    expect(
-      formatMessage(compiled, 'en', {first: 'John', last: 'Doe'})
-    ).toMatchInlineSnapshot(`"John Doe"`);
+    expect(formatMessage(compiled, 'en', {first: 'John', last: 'Doe'})).toMatchInlineSnapshot(
+      `"John Doe"`
+    );
   });
 
   it('converts numbers to strings for simple arguments', () => {
     const compiled = compile('{val}');
-    expect(formatMessage(compiled, 'en', {val: 1234})).toMatchInlineSnapshot(
-      `"1234"`
-    );
-    expect(formatMessage(compiled, 'en', {val: 0.75})).toMatchInlineSnapshot(
-      `"0.75"`
-    );
+    expect(formatMessage(compiled, 'en', {val: 1234})).toMatchInlineSnapshot(`"1234"`);
+    expect(formatMessage(compiled, 'en', {val: 0.75})).toMatchInlineSnapshot(`"0.75"`);
   });
 
   it('throws for a missing argument', () => {
     const compiled = compile('Hello {name}');
-    expect(() => formatMessage(compiled, 'en', {})).toThrow(
-      'Missing value for argument "name"'
-    );
+    expect(() => formatMessage(compiled, 'en', {})).toThrow('Missing value for argument "name"');
   });
 
   it('throws for boolean values in plain parameters', () => {
@@ -185,9 +165,7 @@ describe('number formatting', () => {
           ],
         ]
       `);
-    expect(formatMessage(compiled, 'en', {val: 1234.5})).toMatchInlineSnapshot(
-      `"1,234.5"`
-    );
+    expect(formatMessage(compiled, 'en', {val: 1234.5})).toMatchInlineSnapshot(`"1,234.5"`);
   });
 
   it('formats a percentage', () => {
@@ -238,9 +216,7 @@ describe('number formatting', () => {
 
   it('formats numbers with a German locale', () => {
     const compiled = compile('{val, number}');
-    expect(formatMessage(compiled, 'de', {val: 1234.5})).toMatchInlineSnapshot(
-      `"1.234,5"`
-    );
+    expect(formatMessage(compiled, 'de', {val: 1234.5})).toMatchInlineSnapshot(`"1.234,5"`);
   });
 
   it('formats currency using skeleton syntax', () => {
@@ -257,9 +233,7 @@ describe('number formatting', () => {
           ],
         ]
       `);
-    expect(
-      formatMessage(compiled, 'en', {price: 123.45})
-    ).toMatchInlineSnapshot(`"€123.45"`);
+    expect(formatMessage(compiled, 'en', {price: 123.45})).toMatchInlineSnapshot(`"€123.45"`);
   });
 
   it('formats unit using skeleton syntax', () => {
@@ -276,9 +250,7 @@ describe('number formatting', () => {
           ],
         ]
       `);
-    expect(formatMessage(compiled, 'en', {weight: 5})).toMatchInlineSnapshot(
-      `"5 kg"`
-    );
+    expect(formatMessage(compiled, 'en', {weight: 5})).toMatchInlineSnapshot(`"5 kg"`);
   });
 
   it('formats with decimal precision skeleton', () => {
@@ -295,9 +267,7 @@ describe('number formatting', () => {
           ],
         ]
       `);
-    expect(formatMessage(compiled, 'en', {val: 3.1})).toMatchInlineSnapshot(
-      `"3.10"`
-    );
+    expect(formatMessage(compiled, 'en', {val: 3.1})).toMatchInlineSnapshot(`"3.10"`);
   });
 
   it('throws for non-number values', () => {
@@ -425,9 +395,9 @@ describe('date formatting', () => {
           ],
         ]
       `);
-    expect(
-      formatMessage(compiled, 'en', {d: date}, {timeZone: 'UTC'})
-    ).toMatchInlineSnapshot(`"03/15/2024"`);
+    expect(formatMessage(compiled, 'en', {d: date}, {timeZone: 'UTC'})).toMatchInlineSnapshot(
+      `"03/15/2024"`
+    );
   });
 
   it('throws for non-Date values', () => {
@@ -570,9 +540,7 @@ describe('time formatting', () => {
 
 describe('select', () => {
   it('selects the matching branch', () => {
-    const compiled = compile(
-      '{gender, select, female {She} male {He} other {They}}'
-    );
+    const compiled = compile('{gender, select, female {She} male {He} other {They}}');
     expect(compiled).toMatchInlineSnapshot(`
         [
           [
@@ -586,34 +554,18 @@ describe('select', () => {
           ],
         ]
       `);
-    expect(
-      formatMessage(compiled, 'en', {gender: 'female'})
-    ).toMatchInlineSnapshot(`"She"`);
-    expect(
-      formatMessage(compiled, 'en', {gender: 'male'})
-    ).toMatchInlineSnapshot(`"He"`);
+    expect(formatMessage(compiled, 'en', {gender: 'female'})).toMatchInlineSnapshot(`"She"`);
+    expect(formatMessage(compiled, 'en', {gender: 'male'})).toMatchInlineSnapshot(`"He"`);
   });
 
   it('falls back to other', () => {
-    const compiled = compile(
-      '{gender, select, female {She} male {He} other {They}}'
-    );
-    expect(
-      formatMessage(compiled, 'en', {gender: 'unknown'})
-    ).toMatchInlineSnapshot(`"They"`);
+    const compiled = compile('{gender, select, female {She} male {He} other {They}}');
+    expect(formatMessage(compiled, 'en', {gender: 'unknown'})).toMatchInlineSnapshot(`"They"`);
   });
 
   it('falls back to other when the value matches an Object.prototype key', () => {
-    const compiled = compile(
-      '{role, select, admin {Admin} user {User} other {Guest}}'
-    );
-    for (const key of [
-      'constructor',
-      'hasOwnProperty',
-      'toString',
-      'valueOf',
-      '__proto__'
-    ]) {
+    const compiled = compile('{role, select, admin {Admin} user {User} other {Guest}}');
+    for (const key of ['constructor', 'hasOwnProperty', 'toString', 'valueOf', '__proto__']) {
       expect(formatMessage(compiled, 'en', {role: key})).toBe('Guest');
     }
   });
@@ -621,17 +573,9 @@ describe('select', () => {
   it('falls back to other for an Object.prototype key after a JSON round trip', () => {
     // Precompiled catalogs are emitted as JSON and loaded via `JSON.parse`
     const compiled = JSON.parse(
-      JSON.stringify(
-        compile('{role, select, admin {Admin} user {User} other {Guest}}')
-      )
+      JSON.stringify(compile('{role, select, admin {Admin} user {User} other {Guest}}'))
     ) as CompiledMessage;
-    for (const key of [
-      'constructor',
-      'hasOwnProperty',
-      'toString',
-      'valueOf',
-      '__proto__'
-    ]) {
+    for (const key of ['constructor', 'hasOwnProperty', 'toString', 'valueOf', '__proto__']) {
       expect(formatMessage(compiled, 'en', {role: key})).toBe('Guest');
     }
   });
@@ -662,9 +606,9 @@ describe('select', () => {
           ],
         ]
       `);
-    expect(
-      formatMessage(compiled, 'en', {gender: 'female', name: 'Alice'})
-    ).toMatchInlineSnapshot(`"Alice is a woman"`);
+    expect(formatMessage(compiled, 'en', {gender: 'female', name: 'Alice'})).toMatchInlineSnapshot(
+      `"Alice is a woman"`
+    );
   });
 
   it('formats multiple arguments in branches', () => {
@@ -689,9 +633,7 @@ describe('select', () => {
 
   it('formats an empty branch', () => {
     const compiled = compile('Hi{gender, select, female {, madam} other {}}');
-    expect(
-      formatMessage(compiled, 'en', {gender: 'unknown'})
-    ).toMatchInlineSnapshot(`"Hi"`);
+    expect(formatMessage(compiled, 'en', {gender: 'unknown'})).toMatchInlineSnapshot(`"Hi"`);
   });
 
   it('throws for a select without other', () => {
@@ -703,9 +645,7 @@ describe('select', () => {
   it('does not unwrap single tag nodes in branches', () => {
     // If a branch was unwrapped to a single array node (e.g. ["b","Hi"]),
     // the runtime would treat it as a list of nodes and never execute the tag.
-    const compiled = compile(
-      '{gender, select, male {<b>Hi</b>} other {<b>Bye</b>}}'
-    );
+    const compiled = compile('{gender, select, male {<b>Hi</b>} other {<b>Bye</b>}}');
     expect(compiled).toMatchInlineSnapshot(`
       [
         [
@@ -743,9 +683,7 @@ describe('select', () => {
 
   it('does not unwrap single typed nodes in branches', () => {
     // Same issue as above, but for typed nodes like ["value", 4].
-    const compiled = compile(
-      '{gender, select, male {{value, number}} other {fallback}}'
-    );
+    const compiled = compile('{gender, select, male {{value, number}} other {fallback}}');
     expect(compiled).toMatchInlineSnapshot(`
       [
         [
@@ -765,12 +703,7 @@ describe('select', () => {
     `);
 
     expect(
-      formatMessage(
-        compiled,
-        'en',
-        {gender: 'male', value: 1234},
-        {formats: {number: {}}}
-      )
+      formatMessage(compiled, 'en', {gender: 'male', value: 1234}, {formats: {number: {}}})
     ).toBe('1,234');
   });
 });
@@ -796,15 +729,9 @@ describe('cardinal plural (plural)', () => {
           ],
         ]
       `);
-    expect(formatMessage(compiled, 'en', {count: 1})).toMatchInlineSnapshot(
-      `"1 item"`
-    );
-    expect(formatMessage(compiled, 'en', {count: 5})).toMatchInlineSnapshot(
-      `"5 items"`
-    );
-    expect(formatMessage(compiled, 'en', {count: 0})).toMatchInlineSnapshot(
-      `"0 items"`
-    );
+    expect(formatMessage(compiled, 'en', {count: 1})).toMatchInlineSnapshot(`"1 item"`);
+    expect(formatMessage(compiled, 'en', {count: 5})).toMatchInlineSnapshot(`"5 items"`);
+    expect(formatMessage(compiled, 'en', {count: 0})).toMatchInlineSnapshot(`"0 items"`);
   });
 
   it('uses exact matches over plural rules', () => {
@@ -831,22 +758,14 @@ describe('cardinal plural (plural)', () => {
           ],
         ]
       `);
-    expect(formatMessage(compiled, 'en', {count: 0})).toMatchInlineSnapshot(
-      `"no items"`
-    );
-    expect(formatMessage(compiled, 'en', {count: 1})).toMatchInlineSnapshot(
-      `"one item"`
-    );
-    expect(formatMessage(compiled, 'en', {count: 2})).toMatchInlineSnapshot(
-      `"2 items"`
-    );
+    expect(formatMessage(compiled, 'en', {count: 0})).toMatchInlineSnapshot(`"no items"`);
+    expect(formatMessage(compiled, 'en', {count: 1})).toMatchInlineSnapshot(`"one item"`);
+    expect(formatMessage(compiled, 'en', {count: 2})).toMatchInlineSnapshot(`"2 items"`);
   });
 
   it('formats the pound sign with the locale', () => {
     const compiled = compile('{count, plural, one {# item} other {# items}}');
-    expect(formatMessage(compiled, 'de', {count: 1000})).toMatchInlineSnapshot(
-      `"1.000 items"`
-    );
+    expect(formatMessage(compiled, 'de', {count: 1000})).toMatchInlineSnapshot(`"1.000 items"`);
   });
 
   it('uses Polish plural rules', () => {
@@ -854,35 +773,21 @@ describe('cardinal plural (plural)', () => {
     const compiled = compile(
       '{n, plural, one {# plik} few {# pliki} many {# plików} other {# pliku}}'
     );
-    expect(formatMessage(compiled, 'pl', {n: 1})).toMatchInlineSnapshot(
-      `"1 plik"`
-    );
-    expect(formatMessage(compiled, 'pl', {n: 2})).toMatchInlineSnapshot(
-      `"2 pliki"`
-    );
-    expect(formatMessage(compiled, 'pl', {n: 5})).toMatchInlineSnapshot(
-      `"5 plików"`
-    );
-    expect(formatMessage(compiled, 'pl', {n: 22})).toMatchInlineSnapshot(
-      `"22 pliki"`
-    );
+    expect(formatMessage(compiled, 'pl', {n: 1})).toMatchInlineSnapshot(`"1 plik"`);
+    expect(formatMessage(compiled, 'pl', {n: 2})).toMatchInlineSnapshot(`"2 pliki"`);
+    expect(formatMessage(compiled, 'pl', {n: 5})).toMatchInlineSnapshot(`"5 plików"`);
+    expect(formatMessage(compiled, 'pl', {n: 22})).toMatchInlineSnapshot(`"22 pliki"`);
   });
 
   it('formats a branch that only contains the pound sign', () => {
     const compiled = compile('{count, plural, one {one} other {#}}');
-    expect(formatMessage(compiled, 'en', {count: 5})).toMatchInlineSnapshot(
-      `"5"`
-    );
+    expect(formatMessage(compiled, 'en', {count: 5})).toMatchInlineSnapshot(`"5"`);
   });
 
   it('formats an empty branch', () => {
     const compiled = compile('item{count, plural, one {} other {s}}');
-    expect(formatMessage(compiled, 'en', {count: 1})).toMatchInlineSnapshot(
-      `"item"`
-    );
-    expect(formatMessage(compiled, 'en', {count: 2})).toMatchInlineSnapshot(
-      `"items"`
-    );
+    expect(formatMessage(compiled, 'en', {count: 1})).toMatchInlineSnapshot(`"item"`);
+    expect(formatMessage(compiled, 'en', {count: 2})).toMatchInlineSnapshot(`"items"`);
   });
 
   it('formats a message that is empty for the selected branch', () => {
@@ -892,17 +797,13 @@ describe('cardinal plural (plural)', () => {
   });
 
   it('throws for a plural without other', () => {
-    expect(() => compile('{count, plural, one {item}}')).toThrow(
-      'MISSING_OTHER_CLAUSE'
-    );
+    expect(() => compile('{count, plural, one {item}}')).toThrow('MISSING_OTHER_CLAUSE');
   });
 });
 
 describe('ordinal plural (selectordinal)', () => {
   it('formats ordinals in English', () => {
-    const compiled = compile(
-      '{n, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}'
-    );
+    const compiled = compile('{n, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}');
     expect(compiled).toMatchInlineSnapshot(`
         [
           [
@@ -929,24 +830,12 @@ describe('ordinal plural (selectordinal)', () => {
           ],
         ]
       `);
-    expect(formatMessage(compiled, 'en', {n: 1})).toMatchInlineSnapshot(
-      `"1st"`
-    );
-    expect(formatMessage(compiled, 'en', {n: 2})).toMatchInlineSnapshot(
-      `"2nd"`
-    );
-    expect(formatMessage(compiled, 'en', {n: 3})).toMatchInlineSnapshot(
-      `"3rd"`
-    );
-    expect(formatMessage(compiled, 'en', {n: 4})).toMatchInlineSnapshot(
-      `"4th"`
-    );
-    expect(formatMessage(compiled, 'en', {n: 11})).toMatchInlineSnapshot(
-      `"11th"`
-    );
-    expect(formatMessage(compiled, 'en', {n: 21})).toMatchInlineSnapshot(
-      `"21st"`
-    );
+    expect(formatMessage(compiled, 'en', {n: 1})).toMatchInlineSnapshot(`"1st"`);
+    expect(formatMessage(compiled, 'en', {n: 2})).toMatchInlineSnapshot(`"2nd"`);
+    expect(formatMessage(compiled, 'en', {n: 3})).toMatchInlineSnapshot(`"3rd"`);
+    expect(formatMessage(compiled, 'en', {n: 4})).toMatchInlineSnapshot(`"4th"`);
+    expect(formatMessage(compiled, 'en', {n: 11})).toMatchInlineSnapshot(`"11th"`);
+    expect(formatMessage(compiled, 'en', {n: 21})).toMatchInlineSnapshot(`"21st"`);
   });
 
   it('formats ordinals in German', () => {
@@ -969,12 +858,8 @@ describe('ordinal plural (selectordinal)', () => {
     expect(formatMessage(compiled, 'de', {n: 2})).toMatchInlineSnapshot(`"2."`);
     expect(formatMessage(compiled, 'de', {n: 3})).toMatchInlineSnapshot(`"3."`);
     expect(formatMessage(compiled, 'de', {n: 4})).toMatchInlineSnapshot(`"4."`);
-    expect(formatMessage(compiled, 'de', {n: 11})).toMatchInlineSnapshot(
-      `"11."`
-    );
-    expect(formatMessage(compiled, 'de', {n: 21})).toMatchInlineSnapshot(
-      `"21."`
-    );
+    expect(formatMessage(compiled, 'de', {n: 11})).toMatchInlineSnapshot(`"11."`);
+    expect(formatMessage(compiled, 'de', {n: 21})).toMatchInlineSnapshot(`"21."`);
   });
 });
 
@@ -1032,9 +917,7 @@ describe('tags', () => {
   });
 
   it('handles a tag with a pound sign', () => {
-    const compiled = compile(
-      '{count, plural, one {<bold>#</bold>} other {<bold>#</bold>}}'
-    );
+    const compiled = compile('{count, plural, one {<bold>#</bold>} other {<bold>#</bold>}}');
     expect(compiled).toMatchInlineSnapshot(`
         [
           [
@@ -1086,16 +969,14 @@ describe('tags', () => {
 
   it('throws for a missing tag handler', () => {
     const compiled = compile('<bold>text</bold>');
-    expect(() => formatMessage(compiled, 'en', {})).toThrow(
-      'Missing value for argument "bold"'
-    );
+    expect(() => formatMessage(compiled, 'en', {})).toThrow('Missing value for argument "bold"');
   });
 
   it('throws for a non-function tag handler', () => {
     const compiled = compile('<bold>text</bold>');
-    expect(() =>
-      formatMessage(compiled, 'en', {bold: 'not a function'})
-    ).toThrow('Expected function for tag handler "bold"');
+    expect(() => formatMessage(compiled, 'en', {bold: 'not a function'})).toThrow(
+      'Expected function for tag handler "bold"'
+    );
   });
 
   describe('React elements', () => {
@@ -1168,9 +1049,7 @@ describe('errors', () => {
 
   it('throws for unknown compiled node type', () => {
     // Manually construct an invalid compiled message with unknown type 99
-    const invalidCompiled = [['name', 99]] as unknown as ReturnType<
-      typeof compile
-    >;
+    const invalidCompiled = [['name', 99]] as unknown as ReturnType<typeof compile>;
     expect(() => formatMessage(invalidCompiled, 'en', {name: 'test'})).toThrow(
       'Unknown compiled node type: 99'
     );
@@ -1212,45 +1091,37 @@ describe('mixed', () => {
           ],
         ]
       `);
-    expect(
-      formatMessage(compiled, 'en', {count: 1, gender: 'female'})
-    ).toMatchInlineSnapshot(`"her item"`);
-    expect(
-      formatMessage(compiled, 'en', {count: 5, gender: 'female'})
-    ).toMatchInlineSnapshot(`"her items"`);
+    expect(formatMessage(compiled, 'en', {count: 1, gender: 'female'})).toMatchInlineSnapshot(
+      `"her item"`
+    );
+    expect(formatMessage(compiled, 'en', {count: 5, gender: 'female'})).toMatchInlineSnapshot(
+      `"her items"`
+    );
   });
 
   it('formats a plural inside a select', () => {
     const compiled = compile(
       '{gender, select, female {{n, plural, one {She has # cat} other {She has # cats}}} other {{n, plural, one {They have # cat} other {They have # cats}}}}'
     );
-    expect(
-      formatMessage(compiled, 'en', {gender: 'female', n: 1})
-    ).toMatchInlineSnapshot(`"She has 1 cat"`);
-    expect(
-      formatMessage(compiled, 'en', {gender: 'female', n: 3})
-    ).toMatchInlineSnapshot(`"She has 3 cats"`);
-    expect(
-      formatMessage(compiled, 'en', {gender: 'other', n: 1})
-    ).toMatchInlineSnapshot(`"They have 1 cat"`);
+    expect(formatMessage(compiled, 'en', {gender: 'female', n: 1})).toMatchInlineSnapshot(
+      `"She has 1 cat"`
+    );
+    expect(formatMessage(compiled, 'en', {gender: 'female', n: 3})).toMatchInlineSnapshot(
+      `"She has 3 cats"`
+    );
+    expect(formatMessage(compiled, 'en', {gender: 'other', n: 1})).toMatchInlineSnapshot(
+      `"They have 1 cat"`
+    );
   });
 
   it('formats deeply nested structures', () => {
     const compiled = compile(
       '{a, select, x {{b, plural, one {{c, select, y {deep} other {nested}}} other {level}}} other {top}}'
     );
-    expect(
-      formatMessage(compiled, 'en', {a: 'x', b: 1, c: 'y'})
-    ).toMatchInlineSnapshot(`"deep"`);
-    expect(
-      formatMessage(compiled, 'en', {a: 'x', b: 1, c: 'z'})
-    ).toMatchInlineSnapshot(`"nested"`);
-    expect(
-      formatMessage(compiled, 'en', {a: 'x', b: 2, c: 'y'})
-    ).toMatchInlineSnapshot(`"level"`);
-    expect(
-      formatMessage(compiled, 'en', {a: 'z', b: 1, c: 'y'})
-    ).toMatchInlineSnapshot(`"top"`);
+    expect(formatMessage(compiled, 'en', {a: 'x', b: 1, c: 'y'})).toMatchInlineSnapshot(`"deep"`);
+    expect(formatMessage(compiled, 'en', {a: 'x', b: 1, c: 'z'})).toMatchInlineSnapshot(`"nested"`);
+    expect(formatMessage(compiled, 'en', {a: 'x', b: 2, c: 'y'})).toMatchInlineSnapshot(`"level"`);
+    expect(formatMessage(compiled, 'en', {a: 'z', b: 1, c: 'y'})).toMatchInlineSnapshot(`"top"`);
   });
 
   it('formats tags with plural and arguments', () => {
@@ -1261,8 +1132,7 @@ describe('mixed', () => {
       name: 'Alice',
       count: 5,
       bold: (chunks: Array<unknown>) => `<strong>${chunks.join('')}</strong>`,
-      link: (chunks: Array<unknown>) =>
-        `<a href="/messages">${chunks.join('')}</a>`
+      link: (chunks: Array<unknown>) => `<a href="/messages">${chunks.join('')}</a>`
     });
     expect(result).toMatchInlineSnapshot(
       `"Welcome, <strong>Alice</strong>! You have <a href="/messages">5 messages</a>."`

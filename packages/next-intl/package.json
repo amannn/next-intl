@@ -1,31 +1,47 @@
 {
   "name": "next-intl",
   "version": "4.17.2",
-  "sideEffects": false,
+  "description": "Internationalization (i18n) for Next.js",
+  "keywords": [
+    "format",
+    "formatting",
+    "i18n",
+    "internationalization",
+    "intl",
+    "localization",
+    "next",
+    "next.js",
+    "react",
+    "translate",
+    "translation"
+  ],
+  "homepage": "https://next-intl.dev",
+  "license": "MIT",
   "author": "Jan Amann <jan@amann.work>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/amannn/next-intl.git"
+  },
   "funding": [
     {
       "type": "individual",
       "url": "https://github.com/sponsors/amannn"
     }
   ],
-  "description": "Internationalization (i18n) for Next.js",
-  "license": "MIT",
-  "homepage": "https://next-intl.dev",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/amannn/next-intl.git"
-  },
-  "scripts": {
-    "build": "vp pack",
-    "test": "TZ=Europe/Berlin vitest",
-    "lint": "vp lint && pnpm run lint:prettier",
-    "lint:prettier": "prettier src --check",
-    "prepublishOnly": "turbo build && cp ../../README.md .",
-    "postpublish": "git checkout . && rm ./README.md",
-    "size": "size-limit"
-  },
+  "files": [
+    "dist",
+    "extractor",
+    "server.d.ts",
+    "navigation.d.ts",
+    "middleware.d.ts",
+    "plugin.d.ts",
+    "plugin.d.cts",
+    "routing.d.ts",
+    "config.d.ts",
+    "extractor.d.ts"
+  ],
   "type": "module",
+  "sideEffects": false,
   "main": "./dist/esm/production/index.react-client.js",
   "typings": "./dist/esm/production/index.react-client.d.ts",
   "exports": {
@@ -96,31 +112,14 @@
       "default": "./dist/esm/production/extractor/catalogLoader.js"
     }
   },
-  "files": [
-    "dist",
-    "extractor",
-    "server.d.ts",
-    "navigation.d.ts",
-    "middleware.d.ts",
-    "plugin.d.ts",
-    "plugin.d.cts",
-    "routing.d.ts",
-    "config.d.ts",
-    "extractor.d.ts"
-  ],
-  "keywords": [
-    "react",
-    "intl",
-    "i18n",
-    "internationalization",
-    "localization",
-    "translate",
-    "translation",
-    "format",
-    "formatting",
-    "next",
-    "next.js"
-  ],
+  "scripts": {
+    "build": "vp pack",
+    "test": "TZ=Europe/Berlin vitest",
+    "lint": "vp lint && vp fmt --check",
+    "prepublishOnly": "turbo build && cp ../../README.md .",
+    "postpublish": "git checkout . && rm ./README.md",
+    "size": "size-limit"
+  },
   "dependencies": {
     "@eloqnt/config": "workspace:~",
     "@eloqnt/extractor": "workspace:~",
@@ -135,16 +134,6 @@
     "negotiator": "^1.0.0",
     "use-intl": "workspace:^"
   },
-  "peerDependencies": {
-    "@types/react": "^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0",
-    "next": "^12.0.0 || ^13.0.0 || ^14.0.0 || ^15.0.0 || ^16.0.0",
-    "react": "^16.8.0 || ^17.0.0 || ^18.0.0 || >=19.0.0-rc <19.0.0 || ^19.0.0"
-  },
-  "peerDependenciesMeta": {
-    "@types/react": {
-      "optional": true
-    }
-  },
   "devDependencies": {
     "@arethetypeswrong/core": "^0.18.5",
     "@edge-runtime/vm": "^5.0.0",
@@ -158,7 +147,6 @@
     "@types/webpack": "^5.28.5",
     "next": "^16.5.0",
     "path-to-regexp": "^6.3.0",
-    "prettier": "^3.10.1",
     "publint": "^0.3.25",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -167,5 +155,15 @@
     "typescript": "^6.0.3",
     "vite-plus": "^1.9.0",
     "vitest": "^3.2.7"
+  },
+  "peerDependencies": {
+    "@types/react": "^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0",
+    "next": "^12.0.0 || ^13.0.0 || ^14.0.0 || ^15.0.0 || ^16.0.0",
+    "react": "^16.8.0 || ^17.0.0 || ^18.0.0 || >=19.0.0-rc <19.0.0 || ^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@types/react": {
+      "optional": true
+    }
   }
 }

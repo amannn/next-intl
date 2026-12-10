@@ -5,9 +5,7 @@ export default async function AsyncComponentWithoutNamespaceAndLocale() {
   const t = await getTranslations({locale});
 
   return (
-    <div data-testid="AsyncComponentWithoutNamespaceAndLocale">
-      {t('AsyncComponent.basic')}
-    </div>
+    <div data-testid="AsyncComponentWithoutNamespaceAndLocale">{t('AsyncComponent.basic')}</div>
   );
 }
 

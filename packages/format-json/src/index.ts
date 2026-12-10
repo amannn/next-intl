@@ -47,10 +47,7 @@ export default defineCodec(() => {
       const messages: Array<ReturnType<typeof toMessage>> = [];
       const retained: Array<RetainedValue> = [];
 
-      function traverse(
-        node: Record<string, unknown> | Array<unknown>,
-        path: ValueSegments
-      ): void {
+      function traverse(node: Record<string, unknown> | Array<unknown>, path: ValueSegments): void {
         const entries: Array<[string | number, unknown]> = Array.isArray(node)
           ? node.map((value, index): [number, unknown] => [index, value])
           : Object.keys(node).map((key): [string, unknown] => [key, node[key]]);
@@ -66,9 +63,7 @@ export default defineCodec(() => {
           if (typeof value === 'string') {
             messages.push(toMessage(id, value, segments));
           } else if (typeof value === 'boolean' || typeof value === 'number') {
-            messages.push(
-              toMessage(id, JSON.stringify(value), segments, {value})
-            );
+            messages.push(toMessage(id, JSON.stringify(value), segments, {value}));
           } else if (value === null) {
             // Absent, not content: some catalogs write `null` for
             // never-translated entries, and a null element would deadlock an
@@ -76,10 +71,7 @@ export default defineCodec(() => {
             // Retained for the file's own round-trip, never propagated.
             retained.push({segments, value: null});
           } else {
-            traverse(
-              value as Record<string, unknown> | Array<unknown>,
-              segments
-            );
+            traverse(value as Record<string, unknown> | Array<unknown>, segments);
           }
         }
       }
@@ -97,10 +89,7 @@ export default defineCodec(() => {
         const value = message.segments;
         if (
           Array.isArray(value) &&
-          value.every(
-            (segment) =>
-              typeof segment === 'string' || typeof segment === 'number'
-          )
+          value.every((segment) => typeof segment === 'string' || typeof segment === 'number')
         ) {
           return value;
         }
@@ -111,10 +100,7 @@ export default defineCodec(() => {
       // sibling — is accepted alongside the current `verbatim: {value}`.
       function isVerbatim(message: Message): boolean {
         const verbatim: unknown = message.verbatim;
-        return (
-          (typeof verbatim === 'object' && verbatim !== null) ||
-          verbatim === true
-        );
+        return (typeof verbatim === 'object' && verbatim !== null) || verbatim === true;
       }
 
       function getVerbatimValue(message: Message): unknown {
@@ -154,13 +140,10 @@ export default defineCodec(() => {
 
       const root = Object.create(null) as Record<string, unknown>;
       for (const message of messages.toSorted(compareByReference)) {
-        const value = isVerbatim(message)
-          ? getVerbatimValue(message)
-          : message.message;
+        const value = isVerbatim(message) ? getVerbatimValue(message) : message.message;
         setValue(root, resolveSegments(message), value);
       }
-      for (const {segments, value} of retainedByLocale.get(context.locale) ??
-        []) {
+      for (const {segments, value} of retainedByLocale.get(context.locale) ?? []) {
         setValueIfAbsent(root, segments, value);
       }
       return JSON.stringify(root, null, 2) + '\n';
@@ -175,21 +158,13 @@ export default defineCodec(() => {
  * container replaces a mismatching value, and a leaf arriving where a
  * container already stands is dropped.
  */
-function setValue(
-  root: Record<string, unknown>,
-  segments: ValueSegments,
-  value: unknown
-): void {
+function setValue(root: Record<string, unknown>, segments: ValueSegments, value: unknown): void {
   let current: Record<string, unknown> | Array<unknown> = root;
   for (let i = 0; i < segments.length - 1; i++) {
     const segment = segments[i];
     const wantsArray = typeof segments[i + 1] === 'number';
     let next = (current as Record<string, unknown>)[segment as string];
-    if (
-      next === null ||
-      typeof next !== 'object' ||
-      Array.isArray(next) !== wantsArray
-    ) {
+    if (next === null || typeof next !== 'object' || Array.isArray(next) !== wantsArray) {
       next = wantsArray ? [] : Object.create(null);
       (current as Record<string, unknown>)[segment as string] = next;
     }
@@ -218,8 +193,7 @@ function setValueIfAbsent(
     const next = (current as Record<string, unknown>)[segment as string];
     if (next === null || typeof next !== 'object') {
       if (next !== undefined) return;
-      const container =
-        typeof segments[i + 1] === 'number' ? [] : Object.create(null);
+      const container = typeof segments[i + 1] === 'number' ? [] : Object.create(null);
       (current as Record<string, unknown>)[segment as string] = container;
       current = container as Record<string, unknown> | Array<unknown>;
     } else {

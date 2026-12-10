@@ -20,8 +20,6 @@ function useHook<Value>(hookName: string, promise: Promise<Value>) {
   }
 }
 
-export default function useConfig(
-  hookName: string
-): Awaited<ReturnType<typeof getConfig>> {
+export default function useConfig(hookName: string): Awaited<ReturnType<typeof getConfig>> {
   return useHook(hookName, getConfig());
 }

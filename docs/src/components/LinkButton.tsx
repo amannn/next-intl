@@ -41,9 +41,7 @@ export default function LinkButton({
         <span
           className={clsx(
             'ml-2 inline-block transition-transform',
-            size === 'lg'
-              ? 'group-hover:translate-x-1'
-              : 'group-hover:translate-x-0.5'
+            size === 'lg' ? 'group-hover:translate-x-1' : 'group-hover:translate-x-0.5'
           )}
         >
           →

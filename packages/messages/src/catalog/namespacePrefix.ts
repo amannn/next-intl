@@ -26,8 +26,6 @@ export function stripNamespacePrefix(
   if (namespace === undefined) return messages;
   const prefix = `${namespace}${namespaceSeparator}`;
   return messages.map((message) =>
-    message.id.startsWith(prefix)
-      ? {...message, id: message.id.slice(prefix.length)}
-      : message
+    message.id.startsWith(prefix) ? {...message, id: message.id.slice(prefix.length)} : message
   );
 }

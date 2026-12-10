@@ -13,26 +13,14 @@ import {
 import IntlProvider from './IntlProvider.tsx';
 import useFormatter from './useFormatter.ts';
 
-function MockProvider(
-  props: Partial<ComponentProps<typeof IntlProvider>> & {children: ReactNode}
-) {
-  return (
-    <IntlProvider
-      locale="en"
-      messages={{}}
-      timeZone="Europe/Berlin"
-      {...props}
-    />
-  );
+function MockProvider(props: Partial<ComponentProps<typeof IntlProvider>> & {children: ReactNode}) {
+  return <IntlProvider locale="en" messages={{}} timeZone="Europe/Berlin" {...props} />;
 }
 
 describe('dateTime', () => {
   const mockDate = parseISO('2020-11-20T10:36:01.516Z');
 
-  function renderDateTime(
-    value: Date | number,
-    options?: DateTimeFormatOptions
-  ) {
+  function renderDateTime(value: Date | number, options?: DateTimeFormatOptions) {
     function Component() {
       const format = useFormatter();
       return <>{format.dateTime(value, options)}</>;
@@ -212,9 +200,7 @@ describe('dateTime', () => {
       );
 
       const error: IntlError = onError.mock.calls[0][0];
-      expect(error.message).toBe(
-        'MISSING_FORMAT: Format `onlyYear` is not available.'
-      );
+      expect(error.message).toBe('MISSING_FORMAT: Format `onlyYear` is not available.');
       expect(error.code).toBe(IntlErrorCode.MISSING_FORMAT);
       expect(container.textContent).toMatch(/Nov 20 2020/);
     });
@@ -239,9 +225,7 @@ describe('dateTime', () => {
       );
 
       const error: IntlError = onError.mock.calls[0][0];
-      expect(error.message).toBe(
-        'MISSING_FORMAT: Format `medium` is not available.'
-      );
+      expect(error.message).toBe('MISSING_FORMAT: Format `medium` is not available.');
       expect(error.code).toBe(IntlErrorCode.MISSING_FORMAT);
       expect(container.textContent).toMatch(/Nov 20 2020/);
     });
@@ -374,9 +358,7 @@ describe('number', () => {
         </MockProvider>
       );
 
-      expect(container.innerHTML).toMatchInlineSnapshot(
-        `"10,000;10,001;€10,000.00;€10,001.00"`
-      );
+      expect(container.innerHTML).toMatchInlineSnapshot(`"10,000;10,001;€10,000.00;€10,001.00"`);
       expect(Intl.NumberFormat).toHaveBeenCalledTimes(2);
     });
   });
@@ -399,9 +381,7 @@ describe('number', () => {
       );
 
       const error: IntlError = onError.mock.calls[0][0];
-      expect(error.message).toBe(
-        'MISSING_FORMAT: Format `missing` is not available.'
-      );
+      expect(error.message).toBe('MISSING_FORMAT: Format `missing` is not available.');
       expect(error.code).toBe(IntlErrorCode.MISSING_FORMAT);
       expect(container.textContent).toBe('10000');
     });
@@ -421,9 +401,7 @@ describe('number', () => {
       );
 
       const error: IntlError = onError.mock.calls[0][0];
-      expect(error.message).toBe(
-        'FORMATTING_ERROR: Invalid currency code : unknown'
-      );
+      expect(error.message).toBe('FORMATTING_ERROR: Invalid currency code : unknown');
       expect(error.code).toBe(IntlErrorCode.FORMATTING_ERROR);
       expect(container.textContent).toBe('10000');
     });
@@ -452,74 +430,47 @@ describe('relativeTime', () => {
   }
 
   it('can format now', () => {
-    renderRelativeTime(
-      parseISO('2020-11-20T10:36:00.000Z'),
-      parseISO('2020-11-20T10:36:00.100Z')
-    );
+    renderRelativeTime(parseISO('2020-11-20T10:36:00.000Z'), parseISO('2020-11-20T10:36:00.100Z'));
     screen.getByText('now');
   });
 
   it('can format seconds', () => {
-    renderRelativeTime(
-      parseISO('2020-11-20T10:35:31.000Z'),
-      parseISO('2020-11-20T10:36:00.000Z')
-    );
+    renderRelativeTime(parseISO('2020-11-20T10:35:31.000Z'), parseISO('2020-11-20T10:36:00.000Z'));
     screen.getByText('29 seconds ago');
   });
 
   it('can format minutes', () => {
-    renderRelativeTime(
-      parseISO('2020-11-20T10:12:00.000Z'),
-      parseISO('2020-11-20T10:36:00.000Z')
-    );
+    renderRelativeTime(parseISO('2020-11-20T10:12:00.000Z'), parseISO('2020-11-20T10:36:00.000Z'));
     screen.getByText('24 minutes ago');
   });
 
   it('uses the lowest unit possible', () => {
-    renderRelativeTime(
-      parseISO('2020-11-20T09:37:00.000Z'),
-      parseISO('2020-11-20T10:36:00.000Z')
-    );
+    renderRelativeTime(parseISO('2020-11-20T09:37:00.000Z'), parseISO('2020-11-20T10:36:00.000Z'));
     screen.getByText('59 minutes ago');
   });
 
   it('can format hours', () => {
-    renderRelativeTime(
-      parseISO('2020-11-20T08:30:00.000Z'),
-      parseISO('2020-11-20T10:36:00.000Z')
-    );
+    renderRelativeTime(parseISO('2020-11-20T08:30:00.000Z'), parseISO('2020-11-20T10:36:00.000Z'));
     screen.getByText('2 hours ago');
   });
 
   it('can format days', () => {
-    renderRelativeTime(
-      parseISO('2020-11-17T10:36:00.000Z'),
-      parseISO('2020-11-20T10:36:00.000Z')
-    );
+    renderRelativeTime(parseISO('2020-11-17T10:36:00.000Z'), parseISO('2020-11-20T10:36:00.000Z'));
     screen.getByText('3 days ago');
   });
 
   it('can format weeks', () => {
-    renderRelativeTime(
-      parseISO('2020-11-02T10:36:00.000Z'),
-      parseISO('2020-11-20T10:36:00.000Z')
-    );
+    renderRelativeTime(parseISO('2020-11-02T10:36:00.000Z'), parseISO('2020-11-20T10:36:00.000Z'));
     screen.getByText('3 weeks ago');
   });
 
   it('can format months', () => {
-    renderRelativeTime(
-      parseISO('2020-03-02T10:36:00.000Z'),
-      parseISO('2020-11-20T10:36:00.000Z')
-    );
+    renderRelativeTime(parseISO('2020-03-02T10:36:00.000Z'), parseISO('2020-11-20T10:36:00.000Z'));
     screen.getByText('9 months ago');
   });
 
   it('can format years', () => {
-    renderRelativeTime(
-      parseISO('1984-11-20T10:36:00.000Z'),
-      parseISO('2020-11-20T10:36:00.000Z')
-    );
+    renderRelativeTime(parseISO('1984-11-20T10:36:00.000Z'), parseISO('2020-11-20T10:36:00.000Z'));
     screen.getByText('36 years ago');
   });
 
@@ -572,10 +523,7 @@ describe('relativeTime', () => {
       }
 
       render(
-        <MockProvider
-          now={parseISO('2020-11-01T10:36:00.000Z')}
-          timeZone="Europe/Berlin"
-        >
+        <MockProvider now={parseISO('2020-11-01T10:36:00.000Z')} timeZone="Europe/Berlin">
           <Component />
         </MockProvider>
       );
@@ -632,10 +580,7 @@ describe('relativeTime', () => {
 });
 
 describe('list', () => {
-  function renderList(
-    value: Iterable<string>,
-    options?: Intl.ListFormatOptions
-  ) {
+  function renderList(value: Iterable<string>, options?: Intl.ListFormatOptions) {
     function Component() {
       const format = useFormatter();
       return <>{format.list(value, options)}</>;

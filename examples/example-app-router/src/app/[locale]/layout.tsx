@@ -1,9 +1,9 @@
+import {clsx} from 'clsx';
 import {NextIntlClientProvider} from 'next-intl';
 import {getLocale, getTranslations} from 'next-intl/server';
-import {clsx} from 'clsx';
 import {Inter} from 'next/font/google';
-import {routing} from '@/i18n/routing';
 import Navigation from '@/components/Navigation';
+import {routing} from '@/i18n/routing';
 import './globals.css';
 
 const inter = Inter({subsets: ['latin']});
@@ -20,9 +20,7 @@ export async function generateMetadata() {
   };
 }
 
-export default async function LocaleLayout({
-  children
-}: LayoutProps<'/[locale]'>) {
+export default async function LocaleLayout({children}: LayoutProps<'/[locale]'>) {
   const locale = await getLocale();
 
   return (

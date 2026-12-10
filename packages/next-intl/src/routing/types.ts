@@ -30,9 +30,7 @@ export type LocalePrefixConfigVerbose<
 export type LocalePrefix<
   AppLocales extends Locales = [],
   AppLocalePrefixMode extends LocalePrefixMode = 'always'
-> =
-  | AppLocalePrefixMode
-  | LocalePrefixConfigVerbose<AppLocales, AppLocalePrefixMode>;
+> = AppLocalePrefixMode | LocalePrefixConfigVerbose<AppLocales, AppLocalePrefixMode>;
 
 export type Pathnames<AppLocales extends Locales> = Record<
   Pathname,
@@ -53,6 +51,4 @@ export type DomainConfig<AppLocales extends Locales> = {
   locales: Array<AppLocales[number]>;
 };
 
-export type DomainsConfig<AppLocales extends Locales> = Array<
-  DomainConfig<AppLocales>
->;
+export type DomainsConfig<AppLocales extends Locales> = Array<DomainConfig<AppLocales>>;

@@ -38,9 +38,7 @@ export type GetRequestConfigParams = {
  * Should be called in `i18n/request.ts` to create the configuration for the current request.
  */
 export default function getRequestConfig(
-  createRequestConfig: (
-    params: GetRequestConfigParams
-  ) => RequestConfig | Promise<RequestConfig>
+  createRequestConfig: (params: GetRequestConfigParams) => RequestConfig | Promise<RequestConfig>
 ) {
   return createRequestConfig;
 }

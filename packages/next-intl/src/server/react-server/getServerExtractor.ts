@@ -1,4 +1,4 @@
-import {type ReactNode, cache} from 'react';
+import {cache, type ReactNode} from 'react';
 import type {createTranslator} from 'use-intl/core';
 import type {_useExtracted as useExtractedType} from 'use-intl/react';
 import getServerTranslator from './getServerTranslator.ts';
@@ -24,9 +24,7 @@ function getServerExtractorImpl(
     );
   }
 
-  function translateFn(
-    ...[message, values, formats]: Parameters<Return>
-  ): string {
+  function translateFn(...[message, values, formats]: Parameters<Return>): string {
     return t(
       undefined,
       values,

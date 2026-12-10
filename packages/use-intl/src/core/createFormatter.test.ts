@@ -64,9 +64,7 @@ describe('number', () => {
       locale: 'en',
       timeZone: 'Europe/Berlin'
     });
-    expect(formatter.number(123456789123456789n)).toBe(
-      '123,456,789,123,456,789'
-    );
+    expect(formatter.number(123456789123456789n)).toBe('123,456,789,123,456,789');
   });
 
   it('formats a number as currency', () => {
@@ -74,9 +72,7 @@ describe('number', () => {
       locale: 'en',
       timeZone: 'Europe/Berlin'
     });
-    expect(
-      formatter.number(123456.789, {style: 'currency', currency: 'USD'})
-    ).toBe('$123,456.79');
+    expect(formatter.number(123456.789, {style: 'currency', currency: 'USD'})).toBe('$123,456.79');
   });
 
   it('formats a bigint as currency', () => {
@@ -106,9 +102,7 @@ describe('number', () => {
         }
       }
     });
-    expect(formatter.number(123456.789, 'price', {currency: 'EUR'})).toBe(
-      '€123,456.79'
-    );
+    expect(formatter.number(123456.789, 'price', {currency: 'EUR'})).toBe('€123,456.79');
   });
 });
 
@@ -328,16 +322,12 @@ describe('dateTimeRange', () => {
       timeZone: 'Europe/Berlin'
     });
     expect(
-      formatter.dateTimeRange(
-        new Date(2007, 0, 10, 10, 0, 0),
-        new Date(2008, 0, 10, 11, 0, 0),
-        {
-          weekday: 'long',
-          year: 'numeric',
-          month: 'long',
-          day: 'numeric'
-        }
-      )
+      formatter.dateTimeRange(new Date(2007, 0, 10, 10, 0, 0), new Date(2008, 0, 10, 11, 0, 0), {
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      })
     ).toBe('Wednesday, January 10, 2007 – Thursday, January 10, 2008');
 
     expect(
@@ -378,15 +368,11 @@ describe('dateTimeRange', () => {
       timeZone: 'Europe/Berlin'
     });
     expect(
-      formatter.dateTimeRange(
-        new Date(2007, 0, 10, 10, 0, 0),
-        new Date(2008, 0, 10, 11, 0, 0),
-        {
-          timeStyle: 'medium',
-          dateStyle: 'medium',
-          timeZone: 'America/New_York'
-        }
-      )
+      formatter.dateTimeRange(new Date(2007, 0, 10, 10, 0, 0), new Date(2008, 0, 10, 11, 0, 0), {
+        timeStyle: 'medium',
+        dateStyle: 'medium',
+        timeZone: 'America/New_York'
+      })
     ).toBe('Jan 10, 2007, 4:00:00 AM – Jan 10, 2008, 5:00:00 AM');
   });
 
@@ -422,9 +408,9 @@ describe('list', () => {
       locale: 'en',
       timeZone: 'Europe/Berlin'
     });
-    expect(
-      formatter.list(['apple', 'banana', 'orange'], {type: 'disjunction'})
-    ).toBe('apple, banana, or orange');
+    expect(formatter.list(['apple', 'banana', 'orange'], {type: 'disjunction'})).toBe(
+      'apple, banana, or orange'
+    );
   });
 
   it('formats a set', () => {

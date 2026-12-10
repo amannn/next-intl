@@ -16,17 +16,14 @@ import useTranslations from './useTranslations.ts';
 // Wrap the library to include a counter for parse
 // invocations for the cache test below.
 vi.mock('intl-messageformat', async (importOriginal) => {
-  const ActualIntlMessageFormat: typeof IntlMessageFormat = (
-    (await importOriginal()) as any
-  ).IntlMessageFormat;
+  const ActualIntlMessageFormat: typeof IntlMessageFormat = ((await importOriginal()) as any)
+    .IntlMessageFormat;
 
   return {
     IntlMessageFormat: class MockIntlMessageFormat extends ActualIntlMessageFormat {
       public static invocationsByMessage: Record<string, number> = {};
 
-      constructor(
-        ...[message, ...rest]: ConstructorParameters<typeof IntlMessageFormat>
-      ) {
+      constructor(...[message, ...rest]: ConstructorParameters<typeof IntlMessageFormat>) {
         if (typeof message !== 'string') {
           throw new Error('Unsupported invocation for testing.');
         }
@@ -189,10 +186,9 @@ it('supports pluralisation via tags like "zero" and "one" if the locale supports
 });
 
 it('handles selects', () => {
-  renderMessage(
-    '{gender, select, male {He is} female {She is} other {They are}} online.',
-    {gender: 'female'}
-  );
+  renderMessage('{gender, select, male {He is} female {She is} other {They are}} online.', {
+    gender: 'female'
+  });
   screen.getByText('She is online.');
 });
 
@@ -226,10 +222,7 @@ it('can resolve nested paths', () => {
   }
 
   render(
-    <IntlProvider
-      locale="en"
-      messages={{nested: {moreNesting: {label: 'Nested'}}}}
-    >
+    <IntlProvider locale="en" messages={{nested: {moreNesting: {label: 'Nested'}}}}>
       <Component />
     </IntlProvider>
   );
@@ -264,10 +257,7 @@ it('can access a nested namespace in the static call', () => {
   }
 
   render(
-    <IntlProvider
-      locale="en"
-      messages={{fancyComponents: {FancyComponent: {label: 'Hello'}}}}
-    >
+    <IntlProvider locale="en" messages={{fancyComponents: {FancyComponent: {label: 'Hello'}}}}>
       <Component />
     </IntlProvider>
   );
@@ -360,10 +350,7 @@ it('renders the correct message when the namespace changes', () => {
 it('utilizes a cache for parsing messages', () => {
   function getTree(renderNum: number) {
     return (
-      <IntlProvider
-        locale="en"
-        messages={{message: '[Cache test] Render #{renderNum}'}}
-      >
+      <IntlProvider locale="en" messages={{message: '[Cache test] Render #{renderNum}'}}>
         <Component renderNum={renderNum} />
       </IntlProvider>
     );
@@ -383,9 +370,7 @@ it('utilizes a cache for parsing messages', () => {
 
   // The tree was rendered 3 times, but the message was parsed only once.
   expect(
-    (IntlMessageFormat as any).invocationsByMessage[
-      '[Cache test] Render #{renderNum}'
-    ]
+    (IntlMessageFormat as any).invocationsByMessage['[Cache test] Render #{renderNum}']
   ).toEqual(1);
 });
 
@@ -440,9 +425,7 @@ describe('t.rich', () => {
         important: (children) => <b>{children}</b>
       }
     );
-    expect(container.innerHTML).toBe(
-      'This is <b>important</b> and <b>this as well</b>'
-    );
+    expect(container.innerHTML).toBe('This is <b>important</b> and <b>this as well</b>');
   });
 
   it('handles nested rich text', () => {
@@ -502,10 +485,7 @@ describe('t.markup', () => {
 });
 
 describe('t.raw', () => {
-  function renderRawMessage(
-    message: any,
-    callback: (rendered: string) => ReactNode
-  ) {
+  function renderRawMessage(message: any, callback: (rendered: string) => ReactNode) {
     function Component() {
       const t = useTranslations();
       return <>{callback(t.raw('message'))}</>;
@@ -519,32 +499,25 @@ describe('t.raw', () => {
   }
 
   it('can return raw messages without processing them', () => {
-    const {container} = renderRawMessage(
-      '<a href="/test">Test</a><p>{hello}</p>',
-      (message) => <span dangerouslySetInnerHTML={{__html: message}} />
-    );
+    const {container} = renderRawMessage('<a href="/test">Test</a><p>{hello}</p>', (message) => (
+      <span dangerouslySetInnerHTML={{__html: message}} />
+    ));
 
-    expect(container.innerHTML).toBe(
-      '<span><a href="/test">Test</a><p>{hello}</p></span>'
-    );
+    expect(container.innerHTML).toBe('<span><a href="/test">Test</a><p>{hello}</p></span>');
   });
 
   it('can return objects', () => {
-    const {container} = renderRawMessage(
-      {nested: {object: true}},
-      (message) => <span>{JSON.stringify(message)}</span>
-    );
+    const {container} = renderRawMessage({nested: {object: true}}, (message) => (
+      <span>{JSON.stringify(message)}</span>
+    ));
     expect(container.innerHTML).toBe('<span>{"nested":{"object":true}}</span>');
   });
 
   it('can return arrays', () => {
-    const {container} = renderRawMessage(
-      {array: [1, '2', {three: true}]},
-      (message) => <span>{JSON.stringify(message)}</span>
-    );
-    expect(container.innerHTML).toBe(
-      '<span>{"array":[1,"2",{"three":true}]}</span>'
-    );
+    const {container} = renderRawMessage({array: [1, '2', {three: true}]}, (message) => (
+      <span>{JSON.stringify(message)}</span>
+    ));
+    expect(container.innerHTML).toBe('<span>{"array":[1,"2",{"three":true}]}</span>');
   });
 
   it('renders a fallback for unknown messages', () => {
@@ -689,19 +662,13 @@ describe('error handling', () => {
     }
 
     render(
-      <IntlProvider
-        locale="en"
-        messages={{price: '{value, currency}'}}
-        onError={onError}
-      >
+      <IntlProvider locale="en" messages={{price: '{value, currency}'}} onError={onError}>
         <Component />
       </IntlProvider>
     );
 
     const error: IntlError = onError.mock.calls[0][0];
-    expect(error.message).toBe(
-      'INVALID_MESSAGE: INVALID_ARGUMENT_TYPE ({value, currency})'
-    );
+    expect(error.message).toBe('INVALID_MESSAGE: INVALID_ARGUMENT_TYPE ({value, currency})');
     expect(error.code).toBe(IntlErrorCode.INVALID_MESSAGE);
     screen.getByText('price');
   });
@@ -738,11 +705,7 @@ describe('error handling', () => {
     }
 
     render(
-      <IntlProvider
-        locale="en"
-        messages={{rich: '<p>Test</p>'}}
-        onError={onError}
-      >
+      <IntlProvider locale="en" messages={{rich: '<p>Test</p>'}} onError={onError}>
         <Component />
       </IntlProvider>
     );
@@ -834,11 +797,7 @@ describe('error handling', () => {
     }
 
     render(
-      <IntlProvider
-        locale="en"
-        messages={{Component: {object: {a: 'a'}}}}
-        onError={onError}
-      >
+      <IntlProvider locale="en" messages={{Component: {object: {a: 'a'}}}} onError={onError}>
         <Component />
       </IntlProvider>
     );
@@ -859,11 +818,7 @@ describe('error handling', () => {
     }
 
     render(
-      <IntlProvider
-        locale="en"
-        messages={{Component: {object: {a: 'a'}}}}
-        onError={onError}
-      >
+      <IntlProvider locale="en" messages={{Component: {object: {a: 'a'}}}} onError={onError}>
         <Component />
       </IntlProvider>
     );
@@ -884,11 +839,7 @@ describe('error handling', () => {
     }
 
     render(
-      <IntlProvider
-        locale="en"
-        messages={{Component: {array: ['a', 'b']}}}
-        onError={onError}
-      >
+      <IntlProvider locale="en" messages={{Component: {array: ['a', 'b']}}} onError={onError}>
         <Component />
       </IntlProvider>
     );
@@ -909,11 +860,7 @@ describe('error handling', () => {
     }
 
     render(
-      <IntlProvider
-        locale="en"
-        messages={{Component: {array: ['a', 'b']}}}
-        onError={onError}
-      >
+      <IntlProvider locale="en" messages={{Component: {array: ['a', 'b']}}} onError={onError}>
         <Component />
       </IntlProvider>
     );
@@ -927,11 +874,7 @@ describe('error handling', () => {
 });
 
 describe('global formats', () => {
-  function renderDate(
-    message: string,
-    globalFormats?: Formats,
-    overrideFormats?: Formats
-  ) {
+  function renderDate(message: string, globalFormats?: Formats, overrideFormats?: Formats) {
     function Component() {
       const t = useTranslations();
       const date = parseISO('2020-11-19T15:38:43.700Z');
@@ -939,11 +882,7 @@ describe('global formats', () => {
     }
 
     render(
-      <IntlProvider
-        formats={globalFormats}
-        locale="en"
-        messages={{date: message}}
-      >
+      <IntlProvider formats={globalFormats} locale="en" messages={{date: message}}>
         <Component />
       </IntlProvider>
     );
@@ -1000,19 +939,14 @@ describe('performance', () => {
 
   beforeEach(() => {
     vi.mock('intl-messageformat', async (original) => {
-      const ActualIntlMessageFormat: typeof IntlMessageFormat = (
-        (await original()) as any
-      ).IntlMessageFormat;
+      const ActualIntlMessageFormat: typeof IntlMessageFormat = ((await original()) as any)
+        .IntlMessageFormat;
 
       return {
         IntlMessageFormat: class MockIntlMessageFormatImpl extends ActualIntlMessageFormat {
           public static invocationsByMessage: Record<string, number> = {};
 
-          constructor(
-            ...[message, ...rest]: ConstructorParameters<
-              typeof IntlMessageFormat
-            >
-          ) {
+          constructor(...[message, ...rest]: ConstructorParameters<typeof IntlMessageFormat>) {
             if (typeof message !== 'string') {
               throw new Error('Unsupported invocation for testing.');
             }
@@ -1049,9 +983,7 @@ describe('performance', () => {
         <Component />
       </Provider>
     );
-    expect(MockIntlMessageFormat.invocationsByMessage['Hello #{count}']).toBe(
-      1
-    );
+    expect(MockIntlMessageFormat.invocationsByMessage['Hello #{count}']).toBe(1);
     expect(renderCount).toBe(1);
     screen.getByText('Hello #1');
 
@@ -1060,9 +992,7 @@ describe('performance', () => {
         <Component />
       </Provider>
     );
-    expect(MockIntlMessageFormat.invocationsByMessage['Hello #{count}']).toBe(
-      1
-    );
+    expect(MockIntlMessageFormat.invocationsByMessage['Hello #{count}']).toBe(1);
     expect(renderCount).toBe(2);
     screen.getByText('Hello #2');
   });

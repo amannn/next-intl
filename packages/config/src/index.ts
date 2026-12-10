@@ -28,10 +28,7 @@ type Message = {
 /** A codec that reads and writes one messages file per locale. */
 type SeparateFileCodec = {
   file?: 'separate';
-  decode(
-    content: string,
-    context: {locale: Locale; sourceLocale: Locale}
-  ): Array<Message>;
+  decode(content: string, context: {locale: Locale; sourceLocale: Locale}): Array<Message>;
   encode(
     messages: Array<Message>,
     context: {locale: Locale; sourceMessagesById: Map<string, Message>}
@@ -56,8 +53,6 @@ type SharedFileCodec = {
 type Codec = SeparateFileCodec | SharedFileCodec;
 
 /** Provides type safety for a codec factory. */
-export function defineCodec<CodecType extends Codec>(
-  factory: () => CodecType
-): () => CodecType {
+export function defineCodec<CodecType extends Codec>(factory: () => CodecType): () => CodecType {
   return factory;
 }

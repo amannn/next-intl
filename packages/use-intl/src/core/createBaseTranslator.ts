@@ -1,19 +1,19 @@
-import {type ReactNode, cloneElement, isValidElement} from 'react';
+import {cloneElement, isValidElement, type ReactNode} from 'react';
 import formatMessage from 'use-intl/format-message';
 import type AbstractIntlMessages from './AbstractIntlMessages.ts';
 import type {Locale} from './AppConfig.ts';
 import type Formats from './Formats.ts';
+import type {Formatters, IntlCache} from './formatters.ts';
 import type {InitializedIntlConfig} from './IntlConfig.ts';
 import IntlError from './IntlError.ts';
 import IntlErrorCode from './IntlErrorCode.ts';
+import joinPath from './joinPath.ts';
 import type {MessageKeys, NestedKeyOf, NestedValueOf} from './MessageKeys.ts';
 import type {
   MarkupTranslationValues,
   RichTranslationValues,
   TranslationValues
 } from './TranslationValues.ts';
-import type {Formatters, IntlCache} from './formatters.ts';
-import joinPath from './joinPath.ts';
 
 function prepareTranslationValues(values: RichTranslationValues) {
   // Related to https://github.com/formatjs/formatjs/issues/1467
@@ -27,9 +27,7 @@ function prepareTranslationValues(values: RichTranslationValues) {
       transformed = (chunks: ReactNode) => {
         const result = value(chunks);
 
-        return isValidElement(result)
-          ? cloneElement(result, {key: key + index++})
-          : result;
+        return isValidElement(result) ? cloneElement(result, {key: key + index++}) : result;
       };
     } else {
       transformed = value;
@@ -87,15 +85,11 @@ function getMessagesOrError<Messages extends AbstractIntlMessages>(
   try {
     if (!messages) {
       throw new Error(
-        process.env.NODE_ENV !== 'production'
-          ? `No messages were configured.`
-          : undefined
+        process.env.NODE_ENV !== 'production' ? `No messages were configured.` : undefined
       );
     }
 
-    const retrievedMessages = namespace
-      ? resolvePath(locale, messages, namespace)
-      : messages;
+    const retrievedMessages = namespace ? resolvePath(locale, messages, namespace) : messages;
 
     // oxlint-disable-next-line typescript/no-unnecessary-condition -- A namespace can point to an empty message
     if (!retrievedMessages) {
@@ -108,10 +102,7 @@ function getMessagesOrError<Messages extends AbstractIntlMessages>(
 
     return retrievedMessages;
   } catch (error) {
-    const intlError = new IntlError(
-      IntlErrorCode.MISSING_MESSAGE,
-      (error as Error).message
-    );
+    const intlError = new IntlError(IntlErrorCode.MISSING_MESSAGE, (error as Error).message);
     return intlError;
   }
 }
@@ -127,11 +118,9 @@ export default function createBaseTranslator<
   Messages extends AbstractIntlMessages,
   NestedKey extends NestedKeyOf<Messages>
 >(config: Omit<CreateBaseTranslatorProps<Messages>, 'messagesOrError'>) {
-  const messagesOrError = getMessagesOrError(
-    config.locale,
-    config.messages,
-    config.namespace
-  ) as Messages | IntlError;
+  const messagesOrError = getMessagesOrError(config.locale, config.messages, config.namespace) as
+    | Messages
+    | IntlError;
 
   return createBaseTranslatorImpl<Messages, NestedKey>({
     ...config,
@@ -234,12 +223,7 @@ function createBaseTranslatorImpl<
         errorMessage = (error as Error).message;
       }
 
-      return getFallbackFromErrorAndNotify(
-        key,
-        errorCode,
-        errorMessage,
-        fallback
-      );
+      return getFallbackFromErrorAndNotify(key, errorCode, errorMessage, fallback);
     }
   }
 
@@ -312,9 +296,7 @@ function createBaseTranslatorImpl<
   ): any => {
     if (process.env.NODE_ENV !== 'production') {
       if (!formatMessage.raw) {
-        throw new Error(
-          '`t.raw` is not supported when messages are precompiled.'
-        );
+        throw new Error('`t.raw` is not supported when messages are precompiled.');
       }
     }
 

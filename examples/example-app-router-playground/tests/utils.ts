@@ -1,4 +1,4 @@
-import {APIResponse, Page, expect} from '@playwright/test';
+import {APIResponse, expect, Page} from '@playwright/test';
 
 export async function getAlternateLinks(response: APIResponse) {
   return (
@@ -17,9 +17,7 @@ export async function assertLocaleCookieValue(
   value?: string,
   otherProps?: Record<string, unknown>
 ) {
-  const cookie = (await page.context().cookies()).find(
-    (cur) => cur.name === 'NEXT_LOCALE'
-  );
+  const cookie = (await page.context().cookies()).find((cur) => cur.name === 'NEXT_LOCALE');
   if (value) {
     expect(cookie).toMatchObject({
       name: 'NEXT_LOCALE',

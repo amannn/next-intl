@@ -171,10 +171,7 @@ declare namespace Intl {
      *
      *  [Specification](https://tc39.es/ecma402/#sec-Intl.RelativeTimeFormat.prototype.formatToParts).
      */
-    formatToParts(
-      value: number,
-      unit: RelativeTimeFormatUnit
-    ): Array<RelativeTimeFormatPart>;
+    formatToParts(value: number, unit: RelativeTimeFormatUnit): Array<RelativeTimeFormatPart>;
 
     /**
      * Provides access to the locale and options computed during initialization of this `Intl.RelativeTimeFormat` object.

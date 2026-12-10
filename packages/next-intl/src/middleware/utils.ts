@@ -11,8 +11,8 @@ import {
   getLocalePrefix,
   getLocalizedTemplate,
   getSortedPathnames,
-  matchTemplate,
   matchesPathname,
+  matchTemplate,
   normalizeTrailingSlash,
   prefixPathname
 } from '../shared/utils.ts';
@@ -43,9 +43,7 @@ export function getInternalTemplate<
       // Prefer the entry with the current locale in case multiple
       // localized pathnames match the current pathname
       const sortedEntries = Object.entries(localizedPathnamesOrPathname);
-      const curLocaleIndex = sortedEntries.findIndex(
-        ([entryLocale]) => entryLocale === locale
-      );
+      const curLocaleIndex = sortedEntries.findIndex(([entryLocale]) => entryLocale === locale);
       if (curLocaleIndex > 0) {
         sortedEntries.unshift(sortedEntries.splice(curLocaleIndex, 1)[0]);
       }
@@ -116,9 +114,7 @@ export function getNormalizedPathname<
 
   const localePrefixes = getLocalePrefixes(locales, localePrefix);
   const regex = new RegExp(
-    `^(${localePrefixes
-      .map(([, prefix]) => prefix.replaceAll('/', '\\/'))
-      .join('|')})/(.*)`,
+    `^(${localePrefixes.map(([, prefix]) => prefix.replaceAll('/', '\\/')).join('|')})/(.*)`,
     'i'
   );
   const match = pathname.match(regex);
@@ -131,10 +127,7 @@ export function getNormalizedPathname<
   return result;
 }
 
-export function findCaseInsensitiveString(
-  candidate: string,
-  strings: Array<string>
-) {
+export function findCaseInsensitiveString(candidate: string, strings: Array<string>) {
   return strings.find((cur) => cur.toLowerCase() === candidate.toLowerCase());
 }
 
@@ -236,10 +229,7 @@ export function getRouteParams(template: string, pathname: string) {
   return params;
 }
 
-export function formatPathnameTemplate(
-  template: string,
-  params?: Record<string, string>
-) {
+export function formatPathnameTemplate(template: string, params?: Record<string, string>) {
   if (!params) return template;
 
   // A single pass, so an inserted value is never read as a placeholder itself
@@ -266,11 +256,7 @@ export function formatPathname(
 }
 
 export function getHost(requestHeaders: Headers) {
-  return (
-    requestHeaders.get('x-forwarded-host') ??
-    requestHeaders.get('host') ??
-    undefined
-  );
+  return requestHeaders.get('x-forwarded-host') ?? requestHeaders.get('host') ?? undefined;
 }
 
 export function isLocaleSupportedOnDomain<AppLocales extends Locales>(
@@ -309,9 +295,7 @@ export function applyBasePath(pathname: string, basePath: string) {
   return normalizeTrailingSlash(basePath + pathname);
 }
 
-export function getLocaleAsPrefix<AppLocales extends Locales>(
-  locale: AppLocales[number]
-) {
+export function getLocaleAsPrefix<AppLocales extends Locales>(locale: AppLocales[number]) {
   return `/${locale}`;
 }
 

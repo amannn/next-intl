@@ -34,11 +34,7 @@ export type CompiledSelectNode = [string, typeof TYPE_SELECT, SelectOptions];
 export type CompiledPluralNode = [string, typeof TYPE_PLURAL, PluralOptions];
 
 // Select ordinal: ["name", TYPE_SELECTORDINAL, {options}]
-export type CompiledSelectOrdinalNode = [
-  string,
-  typeof TYPE_SELECTORDINAL,
-  PluralOptions
-];
+export type CompiledSelectOrdinalNode = [string, typeof TYPE_SELECTORDINAL, PluralOptions];
 
 // Number format: ["name", TYPE_NUMBER, style?]
 export type CompiledNumberNode = [string, typeof TYPE_NUMBER, NumberStyle?];

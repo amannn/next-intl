@@ -4,7 +4,5 @@ export type Prettify<T> = {
 } & {};
 
 export type DeepPartial<Type> = {
-  [Key in keyof Type]?: Type[Key] extends object
-    ? DeepPartial<Type[Key]>
-    : Type[Key];
+  [Key in keyof Type]?: Type[Key] extends object ? DeepPartial<Type[Key]> : Type[Key];
 };

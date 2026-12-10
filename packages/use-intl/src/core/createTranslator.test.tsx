@@ -3,9 +3,9 @@ import {isValidElement} from 'react';
 import {renderToString} from 'react-dom/server';
 import {describe, expect, it, vi} from 'vitest';
 import type {Messages} from './AppConfig.ts';
+import createTranslator from './createTranslator.ts';
 import type IntlError from './IntlError.ts';
 import IntlErrorCode from './IntlErrorCode.ts';
-import createTranslator from './createTranslator.ts';
 
 const messages = {
   Home: {
@@ -98,8 +98,7 @@ it('can handle nested blocks in selects', () => {
   const t = createTranslator({
     locale: 'en',
     messages: {
-      label:
-        '{foo, select, one {One: {one}} two {Two: {two}} other {Other: {other}}}'
+      label: '{foo, select, one {One: {one}} two {Two: {two}} other {Other: {other}}}'
     }
   });
   expect(
@@ -395,9 +394,7 @@ describe('type safety', () => {
     });
 
     it('restricts numbers in selects', () => {
-      const t = translateMessage(
-        '{count, select, 0 {zero} 1 {one} other {other}}'
-      );
+      const t = translateMessage('{count, select, 0 {zero} 1 {one} other {other}}');
 
       // oxlint-disable-next-line no-unused-expressions
       () => {
@@ -417,9 +414,7 @@ describe('type safety', () => {
     });
 
     it('validates escaped', () => {
-      const t = translateMessage(
-        "Escape curly braces with single quotes (e.g. '{name}')"
-      );
+      const t = translateMessage("Escape curly braces with single quotes (e.g. '{name}')");
 
       t('msg');
 
@@ -451,9 +446,7 @@ describe('type safety', () => {
     });
 
     it('validates simple rich text', () => {
-      const t = translateMessage(
-        'Please refer to <guidelines>the guidelines</guidelines>.'
-      );
+      const t = translateMessage('Please refer to <guidelines>the guidelines</guidelines>.');
 
       t.rich('msg', {guidelines: (chunks) => <p>{chunks}</p>});
       t.markup('msg', {guidelines: (chunks) => `<p>${chunks}</p>`});
@@ -472,9 +465,7 @@ describe('type safety', () => {
     });
 
     it('validates nested rich text', () => {
-      const t = translateMessage(
-        'This is <important><very>very</very> important</important>'
-      );
+      const t = translateMessage('This is <important><very>very</very> important</important>');
 
       t.rich('msg', {
         important: (chunks) => <strong>{chunks}</strong>,
@@ -535,14 +526,10 @@ describe('type safety', () => {
             'You have {count, plural, =0 {no followers} =1 {one follower} other {# followers}}.',
           ordinalMessage:
             "It's your {year, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} birthday!",
-          selectMessage:
-            '{gender, select, female {She is} male {He is} other {They are}} online.',
-          escapedParam:
-            "Escape curly braces with single quotes (e.g. '{name'})",
-          simpleRichText:
-            'Please refer to <guidelines>the guidelines</guidelines>.',
-          nestedRichText:
-            'This is <important><very>very</very> important</important>'
+          selectMessage: '{gender, select, female {She is} male {He is} other {They are}} online.',
+          escapedParam: "Escape curly braces with single quotes (e.g. '{name'})",
+          simpleRichText: 'Please refer to <guidelines>the guidelines</guidelines>.',
+          nestedRichText: 'This is <important><very>very</very> important</important>'
         }
       });
 
@@ -666,9 +653,9 @@ describe('numbers in messages', () => {
       locale: 'en',
       messages: {label: '{count, number, precise}'}
     });
-    expect(
-      t('label', {count: 1.5}, {number: {precise: {minimumFractionDigits: 5}}})
-    ).toBe('1.50000');
+    expect(t('label', {count: 1.5}, {number: {precise: {minimumFractionDigits: 5}}})).toBe(
+      '1.50000'
+    );
   });
 
   it('can merge an inline format with global formats', () => {
@@ -677,9 +664,9 @@ describe('numbers in messages', () => {
       messages: {label: '{count, number, precise} {count, number, integer}'},
       formats: {number: {precise: {minimumFractionDigits: 5}}}
     });
-    expect(
-      t('label', {count: 1.5}, {number: {integer: {minimumFractionDigits: 0}}})
-    ).toBe('1.50000 2');
+    expect(t('label', {count: 1.5}, {number: {integer: {minimumFractionDigits: 0}}})).toBe(
+      '1.50000 2'
+    );
   });
 });
 
@@ -822,9 +809,7 @@ describe('dates in messages', () => {
       messages: {date: `{date, time, full}`},
       timeZone: 'Asia/Kolkata'
     });
-    expect(t('date', {date: new Date('2023-12-31T18:30:00.000Z')})).toBe(
-      '12:00:00 AM GMT+5:30'
-    );
+    expect(t('date', {date: new Date('2023-12-31T18:30:00.000Z')})).toBe('12:00:00 AM GMT+5:30');
   });
 });
 

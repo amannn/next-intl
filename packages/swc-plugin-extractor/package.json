@@ -1,18 +1,22 @@
 {
   "name": "@eloqnt/swc-plugin-extractor",
   "version": "4.15.3",
-  "sideEffects": false,
+  "description": "SWC plugin for extracting inline messages.",
+  "homepage": "https://next-intl.dev",
+  "license": "MIT",
   "author": "Jan Amann <jan@amann.work>",
   "contributors": [
     "강동윤 <kdy1997.dev@gmail.com>"
   ],
-  "description": "SWC plugin for extracting inline messages.",
-  "license": "MIT",
-  "homepage": "https://next-intl.dev",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/amannn/next-intl.git"
   },
+  "files": [
+    "target/wasm32-wasip1/release/swc_plugin_extractor.wasm"
+  ],
+  "sideEffects": false,
+  "main": "target/wasm32-wasip1/release/swc_plugin_extractor.wasm",
   "publishConfig": {
     "access": "public"
   },
@@ -21,9 +25,5 @@
     "test": "cargo test --release",
     "build": "RUSTC_WRAPPER=./rustc-wrapper.sh cargo build --locked --release --target wasm32-wasip1 --target-dir target",
     "verify": "./verify.sh"
-  },
-  "main": "target/wasm32-wasip1/release/swc_plugin_extractor.wasm",
-  "files": [
-    "target/wasm32-wasip1/release/swc_plugin_extractor.wasm"
-  ]
+  }
 }

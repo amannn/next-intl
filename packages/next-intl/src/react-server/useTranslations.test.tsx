@@ -1,7 +1,7 @@
 import {cache} from 'react';
 import {beforeEach, describe, expect, it, vi} from 'vitest';
-import {renderToStream} from './testUtils.tsx';
 import {createTranslator, useTranslations} from './index.ts';
+import {renderToStream} from './testUtils.tsx';
 
 vi.mock('../../src/server/react-server/createRequestConfig', () => ({
   default: async () => ({
@@ -212,9 +212,7 @@ describe('performance', () => {
     function getCalls(namespace: string) {
       return vi
         .mocked(createTranslator)
-        .mock.calls.filter(
-          ([{namespace: _namespace}]) => _namespace === namespace
-        );
+        .mock.calls.filter(([{namespace: _namespace}]) => _namespace === namespace);
     }
 
     expect(getCalls('CreateTranslatorInstancesTest-1').length).toEqual(1);

@@ -1,9 +1,7 @@
 import {defineConfig, devices} from '@playwright/test';
 import {reserveSharedPlaywrightDevPort} from 'e2e-utils/playwright-dev-port';
 
-const port = await reserveSharedPlaywrightDevPort(
-  'PW_E2E_EXTRACTED_JSON_DEV_PORT'
-);
+const port = await reserveSharedPlaywrightDevPort('PW_E2E_EXTRACTED_JSON_DEV_PORT');
 
 export default defineConfig({
   workers: 1,

@@ -1,9 +1,4 @@
-import {
-  createTranslator,
-  useLocale,
-  useMessages,
-  useTranslations
-} from 'next-intl';
+import {createTranslator, useLocale, useMessages, useTranslations} from 'next-intl';
 import {getTranslations} from 'next-intl/server';
 
 export function RegularComponent() {

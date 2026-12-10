@@ -28,14 +28,12 @@
   },
   "scripts": {
     "build": "vp pack",
-    "lint": "vp lint && pnpm run lint:prettier",
-    "lint:prettier": "prettier src --check",
+    "lint": "vp lint && vp fmt --check",
     "prepublishOnly": "turbo build"
   },
   "devDependencies": {
     "@arethetypeswrong/core": "^0.18.5",
     "@types/node": "^22.0.0",
-    "prettier": "^3.10.1",
     "publint": "^0.3.25",
     "tools": "workspace:^",
     "typescript": "^6.0.3",

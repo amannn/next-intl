@@ -8,19 +8,10 @@
  *   supported in all Next.js versions that are supported.
  */
 
-import {
-  useFormatter as base_useFormatter,
-  useTranslations as base_useTranslations
-} from 'use-intl';
+import {useFormatter as base_useFormatter, useTranslations as base_useTranslations} from 'use-intl';
 
 export * from 'use-intl/core';
-export {
-  IntlProvider,
-  useLocale,
-  useNow,
-  useTimeZone,
-  useMessages
-} from 'use-intl/react';
+export {IntlProvider, useLocale, useNow, useTimeZone, useMessages} from 'use-intl/react';
 export {_useExtracted as useExtracted} from 'use-intl/react';
 
 function callHook(name: string, hook: Function) {
@@ -48,9 +39,6 @@ export const useTranslations = callHook(
   'useTranslations',
   base_useTranslations
 ) as typeof base_useTranslations;
-export const useFormatter = callHook(
-  'useFormatter',
-  base_useFormatter
-) as typeof base_useFormatter;
+export const useFormatter = callHook('useFormatter', base_useFormatter) as typeof base_useFormatter;
 
 export {default as NextIntlClientProvider} from '../shared/NextIntlClientProvider.tsx';

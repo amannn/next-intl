@@ -8,24 +8,18 @@
   },
   "scripts": {
     "build": "node extractMessages.mjs",
-    "lint": "vp lint && prettier . --check"
-  },
-  "peerDependencies": {
-    "next-intl": "workspace:*",
-    "react": "^19.0.0"
+    "lint": "vp lint && vp fmt --check"
   },
   "devDependencies": {
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "next-intl": "workspace:*",
-    "prettier": "^3.10.1",
     "typescript": "^6.0.3",
     "vite-plus": "^1.9.0"
   },
-  "prettier": {
-    "singleQuote": true,
-    "bracketSpacing": false,
-    "trailingComma": "none"
+  "peerDependencies": {
+    "next-intl": "workspace:*",
+    "react": "^19.0.0"
   },
   "engines": {
     "node": ">=22.18.0"

@@ -2,8 +2,8 @@ import {beforeEach, describe, expect, it} from 'vitest';
 import {
   getSortedPathnames,
   hasPathnamePrefixed,
-  matchTemplate,
   matchesPathname,
+  matchTemplate,
   normalizeTrailingSlash,
   prefixPathname,
   unprefixPathname
@@ -60,84 +60,48 @@ describe('unlocalizePathname', () => {
 
 describe('matchesPathname', () => {
   it('returns true for matching paths', () => {
-    expect(
-      matchesPathname('/users/[userId]-[userName]', '/users/23-jane')
-    ).toBe(true);
-    expect(
-      matchesPathname(
-        '/users/[userId]-[userName]-hello',
-        '/users/23-jane-smith-hello'
-      )
-    ).toBe(true);
-    expect(matchesPathname('/users/[userId]', '/users/23')).toBe(true);
-    expect(
-      matchesPathname('/users/[userId]/posts/[postId]', '/users/23/posts/42')
-    ).toBe(true);
-    expect(
-      matchesPathname('/products/[...slug]', '/products/clothing/t-shirts')
-    ).toBe(true);
-    expect(matchesPathname('/[[...slug]]', '/products/clothing/t-shirts')).toBe(
+    expect(matchesPathname('/users/[userId]-[userName]', '/users/23-jane')).toBe(true);
+    expect(matchesPathname('/users/[userId]-[userName]-hello', '/users/23-jane-smith-hello')).toBe(
       true
     );
+    expect(matchesPathname('/users/[userId]', '/users/23')).toBe(true);
+    expect(matchesPathname('/users/[userId]/posts/[postId]', '/users/23/posts/42')).toBe(true);
+    expect(matchesPathname('/products/[...slug]', '/products/clothing/t-shirts')).toBe(true);
+    expect(matchesPathname('/[[...slug]]', '/products/clothing/t-shirts')).toBe(true);
     expect(matchesPathname('/products/[[...slug]]', '/products')).toBe(true);
   });
 
   it('returns false for non-matching paths', () => {
-    expect(matchesPathname('/users/[userId]-[userName]', '/users/23')).toBe(
-      false
-    );
+    expect(matchesPathname('/users/[userId]-[userName]', '/users/23')).toBe(false);
     expect(matchesPathname('/users/[userId]', '/users/23/posts')).toBe(false);
-    expect(
-      matchesPathname('/users/[userId]/posts/[postId]', '/users/23/posts')
-    ).toBe(false);
+    expect(matchesPathname('/users/[userId]/posts/[postId]', '/users/23/posts')).toBe(false);
   });
 
   it('returns false for paths with missing parameters', () => {
-    expect(matchesPathname('/users/[userId]-[userName]', '/users/')).toBe(
-      false
-    );
+    expect(matchesPathname('/users/[userId]-[userName]', '/users/')).toBe(false);
     expect(matchesPathname('/users/[userId]', '/users/')).toBe(false);
-    expect(
-      matchesPathname('/users/[userId]/posts/[postId]', '/users/23/posts/')
-    ).toBe(false);
+    expect(matchesPathname('/users/[userId]/posts/[postId]', '/users/23/posts/')).toBe(false);
   });
 
   it('returns false for paths with extra segments', () => {
-    expect(
-      matchesPathname('/users/[userId]-[userName]', '/users/23-jane/posts')
-    ).toBe(false);
-    expect(matchesPathname('/users/[userId]', '/users/23/posts/42')).toBe(
+    expect(matchesPathname('/users/[userId]-[userName]', '/users/23-jane/posts')).toBe(false);
+    expect(matchesPathname('/users/[userId]', '/users/23/posts/42')).toBe(false);
+    expect(matchesPathname('/users/[userId]/posts/[postId]', '/users/23/posts/42/comments')).toBe(
       false
     );
-    expect(
-      matchesPathname(
-        '/users/[userId]/posts/[postId]',
-        '/users/23/posts/42/comments'
-      )
-    ).toBe(false);
   });
 });
 
 describe('matchTemplate', () => {
   it('splits several params in a segment like a greedy match', () => {
-    expect(matchTemplate('/p/[a]-[b]-[c]', '/p/1-2-3-4')).toEqual([
-      '1-2',
-      '3',
-      '4'
-    ]);
-    expect(
-      matchTemplate(
-        '/users/[userId]-[userName]-hello',
-        '/users/23-jane-smith-hello'
-      )
-    ).toEqual(['23-jane', 'smith']);
+    expect(matchTemplate('/p/[a]-[b]-[c]', '/p/1-2-3-4')).toEqual(['1-2', '3', '4']);
+    expect(matchTemplate('/users/[userId]-[userName]-hello', '/users/23-jane-smith-hello')).toEqual(
+      ['23-jane', 'smith']
+    );
   });
 
   it('matches the text between several params in a segment literally', () => {
-    expect(matchTemplate('/files/[name].[ext]', '/files/a.b.c')).toEqual([
-      'a.b',
-      'c'
-    ]);
+    expect(matchTemplate('/files/[name].[ext]', '/files/a.b.c')).toEqual(['a.b', 'c']);
     expect(matchTemplate('/files/[name].[ext]', '/files/abc')).toBeUndefined();
   });
 
@@ -160,9 +124,7 @@ describe('matchTemplate', () => {
     expect(matchTemplate('/rss.xml', '/rss.xml')).toEqual([]);
     expect(matchTemplate('/rss.xml', '/rssXxml')).toBeUndefined();
     expect(matchTemplate('/files/[name].json', '/files/a.json')).toEqual(['a']);
-    expect(
-      matchTemplate('/files/[name].json', '/files/aXjson')
-    ).toBeUndefined();
+    expect(matchTemplate('/files/[name].json', '/files/aXjson')).toBeUndefined();
     expect(matchTemplate('/c++/[slug]', '/c++/intro')).toEqual(['intro']);
     expect(matchTemplate('/(a|b)/[slug]', '/a/intro')).toBeUndefined();
     expect(matchTemplate('/a.b]', '/aXb]')).toBeUndefined();
@@ -171,9 +133,7 @@ describe('matchTemplate', () => {
 
 describe('getSortedPathnames', () => {
   function sortKeys(keys: Array<string>) {
-    return getSortedPathnames(
-      Object.fromEntries(keys.map((key) => [key, key]))
-    );
+    return getSortedPathnames(Object.fromEntries(keys.map((key) => [key, key])));
   }
 
   it('works for static routes that include the root', () => {
@@ -209,27 +169,16 @@ describe('getSortedPathnames', () => {
   });
 
   it('should prioritize more specific nested routes over dynamic routes', () => {
-    expect(
-      sortKeys([
-        '/articles/[category]/[articleSlug]',
-        '/articles/[category]/new'
-      ])
-    ).toEqual([
+    expect(sortKeys(['/articles/[category]/[articleSlug]', '/articles/[category]/new'])).toEqual([
       '/articles/[category]/new',
       '/articles/[category]/[articleSlug]'
     ]);
   });
 
   it('should prioritize more specific nested routes over catch-all routes', () => {
-    expect(
-      sortKeys([
-        '/articles/[category]/[...articleSlug]',
-        '/articles/[category]/new'
-      ])
-    ).toEqual([
-      '/articles/[category]/new',
-      '/articles/[category]/[...articleSlug]'
-    ]);
+    expect(sortKeys(['/articles/[category]/[...articleSlug]', '/articles/[category]/new'])).toEqual(
+      ['/articles/[category]/new', '/articles/[category]/[...articleSlug]']
+    );
   });
 });
 
@@ -255,9 +204,9 @@ describe('normalizeTrailingSlash', () => {
     });
 
     it('should handle pathnames with multiple segments', () => {
-      expect(
-        normalizeTrailingSlash('/categories/development/programming/')
-      ).toBe('/categories/development/programming/');
+      expect(normalizeTrailingSlash('/categories/development/programming/')).toBe(
+        '/categories/development/programming/'
+      );
     });
 
     it('handles pathnames that contain a hash', () => {
@@ -279,9 +228,9 @@ describe('normalizeTrailingSlash', () => {
     });
 
     it('should handle pathnames with multiple segments', () => {
-      expect(
-        normalizeTrailingSlash('/categories/development/programming/')
-      ).toBe('/categories/development/programming');
+      expect(normalizeTrailingSlash('/categories/development/programming/')).toBe(
+        '/categories/development/programming'
+      );
     });
 
     it('handles pathnames that contain a hash', () => {

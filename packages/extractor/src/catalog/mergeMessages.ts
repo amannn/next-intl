@@ -4,12 +4,7 @@ import {compareReferences} from '../utils.ts';
 
 // Source code is the source of truth for these fields, only ancillary codec
 // fields may merge from disk (e.g. flags)
-const extractorOwnedKeys = new Set<string>([
-  'description',
-  'id',
-  'message',
-  'references'
-]);
+const extractorOwnedKeys = new Set<string>(['description', 'id', 'message', 'references']);
 
 export function isExtractorOwnedKey(key: string): boolean {
   return extractorOwnedKeys.has(key);
@@ -43,9 +38,7 @@ export function aggregateMessage(
     description: mergeDescriptions(sourceMessages),
     id,
     message: sourceMessages[0].message,
-    references: sourceMessages
-      .map((message) => message.reference)
-      .sort(compareReferences)
+    references: sourceMessages.map((message) => message.reference).sort(compareReferences)
   };
 
   if (previous) {
@@ -74,10 +67,7 @@ function mergeDescriptions(
 }
 
 /** Copies codec fields (e.g. flags) that `target` doesn't have yet. */
-export function fillUnownedFields(
-  target: ExtractorMessage,
-  from: ExtractorMessage
-): void {
+export function fillUnownedFields(target: ExtractorMessage, from: ExtractorMessage): void {
   for (const key of Object.keys(from)) {
     if (!isExtractorOwnedKey(key) && target[key] == null) {
       target[key] = from[key];

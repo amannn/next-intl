@@ -4,12 +4,12 @@ import {
   type MessageFormatElement,
   type NumberElement,
   type NumberSkeleton,
+  parse,
   type PluralElement as PluralElementBase,
   type SelectElement,
-  TYPE,
   type TagElement,
   type TimeElement,
-  parse
+  TYPE
 } from '@formatjs/icu-messageformat-parser';
 import {
   type CompiledMessage,
@@ -107,9 +107,7 @@ function compileNode(node: MessageFormatElement): CompiledNode {
       return compileTag(node);
 
     default:
-      throw new Error(
-        `Unknown AST node type: ${(node as {type: number}).type}`
-      );
+      throw new Error(`Unknown AST node type: ${(node as {type: number}).type}`);
   }
 }
 
@@ -137,9 +135,7 @@ function compileNumberStyle(
 
   if ('parsedOptions' in style) {
     const opts = (style as NumberSkeleton).parsedOptions;
-    return Object.keys(opts).length > 0
-      ? (opts as NumberStyleOptions)
-      : undefined;
+    return Object.keys(opts).length > 0 ? (opts as NumberStyleOptions) : undefined;
   }
 
   return undefined;
@@ -174,9 +170,7 @@ function compileDateTimeStyle(
 
   if ('parsedOptions' in style) {
     const opts = (style as DateTimeSkeleton).parsedOptions;
-    return Object.keys(opts).length > 0
-      ? (opts as DateTimeStyleOptions)
-      : undefined;
+    return Object.keys(opts).length > 0 ? (opts as DateTimeStyleOptions) : undefined;
   }
 
   return undefined;
@@ -203,11 +197,7 @@ function compilePlural(node: PluralElementBase): CompiledNode {
     options[key] = compileNodesToNode(option.value);
   }
 
-  return [
-    node.value,
-    node.pluralType === 'ordinal' ? TYPE_SELECTORDINAL : TYPE_PLURAL,
-    options
-  ];
+  return [node.value, node.pluralType === 'ordinal' ? TYPE_SELECTORDINAL : TYPE_PLURAL, options];
 }
 
 function compileTag(node: TagElement): CompiledNode {

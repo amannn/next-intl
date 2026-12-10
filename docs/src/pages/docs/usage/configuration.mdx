@@ -269,9 +269,9 @@ This can be helpful when integrating with backend services or a CMS:
 />
 
 <Callout>
-  By default, `Locale` is typed as `string`. However, you can optionally provide
-  a strict union based on your supported locales for this type by [augmenting
-  the `Locale` type](/docs/workflows/typescript#locale).
+  By default, `Locale` is typed as `string`. However, you can optionally provide a strict union
+  based on your supported locales for this type by [augmenting the `Locale`
+  type](/docs/workflows/typescript#locale).
 </Callout>
 
 ## Messages
@@ -363,9 +363,7 @@ async function Component({children}) {
   const messages = await getMessages();
 
   return (
-    <NextIntlClientProvider messages={pick(messages, ['Navigation'])}>
-      ...
-    </NextIntlClientProvider>
+    <NextIntlClientProvider messages={pick(messages, ['Navigation'])}>...</NextIntlClientProvider>
   );
 }
 ```
@@ -590,9 +588,8 @@ function Component() {
 ```
 
 <Callout>
-  By default, format names are loosely typed as `string`. However, you can
-  optionally use strict types by [augmenting the `Formats`
-  type](/docs/workflows/typescript#formats).
+  By default, format names are loosely typed as `string`. However, you can optionally use strict
+  types by [augmenting the `Formats` type](/docs/workflows/typescript#formats).
 </Callout>
 
 Global formats for numbers, dates and times can be referenced in messages too:
@@ -702,10 +699,7 @@ function getMessageFallback({namespace, key, error}) {
   }
 }
 
-<NextIntlClientProvider
-  onError={onError}
-  getMessageFallback={getMessageFallback}
->
+<NextIntlClientProvider onError={onError} getMessageFallback={getMessageFallback}>
   ...
 </NextIntlClientProvider>;
 ```

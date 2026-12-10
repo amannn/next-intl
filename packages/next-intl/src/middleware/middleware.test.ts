@@ -3,17 +3,9 @@
 import {RequestCookies} from 'next/dist/compiled/@edge-runtime/cookies';
 import {NextRequest, NextResponse} from 'next/server.js';
 import {pathToRegexp} from 'path-to-regexp';
-import {
-  type Mock,
-  afterEach,
-  beforeEach,
-  describe,
-  expect,
-  it,
-  vi
-} from 'vitest';
+import {afterEach, beforeEach, describe, expect, it, type Mock, vi} from 'vitest';
 import createMiddleware from '../middleware.ts';
-import {type Pathnames, defineRouting} from '../routing.ts';
+import {defineRouting, type Pathnames} from '../routing.ts';
 
 const COOKIE_LOCALE_NAME = 'NEXT_LOCALE';
 
@@ -23,21 +15,15 @@ vi.mock('next/server.js', async (importActual) => {
 
   function createResponse(init: MiddlewareResponseInit) {
     const response = new Response(null, init);
-    (response as any).cookies = new RequestCookies(
-      init?.request?.headers || new Headers()
-    );
+    (response as any).cookies = new RequestCookies(init?.request?.headers || new Headers());
     return response as NextResponse;
   }
   return {
     ...ActualNextServer,
     NextResponse: {
       next: vi.fn((init: ResponseInit) => createResponse(init)),
-      rewrite: vi.fn((_destination: string, init: ResponseInit) =>
-        createResponse(init)
-      ),
-      redirect: vi.fn((_url: string, init: ResponseInit) =>
-        createResponse(init)
-      )
+      rewrite: vi.fn((_destination: string, init: ResponseInit) => createResponse(init)),
+      redirect: vi.fn((_url: string, init: ResponseInit) => createResponse(init))
     }
   };
 });
@@ -134,9 +120,7 @@ it('has docs that suggest a reasonable matcher', () => {
 
   expect(
     test.map(([pathname]) => {
-      const matches = matcherFromDocs.some((pattern) =>
-        pathname.match(pathToRegexp(pattern))
-      );
+      const matches = matcherFromDocs.some((pattern) => pathname.match(pathToRegexp(pattern)));
       return pathname + ': ' + matches;
     })
   ).toEqual(test.map(([pathname, expected]) => pathname + ': ' + expected));
@@ -357,9 +341,7 @@ describe('prefix-based routing', () => {
     });
 
     it('can turn off the cookie', () => {
-      const response = createMiddleware({...routing, localeCookie: false})(
-        createMockRequest('/')
-      );
+      const response = createMiddleware({...routing, localeCookie: false})(createMockRequest('/'));
       expect(response.cookies.get('NEXT_LOCALE')).toBeUndefined();
     });
 
@@ -381,11 +363,9 @@ describe('prefix-based routing', () => {
           'x-test': 'test'
         })
       );
-      expect(
-        MockedNextResponse.rewrite.mock.calls[0][1]?.request?.headers?.get(
-          'x-test'
-        )
-      ).toBe('test');
+      expect(MockedNextResponse.rewrite.mock.calls[0][1]?.request?.headers?.get('x-test')).toBe(
+        'test'
+      );
     });
 
     it('retains request headers for secondary locales', () => {
@@ -397,11 +377,9 @@ describe('prefix-based routing', () => {
       expect(MockedNextResponse.redirect).not.toHaveBeenCalled();
       expect(MockedNextResponse.rewrite).not.toHaveBeenCalled();
       expect(MockedNextResponse.next).toHaveBeenCalled();
-      expect(
-        MockedNextResponse.next.mock.calls[0][0]?.request?.headers?.get(
-          'x-test'
-        )
-      ).toBe('test');
+      expect(MockedNextResponse.next.mock.calls[0][0]?.request?.headers?.get('x-test')).toBe(
+        'test'
+      );
     });
 
     it('returns alternate links', () => {
@@ -416,17 +394,13 @@ describe('prefix-based routing', () => {
     });
 
     it('does not return alternate links when redirecting', () => {
-      const response = middleware(
-        createMockRequest('/en', 'en', 'http://localhost:3000', 'de')
-      );
+      const response = middleware(createMockRequest('/en', 'en', 'http://localhost:3000', 'de'));
       expect(MockedNextResponse.redirect).toHaveBeenCalled();
       expect(response.headers.get('link')).toBe(null);
     });
 
     it('sets a cookie when changing to the default locale', () => {
-      const response = middleware(
-        createMockRequest('/en', 'en', undefined, 'de')
-      );
+      const response = middleware(createMockRequest('/en', 'en', undefined, 'de'));
       expect(response.cookies.get('NEXT_LOCALE')?.value).toBe('en');
     });
 
@@ -434,9 +408,7 @@ describe('prefix-based routing', () => {
       middleware(createMockRequest('/', 'en', 'http://localhost:3000', 'en'));
       expect(MockedNextResponse.rewrite).toHaveBeenCalled();
       expect(
-        MockedNextResponse.rewrite.mock.calls[0][1]?.request?.headers?.get(
-          'x-next-intl-locale'
-        )
+        MockedNextResponse.rewrite.mock.calls[0][1]?.request?.headers?.get('x-next-intl-locale')
       ).toBe('en');
     });
 
@@ -551,9 +523,7 @@ describe('prefix-based routing', () => {
 
       describe('partially available locales', () => {
         it('serves requests for available locales', () => {
-          middlewareWithPathnames(
-            createMockRequest('/de/teilweise-verfuegbar', 'de')
-          );
+          middlewareWithPathnames(createMockRequest('/de/teilweise-verfuegbar', 'de'));
           expect(MockedNextResponse.rewrite).toHaveBeenCalled();
           expect(MockedNextResponse.rewrite.mock.calls[0][0].toString()).toBe(
             'http://localhost:3000/de/partially-available'
@@ -584,15 +554,9 @@ describe('prefix-based routing', () => {
         middlewareWithPathnames(createMockRequest('/about', 'en'));
         middlewareWithPathnames(createMockRequest('/users', 'en'));
         middlewareWithPathnames(createMockRequest('/users/1', 'en'));
-        middlewareWithPathnames(
-          createMockRequest('/news/happy-newyear-g5b116754', 'en')
-        );
-        middlewareWithPathnames(
-          createMockRequest('/products/apparel/t-shirts', 'en')
-        );
-        middlewareWithPathnames(
-          createMockRequest('/categories/women/t-shirts', 'en')
-        );
+        middlewareWithPathnames(createMockRequest('/news/happy-newyear-g5b116754', 'en'));
+        middlewareWithPathnames(createMockRequest('/products/apparel/t-shirts', 'en'));
+        middlewareWithPathnames(createMockRequest('/categories/women/t-shirts', 'en'));
 
         expect(MockedNextResponse.redirect).not.toHaveBeenCalled();
         expect(MockedNextResponse.next).not.toHaveBeenCalled();
@@ -625,9 +589,7 @@ describe('prefix-based routing', () => {
       });
 
       it('keeps an encoded percent sign in params when rewriting', () => {
-        middlewareWithPathnames(
-          createMockRequest('/de/produkte/100%25-off', 'de')
-        );
+        middlewareWithPathnames(createMockRequest('/de/produkte/100%25-off', 'de'));
         expect(MockedNextResponse.next).not.toHaveBeenCalled();
         expect(MockedNextResponse.redirect).not.toHaveBeenCalled();
         expect(MockedNextResponse.rewrite.mock.calls[0][0].toString()).toBe(
@@ -636,9 +598,7 @@ describe('prefix-based routing', () => {
       });
 
       it('keeps an encoded percent sign in params when redirecting', () => {
-        middlewareWithPathnames(
-          createMockRequest('/de/products/100%25-off', 'de')
-        );
+        middlewareWithPathnames(createMockRequest('/de/products/100%25-off', 'de'));
         expect(MockedNextResponse.next).not.toHaveBeenCalled();
         expect(MockedNextResponse.rewrite).not.toHaveBeenCalled();
         expect(MockedNextResponse.redirect.mock.calls[0][0].toString()).toBe(
@@ -650,15 +610,9 @@ describe('prefix-based routing', () => {
         middlewareWithPathnames(createMockRequest('/de/ueber', 'de'));
         middlewareWithPathnames(createMockRequest('/de/benutzer', 'de'));
         middlewareWithPathnames(createMockRequest('/de/benutzer/1', 'de'));
-        middlewareWithPathnames(
-          createMockRequest('/de/neuigkeiten/happy-newyear-g5b116754', 'de')
-        );
-        middlewareWithPathnames(
-          createMockRequest('/de/produkte/kleidung/t-shirts', 'de')
-        );
-        middlewareWithPathnames(
-          createMockRequest('/de/kategorien/frauen/t-shirts', 'de')
-        );
+        middlewareWithPathnames(createMockRequest('/de/neuigkeiten/happy-newyear-g5b116754', 'de'));
+        middlewareWithPathnames(createMockRequest('/de/produkte/kleidung/t-shirts', 'de'));
+        middlewareWithPathnames(createMockRequest('/de/kategorien/frauen/t-shirts', 'de'));
 
         expect(MockedNextResponse.next).not.toHaveBeenCalled();
         expect(MockedNextResponse.redirect).not.toHaveBeenCalled();
@@ -687,15 +641,9 @@ describe('prefix-based routing', () => {
         middlewareWithPathnames(createMockRequest('/ja/約', 'ja'));
         middlewareWithPathnames(createMockRequest('/ja/ユーザー', 'ja'));
         middlewareWithPathnames(createMockRequest('/ja/ユーザー/1', 'ja'));
-        middlewareWithPathnames(
-          createMockRequest('/ja/ニュース/happy-newyear-g5b116754', 'ja')
-        );
-        middlewareWithPathnames(
-          createMockRequest('/ja/製品/アパレル/ティーシャツ', 'ja')
-        );
-        middlewareWithPathnames(
-          createMockRequest('/ja/カテゴリー/女性/ティーシャツ', 'ja')
-        );
+        middlewareWithPathnames(createMockRequest('/ja/ニュース/happy-newyear-g5b116754', 'ja'));
+        middlewareWithPathnames(createMockRequest('/ja/製品/アパレル/ティーシャツ', 'ja'));
+        middlewareWithPathnames(createMockRequest('/ja/カテゴリー/女性/ティーシャツ', 'ja'));
 
         expect(MockedNextResponse.next).not.toHaveBeenCalled();
         expect(MockedNextResponse.redirect).not.toHaveBeenCalled();
@@ -723,23 +671,14 @@ describe('prefix-based routing', () => {
       });
 
       it('serves requests for non-ascii characters that are encoded', () => {
+        middlewareWithPathnames(createMockRequest('/ja/' + encodeURIComponent('約'), 'ja'));
+        middlewareWithPathnames(createMockRequest('/ja/' + encodeURIComponent('ユーザー'), 'ja'));
         middlewareWithPathnames(
-          createMockRequest('/ja/' + encodeURIComponent('約'), 'ja')
-        );
-        middlewareWithPathnames(
-          createMockRequest('/ja/' + encodeURIComponent('ユーザー'), 'ja')
-        );
-        middlewareWithPathnames(
-          createMockRequest(
-            '/ja/' + encodeURIComponent('ユーザー') + '/1',
-            'ja'
-          )
+          createMockRequest('/ja/' + encodeURIComponent('ユーザー') + '/1', 'ja')
         );
         middlewareWithPathnames(
           createMockRequest(
-            '/ja/' +
-              encodeURIComponent('ニュース') +
-              '/happy-newyear-g5b116754',
+            '/ja/' + encodeURIComponent('ニュース') + '/happy-newyear-g5b116754',
             'ja'
           )
         );
@@ -910,9 +849,7 @@ describe('prefix-based routing', () => {
       });
 
       it('prioritizes static routes over dynamic and catch-all routes for the non-default locale', () => {
-        middlewareWithPathnames(
-          createMockRequest('/de/produkte/hinzufuegen', 'de')
-        );
+        middlewareWithPathnames(createMockRequest('/de/produkte/hinzufuegen', 'de'));
         middlewareWithPathnames(createMockRequest('/de/kategorien/neu', 'de'));
         expect(MockedNextResponse.next).not.toHaveBeenCalled();
         expect(MockedNextResponse.redirect).not.toHaveBeenCalled();
@@ -926,12 +863,8 @@ describe('prefix-based routing', () => {
       });
 
       it('prioritizes more specific, static routes over dynamic routes for the non-default locale', () => {
-        middlewareWithPathnames(
-          createMockRequest('/de/artikel/technology/aktuell', 'de')
-        );
-        middlewareWithPathnames(
-          createMockRequest('/de/artikel/technology/neueste-trends', 'de')
-        );
+        middlewareWithPathnames(createMockRequest('/de/artikel/technology/aktuell', 'de'));
+        middlewareWithPathnames(createMockRequest('/de/artikel/technology/neueste-trends', 'de'));
         expect(MockedNextResponse.next).not.toHaveBeenCalled();
         expect(MockedNextResponse.redirect).not.toHaveBeenCalled();
         expect(MockedNextResponse.rewrite).toHaveBeenCalledTimes(2);
@@ -945,9 +878,7 @@ describe('prefix-based routing', () => {
 
       it('sets alternate links', () => {
         function getLinks(request: NextRequest) {
-          return middlewareWithPathnames(request)
-            .headers.get('link')
-            ?.split(', ');
+          return middlewareWithPathnames(request).headers.get('link')?.split(', ');
         }
 
         expect(getLinks(createMockRequest('/', 'en'))).toEqual([
@@ -992,18 +923,14 @@ describe('prefix-based routing', () => {
           '<http://localhost:3000/ja/%E3%83%A6%E3%83%BC%E3%82%B6%E3%83%BC/1>; rel="alternate"; hreflang="ja"',
           '<http://localhost:3000/users/1>; rel="alternate"; hreflang="x-default"'
         ]);
-        expect(
-          getLinks(createMockRequest('/products/apparel/t-shirts', 'en'))
-        ).toEqual([
+        expect(getLinks(createMockRequest('/products/apparel/t-shirts', 'en'))).toEqual([
           '<http://localhost:3000/products/apparel/t-shirts>; rel="alternate"; hreflang="en"',
           '<http://localhost:3000/de/produkte/apparel/t-shirts>; rel="alternate"; hreflang="de"',
           '<http://localhost:3000/de-AT/produkte/apparel/t-shirts>; rel="alternate"; hreflang="de-AT"',
           '<http://localhost:3000/ja/%E8%A3%BD%E5%93%81/apparel/t-shirts>; rel="alternate"; hreflang="ja"',
           '<http://localhost:3000/products/apparel/t-shirts>; rel="alternate"; hreflang="x-default"'
         ]);
-        expect(
-          getLinks(createMockRequest('/de/produkte/apparel/t-shirts', 'de'))
-        ).toEqual([
+        expect(getLinks(createMockRequest('/de/produkte/apparel/t-shirts', 'de'))).toEqual([
           '<http://localhost:3000/products/apparel/t-shirts>; rel="alternate"; hreflang="en"',
           '<http://localhost:3000/de/produkte/apparel/t-shirts>; rel="alternate"; hreflang="de"',
           '<http://localhost:3000/de-AT/produkte/apparel/t-shirts>; rel="alternate"; hreflang="de-AT"',
@@ -1127,9 +1054,7 @@ describe('prefix-based routing', () => {
       });
 
       it('redirects a multi-level internal route for the default locale', () => {
-        middlewareWithPathnames(
-          createMockRequest('/en/internal/foo/bar?hello', 'en')
-        );
+        middlewareWithPathnames(createMockRequest('/en/internal/foo/bar?hello', 'en'));
         expect(MockedNextResponse.next).not.toHaveBeenCalled();
         expect(MockedNextResponse.rewrite).not.toHaveBeenCalled();
         expect(MockedNextResponse.redirect).toHaveBeenCalledTimes(1);
@@ -1139,9 +1064,7 @@ describe('prefix-based routing', () => {
       });
 
       it('redirects a dynamic internal route for the default locale', () => {
-        middlewareWithPathnames(
-          createMockRequest('/en/internal/22?hello', 'en')
-        );
+        middlewareWithPathnames(createMockRequest('/en/internal/22?hello', 'en'));
         expect(MockedNextResponse.next).not.toHaveBeenCalled();
         expect(MockedNextResponse.rewrite).not.toHaveBeenCalled();
         expect(MockedNextResponse.redirect).toHaveBeenCalledTimes(1);
@@ -1151,9 +1074,7 @@ describe('prefix-based routing', () => {
       });
 
       it('redirects a multi-level dynamic internal route for the default locale', () => {
-        middlewareWithPathnames(
-          createMockRequest('/en/internal/22/foo/bar?hello', 'en')
-        );
+        middlewareWithPathnames(createMockRequest('/en/internal/22/foo/bar?hello', 'en'));
         expect(MockedNextResponse.next).not.toHaveBeenCalled();
         expect(MockedNextResponse.rewrite).not.toHaveBeenCalled();
         expect(MockedNextResponse.redirect).toHaveBeenCalledTimes(1);
@@ -1163,9 +1084,7 @@ describe('prefix-based routing', () => {
       });
 
       it('redirects a multi-level dynamic internal route for a secondary locale', () => {
-        middlewareWithPathnames(
-          createMockRequest('/de/internal/22/foo/bar?hello', 'de')
-        );
+        middlewareWithPathnames(createMockRequest('/de/internal/22/foo/bar?hello', 'de'));
         expect(MockedNextResponse.next).not.toHaveBeenCalled();
         expect(MockedNextResponse.rewrite).not.toHaveBeenCalled();
         expect(MockedNextResponse.redirect).toHaveBeenCalledTimes(1);
@@ -1404,9 +1323,7 @@ describe('prefix-based routing', () => {
         middlewareWithPathnames(createMockRequest('/en/about', 'en'));
         middlewareWithPathnames(createMockRequest('/en/users', 'en'));
         middlewareWithPathnames(createMockRequest('/en/users/1', 'en'));
-        middlewareWithPathnames(
-          createMockRequest('/en/news/happy-newyear-g5b116754', 'en')
-        );
+        middlewareWithPathnames(createMockRequest('/en/news/happy-newyear-g5b116754', 'en'));
         middlewareWithPathnames(createMockRequest('/en/categories', 'en'));
         middlewareWithPathnames(createMockRequest('/en/categories/new', 'en'));
 
@@ -1435,11 +1352,7 @@ describe('prefix-based routing', () => {
         expect(MockedNextResponse.next).not.toHaveBeenCalled();
         expect(MockedNextResponse.redirect).not.toHaveBeenCalled();
 
-        expect(
-          MockedNextResponse.rewrite.mock.calls.map((call) =>
-            call[0].toString()
-          )
-        ).toEqual([
+        expect(MockedNextResponse.rewrite.mock.calls.map((call) => call[0].toString())).toEqual([
           'http://localhost:3000/de/about',
           'http://localhost:3000/de/users',
           'http://localhost:3000/de/users/1',
@@ -1458,21 +1371,15 @@ describe('prefix-based routing', () => {
       });
 
       it('prioritizes more specific, static routes over dynamic routes for the default locale', () => {
-        middlewareWithPathnames(
-          createMockRequest('/en/articles/technology/just-in', 'en')
-        );
-        middlewareWithPathnames(
-          createMockRequest('/en/articles/technology/latest-trends', 'en')
-        );
+        middlewareWithPathnames(createMockRequest('/en/articles/technology/just-in', 'en'));
+        middlewareWithPathnames(createMockRequest('/en/articles/technology/latest-trends', 'en'));
         expect(MockedNextResponse.next).toHaveBeenCalledTimes(2);
         expect(MockedNextResponse.redirect).not.toHaveBeenCalled();
         expect(MockedNextResponse.rewrite).not.toHaveBeenCalled();
       });
 
       it('prioritizes static routes over dynamic and catch-all routes for the non-default locale', () => {
-        middlewareWithPathnames(
-          createMockRequest('/de/produkte/hinzufuegen', 'de')
-        );
+        middlewareWithPathnames(createMockRequest('/de/produkte/hinzufuegen', 'de'));
         middlewareWithPathnames(createMockRequest('/de/kategorien/neu', 'de'));
         expect(MockedNextResponse.next).not.toHaveBeenCalled();
         expect(MockedNextResponse.redirect).not.toHaveBeenCalled();
@@ -1486,12 +1393,8 @@ describe('prefix-based routing', () => {
       });
 
       it('prioritizes more specific, static routes over dynamic routes for the non-default locale', () => {
-        middlewareWithPathnames(
-          createMockRequest('/de/artikel/technology/aktuell', 'de')
-        );
-        middlewareWithPathnames(
-          createMockRequest('/de/artikel/technology/neueste-trends', 'de')
-        );
+        middlewareWithPathnames(createMockRequest('/de/artikel/technology/aktuell', 'de'));
+        middlewareWithPathnames(createMockRequest('/de/artikel/technology/neueste-trends', 'de'));
         expect(MockedNextResponse.next).not.toHaveBeenCalled();
         expect(MockedNextResponse.redirect).not.toHaveBeenCalled();
         expect(MockedNextResponse.rewrite).toHaveBeenCalledTimes(2);
@@ -1520,9 +1423,7 @@ describe('prefix-based routing', () => {
 
       it('sets alternate links', () => {
         function getLinks(request: NextRequest) {
-          return middlewareWithPathnames(request)
-            .headers.get('link')
-            ?.split(', ');
+          return middlewareWithPathnames(request).headers.get('link')?.split(', ');
         }
 
         expect(getLinks(createMockRequest('/en', 'en'))).toEqual([
@@ -1555,16 +1456,12 @@ describe('prefix-based routing', () => {
           '<http://localhost:3000/de/benutzer/1>; rel="alternate"; hreflang="de"',
           '<http://localhost:3000/users/1>; rel="alternate"; hreflang="x-default"'
         ]);
-        expect(
-          getLinks(createMockRequest('/en/products/apparel/t-shirts', 'en'))
-        ).toEqual([
+        expect(getLinks(createMockRequest('/en/products/apparel/t-shirts', 'en'))).toEqual([
           '<http://localhost:3000/en/products/apparel/t-shirts>; rel="alternate"; hreflang="en"',
           '<http://localhost:3000/de/produkte/apparel/t-shirts>; rel="alternate"; hreflang="de"',
           '<http://localhost:3000/products/apparel/t-shirts>; rel="alternate"; hreflang="x-default"'
         ]);
-        expect(
-          getLinks(createMockRequest('/de/produkte/apparel/t-shirts', 'de'))
-        ).toEqual([
+        expect(getLinks(createMockRequest('/de/produkte/apparel/t-shirts', 'de'))).toEqual([
           '<http://localhost:3000/en/products/apparel/t-shirts>; rel="alternate"; hreflang="en"',
           '<http://localhost:3000/de/produkte/apparel/t-shirts>; rel="alternate"; hreflang="de"',
           '<http://localhost:3000/products/apparel/t-shirts>; rel="alternate"; hreflang="x-default"'
@@ -1587,9 +1484,7 @@ describe('prefix-based routing', () => {
       });
 
       it('redirects a multi-level internal route for the default locale', () => {
-        middlewareWithPathnames(
-          createMockRequest('/en/internal/foo/bar', 'en')
-        );
+        middlewareWithPathnames(createMockRequest('/en/internal/foo/bar', 'en'));
         expect(MockedNextResponse.next).not.toHaveBeenCalled();
         expect(MockedNextResponse.rewrite).not.toHaveBeenCalled();
         expect(MockedNextResponse.redirect).toHaveBeenCalledTimes(1);
@@ -1609,9 +1504,7 @@ describe('prefix-based routing', () => {
       });
 
       it('redirects a multi-level dynamic internal route for the default locale', () => {
-        middlewareWithPathnames(
-          createMockRequest('/en/internal/22/foo/bar', 'en')
-        );
+        middlewareWithPathnames(createMockRequest('/en/internal/22/foo/bar', 'en'));
         expect(MockedNextResponse.next).not.toHaveBeenCalled();
         expect(MockedNextResponse.rewrite).not.toHaveBeenCalled();
         expect(MockedNextResponse.redirect).toHaveBeenCalledTimes(1);
@@ -1621,9 +1514,7 @@ describe('prefix-based routing', () => {
       });
 
       it('redirects a multi-level dynamic internal route for a secondary locale', () => {
-        middlewareWithPathnames(
-          createMockRequest('/de/internal/22/foo/bar', 'de')
-        );
+        middlewareWithPathnames(createMockRequest('/de/internal/22/foo/bar', 'de'));
         expect(MockedNextResponse.next).not.toHaveBeenCalled();
         expect(MockedNextResponse.rewrite).not.toHaveBeenCalled();
         expect(MockedNextResponse.redirect).toHaveBeenCalledTimes(1);
@@ -1648,9 +1539,7 @@ describe('prefix-based routing', () => {
           }
         });
 
-        middlewareWithOverlappingPathnames(
-          createMockRequest('/de/news/just-in', 'de')
-        );
+        middlewareWithOverlappingPathnames(createMockRequest('/de/news/just-in', 'de'));
         expect(MockedNextResponse.next).not.toHaveBeenCalled();
         expect(MockedNextResponse.rewrite).not.toHaveBeenCalled();
         expect(MockedNextResponse.redirect).toHaveBeenCalledTimes(1);
@@ -1719,9 +1608,9 @@ describe('prefix-based routing', () => {
             expect(MockedNextResponse.redirect).toHaveBeenCalled();
             expect(MockedNextResponse.next).not.toHaveBeenCalled();
             expect(MockedNextResponse.rewrite).not.toHaveBeenCalled();
-            expect(
-              MockedNextResponse.redirect.mock.calls[0][0].toString()
-            ).toBe('http://localhost:3000/de/ueber/');
+            expect(MockedNextResponse.redirect.mock.calls[0][0].toString()).toBe(
+              'http://localhost:3000/de/ueber/'
+            );
           }
         );
 
@@ -1759,9 +1648,9 @@ describe('prefix-based routing', () => {
             expect(MockedNextResponse.redirect).toHaveBeenCalled();
             expect(MockedNextResponse.next).not.toHaveBeenCalled();
             expect(MockedNextResponse.rewrite).not.toHaveBeenCalled();
-            expect(
-              MockedNextResponse.redirect.mock.calls[0][0].toString()
-            ).toBe('http://localhost:3000/de/ueber/');
+            expect(MockedNextResponse.redirect.mock.calls[0][0].toString()).toBe(
+              'http://localhost:3000/de/ueber/'
+            );
           }
         );
 
@@ -1776,22 +1665,14 @@ describe('prefix-based routing', () => {
         );
 
         it.each([
-          [
-            '/de/produkte/t-shirts',
-            'http://localhost:3000/de/products/t-shirts/'
-          ],
-          [
-            '/de/produkte/t-shirts/',
-            'http://localhost:3000/de/products/t-shirts/'
-          ]
+          ['/de/produkte/t-shirts', 'http://localhost:3000/de/products/t-shirts/'],
+          ['/de/produkte/t-shirts/', 'http://localhost:3000/de/products/t-shirts/']
         ])('rewrites requests with dynamic params', (pathname, rewrite) => {
           middlewareWithPathnames(createMockRequest(pathname));
           expect(MockedNextResponse.redirect).not.toHaveBeenCalled();
           expect(MockedNextResponse.next).not.toHaveBeenCalled();
           expect(MockedNextResponse.rewrite).toHaveBeenCalled();
-          expect(MockedNextResponse.rewrite.mock.calls[0][0].toString()).toBe(
-            rewrite
-          );
+          expect(MockedNextResponse.rewrite.mock.calls[0][0].toString()).toBe(rewrite);
         });
       });
     });
@@ -1895,9 +1776,7 @@ describe('prefix-based routing', () => {
 
       it('sets alternate links', () => {
         function getLinks(request: NextRequest) {
-          return middlewareWithPrefixes(request)
-            .headers.get('link')
-            ?.split(', ');
+          return middlewareWithPrefixes(request).headers.get('link')?.split(', ');
         }
 
         ['/en', '/uk', '/de/at'].forEach((pathname) => {
@@ -2025,9 +1904,7 @@ describe('prefix-based routing', () => {
 
       it('sets alternate links', () => {
         function getLinks(request: NextRequest) {
-          return middlewareWithPrefixes(request)
-            .headers.get('link')
-            ?.split(', ');
+          return middlewareWithPrefixes(request).headers.get('link')?.split(', ');
         }
 
         ['/en', '/uk', '/de/at'].forEach((pathname) => {
@@ -2224,16 +2101,12 @@ describe('prefix-based routing', () => {
     });
 
     it('does not set a cookie if it is already set', () => {
-      const response = middleware(
-        createMockRequest('/de', 'en', undefined, 'de')
-      );
+      const response = middleware(createMockRequest('/de', 'en', undefined, 'de'));
       expect(response.cookies.get('NEXT_LOCALE')).toBeUndefined();
     });
 
     it('keeps a cookie if already set', () => {
-      const response = middleware(
-        createMockRequest('/', 'en', 'http://localhost:3000', 'de')
-      );
+      const response = middleware(createMockRequest('/', 'en', 'http://localhost:3000', 'de'));
       expect(response.cookies.get('NEXT_LOCALE')).toEqual({
         name: 'NEXT_LOCALE',
         value: 'de'
@@ -2249,9 +2122,7 @@ describe('prefix-based routing', () => {
     });
 
     it('updates a cookie with locale in the path', () => {
-      const response = middleware(
-        createMockRequest('/de', 'en', 'http://localhost:3000', 'en')
-      );
+      const response = middleware(createMockRequest('/de', 'en', 'http://localhost:3000', 'en'));
       expect(response.cookies.get('NEXT_LOCALE')).toEqual({
         name: 'NEXT_LOCALE',
         value: 'de'
@@ -2285,11 +2156,9 @@ describe('prefix-based routing', () => {
           'x-test': 'test'
         })
       );
-      expect(
-        MockedNextResponse.rewrite.mock.calls[0][1]?.request?.headers?.get(
-          'x-test'
-        )
-      ).toBe('test');
+      expect(MockedNextResponse.rewrite.mock.calls[0][1]?.request?.headers?.get('x-test')).toBe(
+        'test'
+      );
     });
 
     it('retains request headers for secondary locales', () => {
@@ -2298,11 +2167,9 @@ describe('prefix-based routing', () => {
           'x-test': 'test'
         })
       );
-      expect(
-        MockedNextResponse.rewrite.mock.calls[0][1]?.request?.headers?.get(
-          'x-test'
-        )
-      ).toBe('test');
+      expect(MockedNextResponse.rewrite.mock.calls[0][1]?.request?.headers?.get('x-test')).toBe(
+        'test'
+      );
     });
 
     it('disables the alternate links', () => {
@@ -2378,18 +2245,12 @@ describe('prefix-based routing', () => {
         middlewareWithPathnames(createMockRequest('/about', 'en'));
         middlewareWithPathnames(createMockRequest('/users', 'en'));
         middlewareWithPathnames(createMockRequest('/users/1', 'en'));
-        middlewareWithPathnames(
-          createMockRequest('/news/happy-newyear-g5b116754', 'en')
-        );
+        middlewareWithPathnames(createMockRequest('/news/happy-newyear-g5b116754', 'en'));
 
         expect(MockedNextResponse.redirect).not.toHaveBeenCalled();
         expect(MockedNextResponse.next).not.toHaveBeenCalled();
         expect(MockedNextResponse.rewrite).toHaveBeenCalledTimes(4);
-        expect(
-          MockedNextResponse.rewrite.mock.calls.map((call) =>
-            call[0].toString()
-          )
-        ).toEqual([
+        expect(MockedNextResponse.rewrite.mock.calls.map((call) => call[0].toString())).toEqual([
           'http://localhost:3000/en/about',
           'http://localhost:3000/en/users',
           'http://localhost:3000/en/users/1',
@@ -2411,9 +2272,7 @@ describe('prefix-based routing', () => {
         middlewareWithPathnames(createMockRequest('/ueber', 'de'));
         middlewareWithPathnames(createMockRequest('/benutzer', 'de'));
         middlewareWithPathnames(createMockRequest('/benutzer/1', 'de'));
-        middlewareWithPathnames(
-          createMockRequest('/neuigkeiten/gutes-neues-jahr-g5b116754', 'de')
-        );
+        middlewareWithPathnames(createMockRequest('/neuigkeiten/gutes-neues-jahr-g5b116754', 'de'));
 
         expect(MockedNextResponse.next).not.toHaveBeenCalled();
         expect(MockedNextResponse.redirect).not.toHaveBeenCalled();
@@ -2477,9 +2336,7 @@ describe('prefix-based routing', () => {
       });
 
       it('redirects a multi-level internal route for the default locale', () => {
-        middlewareWithPathnames(
-          createMockRequest('/internal/foo/bar?hello', 'en')
-        );
+        middlewareWithPathnames(createMockRequest('/internal/foo/bar?hello', 'en'));
         expect(MockedNextResponse.next).not.toHaveBeenCalled();
         expect(MockedNextResponse.rewrite).not.toHaveBeenCalled();
         expect(MockedNextResponse.redirect).toHaveBeenCalledTimes(1);
@@ -2489,9 +2346,7 @@ describe('prefix-based routing', () => {
       });
 
       it('redirects a multi-level internal route for the default locale when a locale prefix is added', () => {
-        middlewareWithPathnames(
-          createMockRequest('/en/internal/foo/bar?hello', 'en')
-        );
+        middlewareWithPathnames(createMockRequest('/en/internal/foo/bar?hello', 'en'));
         expect(MockedNextResponse.next).not.toHaveBeenCalled();
         expect(MockedNextResponse.rewrite).not.toHaveBeenCalled();
         expect(MockedNextResponse.redirect).toHaveBeenCalledTimes(1);
@@ -2511,9 +2366,7 @@ describe('prefix-based routing', () => {
       });
 
       it('redirects a dynamic internal route for the default locale (2)', () => {
-        middlewareWithPathnames(
-          createMockRequest('/internal/22/foo/bar?hello', 'en')
-        );
+        middlewareWithPathnames(createMockRequest('/internal/22/foo/bar?hello', 'en'));
         expect(MockedNextResponse.next).not.toHaveBeenCalled();
         expect(MockedNextResponse.rewrite).not.toHaveBeenCalled();
         expect(MockedNextResponse.redirect).toHaveBeenCalledTimes(1);
@@ -2523,9 +2376,7 @@ describe('prefix-based routing', () => {
       });
 
       it('redirects a dynamic internal route for a secondary locale', () => {
-        middlewareWithPathnames(
-          createMockRequest('/internal/22/foo/bar?hello', 'de')
-        );
+        middlewareWithPathnames(createMockRequest('/internal/22/foo/bar?hello', 'de'));
         expect(MockedNextResponse.next).not.toHaveBeenCalled();
         expect(MockedNextResponse.rewrite).not.toHaveBeenCalled();
         expect(MockedNextResponse.redirect).toHaveBeenCalledTimes(1);
@@ -2652,23 +2503,17 @@ describe('domain-based routing', () => {
     });
 
     it("doesn't set a cookie when on a domain that doesn't support the user's locale", () => {
-      const response = middleware(
-        createMockRequest('/', 'fr', 'http://en.example.com')
-      );
+      const response = middleware(createMockRequest('/', 'fr', 'http://en.example.com'));
       expect(response.cookies.get('NEXT_LOCALE')).toBeUndefined();
     });
 
     it("doesn't set a cookie when on a domain that supports the user's locale", () => {
-      const response = middleware(
-        createMockRequest('/', 'fr', 'http://en.example.com')
-      );
+      const response = middleware(createMockRequest('/', 'fr', 'http://en.example.com'));
       expect(response.cookies.get('NEXT_LOCALE')).toBeUndefined();
     });
 
     it("sets a cookie when on a domain that supports the user's locale and a different locale is requested", () => {
-      const response = middleware(
-        createMockRequest('/en', 'fr', 'http://ca.example.com')
-      );
+      const response = middleware(createMockRequest('/en', 'fr', 'http://ca.example.com'));
       expect(response.cookies.get('NEXT_LOCALE')).toEqual({
         name: 'NEXT_LOCALE',
         value: 'en'
@@ -2680,9 +2525,7 @@ describe('domain-based routing', () => {
         middleware(createMockRequest('/', 'en', 'http://localhost'));
         expect(MockedNextResponse.next).not.toHaveBeenCalled();
         expect(MockedNextResponse.redirect).not.toHaveBeenCalled();
-        expect(MockedNextResponse.rewrite.mock.calls[0][0].toString()).toBe(
-          'http://localhost/en'
-        );
+        expect(MockedNextResponse.rewrite.mock.calls[0][0].toString()).toBe('http://localhost/en');
       });
 
       it('serves requests for unknown hosts at sub paths', () => {
@@ -2773,9 +2616,7 @@ describe('domain-based routing', () => {
       });
 
       it('serves requests for non-default locales at sub paths', () => {
-        middleware(
-          createMockRequest('/fr/about', 'fr', 'http://ca.example.com')
-        );
+        middleware(createMockRequest('/fr/about', 'fr', 'http://ca.example.com'));
         expect(MockedNextResponse.redirect).not.toHaveBeenCalled();
         expect(MockedNextResponse.next).toHaveBeenCalled();
         expect(MockedNextResponse.rewrite).not.toHaveBeenCalled();
@@ -2784,9 +2625,7 @@ describe('domain-based routing', () => {
 
     describe('redirects for locale prefixes', () => {
       it('redirects for the locale root when the locale matches', () => {
-        middleware(
-          createMockRequest('/en/about', 'en', 'http://en.example.com')
-        );
+        middleware(createMockRequest('/en/about', 'en', 'http://en.example.com'));
         expect(MockedNextResponse.next).not.toHaveBeenCalled();
         expect(MockedNextResponse.rewrite).not.toHaveBeenCalled();
         expect(MockedNextResponse.redirect.mock.calls[0][0].toString()).toBe(
@@ -2795,9 +2634,7 @@ describe('domain-based routing', () => {
       });
 
       it('redirects for sub paths when the locale matches', () => {
-        middleware(
-          createMockRequest('/en/about', 'en', 'http://en.example.com')
-        );
+        middleware(createMockRequest('/en/about', 'en', 'http://en.example.com'));
         expect(MockedNextResponse.next).not.toHaveBeenCalled();
         expect(MockedNextResponse.rewrite).not.toHaveBeenCalled();
         expect(MockedNextResponse.redirect.mock.calls[0][0].toString()).toBe(
@@ -2806,9 +2643,7 @@ describe('domain-based routing', () => {
       });
 
       it("redirects to another domain for the locale root when the locale doesn't match", () => {
-        middleware(
-          createMockRequest('/fr/about', 'fr', 'http://en.example.com')
-        );
+        middleware(createMockRequest('/fr/about', 'fr', 'http://en.example.com'));
         expect(MockedNextResponse.next).not.toHaveBeenCalled();
         expect(MockedNextResponse.rewrite).not.toHaveBeenCalled();
         expect(MockedNextResponse.redirect.mock.calls[0][0].toString()).toBe(
@@ -2817,9 +2652,7 @@ describe('domain-based routing', () => {
       });
 
       it("redirects to another domain for sub paths when the locale doesn't match", () => {
-        middleware(
-          createMockRequest('/fr/about', 'fr', 'http://en.example.com')
-        );
+        middleware(createMockRequest('/fr/about', 'fr', 'http://en.example.com'));
         expect(MockedNextResponse.next).not.toHaveBeenCalled();
         expect(MockedNextResponse.rewrite).not.toHaveBeenCalled();
         expect(MockedNextResponse.redirect.mock.calls[0][0].toString()).toBe(
@@ -2828,9 +2661,7 @@ describe('domain-based routing', () => {
       });
 
       it("redirects to another domain when the locale isn't supported on the current domain", () => {
-        middleware(
-          createMockRequest('/en/about', 'en', 'http://fr.example.com')
-        );
+        middleware(createMockRequest('/en/about', 'en', 'http://fr.example.com'));
         expect(MockedNextResponse.redirect.mock.calls[0][0].toString()).toBe(
           'http://en.example.com/en/about'
         );
@@ -2838,11 +2669,7 @@ describe('domain-based routing', () => {
 
       describe('base path', () => {
         it('redirects requests with default locale in the path', () => {
-          middleware(
-            withBasePath(
-              createMockRequest('/en/about', 'en', 'http://en.example.com')
-            )
-          );
+          middleware(withBasePath(createMockRequest('/en/about', 'en', 'http://en.example.com')));
           expect(MockedNextResponse.redirect.mock.calls[0][0].toString()).toBe(
             'http://en.example.com/base/about'
           );
@@ -2919,12 +2746,8 @@ describe('domain-based routing', () => {
       });
 
       it('serves requests for the default locale at the root', () => {
-        middlewareWithPathnames(
-          createMockRequest('/', 'en', 'http://en.example.com')
-        );
-        middlewareWithPathnames(
-          createMockRequest('/', 'en', 'http://ca.example.com')
-        );
+        middlewareWithPathnames(createMockRequest('/', 'en', 'http://en.example.com'));
+        middlewareWithPathnames(createMockRequest('/', 'en', 'http://ca.example.com'));
         expect(MockedNextResponse.redirect).not.toHaveBeenCalled();
         expect(MockedNextResponse.next).not.toHaveBeenCalled();
         expect(MockedNextResponse.rewrite).toHaveBeenCalledTimes(2);
@@ -2937,35 +2760,17 @@ describe('domain-based routing', () => {
       });
 
       it('serves requests for the default locale at nested paths', () => {
+        middlewareWithPathnames(createMockRequest('/about', 'en', 'http://en.example.com'));
+        middlewareWithPathnames(createMockRequest('/users', 'en', 'http://en.example.com'));
+        middlewareWithPathnames(createMockRequest('/users/1', 'en', 'http://en.example.com'));
         middlewareWithPathnames(
-          createMockRequest('/about', 'en', 'http://en.example.com')
+          createMockRequest('/news/happy-newyear-g5b116754', 'en', 'http://en.example.com')
         );
         middlewareWithPathnames(
-          createMockRequest('/users', 'en', 'http://en.example.com')
+          createMockRequest('/products/apparel/t-shirts', 'en', 'http://en.example.com')
         );
         middlewareWithPathnames(
-          createMockRequest('/users/1', 'en', 'http://en.example.com')
-        );
-        middlewareWithPathnames(
-          createMockRequest(
-            '/news/happy-newyear-g5b116754',
-            'en',
-            'http://en.example.com'
-          )
-        );
-        middlewareWithPathnames(
-          createMockRequest(
-            '/products/apparel/t-shirts',
-            'en',
-            'http://en.example.com'
-          )
-        );
-        middlewareWithPathnames(
-          createMockRequest(
-            '/categories/women/t-shirts',
-            'en',
-            'http://en.example.com'
-          )
+          createMockRequest('/categories/women/t-shirts', 'en', 'http://en.example.com')
         );
 
         expect(MockedNextResponse.redirect).not.toHaveBeenCalled();
@@ -2992,18 +2797,14 @@ describe('domain-based routing', () => {
       });
 
       it('serves requests for a non-default locale at the root', () => {
-        middlewareWithPathnames(
-          createMockRequest('/fr', 'fr', 'http://ca.example.com')
-        );
+        middlewareWithPathnames(createMockRequest('/fr', 'fr', 'http://ca.example.com'));
         expect(MockedNextResponse.next).toHaveBeenCalled();
         expect(MockedNextResponse.rewrite).not.toHaveBeenCalled();
         expect(MockedNextResponse.redirect).not.toHaveBeenCalled();
       });
 
       it('serves requests for a non-default locale at nested paths', () => {
-        middlewareWithPathnames(
-          createMockRequest('/fr/a-propos', 'fr', 'http://ca.example.com')
-        );
+        middlewareWithPathnames(createMockRequest('/fr/a-propos', 'fr', 'http://ca.example.com'));
         middlewareWithPathnames(
           createMockRequest('/fr/utilisateurs', 'fr', 'http://ca.example.com')
         );
@@ -3011,25 +2812,13 @@ describe('domain-based routing', () => {
           createMockRequest('/fr/utilisateurs/1', 'fr', 'http://ca.example.com')
         );
         middlewareWithPathnames(
-          createMockRequest(
-            '/fr/nouvelles/happy-newyear-g5b116754',
-            'fr',
-            'http://ca.example.com'
-          )
+          createMockRequest('/fr/nouvelles/happy-newyear-g5b116754', 'fr', 'http://ca.example.com')
         );
         middlewareWithPathnames(
-          createMockRequest(
-            '/fr/produits/vetements/t-shirts',
-            'fr',
-            'http://ca.example.com'
-          )
+          createMockRequest('/fr/produits/vetements/t-shirts', 'fr', 'http://ca.example.com')
         );
         middlewareWithPathnames(
-          createMockRequest(
-            '/fr/categories/femmes/t-shirts',
-            'fr',
-            'http://ca.example.com'
-          )
+          createMockRequest('/fr/categories/femmes/t-shirts', 'fr', 'http://ca.example.com')
         );
 
         expect(MockedNextResponse.redirect).not.toHaveBeenCalled();
@@ -3053,9 +2842,7 @@ describe('domain-based routing', () => {
       });
 
       it('redirects a request for a localized route that is not associated with the requested locale', () => {
-        middlewareWithPathnames(
-          createMockRequest('/a-propos', 'en', 'http://en.example.com')
-        );
+        middlewareWithPathnames(createMockRequest('/a-propos', 'en', 'http://en.example.com'));
         expect(MockedNextResponse.next).not.toHaveBeenCalled();
         expect(MockedNextResponse.rewrite).not.toHaveBeenCalled();
         expect(MockedNextResponse.redirect).toHaveBeenCalledTimes(1);
@@ -3066,12 +2853,8 @@ describe('domain-based routing', () => {
 
       it('redirects when a pathname from the default locale ends up with a different locale that is the default locale on the domain', () => {
         // Relevant to avoid duplicate content issues
-        middlewareWithPathnames(
-          createMockRequest('/about', 'fr', 'http://fr.example.com')
-        );
-        middlewareWithPathnames(
-          createMockRequest('/users/2', 'fr', 'http://fr.example.com')
-        );
+        middlewareWithPathnames(createMockRequest('/about', 'fr', 'http://fr.example.com'));
+        middlewareWithPathnames(createMockRequest('/users/2', 'fr', 'http://fr.example.com'));
         expect(MockedNextResponse.rewrite).not.toHaveBeenCalled();
         expect(MockedNextResponse.next).not.toHaveBeenCalled();
         expect(MockedNextResponse.redirect).toHaveBeenCalledTimes(2);
@@ -3085,12 +2868,8 @@ describe('domain-based routing', () => {
 
       it('redirects when a pathname from the default locale ends up with a different locale that is a secondary locale on the domain', () => {
         // Relevant to avoid duplicate content issues
-        middlewareWithPathnames(
-          createMockRequest('/about', 'fr', 'http://ca.example.com')
-        );
-        middlewareWithPathnames(
-          createMockRequest('/users/2', 'fr', 'http://ca.example.com')
-        );
+        middlewareWithPathnames(createMockRequest('/about', 'fr', 'http://ca.example.com'));
+        middlewareWithPathnames(createMockRequest('/users/2', 'fr', 'http://ca.example.com'));
         expect(MockedNextResponse.rewrite).not.toHaveBeenCalled();
         expect(MockedNextResponse.next).not.toHaveBeenCalled();
         expect(MockedNextResponse.redirect).toHaveBeenCalledTimes(2);
@@ -3103,12 +2882,8 @@ describe('domain-based routing', () => {
       });
 
       it('redirects a non-prefixed nested path to a localized alternative if another locale was detected', () => {
-        middlewareWithPathnames(
-          createMockRequest('/about', 'fr', 'http://ca.example.com')
-        );
-        middlewareWithPathnames(
-          createMockRequest('/users/2', 'fr', 'http://ca.example.com')
-        );
+        middlewareWithPathnames(createMockRequest('/about', 'fr', 'http://ca.example.com'));
+        middlewareWithPathnames(createMockRequest('/users/2', 'fr', 'http://ca.example.com'));
         expect(MockedNextResponse.rewrite).not.toHaveBeenCalled();
         expect(MockedNextResponse.next).not.toHaveBeenCalled();
         expect(MockedNextResponse.redirect).toHaveBeenCalledTimes(2);
@@ -3122,47 +2897,41 @@ describe('domain-based routing', () => {
 
       it('sets alternate links', () => {
         function getLinks(request: NextRequest) {
-          return middlewareWithPathnames(request)
-            .headers.get('link')
-            ?.split(', ');
+          return middlewareWithPathnames(request).headers.get('link')?.split(', ');
         }
 
-        expect(
-          getLinks(createMockRequest('/', 'en', 'http://en.example.com'))
-        ).toEqual([
+        expect(getLinks(createMockRequest('/', 'en', 'http://en.example.com'))).toEqual([
           '<http://en.example.com/>; rel="alternate"; hreflang="en"',
           '<http://ca.example.com/>; rel="alternate"; hreflang="en"',
           '<http://ca.example.com/fr>; rel="alternate"; hreflang="fr"',
           '<http://fr.example.com/>; rel="alternate"; hreflang="fr"'
         ]);
-        expect(
-          getLinks(createMockRequest('/fr', 'fr', 'http://ca.example.com'))
-        ).toEqual([
+        expect(getLinks(createMockRequest('/fr', 'fr', 'http://ca.example.com'))).toEqual([
           '<http://en.example.com/>; rel="alternate"; hreflang="en"',
           '<http://ca.example.com/>; rel="alternate"; hreflang="en"',
           '<http://ca.example.com/fr>; rel="alternate"; hreflang="fr"',
           '<http://fr.example.com/>; rel="alternate"; hreflang="fr"'
         ]);
-        expect(
-          getLinks(createMockRequest('/about', 'en', 'http://en.example.com'))
-        ).toEqual([
+        expect(getLinks(createMockRequest('/about', 'en', 'http://en.example.com'))).toEqual([
           '<http://en.example.com/about>; rel="alternate"; hreflang="en"',
           '<http://ca.example.com/about>; rel="alternate"; hreflang="en"',
           '<http://ca.example.com/fr/a-propos>; rel="alternate"; hreflang="fr"',
           '<http://fr.example.com/a-propos>; rel="alternate"; hreflang="fr"'
         ]);
-        expect(
-          getLinks(
-            createMockRequest('/fr/a-propos', 'fr', 'http://ca.example.com')
-          )
-        ).toEqual([
+        expect(getLinks(createMockRequest('/fr/a-propos', 'fr', 'http://ca.example.com'))).toEqual([
           '<http://en.example.com/about>; rel="alternate"; hreflang="en"',
           '<http://ca.example.com/about>; rel="alternate"; hreflang="en"',
           '<http://ca.example.com/fr/a-propos>; rel="alternate"; hreflang="fr"',
           '<http://fr.example.com/a-propos>; rel="alternate"; hreflang="fr"'
         ]);
+        expect(getLinks(createMockRequest('/users/1', 'en', 'http://en.example.com'))).toEqual([
+          '<http://en.example.com/users/1>; rel="alternate"; hreflang="en"',
+          '<http://ca.example.com/users/1>; rel="alternate"; hreflang="en"',
+          '<http://ca.example.com/fr/utilisateurs/1>; rel="alternate"; hreflang="fr"',
+          '<http://fr.example.com/utilisateurs/1>; rel="alternate"; hreflang="fr"'
+        ]);
         expect(
-          getLinks(createMockRequest('/users/1', 'en', 'http://en.example.com'))
+          getLinks(createMockRequest('/utilisateurs/1', 'fr', 'http://fr.example.com'))
         ).toEqual([
           '<http://en.example.com/users/1>; rel="alternate"; hreflang="en"',
           '<http://ca.example.com/users/1>; rel="alternate"; hreflang="en"',
@@ -3170,23 +2939,7 @@ describe('domain-based routing', () => {
           '<http://fr.example.com/utilisateurs/1>; rel="alternate"; hreflang="fr"'
         ]);
         expect(
-          getLinks(
-            createMockRequest('/utilisateurs/1', 'fr', 'http://fr.example.com')
-          )
-        ).toEqual([
-          '<http://en.example.com/users/1>; rel="alternate"; hreflang="en"',
-          '<http://ca.example.com/users/1>; rel="alternate"; hreflang="en"',
-          '<http://ca.example.com/fr/utilisateurs/1>; rel="alternate"; hreflang="fr"',
-          '<http://fr.example.com/utilisateurs/1>; rel="alternate"; hreflang="fr"'
-        ]);
-        expect(
-          getLinks(
-            createMockRequest(
-              '/products/apparel/t-shirts',
-              'en',
-              'http://en.example.com'
-            )
-          )
+          getLinks(createMockRequest('/products/apparel/t-shirts', 'en', 'http://en.example.com'))
         ).toEqual([
           '<http://en.example.com/products/apparel/t-shirts>; rel="alternate"; hreflang="en"',
           '<http://ca.example.com/products/apparel/t-shirts>; rel="alternate"; hreflang="en"',
@@ -3194,32 +2947,20 @@ describe('domain-based routing', () => {
           '<http://fr.example.com/produits/apparel/t-shirts>; rel="alternate"; hreflang="fr"'
         ]);
         expect(
-          getLinks(
-            createMockRequest(
-              '/produits/apparel/t-shirts',
-              'fr',
-              'http://fr.example.com'
-            )
-          )
+          getLinks(createMockRequest('/produits/apparel/t-shirts', 'fr', 'http://fr.example.com'))
         ).toEqual([
           '<http://en.example.com/products/apparel/t-shirts>; rel="alternate"; hreflang="en"',
           '<http://ca.example.com/products/apparel/t-shirts>; rel="alternate"; hreflang="en"',
           '<http://ca.example.com/fr/produits/apparel/t-shirts>; rel="alternate"; hreflang="fr"',
           '<http://fr.example.com/produits/apparel/t-shirts>; rel="alternate"; hreflang="fr"'
         ]);
-        expect(
-          getLinks(createMockRequest('/unknown', 'en', 'http://en.example.com'))
-        ).toEqual([
+        expect(getLinks(createMockRequest('/unknown', 'en', 'http://en.example.com'))).toEqual([
           '<http://en.example.com/unknown>; rel="alternate"; hreflang="en"',
           '<http://ca.example.com/unknown>; rel="alternate"; hreflang="en"',
           '<http://ca.example.com/fr/unknown>; rel="alternate"; hreflang="fr"',
           '<http://fr.example.com/unknown>; rel="alternate"; hreflang="fr"'
         ]);
-        expect(
-          getLinks(
-            createMockRequest('/fr/unknown', 'fr', 'http://ca.example.com')
-          )
-        ).toEqual([
+        expect(getLinks(createMockRequest('/fr/unknown', 'fr', 'http://ca.example.com'))).toEqual([
           '<http://en.example.com/unknown>; rel="alternate"; hreflang="en"',
           '<http://ca.example.com/unknown>; rel="alternate"; hreflang="en"',
           '<http://ca.example.com/fr/unknown>; rel="alternate"; hreflang="fr"',
@@ -3239,9 +2980,7 @@ describe('domain-based routing', () => {
         });
 
         it('returns alternate links', () => {
-          const request = withBasePath(
-            createMockRequest('/', 'en', 'http://en.example.com')
-          );
+          const request = withBasePath(createMockRequest('/', 'en', 'http://en.example.com'));
           const response = middlewareWithPathnames(request);
           expect(response.headers.get('link')?.split(', ')).toEqual([
             '<http://en.example.com/base>; rel="alternate"; hreflang="en"',
@@ -3253,9 +2992,7 @@ describe('domain-based routing', () => {
       });
 
       it('redirects an internal route for the default locale', () => {
-        middlewareWithPathnames(
-          createMockRequest('/internal', 'en', 'http://ca.example.com')
-        );
+        middlewareWithPathnames(createMockRequest('/internal', 'en', 'http://ca.example.com'));
         expect(MockedNextResponse.next).not.toHaveBeenCalled();
         expect(MockedNextResponse.rewrite).not.toHaveBeenCalled();
         expect(MockedNextResponse.redirect).toHaveBeenCalledTimes(1);
@@ -3265,9 +3002,7 @@ describe('domain-based routing', () => {
       });
 
       it('redirects an internal route for a secondary locale', () => {
-        middlewareWithPathnames(
-          createMockRequest('/internal', 'fr', 'http://ca.example.com')
-        );
+        middlewareWithPathnames(createMockRequest('/internal', 'fr', 'http://ca.example.com'));
         expect(MockedNextResponse.next).not.toHaveBeenCalled();
         expect(MockedNextResponse.rewrite).not.toHaveBeenCalled();
         expect(MockedNextResponse.redirect).toHaveBeenCalledTimes(1);
@@ -3289,9 +3024,7 @@ describe('domain-based routing', () => {
       });
 
       it('redirects a dynamic internal route for the default locale (1)', () => {
-        middlewareWithPathnames(
-          createMockRequest('/internal/22', 'en', 'http://ca.example.com')
-        );
+        middlewareWithPathnames(createMockRequest('/internal/22', 'en', 'http://ca.example.com'));
         expect(MockedNextResponse.next).not.toHaveBeenCalled();
         expect(MockedNextResponse.rewrite).not.toHaveBeenCalled();
         expect(MockedNextResponse.redirect).toHaveBeenCalledTimes(1);
@@ -3302,11 +3035,7 @@ describe('domain-based routing', () => {
 
       it('redirects a dynamic internal route for the default locale (2)', () => {
         middlewareWithPathnames(
-          createMockRequest(
-            '/internal/22/foo/bar',
-            'en',
-            'http://ca.example.com'
-          )
+          createMockRequest('/internal/22/foo/bar', 'en', 'http://ca.example.com')
         );
         expect(MockedNextResponse.next).not.toHaveBeenCalled();
         expect(MockedNextResponse.rewrite).not.toHaveBeenCalled();
@@ -3318,11 +3047,7 @@ describe('domain-based routing', () => {
 
       it('redirects a dynamic internal route for a secondary locale', () => {
         middlewareWithPathnames(
-          createMockRequest(
-            '/internal/22/foo/bar',
-            'fr',
-            'http://ca.example.com'
-          )
+          createMockRequest('/internal/22/foo/bar', 'fr', 'http://ca.example.com')
         );
         expect(MockedNextResponse.next).not.toHaveBeenCalled();
         expect(MockedNextResponse.rewrite).not.toHaveBeenCalled();
@@ -3383,15 +3108,9 @@ describe('domain-based routing', () => {
       });
 
       it('serves requests for overlapping prefixes', () => {
-        middlewareWithPrefixes(
-          createMockRequest('/', undefined, 'http://example.com')
-        );
-        middlewareWithPrefixes(
-          createMockRequest('/en', undefined, 'http://example.no')
-        );
-        middlewareWithPrefixes(
-          createMockRequest('/en', undefined, 'http://example.se')
-        );
+        middlewareWithPrefixes(createMockRequest('/', undefined, 'http://example.com'));
+        middlewareWithPrefixes(createMockRequest('/en', undefined, 'http://example.no'));
+        middlewareWithPrefixes(createMockRequest('/en', undefined, 'http://example.se'));
         expect(MockedNextResponse.redirect).not.toHaveBeenCalled();
         expect(MockedNextResponse.rewrite).toHaveBeenCalledTimes(3);
         expect(MockedNextResponse.rewrite.mock.calls[0][0].toString()).toBe(
@@ -3445,9 +3164,7 @@ describe('domain-based routing', () => {
 
       it('sets alternate links', () => {
         function getLinks(request: NextRequest) {
-          return middlewareWithPrefixes(request)
-            .headers.get('link')
-            ?.split(', ');
+          return middlewareWithPrefixes(request).headers.get('link')?.split(', ');
         }
 
         ['/', '/uk'].forEach((pathname) => {
@@ -3507,9 +3224,7 @@ describe('domain-based routing', () => {
       middleware(createMockRequest('/', 'en', 'http://example.com'));
       expect(MockedNextResponse.next).not.toHaveBeenCalled();
       expect(MockedNextResponse.rewrite).not.toHaveBeenCalled();
-      expect(MockedNextResponse.redirect.mock.calls[0][0].toString()).toBe(
-        'http://example.com/en'
-      );
+      expect(MockedNextResponse.redirect.mock.calls[0][0].toString()).toBe('http://example.com/en');
     });
 
     it('uses the correct port and protocol', () => {
@@ -3592,15 +3307,9 @@ describe('domain-based routing', () => {
           }
         ]
       })(
-        createMockRequest(
-          '/en',
-          undefined,
-          'http://localhost:3001',
-          undefined,
-          {
-            'x-forwarded-host': 'localhost:3001'
-          }
-        )
+        createMockRequest('/en', undefined, 'http://localhost:3001', undefined, {
+          'x-forwarded-host': 'localhost:3001'
+        })
       );
 
       expect(MockedNextResponse.redirect.mock.calls[0][0].toString()).toBe(
@@ -3610,9 +3319,7 @@ describe('domain-based routing', () => {
 
     describe('base path', () => {
       it('redirects non-prefixed requests for the default locale', () => {
-        middleware(
-          withBasePath(createMockRequest('/', 'en', 'http://example.com'))
-        );
+        middleware(withBasePath(createMockRequest('/', 'en', 'http://example.com')));
         expect(MockedNextResponse.redirect.mock.calls[0][0].toString()).toBe(
           'http://example.com/base/en'
         );

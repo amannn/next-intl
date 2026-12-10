@@ -1,9 +1,6 @@
 import type {ReactNode} from 'react';
-import type {
-  MarkupTagsFunction,
-  RichTagsFunction
-} from '../core/TranslationValues.ts';
 import type {TranslateArgs} from '../core/createTranslator.ts';
+import type {MarkupTagsFunction, RichTagsFunction} from '../core/TranslationValues.ts';
 import useTranslations from './useTranslations.ts';
 
 type TranslateArgsObject<
@@ -34,11 +31,7 @@ function getArgs<
         description?: string;
       } & TranslateArgsObject<Message, TagsFn>),
   ...rest: TranslateArgs<Message, TagsFn>
-): [
-  string | undefined,
-  TranslateArgs<Message, TagsFn>[0],
-  TranslateArgs<Message, TagsFn>[1]
-] {
+): [string | undefined, TranslateArgs<Message, TagsFn>[0], TranslateArgs<Message, TagsFn>[1]] {
   let message, values, formats;
   if (typeof messageOrParams === 'string') {
     message = messageOrParams;

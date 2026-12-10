@@ -1,7 +1,6 @@
 export default {
   'server-client-components': 'Server & Client Components',
-  'actions-metadata-route-handlers':
-    'Server Actions, Metadata & Route Handlers',
+  'actions-metadata-route-handlers': 'Server Actions, Metadata & Route Handlers',
   'error-files': 'Error files (e.g. not-found)',
   testing: 'Testing',
   'core-library': 'Core library',

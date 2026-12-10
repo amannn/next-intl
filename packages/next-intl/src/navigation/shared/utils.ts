@@ -2,12 +2,7 @@ import type {ParsedUrlQueryInput} from 'node:querystring';
 import type {UrlObject} from 'url';
 import type {Locale} from 'use-intl';
 import type {ResolvedRoutingConfig} from '../../routing/config.ts';
-import type {
-  DomainsConfig,
-  LocalePrefixMode,
-  Locales,
-  Pathnames
-} from '../../routing/types.ts';
+import type {DomainsConfig, LocalePrefixMode, Locales, Pathnames} from '../../routing/types.ts';
 import {
   getLocalePrefix,
   getLocalizedTemplate,
@@ -23,15 +18,14 @@ type SearchParamValue = ParsedUrlQueryInput[keyof ParsedUrlQueryInput];
 
 // Minor false positive: A route that has both optional and
 // required params will allow optional params.
-type HrefOrHrefWithParamsImpl<Pathname, Other> =
-  Pathname extends `${string}[[...${string}`
-    ? // Optional catch-all
-      Pathname | ({pathname: Pathname; params?: StrictParams<Pathname>} & Other)
-    : Pathname extends `${string}[${string}`
-      ? // Required catch-all & regular params
-        {pathname: Pathname; params: StrictParams<Pathname>} & Other
-      : // No params
-        Pathname | ({pathname: Pathname} & Other);
+type HrefOrHrefWithParamsImpl<Pathname, Other> = Pathname extends `${string}[[...${string}`
+  ? // Optional catch-all
+    Pathname | ({pathname: Pathname; params?: StrictParams<Pathname>} & Other)
+  : Pathname extends `${string}[${string}`
+    ? // Required catch-all & regular params
+      {pathname: Pathname; params: StrictParams<Pathname>} & Other
+    : // No params
+      Pathname | ({pathname: Pathname} & Other);
 
 // For `Link`
 export type HrefOrUrlObjectWithParams<Pathname> = HrefOrHrefWithParamsImpl<
@@ -98,20 +92,14 @@ type StrictUrlObject<Pathname> = Omit<UrlObject, 'pathname'> & {
   pathname: Pathname;
 };
 
-export function compileLocalizedPathname<
-  AppLocales extends Locales,
-  Pathname
->(opts: {
+export function compileLocalizedPathname<AppLocales extends Locales, Pathname>(opts: {
   locale: AppLocales[number];
   pathname: Pathname;
   params?: StrictParams<Pathname>;
   pathnames: Pathnames<AppLocales>;
   query?: QueryParams | string;
 }): string;
-export function compileLocalizedPathname<
-  AppLocales extends Locales,
-  Pathname
->(opts: {
+export function compileLocalizedPathname<AppLocales extends Locales, Pathname>(opts: {
   locale: AppLocales[number];
   pathname: StrictUrlObject<Pathname>;
   params?: StrictParams<Pathname>;
@@ -238,11 +226,7 @@ export function getRoute<AppLocales extends Locales>(
     } else {
       if (
         matchesPathname(
-          getLocalizedTemplate(
-            localizedPathnamesOrPathname,
-            locale,
-            internalPathname
-          ),
+          getLocalizedTemplate(localizedPathnamesOrPathname, locale, internalPathname),
           decoded
         )
       ) {
@@ -272,22 +256,12 @@ export function applyPathnamePrefix<
   pathname: string,
   locale: Locales[number],
   routing: Pick<
-    ResolvedRoutingConfig<
-      AppLocales,
-      AppLocalePrefixMode,
-      AppPathnames,
-      AppDomains
-    >,
+    ResolvedRoutingConfig<AppLocales, AppLocalePrefixMode, AppPathnames, AppDomains>,
     'localePrefix' | 'domains'
   > &
     Partial<
       Pick<
-        ResolvedRoutingConfig<
-          AppLocales,
-          AppLocalePrefixMode,
-          AppPathnames,
-          AppDomains
-        >,
+        ResolvedRoutingConfig<AppLocales, AppLocalePrefixMode, AppPathnames, AppDomains>,
         'defaultLocale'
       >
     >,
@@ -309,9 +283,7 @@ export function applyPathnamePrefix<
     if (mode === 'always') {
       shouldPrefix = true;
     } else if (mode === 'as-needed') {
-      shouldPrefix = domain
-        ? locale !== domain.defaultLocale
-        : locale !== routing.defaultLocale;
+      shouldPrefix = domain ? locale !== domain.defaultLocale : locale !== routing.defaultLocale;
     }
   }
 
@@ -328,20 +300,12 @@ export function validateReceivedConfig<
 >(
   config: Partial<
     Pick<
-      ResolvedRoutingConfig<
-        AppLocales,
-        AppLocalePrefixMode,
-        AppPathnames,
-        AppDomains
-      >,
+      ResolvedRoutingConfig<AppLocales, AppLocalePrefixMode, AppPathnames, AppDomains>,
       'defaultLocale' | 'localePrefix'
     >
   >
 ) {
-  if (
-    config.localePrefix?.mode === 'as-needed' &&
-    !('defaultLocale' in config)
-  ) {
+  if (config.localePrefix?.mode === 'as-needed' && !('defaultLocale' in config)) {
     throw new Error("`localePrefix: 'as-needed' requires a `defaultLocale`.");
   }
 }

@@ -8,10 +8,7 @@ export default class SourceFileWatcher implements Disposable {
   private onChange: (events: Array<Event>) => Promise<void>;
   private watcherModule?: Promise<typeof ParcelWatcher>;
 
-  public constructor(
-    roots: Array<string>,
-    onChange: (events: Array<Event>) => Promise<void>
-  ) {
+  public constructor(roots: Array<string>, onChange: (events: Array<Event>) => Promise<void>) {
     this.roots = roots;
     this.onChange = onChange;
   }
@@ -29,9 +26,7 @@ export default class SourceFileWatcher implements Disposable {
 
     const {subscribe} = await this.load();
 
-    const ignore = SourceFileFilter.IGNORED_DIRECTORIES.map(
-      (dir) => `**/${dir}/**`
-    );
+    const ignore = SourceFileFilter.IGNORED_DIRECTORIES.map((dir) => `**/${dir}/**`);
 
     for (const root of this.roots) {
       const sub = await subscribe(

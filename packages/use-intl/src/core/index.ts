@@ -15,12 +15,7 @@ export {default as IntlErrorCode} from './IntlErrorCode.ts';
 export {default as createTranslator} from './createTranslator.ts';
 export {default as createFormatter} from './createFormatter.ts';
 export {default as initializeConfig} from './initializeConfig.ts';
-export type {
-  MessageKeys,
-  NamespaceKeys,
-  NestedKeyOf,
-  NestedValueOf
-} from './MessageKeys.ts';
+export type {MessageKeys, NamespaceKeys, NestedKeyOf, NestedValueOf} from './MessageKeys.ts';
 export {createIntlFormatters as _createIntlFormatters} from './formatters.ts';
 export {createCache as _createCache} from './formatters.ts';
 export type {default as AppConfig, Locale, Messages} from './AppConfig.ts';

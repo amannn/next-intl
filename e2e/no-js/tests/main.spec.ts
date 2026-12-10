@@ -1,4 +1,4 @@
-import {type Page, expect, test as it} from '@playwright/test';
+import {expect, test as it, type Page} from '@playwright/test';
 
 // The cookie is expected to be updated via the middleware
 // in this case, purely based on document requests
@@ -9,9 +9,7 @@ async function getLocaleCookieValue(page: Page) {
   return cookies.find((cur) => cur.name === 'NEXT_LOCALE')?.value;
 }
 
-it('can switch the locale and update the cookie without JavaScript', async ({
-  page
-}) => {
+it('can switch the locale and update the cookie without JavaScript', async ({page}) => {
   await page.goto('/');
   await expect(page.getByTestId('locale')).toHaveText('en');
   expect(await getLocaleCookieValue(page)).toBeUndefined();

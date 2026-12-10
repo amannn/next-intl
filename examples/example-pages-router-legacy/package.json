@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "lint": "prettier src --check",
+    "lint": "vp fmt --check",
     "build": "next build",
     "start": "next start"
   },
@@ -14,11 +14,9 @@
     "react-dom": "^17.0.0"
   },
   "devDependencies": {
-    "prettier": "^3.10.1"
+    "vite-plus": "^1.9.0"
   },
-  "prettier": {
-    "singleQuote": true,
-    "bracketSpacing": false,
-    "trailingComma": "none"
+  "engines": {
+    "node": ">=22.18.0"
   }
 }

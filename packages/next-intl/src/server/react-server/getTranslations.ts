@@ -1,11 +1,5 @@
 import {cache} from 'react';
-import type {
-  Locale,
-  Messages,
-  NamespaceKeys,
-  NestedKeyOf,
-  createTranslator
-} from 'use-intl/core';
+import type {createTranslator, Locale, Messages, NamespaceKeys, NestedKeyOf} from 'use-intl/core';
 import getConfig from './getConfig.ts';
 import getServerTranslator from './getServerTranslator.ts';
 
@@ -14,9 +8,7 @@ import getServerTranslator from './getServerTranslator.ts';
 // messes up the return type.
 
 // Call signature 1: `getTranslations(namespace)`
-function getTranslations<
-  NestedKey extends NamespaceKeys<Messages, NestedKeyOf<Messages>> = never
->(
+function getTranslations<NestedKey extends NamespaceKeys<Messages, NestedKeyOf<Messages>> = never>(
   namespace?: NestedKey
 ): Promise<ReturnType<typeof createTranslator<Messages, NestedKey>>>;
 // Call signature 2: `getTranslations({locale, namespace})`

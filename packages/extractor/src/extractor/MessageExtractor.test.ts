@@ -2,10 +2,7 @@ import {describe, expect, it} from 'vite-plus/test';
 import MessageExtractor from './MessageExtractor.ts';
 
 async function process(code: string) {
-  return await new MessageExtractor({projectRoot: '/project'}).extract(
-    '/project/test.tsx',
-    code
-  );
+  return await new MessageExtractor({projectRoot: '/project'}).extract('/project/test.tsx', code);
 }
 
 it('extracts same message used multiple times in one file as separate source messages', async () => {
@@ -266,23 +263,17 @@ describe('syntax per file extension', () => {
     }
   `;
 
-  it.each(['ts', 'mts', 'cts'])(
-    'parses type assertions in .%s files',
-    async (extension) => {
-      const result = await new MessageExtractor({
-        projectRoot: '/project'
-      }).extract(`/project/test.${extension}`, typeScriptOnly);
-      expect(result.map((message) => message.message)).toEqual(['Hello!']);
-    }
-  );
+  it.each(['ts', 'mts', 'cts'])('parses type assertions in .%s files', async (extension) => {
+    const result = await new MessageExtractor({
+      projectRoot: '/project'
+    }).extract(`/project/test.${extension}`, typeScriptOnly);
+    expect(result.map((message) => message.message)).toEqual(['Hello!']);
+  });
 
-  it.each(['tsx', 'js', 'jsx', 'mjs', 'cjs'])(
-    'parses JSX in .%s files',
-    async (extension) => {
-      const result = await new MessageExtractor({
-        projectRoot: '/project'
-      }).extract(`/project/test.${extension}`, jsx);
-      expect(result.map((message) => message.message)).toEqual(['Hello!']);
-    }
-  );
+  it.each(['tsx', 'js', 'jsx', 'mjs', 'cjs'])('parses JSX in .%s files', async (extension) => {
+    const result = await new MessageExtractor({
+      projectRoot: '/project'
+    }).extract(`/project/test.${extension}`, jsx);
+    expect(result.map((message) => message.message)).toEqual(['Hello!']);
+  });
 });

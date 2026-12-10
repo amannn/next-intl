@@ -1,15 +1,15 @@
 import {cache} from 'react';
 import {
-  type IntlConfig,
-  type Locale,
   _createCache,
   _createIntlFormatters,
-  initializeConfig
+  initializeConfig,
+  type IntlConfig,
+  type Locale
 } from 'use-intl/core';
 import {isPromise} from '../../shared/utils.ts';
-import {getRequestLocale} from './RequestLocale.ts';
 import createRequestConfig from './createRequestConfig.ts';
 import type {GetRequestConfigParams} from './getRequestConfig.ts';
+import {getRequestLocale} from './RequestLocale.ts';
 import validateLocale from './validateLocale.ts';
 
 // This is automatically inherited by `NextIntlClientProvider` if
@@ -23,10 +23,7 @@ async function receiveRuntimeConfigImpl(
   getConfig: typeof createRequestConfig,
   localeOverride?: Locale
 ) {
-  if (
-    process.env.NODE_ENV !== 'production' &&
-    typeof getConfig !== 'function'
-  ) {
+  if (process.env.NODE_ENV !== 'production' && typeof getConfig !== 'function') {
     throw new Error(
       `Invalid i18n request configuration detected.
 
@@ -46,9 +43,7 @@ See also: https://next-intl.dev/docs/usage/configuration#i18n-request
     // `locale` (either in a single-language workflow or because the locale is
     // read from the user settings), don't attempt to read the request locale.
     get requestLocale() {
-      return localeOverride
-        ? Promise.resolve(localeOverride)
-        : getRequestLocale();
+      return localeOverride ? Promise.resolve(localeOverride) : getRequestLocale();
     }
   };
 
@@ -84,10 +79,7 @@ async function getConfigImpl(localeOverride?: Locale): Promise<{
   _cache: ReturnType<typeof _createCache>;
   _formatters: ReturnType<typeof _createIntlFormatters>;
 }> {
-  const runtimeConfig = await receiveRuntimeConfig(
-    createRequestConfig,
-    localeOverride
-  );
+  const runtimeConfig = await receiveRuntimeConfig(createRequestConfig, localeOverride);
   return {
     ...initializeConfig(runtimeConfig),
     _cache: getCache(),

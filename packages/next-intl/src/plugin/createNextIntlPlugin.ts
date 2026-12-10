@@ -7,10 +7,7 @@ import getNextConfig from './getNextConfig.ts';
 import type {PluginConfig} from './types.ts';
 import {warn} from './utils.ts';
 
-function initPlugin(
-  pluginConfig: PluginConfig,
-  nextConfig?: NextConfig
-): NextConfig {
+function initPlugin(pluginConfig: PluginConfig, nextConfig?: NextConfig): NextConfig {
   if (nextConfig?.i18n != null) {
     warn(
       "An `i18n` property was found in your Next.js config. This likely causes conflicts and should therefore be removed if you use the App Router.\n\nIf you're in progress of migrating from the Pages Router, you can refer to this example: https://next-intl.dev/examples#app-router-migration\n"
@@ -19,13 +16,10 @@ function initPlugin(
 
   const skipWatchers = isNextTelemetryDetachedFlushProcess();
 
-  const messagesPathOrPaths =
-    pluginConfig.experimental?.createMessagesDeclaration;
+  const messagesPathOrPaths = pluginConfig.experimental?.createMessagesDeclaration;
   if (messagesPathOrPaths && !skipWatchers) {
     createMessagesDeclaration(
-      typeof messagesPathOrPaths === 'string'
-        ? [messagesPathOrPaths]
-        : messagesPathOrPaths
+      typeof messagesPathOrPaths === 'string' ? [messagesPathOrPaths] : messagesPathOrPaths
     );
   }
 
@@ -48,13 +42,9 @@ function initPlugin(
   return getNextConfig(pluginConfig, nextConfig, extractorConfig);
 }
 
-export default function createNextIntlPlugin(
-  i18nPathOrConfig: string | PluginConfig = {}
-) {
+export default function createNextIntlPlugin(i18nPathOrConfig: string | PluginConfig = {}) {
   const config =
-    typeof i18nPathOrConfig === 'string'
-      ? {requestConfig: i18nPathOrConfig}
-      : i18nPathOrConfig;
+    typeof i18nPathOrConfig === 'string' ? {requestConfig: i18nPathOrConfig} : i18nPathOrConfig;
   return function withNextIntl(nextConfig?: NextConfig) {
     return initPlugin(config, nextConfig);
   };

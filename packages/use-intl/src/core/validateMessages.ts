@@ -17,11 +17,7 @@ function validateMessagesSegment(
 
     // oxlint-disable-next-line typescript/no-unnecessary-condition -- Messages loaded from JSON can contain `null`
     if (messageOrMessages != null && typeof messageOrMessages === 'object') {
-      validateMessagesSegment(
-        messageOrMessages,
-        invalidKeyLabels,
-        joinPath(parentPath, key)
-      );
+      validateMessagesSegment(messageOrMessages, invalidKeyLabels, joinPath(parentPath, key));
     }
   });
 }
@@ -40,9 +36,7 @@ export default function validateMessages(
         process.env.NODE_ENV !== 'production'
           ? `Namespace keys cannot contain the character "." as this is used to express nesting. Please remove it or replace it with another character.
 
-Invalid ${
-              invalidKeyLabels.length === 1 ? 'key' : 'keys'
-            }: ${invalidKeyLabels.join(', ')}
+Invalid ${invalidKeyLabels.length === 1 ? 'key' : 'keys'}: ${invalidKeyLabels.join(', ')}
 
 If you're migrating from a flat structure, you can convert your messages as follows:
 

@@ -1,8 +1,8 @@
 import path from 'path';
 import {fileURLToPath} from 'url';
 import {expect, test as it} from '@playwright/test';
-import {createPoCatalogUtils, getPoEntry} from './catalog-utils.js';
 import {withTempEdit, withTempFile, withTempRemove} from 'e2e-utils/temp-files';
+import {createPoCatalogUtils, getPoEntry} from './catalog-utils.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const APP_ROOT = path.join(__dirname, '..');
@@ -13,15 +13,11 @@ const withTempFileApp = (filePath: string, content: string) =>
   withTempFile(APP_ROOT, filePath, content);
 const withTempEditApp = (filePath: string, content: string) =>
   withTempEdit(APP_ROOT, filePath, content);
-const withTempRemoveApp = (filePath: string) =>
-  withTempRemove(APP_ROOT, filePath);
+const withTempRemoveApp = (filePath: string) => withTempRemove(APP_ROOT, filePath);
 
 it('extracts newly referenced messages in components', async ({page}) => {
   await page.goto('/');
-  await expectCatalog(
-    'en.po',
-    (content) => getPoEntry(content, '-YJVTi') != null
-  );
+  await expectCatalog('en.po', (content) => getPoEntry(content, '-YJVTi') != null);
 
   await using _ = await withTempEditApp(
     'src/components/Greeting.tsx',
@@ -37,9 +33,7 @@ export default function Greeting() {
   );
 
   await page.goto('/');
-  const content = await expectCatalog('en.po', (content) =>
-    content.includes('Newly extracted')
-  );
+  const content = await expectCatalog('en.po', (content) => content.includes('Newly extracted'));
   expect(content).toContain('Newly extracted');
 });
 
@@ -66,11 +60,9 @@ export default function Greeting() {
   );
 
   await page.goto('/');
-  const content = await expectCatalog(
-    'en.po',
-    (content) => getPoEntry(content, 'OpKKos') != null,
-    {timeout: 15_000}
-  );
+  const content = await expectCatalog('en.po', (content) => getPoEntry(content, 'OpKKos') != null, {
+    timeout: 15_000
+  });
   const entry = getPoEntry(content, 'OpKKos');
   expect(entry).toMatch(/msgstr "Hello!"/);
   expect(entry).toMatch(/Greeting\.tsx/);
@@ -80,10 +72,7 @@ export default function Greeting() {
 
 it("saves catalog when it's missing", async ({page}) => {
   await page.goto('/');
-  await expectCatalog(
-    'en.po',
-    (content) => getPoEntry(content, '-YJVTi') != null
-  );
+  await expectCatalog('en.po', (content) => getPoEntry(content, '-YJVTi') != null);
 
   await using _ = await withTempRemoveApp('messages/en.po');
 
@@ -102,18 +91,13 @@ export default function Greeting() {
 
   await expectCatalog(
     'en.po',
-    (content) =>
-      getPoEntry(content, '-YJVTi') != null &&
-      getPoEntry(content, 'OpKKos') != null
+    (content) => getPoEntry(content, '-YJVTi') != null && getPoEntry(content, 'OpKKos') != null
   );
 });
 
 it('saves changes to descriptions', async ({page}) => {
   await page.goto('/');
-  await expectCatalog(
-    'en.po',
-    (content) => getPoEntry(content, '-YJVTi') != null
-  );
+  await expectCatalog('en.po', (content) => getPoEntry(content, '-YJVTi') != null);
 
   await using _ = await withTempEditApp(
     'src/components/Greeting.tsx',
@@ -149,11 +133,7 @@ it('combines references from multiple files', async ({page}) => {
   await page.goto('/');
   const content = await expectCatalog('en.po', (content) => {
     const entry = getPoEntry(content, '-YJVTi');
-    return (
-      entry != null &&
-      entry.includes('Footer.tsx') &&
-      entry.includes('Greeting.tsx')
-    );
+    return entry != null && entry.includes('Footer.tsx') && entry.includes('Greeting.tsx');
   });
   const entry = getPoEntry(content, '-YJVTi');
   expect(entry).toMatch(/Footer\.tsx/);
@@ -162,10 +142,7 @@ it('combines references from multiple files', async ({page}) => {
 
 it('supports namespaces', async ({page}) => {
   await page.goto('/');
-  await expectCatalog(
-    'en.po',
-    (content) => getPoEntry(content, '-YJVTi') != null
-  );
+  await expectCatalog('en.po', (content) => getPoEntry(content, '-YJVTi') != null);
 
   await using _ = await withTempEditApp(
     'src/components/Greeting.tsx',
@@ -186,14 +163,10 @@ export default function Greeting() {
     (content) => getPoEntry(content, 'ui.OpKKos') != null
   );
   const entry = getPoEntry(content, 'ui.OpKKos');
-  expect(entry).toMatch(
-    /msgctxt "ui\.OpKKos"\s+msgid "Hello!"\s+msgstr "Hello!"/
-  );
+  expect(entry).toMatch(/msgctxt "ui\.OpKKos"\s+msgid "Hello!"\s+msgstr "Hello!"/);
 });
 
-it('removes references when a message is dropped from a single file', async ({
-  page
-}) => {
+it('removes references when a message is dropped from a single file', async ({page}) => {
   await using _ = await withTempEditApp(
     'src/components/Greeting.tsx',
     `'use client';
@@ -215,9 +188,7 @@ export default function Greeting() {
   await page.goto('/');
   await expectCatalog(
     'en.po',
-    (content) =>
-      getPoEntry(content, '-YJVTi') != null &&
-      getPoEntry(content, '4xqPlJ') != null
+    (content) => getPoEntry(content, '-YJVTi') != null && getPoEntry(content, '4xqPlJ') != null
   );
 
   await using __ = await withTempEditApp(
@@ -315,14 +286,10 @@ export default function Page() {
   await page.goto('/');
   const content = await expectCatalog(
     'en.po',
-    (cur) =>
-      cur.includes('Message') &&
-      cur.includes('FileY.tsx') &&
-      cur.includes('FileZ.tsx')
+    (cur) => cur.includes('Message') && cur.includes('FileY.tsx') && cur.includes('FileZ.tsx')
   );
   expect(
-    content.includes('#. Description from FileY') ||
-      content.includes('#. Description from FileZ')
+    content.includes('#. Description from FileY') || content.includes('#. Description from FileZ')
   ).toBe(true);
   expect(content).toMatch(/FileY\.tsx/);
   expect(content).toMatch(/FileZ\.tsx/);
@@ -388,10 +355,7 @@ export default function Page() {
   await using ____ = await withTempRemoveApp('src/components/ComponentB.tsx');
 
   await page.goto('/');
-  await expectCatalog(
-    'en.po',
-    (content) => !content.includes('ComponentB.tsx')
-  );
+  await expectCatalog('en.po', (content) => !content.includes('ComponentB.tsx'));
 });
 
 it('updates references after file rename during dev', async ({page}) => {
@@ -474,23 +438,17 @@ export default function Greeting() {
   await page.goto('/');
   const content = await expectCatalog(
     'en.po',
-    (content) =>
-      content.includes('X-Something-Else: test') &&
-      content.includes('some-po-editor')
+    (content) => content.includes('X-Something-Else: test') && content.includes('some-po-editor')
   );
   expect(content).toMatch(/X-Something-Else: test/);
   expect(content).toMatch(/some-po-editor/);
 });
 
-it('initializes all messages to empty string when adding new catalog', async ({
-  page
-}) => {
+it('initializes all messages to empty string when adding new catalog', async ({page}) => {
   await page.goto('/');
   await expectCatalog(
     'en.po',
-    (content) =>
-      getPoEntry(content, '-YJVTi') != null &&
-      getPoEntry(content, 'NhX4DJ') != null
+    (content) => getPoEntry(content, '-YJVTi') != null && getPoEntry(content, 'NhX4DJ') != null
   );
 
   await using _ = await withTempFileApp('messages/fr.po', '\n');
@@ -498,8 +456,6 @@ it('initializes all messages to empty string when adding new catalog', async ({
   await page.goto('/');
   await expectCatalog(
     'fr.po',
-    (content) =>
-      getPoEntry(content, '-YJVTi') != null &&
-      getPoEntry(content, 'NhX4DJ') != null
+    (content) => getPoEntry(content, '-YJVTi') != null && getPoEntry(content, 'NhX4DJ') != null
   );
 });

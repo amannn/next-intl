@@ -24,9 +24,7 @@ export function createCache(): IntlCache {
   };
 }
 
-function createMemoCache<Value>(
-  store: Record<string, Value | undefined>
-): Cache<string, Value> {
+function createMemoCache<Value>(store: Record<string, Value | undefined>): Cache<string, Value> {
   return {
     create() {
       return {
@@ -57,10 +55,9 @@ function memoConstructor<Fn extends new (...args: Array<any>) => unknown>(
   ConstructorFn: Fn,
   cache: Record<string, InstanceType<Fn> | undefined>
 ) {
-  return memoFn(
-    (...args: ConstructorParameters<Fn>) => new ConstructorFn(...args),
-    cache
-  ) as (...args: ConstructorParameters<Fn>) => InstanceType<Fn>;
+  return memoFn((...args: ConstructorParameters<Fn>) => new ConstructorFn(...args), cache) as (
+    ...args: ConstructorParameters<Fn>
+  ) => InstanceType<Fn>;
 }
 
 export type IntlFormatters = {
@@ -72,39 +69,24 @@ export type IntlFormatters = {
     // `intl-messageformat` can know options that TypeScript's `Intl` types don't yet (e.g. `trailingZeroDisplay: 'stripToMinimum'`)
     options?: Intl.NumberFormatOptions | NumberFormatOptions
   ): Intl.NumberFormat;
-  getPluralRules(
-    ...args: ConstructorParameters<typeof Intl.PluralRules>
-  ): Intl.PluralRules;
+  getPluralRules(...args: ConstructorParameters<typeof Intl.PluralRules>): Intl.PluralRules;
   getRelativeTimeFormat(
     ...args: ConstructorParameters<typeof Intl.RelativeTimeFormat>
   ): Intl.RelativeTimeFormat;
-  getListFormat(
-    ...args: ConstructorParameters<typeof Intl.ListFormat>
-  ): Intl.ListFormat;
-  getDisplayNames(
-    ...args: ConstructorParameters<typeof Intl.DisplayNames>
-  ): Intl.DisplayNames;
+  getListFormat(...args: ConstructorParameters<typeof Intl.ListFormat>): Intl.ListFormat;
+  getDisplayNames(...args: ConstructorParameters<typeof Intl.DisplayNames>): Intl.DisplayNames;
 };
 
 export function createIntlFormatters(cache: IntlCache): IntlFormatters {
-  const getDateTimeFormat = memoConstructor(
-    Intl.DateTimeFormat,
-    cache.dateTime
-  );
+  const getDateTimeFormat = memoConstructor(Intl.DateTimeFormat, cache.dateTime);
   const getNumberFormat = memoConstructor(
     Intl.NumberFormat,
     cache.number
   ) as IntlFormatters['getNumberFormat'];
   const getPluralRules = memoConstructor(Intl.PluralRules, cache.pluralRules);
-  const getRelativeTimeFormat = memoConstructor(
-    Intl.RelativeTimeFormat,
-    cache.relativeTime
-  );
+  const getRelativeTimeFormat = memoConstructor(Intl.RelativeTimeFormat, cache.relativeTime);
   const getListFormat = memoConstructor(Intl.ListFormat, cache.list);
-  const getDisplayNames = memoConstructor(
-    Intl.DisplayNames,
-    cache.displayNames
-  );
+  const getDisplayNames = memoConstructor(Intl.DisplayNames, cache.displayNames);
 
   return {
     getDateTimeFormat,

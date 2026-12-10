@@ -29,9 +29,7 @@ export default function Card({children, href, title, ...props}: Props) {
         )}
       >
         {title}
-        <span className="transition-transform duration-75 group-hover:translate-x-[2px]">
-          →
-        </span>
+        <span className="transition-transform duration-75 group-hover:translate-x-[2px]">→</span>
       </span>
       {children && <div className="mt-3">{children}</div>}
     </NextLink>

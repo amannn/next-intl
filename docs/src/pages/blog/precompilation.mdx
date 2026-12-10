@@ -104,9 +104,7 @@ Based on my experience, such plain strings often account for the majority of mes
 That said, this approach scales up to more complex messages and supports the full range of ICU features that you know from `next-intl`:
 
 ```tsx
-compile(
-  'You have {count, plural, =0 {no followers yet} one {one follower} other {# followers}}.'
-);
+compile('You have {count, plural, =0 {no followers yet} one {one follower} other {# followers}}.');
 ```
 
 … becomes:

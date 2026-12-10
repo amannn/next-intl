@@ -30,10 +30,7 @@ function orderLocales<AppLocales extends Locales>(locales: AppLocales) {
   return locales.slice().sort((a, b) => b.length - a.length);
 }
 
-function mapToProvidedLocale<AppLocales extends Locales>(
-  locales: AppLocales,
-  locale: string
-) {
+function mapToProvidedLocale<AppLocales extends Locales>(locales: AppLocales, locale: string) {
   return locales.find((cur) => cur.toLowerCase() === locale.toLowerCase());
 }
 
@@ -51,10 +48,7 @@ export function getAcceptLanguageLocale<AppLocales extends Locales>(
   }).languages();
   try {
     const orderedLocales = orderLocales(locales);
-    locale = mapToProvidedLocale(
-      locales,
-      match(languages, orderedLocales, defaultLocale)
-    );
+    locale = mapToProvidedLocale(locales, match(languages, orderedLocales, defaultLocale));
   } catch {
     // Invalid language
   }
@@ -69,12 +63,7 @@ function getLocaleFromCookie<
   AppDomains extends DomainsConfig<AppLocales> | undefined
 >(
   routing: Pick<
-    ResolvedRoutingConfig<
-      AppLocales,
-      AppLocalePrefixMode,
-      AppPathnames,
-      AppDomains
-    >,
+    ResolvedRoutingConfig<AppLocales, AppLocalePrefixMode, AppPathnames, AppDomains>,
     'localeCookie' | 'locales'
   >,
   requestCookies: RequestCookies
@@ -94,12 +83,7 @@ function resolveLocaleFromPrefix<
   AppDomains extends DomainsConfig<AppLocales> | undefined
 >(
   routing: Omit<
-    ResolvedRoutingConfig<
-      AppLocales,
-      AppLocalePrefixMode,
-      AppPathnames,
-      AppDomains
-    >,
+    ResolvedRoutingConfig<AppLocales, AppLocalePrefixMode, AppPathnames, AppDomains>,
     'pathnames'
   >,
   requestHeaders: Headers,
@@ -110,11 +94,7 @@ function resolveLocaleFromPrefix<
 
   // Prio 1: Use route prefix
   if (pathname) {
-    locale = getPathnameMatch(
-      pathname,
-      routing.locales,
-      routing.localePrefix
-    )?.locale;
+    locale = getPathnameMatch(pathname, routing.locales, routing.localePrefix)?.locale;
   }
 
   // Prio 2: Use existing cookie
@@ -124,11 +104,7 @@ function resolveLocaleFromPrefix<
 
   // Prio 3: Use the `accept-language` header
   if (!locale && routing.localeDetection) {
-    locale = getAcceptLanguageLocale(
-      requestHeaders,
-      routing.locales,
-      routing.defaultLocale
-    );
+    locale = getAcceptLanguageLocale(requestHeaders, routing.locales, routing.defaultLocale);
   }
 
   // Prio 4: Use default locale
@@ -146,12 +122,7 @@ function resolveLocaleFromDomain<
   AppDomains extends DomainsConfig<AppLocales> | undefined
 >(
   routing: Omit<
-    ResolvedRoutingConfig<
-      AppLocales,
-      AppLocalePrefixMode,
-      AppPathnames,
-      AppDomains
-    >,
+    ResolvedRoutingConfig<AppLocales, AppLocalePrefixMode, AppPathnames, AppDomains>,
     'pathnames'
   >,
   requestHeaders: Headers,
@@ -163,12 +134,7 @@ function resolveLocaleFromDomain<
 
   if (!domain) {
     return {
-      locale: resolveLocaleFromPrefix(
-        routing,
-        requestHeaders,
-        requestCookies,
-        pathname
-      )
+      locale: resolveLocaleFromPrefix(routing, requestHeaders, requestCookies, pathname)
     };
   }
 
@@ -232,12 +198,7 @@ export default function resolveLocale<
   AppDomains extends DomainsConfig<AppLocales> | undefined
 >(
   routing: Omit<
-    ResolvedRoutingConfig<
-      AppLocales,
-      AppLocalePrefixMode,
-      AppPathnames,
-      AppDomains
-    >,
+    ResolvedRoutingConfig<AppLocales, AppLocalePrefixMode, AppPathnames, AppDomains>,
     'pathnames'
   >,
   requestHeaders: Headers,
@@ -245,20 +206,10 @@ export default function resolveLocale<
   pathname: string
 ): {locale: AppLocales[number]; domain?: DomainConfig<AppLocales>} {
   if (routing.domains) {
-    return resolveLocaleFromDomain(
-      routing,
-      requestHeaders,
-      requestCookies,
-      pathname
-    );
+    return resolveLocaleFromDomain(routing, requestHeaders, requestCookies, pathname);
   } else {
     return {
-      locale: resolveLocaleFromPrefix(
-        routing,
-        requestHeaders,
-        requestCookies,
-        pathname
-      )
+      locale: resolveLocaleFromPrefix(routing, requestHeaders, requestCookies, pathname)
     };
   }
 }

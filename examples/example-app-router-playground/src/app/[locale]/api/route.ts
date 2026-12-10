@@ -1,12 +1,9 @@
-import {NextRequest, NextResponse} from 'next/server';
 import {hasLocale} from 'next-intl';
 import {getTranslations} from 'next-intl/server';
+import {NextRequest, NextResponse} from 'next/server';
 import {routing} from '@/i18n/routing';
 
-export async function GET(
-  request: NextRequest,
-  props: RouteContext<'/[locale]/api'>
-) {
+export async function GET(request: NextRequest, props: RouteContext<'/[locale]/api'>) {
   const params = await props.params;
   const {locale} = params;
 

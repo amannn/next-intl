@@ -43,10 +43,7 @@ export function prefixPathname(prefix: string, pathname: string) {
   return localizedHref;
 }
 
-export function hasPathnamePrefixed(
-  prefix: string | undefined,
-  pathname: string
-) {
+export function hasPathnamePrefixed(prefix: string | undefined, pathname: string) {
   return pathname === prefix || pathname.startsWith(`${prefix}/`);
 }
 
@@ -257,16 +254,10 @@ function comparePathnamePairs(a: string, b: string): number {
     if (isCatchAllSegment(segmentA) && !isCatchAllSegment(segmentB)) return 1;
 
     // Prioritize non-optional catch-all segments over optional catch-all segments
-    if (
-      !isOptionalCatchAllSegment(segmentA) &&
-      isOptionalCatchAllSegment(segmentB)
-    ) {
+    if (!isOptionalCatchAllSegment(segmentA) && isOptionalCatchAllSegment(segmentB)) {
       return -1;
     }
-    if (
-      isOptionalCatchAllSegment(segmentA) &&
-      !isOptionalCatchAllSegment(segmentB)
-    ) {
+    if (isOptionalCatchAllSegment(segmentA) && !isOptionalCatchAllSegment(segmentB)) {
       return 1;
     }
 
@@ -288,9 +279,7 @@ export function getSortedPathnames(pathnames: Record<string, unknown>) {
   return sorted;
 }
 
-export function isPromise<Value>(
-  value: Value | Promise<Value>
-): value is Promise<Value> {
+export function isPromise<Value>(value: Value | Promise<Value>): value is Promise<Value> {
   // https://github.com/amannn/next-intl/issues/1711
   return typeof (value as any).then === 'function';
 }
