@@ -6,7 +6,7 @@ export function warnAboutMissingReferences(
 ): void {
   const warnedIds = new Set<string>();
   for (const message of messages) {
-    if (message.references[0] == null && !warnedIds.has(message.id)) {
+    if (message.references.at(0) == null && !warnedIds.has(message.id)) {
       warnedIds.add(message.id);
       warn(`Missing file reference for extracted message: ${message.id}`);
     }

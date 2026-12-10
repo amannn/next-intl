@@ -130,10 +130,14 @@ it.describe('never.example.com (localePrefix: never)', () => {
     const page = await createPage(browser, 'nl');
 
     const response = await page.goto('http://never.example.com');
-    expect(response!.headers().link ?? '').not.toContain('hreflang');
+    expect((await response!.headerValue('link')) ?? '').not.toContain(
+      'hreflang'
+    );
 
     const response2 = await page.goto('http://never.example.com/genest');
-    expect(response2!.headers().link ?? '').not.toContain('hreflang');
+    expect((await response2!.headerValue('link')) ?? '').not.toContain(
+      'hreflang'
+    );
 
     await page.close();
   });

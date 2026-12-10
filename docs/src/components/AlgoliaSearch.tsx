@@ -12,7 +12,7 @@ export default function AlgoliaSearch() {
       indexName="next-intl-vercel"
       navigator={{
         navigate({itemUrl}) {
-          Router.push(itemUrl);
+          void Router.push(itemUrl);
         }
       }}
       transformItems={(items) =>
@@ -30,7 +30,9 @@ export default function AlgoliaSearch() {
               hierarchy: {
                 ...item._snippetResult.hierarchy,
                 lvl1: {
+                  // oxlint-disable-next-line typescript/no-unnecessary-condition -- Algolia records can lack levels that the types require
                   ...item._snippetResult.hierarchy?.lvl1,
+                  // oxlint-disable-next-line typescript/no-unnecessary-condition -- Algolia records can lack levels that the types require
                   value: item._snippetResult.hierarchy?.lvl1?.value?.replace(
                     TITLE_TEMPLATE_SUFFIX,
                     ''

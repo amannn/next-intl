@@ -46,6 +46,7 @@ export default function normalizeExtractorConfig(
   }
 
   const locales = input.messages.locales;
+  // oxlint-disable-next-line typescript/no-unnecessary-condition -- Config can come from JavaScript without type checks
   if (!locales) {
     throwError('`messages.locales` is required when extracting messages.');
   }

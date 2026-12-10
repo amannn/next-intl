@@ -47,7 +47,7 @@ function createMockRequest(
   acceptLanguageLocale = 'en',
   host = 'http://localhost:3000',
   localeCookieValue?: string,
-  customHeaders?: HeadersInit
+  customHeaders?: Record<string, string>
 ) {
   const headers = new Headers({
     'accept-language': `${acceptLanguageLocale};q=0.9`,
@@ -76,7 +76,6 @@ function withBasePath(request: NextRequest, basePath = '/base') {
   }
 
   const adapted = new NextRequest(url.toString(), {
-    ...request,
     headers: request.headers,
     nextConfig: {basePath}
   });

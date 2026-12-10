@@ -42,7 +42,7 @@ export default class CatalogPersister {
         return [];
       }
       throw new Error(
-        `Error while reading ${this.getDisplayPath(locale)}:\n> ${error}`,
+        `Error while reading ${this.getDisplayPath(locale)}:\n> ${String(error)}`,
         {cause: error}
       );
     }
@@ -55,7 +55,7 @@ export default class CatalogPersister {
       return messages;
     } catch (error) {
       throw new Error(
-        `Error while decoding ${this.getDisplayPath(locale)}:\n> ${error}`,
+        `Error while decoding ${this.getDisplayPath(locale)}:\n> ${String(error)}`,
         {cause: error}
       );
     }
@@ -92,7 +92,7 @@ export default class CatalogPersister {
       return true;
     } catch (error) {
       await fs.rm(tempPath, {force: true}).catch(() => {});
-      console.error(`❌ Failed to write catalog: ${error}`);
+      console.error(`❌ Failed to write catalog: ${String(error)}`);
       return false;
     }
   }

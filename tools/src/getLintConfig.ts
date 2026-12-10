@@ -33,18 +33,12 @@ export default function getLintConfig({
       // Not in Oxlint's default category
       'react/rules-of-hooks': 'error',
       'eslint/no-console': ['error', {allow: ['warn', 'error']}],
+      'typescript/no-unnecessary-condition': [
+        'error',
+        {allowConstantLoopConditions: 'only-allowed-literals'}
+      ],
 
-      // Off until the code that existed before these rules is fixed
-      'eslint/no-useless-escape': 'off',
-      'react/immutability': 'off',
-      'react/purity': 'off',
-      'typescript/no-base-to-string': 'off',
-      'typescript/no-duplicate-type-constituents': 'off',
-      'typescript/no-floating-promises': 'off',
-      'typescript/no-misused-spread': 'off',
-      'typescript/no-unnecessary-condition': 'off',
-      'typescript/no-useless-default-assignment': 'off',
-      'typescript/restrict-template-expressions': 'off',
+      // False positives for destructured callbacks typed with method syntax
       'typescript/unbound-method': 'off',
       ...rules
     },

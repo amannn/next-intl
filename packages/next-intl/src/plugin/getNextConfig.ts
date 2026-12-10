@@ -164,7 +164,7 @@ export default function getNextConfig(
   }
 
   function addTurboRule(
-    rules: Record<string, TurbopackRuleConfigCollection>,
+    rules: Partial<Record<string, TurbopackRuleConfigCollection>>,
     glob: string,
     rule: TurbopackRuleConfigItem
   ) {

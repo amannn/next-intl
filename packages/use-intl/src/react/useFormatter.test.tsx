@@ -713,6 +713,30 @@ describe('list', () => {
     screen.getByText('apple, banana, and orange');
   });
 
+  it('returns the items of a set when formatting fails', () => {
+    const onError = vi.fn();
+
+    function Component() {
+      const format = useFormatter();
+      return (
+        <>
+          {format.list(new Set(['apple', 'banana']), {
+            type: 'invalid' as Intl.ListFormatType
+          })}
+        </>
+      );
+    }
+
+    const {container} = render(
+      <MockProvider onError={onError}>
+        <Component />
+      </MockProvider>
+    );
+
+    expect(onError.mock.calls[0][0].code).toBe(IntlErrorCode.FORMATTING_ERROR);
+    expect(container.textContent).toBe('apple,banana');
+  });
+
   it('accepts options', () => {
     renderList(['apple', 'banana', 'orange'], {type: 'disjunction'});
     screen.getByText('apple, banana, or orange');

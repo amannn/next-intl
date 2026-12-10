@@ -60,7 +60,7 @@ export default function GitHubStarsLinkButton() {
       }
     }
 
-    loadStars();
+    void loadStars();
 
     return () => {
       isMounted = false;

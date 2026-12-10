@@ -162,7 +162,7 @@ function compileTime(node: TimeElement): CompiledNode {
 }
 
 function compileDateTimeStyle(
-  style: DateElement['style'] | TimeElement['style']
+  style: DateElement['style']
 ): string | DateTimeStyleOptions | undefined {
   if (!style) {
     return undefined;

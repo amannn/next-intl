@@ -63,6 +63,7 @@ describe('getTranslations', () => {
     expect(
       t.rich('rich', {
         name: 'Example',
+        // oxlint-disable-next-line typescript/no-base-to-string, typescript/restrict-template-expressions -- Chunks are strings when rendering to a string
         link: (chunks) => `<a href="https://example.com">${chunks}</a>`
       })
     ).toBe('<a href="https://example.com">Example</a>');

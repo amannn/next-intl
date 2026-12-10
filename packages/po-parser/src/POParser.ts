@@ -37,21 +37,16 @@ export default class POParser {
   private static readonly FILE_COLUMN_SEPARATOR = ':';
   private static readonly META_SEPARATOR = ':';
   private static readonly FLAG_SEPARATOR = ', ';
-  private static readonly ESCAPE_LOOKUP: Record<string, string> = {
-    '\\': '\\',
-    '"': '"',
-    '\n': 'n',
-    '\r': 'r',
-    '\t': 't'
-  };
-  private static readonly UNESCAPE_LOOKUP: Record<string, string> =
-    Object.entries(POParser.ESCAPE_LOOKUP).reduce<Record<string, string>>(
-      (acc, [char, code]) => {
-        acc[code] = char;
-        return acc;
-      },
-      {}
-    );
+  private static readonly ESCAPE_LOOKUP = new Map([
+    ['\\', '\\'],
+    ['"', '"'],
+    ['\n', 'n'],
+    ['\r', 'r'],
+    ['\t', 't']
+  ]);
+  private static readonly UNESCAPE_LOOKUP = new Map(
+    Array.from(POParser.ESCAPE_LOOKUP, ([char, code]) => [code, char])
+  );
 
   public static parse(content: string): Catalog {
     const lines = POParser.splitLines(content);
@@ -129,18 +124,15 @@ export default class POParser {
         // Reference comments
         if (POParser.lineStartsWithPrefix(line, POParser.COMMENTS.REFERENCE)) {
           entry = POParser.ensureEntry(entry);
-          const [path = '', lineText] = line
+          const [path = '', lineText = ''] = line
             .substring(POParser.COMMENTS.REFERENCE.length)
             .trim()
             .split(POParser.FILE_COLUMN_SEPARATOR);
 
           let lineNumber: number | undefined;
-
-          if (lineText !== undefined) {
-            const parsedLine = parseInt(lineText);
-            if (!isNaN(parsedLine)) {
-              lineNumber = parsedLine;
-            }
+          const parsedLine = parseInt(lineText);
+          if (!isNaN(parsedLine)) {
+            lineNumber = parsedLine;
           }
 
           entry.references ??= [];
@@ -391,7 +383,7 @@ export default class POParser {
   private static escape(value: string): string {
     let result = '';
     for (const char of value) {
-      const mapped = POParser.ESCAPE_LOOKUP[char];
+      const mapped = POParser.ESCAPE_LOOKUP.get(char);
       result += mapped != null ? `\\${mapped}` : char;
     }
     return result;
@@ -403,7 +395,7 @@ export default class POParser {
       const char = value[i];
       if (char === '\\' && i + 1 < value.length) {
         const nextChar = value.charAt(i + 1);
-        const mapped = POParser.UNESCAPE_LOOKUP[nextChar];
+        const mapped = POParser.UNESCAPE_LOOKUP.get(nextChar);
         if (mapped != null) {
           result += mapped;
           i++;

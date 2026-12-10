@@ -59,7 +59,7 @@ export default function createMessagesDeclaration(
 
 function startWatching(messagesPath: string) {
   const watcher = watchFile(messagesPath, () => {
-    compileDeclaration(messagesPath, true);
+    void compileDeclaration(messagesPath, true);
   });
 
   process.on('exit', () => {

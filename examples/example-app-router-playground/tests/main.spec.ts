@@ -478,20 +478,20 @@ it('can navigate between sibling pages that share a parent layout', async ({
 
 it('prefixes routes as necessary with the router', async ({page}) => {
   await page.goto('/');
-  page.getByTestId('ClientRouter-link').click();
+  await page.getByTestId('ClientRouter-link').click();
   await expect(page).toHaveURL('/nested');
 
   await page.goto('/en');
-  page.getByTestId('ClientRouter-link').click();
+  await page.getByTestId('ClientRouter-link').click();
   await expect(page).toHaveURL('/nested');
 
   await page.goto('/de');
-  page.getByTestId('ClientRouter-link').click();
+  await page.getByTestId('ClientRouter-link').click();
   await expect(page).toHaveURL('/de/verschachtelt');
 });
 
 it('can set `now` and `timeZone` at runtime', async ({page}) => {
-  page.setExtraHTTPHeaders({
+  await page.setExtraHTTPHeaders({
     'x-now': '2020-01-01T00:00:00.000Z',
     'x-time-zone': 'Asia/Shanghai'
   });
@@ -591,7 +591,7 @@ it('can use rewrites to localize pathnames', async ({page}) => {
 });
 
 it('replaces invalid cookie locales', async ({page}) => {
-  page.setExtraHTTPHeaders({
+  await page.setExtraHTTPHeaders({
     cookie: 'NEXT_LOCALE=zh'
   });
   await page.goto('/');
@@ -814,11 +814,11 @@ describe('encoding of non-ASCII characters in URLs', () => {
 describe('server actions', () => {
   it('can use `getTranslations` in server actions', async ({page}) => {
     await page.goto('/actions');
-    page.getByPlaceholder('Enter a task').press('Enter');
+    await page.getByPlaceholder('Enter a task').press('Enter');
     await page.getByText('Please enter a task.').waitFor();
 
     await page.goto('/de/actions');
-    page.getByPlaceholder('Geben Sie eine Aufgabe ein').press('Enter');
+    await page.getByPlaceholder('Geben Sie eine Aufgabe ein').press('Enter');
     await page.getByText('Bitte geben sie eine Aufgabe ein.').waitFor();
   });
 });

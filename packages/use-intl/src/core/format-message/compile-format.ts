@@ -106,7 +106,8 @@ export default function formatMessage(
     Array.isArray(formattedMessage) ||
     typeof formattedMessage === 'string'
     ? formattedMessage
-    : String(formattedMessage);
+    : // oxlint-disable-next-line typescript/no-base-to-string -- Remaining values are primitives like numbers that tag functions return
+      String(formattedMessage);
 }
 
 // `t.raw` is supported
