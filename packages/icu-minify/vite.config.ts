@@ -11,5 +11,8 @@ export default defineConfig({
       compile: 'src/compile.ts',
       format: 'src/format.ts'
     }
-  })
+  }),
+  test: {
+    env: {TZ: 'Europe/Berlin'}
+  }
 });

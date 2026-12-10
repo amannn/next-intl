@@ -1,4 +1,4 @@
-import {describe, expect, it} from 'vitest';
+import {describe, expect, it} from 'vite-plus/test';
 import compile from '../src/compile.ts';
 import format, {type FormatOptions, type FormatValues} from '../src/format.ts';
 import type {CompiledMessage} from '../src/types.ts';
