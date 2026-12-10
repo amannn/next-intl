@@ -1,6 +1,6 @@
 import {fireEvent, render, screen} from '@testing-library/react';
 import {memo, useState} from 'react';
-import {expect, it, vi} from 'vitest';
+import {expect, it, vi} from 'vite-plus/test';
 import IntlProvider from './IntlProvider.tsx';
 import useNow from './useNow.ts';
 import useTranslations from './useTranslations.ts';

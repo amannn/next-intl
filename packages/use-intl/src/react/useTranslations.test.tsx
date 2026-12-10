@@ -2,7 +2,7 @@ import {render, renderHook, screen} from '@testing-library/react';
 import {parseISO} from 'date-fns';
 import {IntlMessageFormat} from 'intl-messageformat';
 import type {ComponentProps, PropsWithChildren, ReactNode} from 'react';
-import {describe, expect, it, vi} from 'vitest';
+import {describe, expect, it, vi} from 'vite-plus/test';
 import {
   type Formats,
   type IntlError,

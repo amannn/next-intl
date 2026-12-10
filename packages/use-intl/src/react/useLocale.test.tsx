@@ -1,5 +1,5 @@
 import {render, screen} from '@testing-library/react';
-import {it} from 'vitest';
+import {it} from 'vite-plus/test';
 import IntlProvider from './IntlProvider.tsx';
 import useLocale from './useLocale.ts';
 

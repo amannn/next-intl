@@ -1,7 +1,7 @@
 import compile from '@eloqnt/icu-minify/compile';
 import {IntlMessageFormat} from 'intl-messageformat';
 import {isValidElement, type ReactElement} from 'react';
-import {describe, expect, it, vi} from 'vitest';
+import {describe, expect, it, vi} from 'vite-plus/test';
 import convertFormatsToIntlMessageFormat from './convertFormatsToIntlMessageFormat.ts';
 import createTranslator from './createTranslator.ts';
 import type IntlError from './IntlError.ts';

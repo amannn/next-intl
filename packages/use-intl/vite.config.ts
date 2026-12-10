@@ -1,3 +1,4 @@
+import {fileURLToPath} from 'url';
 import {getPackageLintConfig, getPackConfigs} from 'tools';
 import {defineConfig} from 'vite-plus';
 
@@ -23,5 +24,16 @@ export default defineConfig({
       // external explicitly instead of relying on the fallback warning.
       neverBundle: ['use-intl/format-message']
     }
-  })
+  }),
+  test: {
+    environment: 'jsdom',
+    setupFiles: './test/setup.ts',
+    env: {TZ: 'Europe/Berlin'},
+    alias: {
+      // Use real source file for `use-intl/format-message`
+      'use-intl/format-message': fileURLToPath(
+        new URL('src/core/format-message/compile-format.ts', import.meta.url)
+      )
+    }
+  }
 });
