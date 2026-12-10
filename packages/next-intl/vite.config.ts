@@ -1,4 +1,4 @@
-import {getPackageLintConfig, getPackConfigs} from 'tools';
+import {getPackConfigs, getPackageLintConfig} from 'tools';
 import {defineConfig} from 'vite-plus';
 
 const entry = {

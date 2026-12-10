@@ -1,4 +1,4 @@
-import {resolve, dirname} from 'path';
+import {dirname, resolve} from 'path';
 import {fileURLToPath} from 'url';
 import {defineConfig} from 'vitest/config';
 
