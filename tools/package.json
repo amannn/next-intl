@@ -6,7 +6,7 @@
   "description": "Shared tools for the repo",
   "main": "src/index.ts",
   "scripts": {
-    "lint": "vp lint"
+    "lint": "vp lint && vp fmt --check"
   },
   "keywords": [],
   "author": "Jan Amann",

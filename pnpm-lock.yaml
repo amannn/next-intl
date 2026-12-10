@@ -266,9 +266,6 @@ importers:
       next-validate-link:
         specifier: ^1.6.7
         version: 1.6.7(@types/mdast@4.0.4)(@types/unist@3.0.3)(supports-color@8.1.1)
-      prettier:
-        specifier: ^3.10.1
-        version: 3.10.1
       typescript:
         specifier: ^6.0.0
         version: 6.0.2
@@ -306,9 +303,6 @@ importers:
       '@types/react-dom':
         specifier: ^19.3.0
         version: 19.3.0(@types/react@19.3.0)
-      prettier:
-        specifier: ^3.10.1
-        version: 3.10.1
       typescript:
         specifier: ^6.0.3
         version: 6.0.3
@@ -349,9 +343,6 @@ importers:
       postcss:
         specifier: ^8.5.33
         version: 8.5.34
-      prettier:
-        specifier: ^3.10.1
-        version: 3.10.1
       typescript:
         specifier: ^6.0.3
         version: 6.0.3
@@ -389,9 +380,6 @@ importers:
       '@types/react-dom':
         specifier: ^19.3.0
         version: 19.3.0(@types/react@19.3.0)
-      prettier:
-        specifier: ^3.10.1
-        version: 3.10.1
       typescript:
         specifier: ^6.0.3
         version: 6.0.3
@@ -426,9 +414,6 @@ importers:
       e2e-utils:
         specifier: workspace:*
         version: link:../utils
-      prettier:
-        specifier: ^3.10.1
-        version: 3.10.1
       typescript:
         specifier: ^6.0.3
         version: 6.0.3
@@ -463,9 +448,6 @@ importers:
       e2e-utils:
         specifier: workspace:*
         version: link:../utils
-      prettier:
-        specifier: ^3.10.1
-        version: 3.10.1
       typescript:
         specifier: ^6.0.3
         version: 6.0.3
@@ -488,9 +470,6 @@ importers:
       next-intl:
         specifier: workspace:*
         version: link:../../packages/next-intl
-      prettier:
-        specifier: ^3.10.1
-        version: 3.10.1
       typescript:
         specifier: ^6.0.3
         version: 6.0.3
@@ -565,9 +544,6 @@ importers:
       jest-environment-jsdom:
         specifier: ^29.7.0
         version: 29.7.0(supports-color@8.1.1)
-      prettier:
-        specifier: ^3.10.1
-        version: 3.10.1
       tailwindcss:
         specifier: ^4.3.5
         version: 4.3.5
@@ -605,9 +581,6 @@ importers:
       '@vitejs/plugin-react':
         specifier: ^6.3.0
         version: 6.3.0(vite@8.4.1(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
-      prettier:
-        specifier: ^3.10.1
-        version: 3.10.1
       typescript:
         specifier: ^6.0.3
         version: 6.0.3
@@ -645,9 +618,6 @@ importers:
       '@types/react':
         specifier: ^19.3.0
         version: 19.3.0
-      prettier:
-        specifier: ^3.10.1
-        version: 3.10.1
       typescript:
         specifier: ^6.0.3
         version: 6.0.3
@@ -736,9 +706,6 @@ importers:
       jest-environment-jsdom:
         specifier: ^29.7.0
         version: 29.7.0(supports-color@8.1.1)
-      prettier:
-        specifier: ^3.10.1
-        version: 3.10.1
       sharp:
         specifier: ^0.35.5
         version: 0.35.6(@types/node@20.19.43)
@@ -776,9 +743,6 @@ importers:
       '@types/react-dom':
         specifier: ^19.3.0
         version: 19.3.0(@types/react@19.3.0)
-      prettier:
-        specifier: ^3.10.1
-        version: 3.10.1
       typescript:
         specifier: ^6.0.3
         version: 6.0.3
@@ -813,9 +777,6 @@ importers:
       '@types/react':
         specifier: ^19.3.0
         version: 19.3.0
-      prettier:
-        specifier: ^3.10.1
-        version: 3.10.1
       typescript:
         specifier: ^6.0.3
         version: 6.0.3
@@ -838,9 +799,9 @@ importers:
         specifier: ^17.0.0
         version: 17.0.2(react@17.0.2)
     devDependencies:
-      prettier:
-        specifier: ^3.10.1
-        version: 3.10.1
+      vite-plus:
+        specifier: ^1.9.0
+        version: 1.9.0(@arethetypeswrong/core@0.18.5)(@edge-runtime/vm@5.0.0)(@opentelemetry/api@1.9.0)(@types/node@22.20.5)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.2)(jiti@2.7.0)(jsdom@20.0.3(supports-color@8.1.1))(playwright@1.65.1)(publint@0.3.25)(terser@5.51.4)(typescript@6.0.3)(vite@8.4.1(@types/node@22.20.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vitest@5.1.2)(yaml@2.9.1)
 
   examples/example-use-intl:
     dependencies:
@@ -862,16 +823,16 @@ importers:
         version: 19.3.0(@types/react@19.3.0)
       '@vitejs/plugin-react':
         specifier: ^6.3.0
-        version: 6.3.0(vite@8.4.1(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
-      prettier:
-        specifier: ^3.10.1
-        version: 3.10.1
+        version: 6.3.0(vite@8.4.1(@types/node@22.20.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
       typescript:
         specifier: ^6.0.3
         version: 6.0.3
       vite:
         specifier: ^8.3.8
-        version: 8.4.1(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)
+        version: 8.4.1(@types/node@22.20.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)
+      vite-plus:
+        specifier: ^1.9.0
+        version: 1.9.0(@arethetypeswrong/core@0.18.5)(@edge-runtime/vm@5.0.0)(@opentelemetry/api@1.9.0)(@types/node@22.20.5)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.2)(jiti@2.7.0)(jsdom@20.0.3(supports-color@8.1.1))(playwright@1.65.1)(publint@0.3.25)(terser@5.51.4)(typescript@6.0.3)(vite@8.4.1(@types/node@22.20.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vitest@5.1.2)(yaml@2.9.1)
 
   packages/config:
     devDependencies:
@@ -881,9 +842,6 @@ importers:
       '@types/node':
         specifier: ^22.0.0
         version: 22.20.5
-      prettier:
-        specifier: ^3.10.1
-        version: 3.10.1
       publint:
         specifier: ^0.3.25
         version: 0.3.25
@@ -915,9 +873,6 @@ importers:
       '@types/node':
         specifier: ^22.0.0
         version: 22.20.5
-      prettier:
-        specifier: ^3.10.1
-        version: 3.10.1
       publint:
         specifier: ^0.3.25
         version: 0.3.25
@@ -943,9 +898,6 @@ importers:
       '@types/node':
         specifier: ^22.0.0
         version: 22.20.5
-      prettier:
-        specifier: ^3.10.1
-        version: 3.10.1
       publint:
         specifier: ^0.3.25
         version: 0.3.25
@@ -974,9 +926,6 @@ importers:
       '@types/node':
         specifier: ^22.0.0
         version: 22.20.5
-      prettier:
-        specifier: ^3.10.1
-        version: 3.10.1
       publint:
         specifier: ^0.3.25
         version: 0.3.25
@@ -1005,9 +954,6 @@ importers:
       '@types/node':
         specifier: ^20.19.43
         version: 20.19.43
-      prettier:
-        specifier: ^3.10.1
-        version: 3.10.1
       publint:
         specifier: ^0.3.25
         version: 0.3.25
@@ -1045,9 +991,6 @@ importers:
       '@types/node':
         specifier: ^22.0.0
         version: 22.20.5
-      prettier:
-        specifier: ^3.10.1
-        version: 3.10.1
       publint:
         specifier: ^0.3.25
         version: 0.3.25
@@ -1136,9 +1079,6 @@ importers:
       path-to-regexp:
         specifier: ^6.3.0
         version: 6.3.0
-      prettier:
-        specifier: ^3.10.1
-        version: 3.10.1
       publint:
         specifier: ^0.3.25
         version: 0.3.25
@@ -1172,9 +1112,6 @@ importers:
       '@types/node':
         specifier: ^22.0.0
         version: 22.20.5
-      prettier:
-        specifier: ^3.10.1
-        version: 3.10.1
       publint:
         specifier: ^0.3.25
         version: 0.3.25
@@ -1226,9 +1163,6 @@ importers:
       date-fns:
         specifier: ^4.4.0
         version: 4.4.0
-      prettier:
-        specifier: ^3.10.1
-        version: 3.10.1
       publint:
         specifier: ^0.3.25
         version: 0.3.25
@@ -13934,6 +13868,11 @@ snapshots:
       '@rolldown/pluginutils': 1.1.1
       vite: 8.4.1(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)
 
+  '@vitejs/plugin-react@6.3.0(vite@8.4.1(@types/node@22.20.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))':
+    dependencies:
+      '@rolldown/pluginutils': 1.1.1
+      vite: 8.4.1(@types/node@22.20.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)
+
   '@vitest/browser-preview@5.1.0(vite@8.4.1(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vitest@5.1.0)':
     dependencies:
       '@testing-library/dom': 10.4.2
@@ -18818,7 +18757,8 @@ snapshots:
 
   powershell-utils@0.2.1: {}
 
-  prettier@3.10.1: {}
+  prettier@3.10.1:
+    optional: true
 
   pretty-error@4.0.0:
     dependencies:

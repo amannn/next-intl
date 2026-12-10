@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "lint": "vp lint && prettier src --check && eloqnt lint",
+    "lint": "vp lint && vp fmt --check && eloqnt lint",
     "test": "pnpm run test:playwright && pnpm run test:jest",
     "test:playwright": "playwright test",
     "test:jest": "jest",
@@ -29,15 +29,9 @@
     "@types/react": "^19.3.0",
     "jest": "^29.7.0",
     "jest-environment-jsdom": "^29.7.0",
-    "prettier": "^3.10.1",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
     "vite-plus": "^1.9.0"
-  },
-  "prettier": {
-    "singleQuote": true,
-    "bracketSpacing": false,
-    "trailingComma": "none"
   },
   "engines": {
     "node": ">=22.18.0"

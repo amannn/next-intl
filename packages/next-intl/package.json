@@ -19,8 +19,7 @@
   "scripts": {
     "build": "vp pack",
     "test": "TZ=Europe/Berlin vitest",
-    "lint": "vp lint && pnpm run lint:prettier",
-    "lint:prettier": "prettier src --check",
+    "lint": "vp lint && vp fmt --check",
     "prepublishOnly": "turbo build && cp ../../README.md .",
     "postpublish": "git checkout . && rm ./README.md",
     "size": "size-limit"
@@ -158,7 +157,6 @@
     "@types/webpack": "^5.28.5",
     "next": "^16.5.0",
     "path-to-regexp": "^6.3.0",
-    "prettier": "^3.10.1",
     "publint": "^0.3.25",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
-    "lint": "vp lint && prettier src --check",
+    "lint": "vp lint && vp fmt --check",
     "build": "next build",
     "start": "next start",
     "test": "echo 'No tests yet'"
@@ -18,14 +18,8 @@
   "devDependencies": {
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
-    "prettier": "^3.10.1",
     "typescript": "^6.0.3",
     "vite-plus": "^1.9.0"
-  },
-  "prettier": {
-    "singleQuote": true,
-    "bracketSpacing": false,
-    "trailingComma": "none"
   },
   "engines": {
     "node": ">=22.18.0"

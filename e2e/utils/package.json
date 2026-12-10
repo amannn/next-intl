@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "lint": "vp lint"
+    "lint": "vp lint && vp fmt --check"
   },
   "exports": {
     "./temp-files": "./src/temp-files.ts",

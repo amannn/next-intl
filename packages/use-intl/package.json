@@ -19,8 +19,7 @@
   "scripts": {
     "build": "vp pack",
     "test": "TZ=Europe/Berlin vitest",
-    "lint": "vp lint && pnpm run lint:prettier",
-    "lint:prettier": "prettier src --check",
+    "lint": "vp lint && vp fmt --check",
     "prepublishOnly": "turbo build",
     "size": "size-limit"
   },
@@ -95,7 +94,6 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "date-fns": "^4.4.0",
-    "prettier": "^3.10.1",
     "publint": "^0.3.25",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

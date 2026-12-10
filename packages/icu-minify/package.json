@@ -22,8 +22,7 @@
   "scripts": {
     "build": "vp pack",
     "test": "TZ=Europe/Berlin vitest",
-    "lint": "vp lint && pnpm run lint:prettier",
-    "lint:prettier": "prettier src --check",
+    "lint": "vp lint && vp fmt --check",
     "prepublishOnly": "turbo build",
     "size": "size-limit"
   },
@@ -60,7 +59,6 @@
     "@arethetypeswrong/core": "^0.18.5",
     "@size-limit/preset-small-lib": "^11.2.0",
     "@types/node": "^20.19.43",
-    "prettier": "^3.10.1",
     "publint": "^0.3.25",
     "size-limit": "^11.2.0",
     "tools": "workspace:^",

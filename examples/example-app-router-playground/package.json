@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "lint": "vp lint && prettier src --check",
+    "lint": "vp lint && vp fmt --check",
     "test": "pnpm test:jest && node runPlaywright.mjs",
     "test:playwright": "node runPlaywright.mjs",
     "test:jest": "jest",
@@ -40,17 +40,11 @@
     "css-loader": "^6.11.0",
     "jest": "^29.7.0",
     "jest-environment-jsdom": "^29.7.0",
-    "prettier": "^3.10.1",
     "sharp": "^0.35.5",
     "storybook": "^8.6.4",
     "storybook-next-intl": "^1.2.6",
     "typescript": "^6.0.3",
     "vite-plus": "^1.9.0"
-  },
-  "prettier": {
-    "singleQuote": true,
-    "bracketSpacing": false,
-    "trailingComma": "none"
   },
   "engines": {
     "node": ">=22.18.0"
