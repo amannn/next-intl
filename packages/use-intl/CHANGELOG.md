@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 4.16.2
+
+### Patch Changes
+
+- Fix the fallback of `format.list` for iterables other than arrays: if formatting fails, e.g. for a `Set`, the items are now joined with commas like for arrays instead of being returned as `[object Set]`. ([#2594](https://github.com/amannn/next-intl/pull/2594), [`0ca385a`](https://github.com/amannn/next-intl/commit/0ca385afb73f01a4cefb63832492a5340137be51), [@amannn](https://github.com/amannn))
+
 ## 4.16.1
 
 ### Patch Changes
