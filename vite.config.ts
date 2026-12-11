@@ -20,6 +20,7 @@ export default defineConfig({
       '**/.next/**',
       '**/next-env.d.ts',
       'packages/swc-plugin-extractor/tests/fixture/**',
+
       // Entry points for `moduleResolution: 'node'`
       'packages/icu-minify/*.d.ts',
       'packages/next-intl/*.d.ts',
@@ -37,12 +38,13 @@ export default defineConfig({
       // Not in Oxlint's default category
       'react/rules-of-hooks': 'error',
       'eslint/no-console': ['error', {allow: ['warn', 'error']}],
-      // Oxfmt sorts the import declarations, this sorts the names inside them
-      'eslint/sort-imports': ['error', {ignoreDeclarationSort: true, ignoreCase: true}],
       'typescript/no-unnecessary-condition': [
         'error',
         {allowConstantLoopConditions: 'only-allowed-literals'}
       ],
+
+      // Oxfmt sorts the import declarations, this sorts the names inside them
+      'eslint/sort-imports': ['error', {ignoreDeclarationSort: true, ignoreCase: true}],
 
       // False positives for destructured callbacks typed with method syntax
       'typescript/unbound-method': 'off'
@@ -60,9 +62,11 @@ export default defineConfig({
           // Relative imports point to the `.ts` source file, `vp pack` writes
           // the published import paths
           'import/extensions': ['error', 'ignorePackages', {js: 'never', checkTypeImports: true}],
+
           // `.tsx` only for files with JSX, so framework-agnostic code stays
           // recognizable
           'react/jsx-filename-extension': ['error', {allow: 'as-needed', extensions: ['.tsx']}],
+
           // Type-only imports and exports have to be marked as such, so that
           // bundlers can drop them without leaving side-effect imports behind
           'typescript/consistent-type-imports': 'error',
@@ -73,6 +77,7 @@ export default defineConfig({
       },
       {
         files: ['packages/use-intl/**'],
+
         // Off until the existing classes declare their member accessibility
         rules: {'typescript/explicit-member-accessibility': 'off'}
       },
