@@ -4,8 +4,8 @@
   "type": "module",
   "scripts": {
     "build": "next build",
+    "typegen": "next typegen",
     "dev": "next dev",
-    "lint": "vp lint && vp fmt --check",
     "start": "next start"
   },
   "dependencies": {

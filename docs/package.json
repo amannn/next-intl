@@ -3,9 +3,10 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "lint": "vp lint && vp fmt --check && node lintLinks.mjs",
+    "lint": "node lintLinks.mjs",
     "test": "echo 'No tests yet'",
     "build": "next build && next-sitemap && node scripts/generate-rss.mjs",
+    "typegen": "next typegen",
     "start": "next start"
   },
   "dependencies": {

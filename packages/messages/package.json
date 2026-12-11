@@ -32,7 +32,6 @@
   },
   "scripts": {
     "build": "vp pack",
-    "lint": "vp lint && vp fmt --check",
     "prepublishOnly": "turbo build",
     "test": "vp test"
   },

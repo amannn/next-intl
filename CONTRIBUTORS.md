@@ -49,17 +49,17 @@ In either case, you can focus individual tests during development via `it.only`.
 
 ### Linting & formatting
 
-This project uses [Oxlint](https://oxc.rs/docs/guide/usage/linter) (via `vp lint`) for detecting issues in code, as well as [Oxfmt](https://oxc.rs/docs/guide/usage/formatter) (via `vp fmt`) for formatting. Packages configure linting in their `vite.config.ts`, everything else uses the root `vite.config.ts`, which also holds the formatting config for the whole repository.
+This project uses [Oxlint](https://oxc.rs/docs/guide/usage/linter) (via `vp lint`) for detecting issues in code, as well as [Oxfmt](https://oxc.rs/docs/guide/usage/formatter) (via `vp fmt`) for formatting. Both are configured once for the whole repository in the root `vite.config.ts`, with `overrides` for rules that only apply to some paths (e.g. `packages/**`).
 
-It's recommended to use an editor integration for both, so that autofixable issues are automatically resolved. For editor plugins to work correctly, you should open individual packages you work on as the workspace root (e.g. `next-intl/packages/next-intl` instead of `next-intl`).
+It's recommended to use an editor integration for both, so that autofixable issues are automatically resolved.
 
-Alternatively, you can run both via the command line:
+Alternatively, you can lint, format and type-check the whole repository via the command line:
 
 ```sh
-cd packages/next-intl
-pnpm vp lint --fix
-pnpm vp fmt
+pnpm check --fix
 ```
+
+This builds the packages and generates the Next.js route types first, since type-checking depends on them.
 
 ### Pull requests
 

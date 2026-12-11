@@ -8,9 +8,6 @@
   "author": "Jan Amann",
   "type": "module",
   "main": "src/index.ts",
-  "scripts": {
-    "lint": "vp lint && vp fmt --check"
-  },
   "devDependencies": {
     "@types/node": "^22.0.0",
     "vite-plus": "^1.9.0"
