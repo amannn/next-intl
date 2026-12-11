@@ -1,14 +1,8 @@
 import {fileURLToPath} from 'url';
-import {getPackageLintConfig, getPackConfigs} from 'tools';
+import {getPackConfigs} from 'tools';
 import {defineConfig} from 'vite-plus';
 
 export default defineConfig({
-  lint: getPackageLintConfig({
-    // Entry points for `moduleResolution: 'node'`
-    ignorePatterns: ['/*.d.ts', '/format-message/*.d.ts'],
-    // Off until the existing classes declare their member accessibility
-    rules: {'typescript/explicit-member-accessibility': 'off'}
-  }),
   pack: getPackConfigs({
     entry: {
       index: 'src/index.ts',

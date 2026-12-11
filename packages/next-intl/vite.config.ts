@@ -1,5 +1,5 @@
 import {fileURLToPath} from 'url';
-import {getPackageLintConfig, getPackConfigs} from 'tools';
+import {getPackConfigs} from 'tools';
 import {defineConfig} from 'vite-plus';
 
 const entry = {
@@ -60,27 +60,6 @@ export default defineConfig({
       '@eloqnt/messages/_internal-codec': resolveSource('../messages/src/_internal-codec.ts')
     }
   },
-  lint: getPackageLintConfig({
-    // Entry points for `moduleResolution: 'node'`
-    ignorePatterns: ['/*.d.ts', '/extractor/*.d.ts'],
-    rules: {
-      'no-restricted-imports': [
-        'error',
-        {
-          paths: [
-            {
-              // Because:
-              // - Avoid hardcoding the `locale` param
-              // - Consumers should use next/root-params instead
-              // - Avoid issues with `dynamicIO`
-              name: 'next/navigation.js',
-              importNames: ['useParams']
-            }
-          ]
-        }
-      ]
-    }
-  }),
   pack: [
     ...getPackConfigs({
       entry,
