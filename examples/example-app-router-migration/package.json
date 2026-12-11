@@ -18,7 +18,7 @@
     "@types/lodash": "^4.17.27",
     "@types/node": "^20.19.43",
     "@types/react": "^19.3.0",
-    "typescript": "^6.0.3",
+    "typescript": "^7.0.2",
     "vite-plus": "^1.9.0"
   },
   "engines": {
