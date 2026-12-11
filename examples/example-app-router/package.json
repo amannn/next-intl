@@ -3,11 +3,12 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "lint": "vp lint && vp fmt --check && eloqnt lint",
+    "lint": "eloqnt lint",
     "test": "pnpm run test:playwright && pnpm run test:jest",
     "test:playwright": "playwright test",
     "test:jest": "jest",
     "build": "next build",
+    "typegen": "next typegen",
     "start": "next start"
   },
   "dependencies": {

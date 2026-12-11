@@ -3,7 +3,6 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "lint": "vp fmt --check",
     "build": "next build",
     "start": "next start"
   },

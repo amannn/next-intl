@@ -6,9 +6,6 @@
     "./temp-files": "./src/temp-files.ts",
     "./playwright-dev-port": "./src/playwright-dev-port.ts"
   },
-  "scripts": {
-    "lint": "vp lint && vp fmt --check"
-  },
   "dependencies": {
     "get-port": "^7.2.0"
   },

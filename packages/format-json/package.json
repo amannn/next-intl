@@ -29,7 +29,6 @@
   "scripts": {
     "build": "vp pack",
     "test": "vp test",
-    "lint": "vp lint && vp fmt --check",
     "prepublishOnly": "turbo build"
   },
   "dependencies": {

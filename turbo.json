@@ -29,6 +29,10 @@
       "dependsOn": ["@eloqnt/messages#build", "@eloqnt/swc-plugin-extractor#build"],
       "outputs": ["dist/**"]
     },
+    "typegen": {
+      "dependsOn": ["^build"],
+      "outputs": [".next/types/**"]
+    },
     "lint": {
       "dependsOn": ["^build", "build"]
     },

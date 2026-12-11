@@ -3,9 +3,9 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "lint": "vp lint && vp fmt --check",
     "test": "echo 'No tests yet'",
     "build": "next build",
+    "typegen": "next typegen",
     "start": "next start"
   },
   "dependencies": {

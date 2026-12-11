@@ -3,11 +3,11 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "lint": "vp lint && vp fmt --check",
     "test": "pnpm test:jest && node runPlaywright.mjs",
     "test:playwright": "node runPlaywright.mjs",
     "test:jest": "jest",
     "build": "next build",
+    "typegen": "next typegen",
     "start": "next start",
     "storybook": "storybook dev -p 6006"
   },

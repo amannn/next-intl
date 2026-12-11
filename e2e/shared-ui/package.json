@@ -7,8 +7,7 @@
     "./messages/*": "./messages/*"
   },
   "scripts": {
-    "build": "node extractMessages.mjs",
-    "lint": "vp lint && vp fmt --check"
+    "build": "node extractMessages.mjs"
   },
   "devDependencies": {
     "@types/react": "^19.3.0",

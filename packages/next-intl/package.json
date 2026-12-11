@@ -115,7 +115,6 @@
   "scripts": {
     "build": "vp pack",
     "test": "vp test",
-    "lint": "vp lint && vp fmt --check",
     "prepublishOnly": "turbo build && cp ../../README.md .",
     "postpublish": "git checkout . && rm ./README.md",
     "size": "size-limit"
