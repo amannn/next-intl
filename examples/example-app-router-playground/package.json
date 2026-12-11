@@ -43,7 +43,7 @@
     "sharp": "^0.35.5",
     "storybook": "^8.6.4",
     "storybook-next-intl": "^1.2.6",
-    "typescript": "^6.0.3",
+    "typescript": "^7.0.2",
     "vite-plus": "^1.9.0"
   },
   "engines": {
