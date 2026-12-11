@@ -56,9 +56,10 @@ It's recommended to use an editor integration for both, so that autofixable issu
 Alternatively, you can lint, format and type-check the whole repository via the command line:
 
 ```sh
-pnpm lint     # Builds packages and generates Next.js route types first
-pnpm vp check --fix
+pnpm check --fix
 ```
+
+This builds the packages and generates the Next.js route types first, since type-checking depends on them.
 
 ### Pull requests
 
