@@ -16,7 +16,7 @@ export default function getPackConfigs({entry, ...rest}: PackUserConfig): Array<
       target: 'es2022',
       define: {'process.env.NODE_ENV': JSON.stringify(env)},
       minify: isProduction,
-      dts: isProduction,
+      ...(!isProduction && {dts: false}),
       // `vp pack` runs these once per package after all of its configs are
       // built, so enabling them here also covers e.g. next-intl's CJS build
       publint: isProduction && {strict: true},

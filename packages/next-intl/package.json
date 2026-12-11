@@ -152,7 +152,6 @@
     "react-dom": "^19.3.1",
     "size-limit": "^11.2.0",
     "tools": "workspace:^",
-    "typescript": "^6.0.3",
     "vite-plus": "^1.9.0"
   },
   "peerDependencies": {
