@@ -46,7 +46,6 @@
     "@types/node": "^22.0.0",
     "publint": "^0.3.25",
     "tools": "workspace:^",
-    "typescript": "^6.0.3",
     "vite-plus": "^1.9.0"
   }
 }
