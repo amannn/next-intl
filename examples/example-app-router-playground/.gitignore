@@ -6,3 +6,4 @@ tsconfig.tsbuildinfo
 storybook-static
 test-results
 messages/*.d.json.ts
+next-env.d.ts

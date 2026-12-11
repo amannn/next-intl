@@ -31,7 +31,7 @@
     },
     "typegen": {
       "dependsOn": ["^build"],
-      "outputs": [".next/types/**", "messages/*.d.json.ts"]
+      "outputs": [".next/types/**", "next-env.d.ts", "messages/*.d.json.ts"]
     },
     "lint": {
       "dependsOn": ["^build", "build"]
