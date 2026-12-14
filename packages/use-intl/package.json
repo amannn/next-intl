@@ -84,6 +84,7 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "date-fns": "^4.4.0",
+    "jsdom": "^31.2.0",
     "publint": "^0.3.25",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
