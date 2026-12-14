@@ -18,6 +18,7 @@
   },
   "packageManager": "pnpm@12.21.0",
   "sherif": {
+    "failOnWarnings": true,
     "ignorePackage": [
       "./docs",
       "./examples/example-pages-router-legacy"
