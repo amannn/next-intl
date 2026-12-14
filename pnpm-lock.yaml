@@ -982,18 +982,9 @@ importers:
 
   packages/next-intl:
     dependencies:
-      '@eloqnt/config':
-        specifier: workspace:~
-        version: link:../config
       '@eloqnt/extractor':
         specifier: workspace:~
         version: link:../extractor
-      '@eloqnt/format-json':
-        specifier: workspace:~
-        version: link:../format-json
-      '@eloqnt/format-po':
-        specifier: workspace:~
-        version: link:../format-po
       '@eloqnt/icu-minify':
         specifier: workspace:^
         version: link:../icu-minify
@@ -1025,6 +1016,12 @@ importers:
       '@edge-runtime/vm':
         specifier: ^5.0.0
         version: 5.0.0
+      '@eloqnt/config':
+        specifier: workspace:~
+        version: link:../config
+      '@eloqnt/format-po':
+        specifier: workspace:~
+        version: link:../format-po
       '@eloqnt/po-parser':
         specifier: workspace:~
         version: link:../po-parser

@@ -151,7 +151,7 @@ function receiveLocaleCookie(
 
 export type InitializedLocaleCookieConfig = false | LocaleCookieConfig;
 
-export type LocaleCookieConfig = Omit<CookieAttributes, 'name' | 'maxAge' | 'sameSite'> &
+type LocaleCookieConfig = Omit<CookieAttributes, 'name' | 'maxAge' | 'sameSite'> &
   Required<Pick<CookieAttributes, 'name' | 'sameSite'>>;
 
 function receiveLocalePrefixConfig<

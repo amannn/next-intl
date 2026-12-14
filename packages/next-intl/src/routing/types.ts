@@ -6,9 +6,7 @@ export type LocalePrefixMode = 'always' | 'as-needed' | 'never';
 
 type Pathname = string;
 
-export type LocalePrefixes<AppLocales extends Locales> = Partial<
-  Record<AppLocales[number], Pathname>
->;
+type LocalePrefixes<AppLocales extends Locales> = Partial<Record<AppLocales[number], Pathname>>;
 
 export type LocalePrefixConfigVerbose<
   AppLocales extends Locales,

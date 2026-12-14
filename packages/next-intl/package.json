@@ -120,10 +120,7 @@
     "size": "size-limit"
   },
   "dependencies": {
-    "@eloqnt/config": "workspace:~",
     "@eloqnt/extractor": "workspace:~",
-    "@eloqnt/format-json": "workspace:~",
-    "@eloqnt/format-po": "workspace:~",
     "@eloqnt/icu-minify": "workspace:^",
     "@eloqnt/messages": "workspace:~",
     "@eloqnt/swc-plugin-extractor": "workspace:*",
@@ -136,6 +133,8 @@
   "devDependencies": {
     "@arethetypeswrong/core": "^0.18.5",
     "@edge-runtime/vm": "^5.0.0",
+    "@eloqnt/config": "workspace:~",
+    "@eloqnt/format-po": "workspace:~",
     "@eloqnt/po-parser": "workspace:~",
     "@size-limit/preset-small-lib": "^11.2.0",
     "@testing-library/react": "^16.3.3",

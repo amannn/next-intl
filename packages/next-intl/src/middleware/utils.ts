@@ -17,10 +17,6 @@ import {
   prefixPathname
 } from '../shared/utils.ts';
 
-export function getFirstPathnameSegment(pathname: string) {
-  return pathname.split('/')[1];
-}
-
 export function getInternalTemplate<
   AppLocales extends Locales,
   AppPathnames extends Pathnames<AppLocales>
@@ -124,10 +120,6 @@ export function getNormalizedPathname<
   }
 
   return result;
-}
-
-export function findCaseInsensitiveString(candidate: string, strings: Array<string>) {
-  return strings.find((cur) => cur.toLowerCase() === candidate.toLowerCase());
 }
 
 export function getLocalePrefixes<

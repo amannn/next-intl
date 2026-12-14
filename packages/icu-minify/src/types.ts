@@ -19,35 +19,35 @@ export type PluralOptions = Record<string, CompiledNode>;
 export type SelectOptions = Record<string, CompiledNode>;
 
 // Plain text literal
-export type CompiledPlainTextNode = string;
+type CompiledPlainTextNode = string;
 
 // Simple argument reference: ["name"]
-export type CompiledSimpleArgNode = [string];
+type CompiledSimpleArgNode = [string];
 
 // Pound sign (#) - represents the number in plural contexts
-export type CompiledPoundNode = typeof TYPE_POUND;
+type CompiledPoundNode = typeof TYPE_POUND;
 
 // Select: ["name", TYPE_SELECT, {options}]
-export type CompiledSelectNode = [string, typeof TYPE_SELECT, SelectOptions];
+type CompiledSelectNode = [string, typeof TYPE_SELECT, SelectOptions];
 
 // Plural: ["name", TYPE_PLURAL, {options}]
-export type CompiledPluralNode = [string, typeof TYPE_PLURAL, PluralOptions];
+type CompiledPluralNode = [string, typeof TYPE_PLURAL, PluralOptions];
 
 // Select ordinal: ["name", TYPE_SELECTORDINAL, {options}]
-export type CompiledSelectOrdinalNode = [string, typeof TYPE_SELECTORDINAL, PluralOptions];
+type CompiledSelectOrdinalNode = [string, typeof TYPE_SELECTORDINAL, PluralOptions];
 
 // Number format: ["name", TYPE_NUMBER, style?]
-export type CompiledNumberNode = [string, typeof TYPE_NUMBER, NumberStyle?];
+type CompiledNumberNode = [string, typeof TYPE_NUMBER, NumberStyle?];
 
 // Date format: ["name", TYPE_DATE, style?]
-export type CompiledDateNode = [string, typeof TYPE_DATE, DateTimeStyle?];
+type CompiledDateNode = [string, typeof TYPE_DATE, DateTimeStyle?];
 
 // Time format: ["name", TYPE_TIME, style?]
-export type CompiledTimeNode = [string, typeof TYPE_TIME, DateTimeStyle?];
+type CompiledTimeNode = [string, typeof TYPE_TIME, DateTimeStyle?];
 
 // Tags have no type constant - detected at runtime by
 // format: ["tagName", child1, child2, ...]
-export type CompiledTagNode = [string, unknown, ...Array<unknown>];
+type CompiledTagNode = [string, unknown, ...Array<unknown>];
 
 export type CompiledNode =
   | CompiledPlainTextNode

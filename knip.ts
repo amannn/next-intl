@@ -43,7 +43,13 @@ export default {
 
     'packages/*': {
       // Types for `moduleResolution: 'node'` and test fixtures
-      ignore: ['{,*/}*.d.ts', 'src/**/fixtures/**', 'tests/fixture/**']
+      ignore: ['{,*/}*.d.ts', 'tests/fixture/**']
+    },
+
+    'packages/next-intl': {
+      // Codecs loaded by path in tests
+      entry: ['src/**/fixtures/*.ts'],
+      ignore: ['{,*/}*.d.ts']
     }
   }
 } satisfies KnipConfig;
