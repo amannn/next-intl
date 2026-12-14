@@ -13,7 +13,6 @@
     "knip": "^6.55.0",
     "pkg-pr-new": "^0.0.95",
     "sherif": "^1.13.0",
-    "tools": "workspace:^",
     "turbo": "^2.11.13",
     "vite-plus": "^1.9.0"
   },

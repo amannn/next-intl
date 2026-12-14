@@ -11,11 +11,5 @@
     "next-intl": "^4.0.0",
     "react": "^17.0.0",
     "react-dom": "^17.0.0"
-  },
-  "devDependencies": {
-    "vite-plus": "^1.9.0"
-  },
-  "engines": {
-    "node": ">=22.18.0"
   }
 }

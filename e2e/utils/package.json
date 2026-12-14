@@ -10,9 +10,7 @@
     "get-port": "^7.2.0"
   },
   "devDependencies": {
-    "@playwright/test": "^1.65.1",
-    "@types/node": "^20.19.43",
-    "vite-plus": "^1.9.0"
+    "@types/node": "^20.19.43"
   },
   "peerDependencies": {
     "@playwright/test": "^1.0.0"
