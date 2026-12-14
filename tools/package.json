@@ -9,7 +9,7 @@
   "type": "module",
   "main": "src/index.ts",
   "devDependencies": {
-    "@types/node": "^22.0.0",
+    "@types/node": "^20.19.43",
     "vite-plus": "^1.9.0"
   }
 }
