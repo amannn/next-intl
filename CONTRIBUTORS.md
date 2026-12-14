@@ -61,8 +61,6 @@ pnpm check --fix
 
 This builds the packages and generates the Next.js route types first, since type-checking depends on them.
 
-It also checks with [sherif](https://github.com/QuiiBz/sherif) that all packages use the same versions of shared dependencies. Packages that differ on purpose are listed under `sherif` in the root `package.json`.
-
 ### Pull requests
 
 This repository uses [action-semantic-pull-request](https://github.com/amannn/action-semantic-pull-request) to ensure that pull request titles match the [Conventional Commits spec](https://www.conventionalcommits.org/en/v1.0.0/). PR titles become the commit messages on `main`, and use sentence case after the type prefix.
