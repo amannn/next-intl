@@ -481,9 +481,6 @@ importers:
       '@eloqnt/cli':
         specifier: ^0.9.0
         version: 0.9.0(@swc/helpers@0.5.23)(ai@7.0.95(zod@4.6.7))
-      '@jest/globals':
-        specifier: ^29.7.0
-        version: 29.7.0(supports-color@8.1.1)
       '@playwright/test':
         specifier: ^1.65.1
         version: 1.65.1
@@ -601,9 +598,6 @@ importers:
         specifier: ^4.6.7
         version: 4.6.7
     devDependencies:
-      '@jest/globals':
-        specifier: ^29.7.0
-        version: 29.7.0(supports-color@8.1.1)
       '@mdx-js/loader':
         specifier: ^3.1.1
         version: 3.1.1(supports-color@8.1.1)(webpack@5.104.1(@swc/core@1.16.22(@swc/helpers@0.5.23))(esbuild@0.25.1)(uglify-js@3.19.3))

@@ -1,5 +1,11 @@
 import type {KnipConfig} from 'knip';
 
+// `next/jest` can't load these configs from the repository root
+const jestFromRoot = {
+  ignoreDependencies: ['jest-environment-jsdom'],
+  jest: {config: [], entry: ['jest.config.js', 'src/**/*.spec.tsx']}
+};
+
 export default {
   treatConfigHintsAsErrors: true,
 
@@ -26,8 +32,14 @@ export default {
     },
 
     'examples/*': {
+      // Type augmentation
+      entry: ['global.ts', 'src/vite-env.ts']
+    },
+
+    'examples/example-app-router': {
       // Type augmentation and the config of the `eloqnt` CLI
-      entry: ['global.ts', '.eloqnt/config.ts', 'src/vite-env.ts']
+      entry: ['global.ts', '.eloqnt/config.ts'],
+      ...jestFromRoot
     },
 
     'examples/example-app-router-extracted': {
@@ -38,7 +50,8 @@ export default {
     'examples/example-app-router-playground': {
       // Type tests and MDX pages imported by locale
       entry: ['global.ts', 'src/components/*Type*Test*.{ts,tsx}', 'src/app/**/*.mdx'],
-      ignoreIssues: {'src/components/AsyncComponent*.tsx': ['exports']}
+      ignoreIssues: {'src/components/AsyncComponent*.tsx': ['exports']},
+      ...jestFromRoot
     },
 
     'packages/*': {

@@ -21,7 +21,6 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@jest/globals": "^29.7.0",
     "@mdx-js/loader": "^3.1.1",
     "@mdx-js/react": "^3.1.1",
     "@next/bundle-analyzer": "^16.5.0",
