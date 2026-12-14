@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 4.17.3
+
+### Patch Changes
+
+- Decode only the characters that browsers percent-encode when matching pathnames in the middleware (, [`40eb8cb`](https://github.com/amannn/next-intl/commit/40eb8cb3c9a72da8230c1144e4a2320174aa8be5), [@amannn](https://github.com/amannn))
+
 ## 4.17.2
 
 ### Patch Changes
