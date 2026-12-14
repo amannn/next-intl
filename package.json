@@ -5,15 +5,22 @@
     "version-packages": "changeset version && pnpm install --lockfile-only",
     "approve-release": "./scripts/approve-release.sh",
     "build-packages": "turbo run build --filter './packages/**'",
-    "check": "pnpm build-packages && turbo run typegen && vp check"
+    "check": "sherif && pnpm build-packages && turbo run typegen && vp check"
   },
   "devDependencies": {
     "@changesets/changelog-github": "^1.0.1",
     "@changesets/cli": "^3.0.3",
     "pkg-pr-new": "^0.0.95",
+    "sherif": "^1.13.0",
     "tools": "workspace:^",
     "turbo": "^2.11.13",
     "vite-plus": "^1.9.0"
   },
-  "packageManager": "pnpm@12.21.0"
+  "packageManager": "pnpm@12.21.0",
+  "sherif": {
+    "ignorePackage": [
+      "./docs",
+      "./examples/example-pages-router-legacy"
+    ]
+  }
 }
