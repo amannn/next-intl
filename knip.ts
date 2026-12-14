@@ -1,0 +1,49 @@
+import type {KnipConfig} from 'knip';
+
+export default {
+  treatConfigHintsAsErrors: true,
+
+  // Used by `vp pack` through its `publint` and `attw` options
+  ignoreDependencies: ['@arethetypeswrong/core', 'publint'],
+
+  // Reported for `next.config.ts` files, although the plugin also looks in `src/`
+  ignoreUnresolved: ['./i18n/request.ts'],
+
+  compilers: {
+    // Imports of an MDX page, without the ones in code blocks
+    mdx: (text: string) =>
+      [...text.replaceAll(/^```[\s\S]*?^```/gm, '').matchAll(/^import\s.*$/gm)].join('\n')
+  },
+
+  workspaces: {
+    docs: {
+      entry: [
+        'next-sitemap.config.js',
+        'src/app/robots.tsx',
+        'src/pages/**/*.{js,mdx,ts,tsx}',
+        'src/theme.config.tsx'
+      ]
+    },
+
+    'examples/*': {
+      // Type augmentation and the config of the `eloqnt` CLI
+      entry: ['global.ts', '.eloqnt/config.ts', 'src/vite-env.ts']
+    },
+
+    'examples/example-app-router-extracted': {
+      // Shows how to run the extraction manually
+      entry: ['extractMessages.ts']
+    },
+
+    'examples/example-app-router-playground': {
+      // Type tests and MDX pages imported by locale
+      entry: ['global.ts', 'src/components/*Type*Test*.{ts,tsx}', 'src/app/**/*.mdx'],
+      ignoreIssues: {'src/components/AsyncComponent*.tsx': ['exports']}
+    },
+
+    'packages/*': {
+      // Types for `moduleResolution: 'node'` and test fixtures
+      ignore: ['{,*/}*.d.ts', 'src/**/fixtures/**', 'tests/fixture/**']
+    }
+  }
+} satisfies KnipConfig;
