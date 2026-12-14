@@ -45,15 +45,11 @@ There are currently two test setups:
 1. Packages use [Vitest](https://vitest.dev/) (via `vp test`)
 2. Examples use [Playwright](https://playwright.dev/)
 
-In either case, you can focus individual tests during development via `it.only`.
-
 ### Linting & formatting
 
 This project uses [Oxlint](https://oxc.rs/docs/guide/usage/linter) (via `vp lint`) for detecting issues in code, as well as [Oxfmt](https://oxc.rs/docs/guide/usage/formatter) (via `vp fmt`) for formatting. Both are configured once for the whole repository in the root `vite.config.ts`, with `overrides` for rules that only apply to some paths (e.g. `packages/**`).
 
-It's recommended to use an editor integration for both, so that autofixable issues are automatically resolved.
-
-Alternatively, you can lint, format and type-check the whole repository via the command line:
+You can lint, format and type-check the whole repository via the command line:
 
 ```sh
 pnpm check --fix
