@@ -39,7 +39,7 @@
   },
   "devDependencies": {
     "@arethetypeswrong/core": "^0.18.5",
-    "@types/node": "^22.0.0",
+    "@types/node": "^20.19.43",
     "publint": "^0.3.25",
     "tools": "workspace:^",
     "vite-plus": "^1.9.0"
