@@ -22,8 +22,5 @@
     "@types/react-dom": "^19.3.0",
     "postcss": "^8.5.33",
     "typescript": "^7.0.2"
-  },
-  "engines": {
-    "node": ">=20.0.0"
   }
 }

@@ -34,8 +34,5 @@
     "next-sitemap": "^4.2.3",
     "next-validate-link": "^1.6.7",
     "typescript": "^6.0.0"
-  },
-  "engines": {
-    "node": ">=20.0.0"
   }
 }

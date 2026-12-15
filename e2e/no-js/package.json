@@ -21,8 +21,5 @@
     "@types/react-dom": "^19.3.0",
     "e2e-utils": "workspace:*",
     "typescript": "^7.0.2"
-  },
-  "engines": {
-    "node": ">=20.0.0"
   }
 }

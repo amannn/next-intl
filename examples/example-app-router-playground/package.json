@@ -40,8 +40,5 @@
     "storybook": "^8.6.4",
     "storybook-next-intl": "^1.2.6",
     "typescript": "^7.0.2"
-  },
-  "engines": {
-    "node": ">=20.0.0"
   }
 }

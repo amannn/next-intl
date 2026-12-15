@@ -17,8 +17,5 @@
   "peerDependencies": {
     "next-intl": "workspace:*",
     "react": "^19.0.0"
-  },
-  "engines": {
-    "node": ">=20.0.0"
   }
 }
