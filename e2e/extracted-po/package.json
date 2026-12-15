@@ -14,17 +14,12 @@
     "next": "^16.5.0",
     "next-intl": "workspace:*",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "use-intl": "workspace:*"
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
-    "typescript": "^7.0.2",
-    "vite-plus": "^1.9.0"
-  },
-  "engines": {
-    "node": ">=22.18.0"
+    "typescript": "^7.0.2"
   }
 }

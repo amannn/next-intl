@@ -120,10 +120,7 @@
     "size": "size-limit"
   },
   "dependencies": {
-    "@eloqnt/config": "workspace:~",
     "@eloqnt/extractor": "workspace:~",
-    "@eloqnt/format-json": "workspace:~",
-    "@eloqnt/format-po": "workspace:~",
     "@eloqnt/icu-minify": "workspace:^",
     "@eloqnt/messages": "workspace:~",
     "@eloqnt/swc-plugin-extractor": "workspace:*",
@@ -136,6 +133,8 @@
   "devDependencies": {
     "@arethetypeswrong/core": "^0.18.5",
     "@edge-runtime/vm": "^5.0.0",
+    "@eloqnt/config": "workspace:~",
+    "@eloqnt/format-po": "workspace:~",
     "@eloqnt/po-parser": "workspace:~",
     "@size-limit/preset-small-lib": "^11.2.0",
     "@testing-library/react": "^16.3.3",
@@ -144,6 +143,7 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@types/webpack": "^5.28.5",
+    "jsdom": "^31.2.0",
     "next": "^16.5.0",
     "path-to-regexp": "^6.3.0",
     "publint": "^0.3.25",
