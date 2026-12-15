@@ -116,7 +116,7 @@
     "build": "vp pack",
     "test": "vp test",
     "prepublishOnly": "turbo build && cp ../../README.md .",
-    "postpublish": "git checkout . && rm ./README.md",
+    "postpublish": "rm ./README.md",
     "size": "size-limit"
   },
   "dependencies": {
