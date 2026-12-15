@@ -38,9 +38,6 @@
     },
     "test": {
       "dependsOn": ["build"]
-    },
-    "size": {
-      "dependsOn": ["build"]
     }
   }
 }
