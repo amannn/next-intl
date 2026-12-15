@@ -32,5 +32,8 @@
     "lodash": "^4.18.1",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2"
+  },
+  "engines": {
+    "node": ">=22.18.0"
   }
 }

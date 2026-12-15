@@ -16,9 +16,6 @@
     "turbo": "^2.11.13",
     "vite-plus": "^1.9.0"
   },
-  "engines": {
-    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
-  },
   "packageManager": "pnpm@12.21.0",
   "sherif": {
     "failOnWarnings": true,
