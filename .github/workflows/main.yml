@@ -77,6 +77,8 @@ jobs:
     env:
       TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
       TURBO_TEAM: ${{ vars.TURBO_TEAM }}
+    outputs:
+      report: ${{ steps.report.outputs.report }}
     defaults:
       run:
         working-directory: head
@@ -100,4 +102,23 @@ jobs:
       - run: pnpm install && pnpm build-packages
         working-directory: base
       - run: pnpm install && pnpm build-packages
-      - run: node tools/src/reportSizes.ts ../base . >> "$GITHUB_STEP_SUMMARY"
+      - id: report
+        run: |
+          node tools/src/reportSizes.ts ../base . > report.md
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+          { echo 'report<<EOF'; cat report.md; echo EOF; } >> "$GITHUB_OUTPUT"
+
+  # A separate job, so the token that can comment is never available to code from the PR
+  size-comment:
+    name: Bundle size comment
+    needs: size
+    # PRs from forks only get a read-only token, they show the report in the job summary
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write # Comment
+    steps:
+      - uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v3.0.5
+        with:
+          header: bundle-size
+          message: ${{ needs.size.outputs.report }}
