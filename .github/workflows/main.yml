@@ -7,6 +7,11 @@ on:
   push:
     branches: [main]
 
+# A new push to a PR cancels its previous run, so an older report can't overwrite a newer one
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 permissions: {}
 
 jobs:
@@ -104,7 +109,7 @@ jobs:
       - run: pnpm install && pnpm build-packages
       - id: report
         run: |
-          node tools/src/reportSizes.ts ../base . > report.md
+          node scripts/reportSizes.mts ../base . > report.md
           cat report.md >> "$GITHUB_STEP_SUMMARY"
           { echo 'report<<EOF'; cat report.md; echo EOF; } >> "$GITHUB_OUTPUT"
 
@@ -122,3 +127,5 @@ jobs:
         with:
           header: bundle-size
           message: ${{ needs.size.outputs.report }}
+          # Without changes, only an existing comment is updated
+          only_update: ${{ contains(needs.size.outputs.report, 'No changes compared to the base commit') }}

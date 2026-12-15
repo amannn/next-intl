@@ -1,5 +1,5 @@
 // Prints a Markdown table that compares the `size` results of two checkouts:
-// node tools/src/reportSizes.ts <base-dir> <head-dir>
+// node scripts/reportSizes.mts <base-dir> <head-dir>
 
 import {execFileSync} from 'node:child_process';
 import {readdirSync, readFileSync} from 'node:fs';
@@ -21,6 +21,7 @@ function measure(root: string): Sizes {
       encoding: 'utf8'
     });
     for (const entry of JSON.parse(output) as Array<{name: string; size: number}>) {
+      if (sizes.has(entry.name)) throw new Error(`Duplicate size-limit entry: ${entry.name}`);
       sizes.set(entry.name, entry.size);
     }
   }
