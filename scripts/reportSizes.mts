@@ -82,11 +82,13 @@ process.stdout.write(
   [
     '### Bundle size',
     '',
-    changed === 0
-      ? 'No changes compared to the base commit.'
-      : `${changed} ${changed === 1 ? 'entry' : 'entries'} changed compared to the base commit.`,
-    '',
-    ...sections,
-    'Minified and brotlied, with all dependencies ([size-limit](https://github.com/ai/size-limit)).'
+    ...(changed === 0
+      ? ['No changes compared to the base commit.']
+      : [
+          `${changed} ${changed === 1 ? 'entry' : 'entries'} changed compared to the base commit.`,
+          '',
+          ...sections,
+          'Minified and brotlied, with all dependencies ([size-limit](https://github.com/ai/size-limit)).'
+        ])
   ].join('\n') + '\n'
 );
