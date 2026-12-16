@@ -5,7 +5,7 @@
     "version-packages": "changeset version && pnpm install --lockfile-only",
     "approve-release": "./scripts/approve-release.sh",
     "build-packages": "turbo run build --filter './packages/**'",
-    "dev": "turbo watch build --filter './packages/**' --output-logs=new-only",
+    "dev-packages": "turbo watch build --filter './packages/**' --output-logs=new-only",
     "check": "sherif && pnpm build-packages && knip && turbo run typegen && vp check"
   },
   "devDependencies": {
