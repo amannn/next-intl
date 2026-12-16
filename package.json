@@ -2,11 +2,11 @@
   "name": "root",
   "private": true,
   "scripts": {
+    "check": "sherif && pnpm build-packages && knip && turbo run typegen && vp check",
     "version-packages": "changeset version && pnpm install --lockfile-only",
-    "approve-release": "./scripts/approve-release.sh",
     "build-packages": "turbo run build --filter './packages/**'",
     "dev-packages": "turbo watch build --filter './packages/**' --output-logs=new-only",
-    "check": "sherif && pnpm build-packages && knip && turbo run typegen && vp check"
+    "approve-release": "./scripts/approve-release.sh"
   },
   "devDependencies": {
     "@changesets/changelog-github": "^1.0.1",
