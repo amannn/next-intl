@@ -92,7 +92,7 @@ function resolveI18nPath(providedPath?: string, cwd?: string) {
 
     if (isDevelopmentOrNextBuild) {
       throwError(
-        `Could not locate request configuration module.\n\nThis path is supported by default: ./(src/)i18n/request.{js,jsx,ts,tsx}\n\nAlternatively, you can specify a custom location in your Next.js config:\n\nconst withNextIntl = createNextIntlPlugin(\n  './path/to/i18n/request.tsx'\n);`
+        `Could not locate request configuration module.\n\nThis path is supported by default: ./(src/)i18n/request.{js,jsx,ts,tsx}\n\nAlternatively, you can specify a custom location in your Next.js config:\n\nconst withNextIntl = createNextIntlPlugin(\n  './path/to/i18n/request.tsx'\n);\n\nSee https://next-intl.dev/docs/getting-started/app-router`
       );
     }
 
