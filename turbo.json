@@ -1,6 +1,6 @@
 {
   "$schema": "https://turbo.build/schema.json",
-  "globalDependencies": ["vite.config.ts", "tools/src/**"],
+  "globalDependencies": ["tools/src/**"],
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
