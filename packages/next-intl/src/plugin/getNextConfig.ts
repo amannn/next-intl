@@ -83,7 +83,7 @@ function resolveI18nPath(providedPath?: string, cwd?: string) {
     }
 
     // Without `cwd`, the lookup ran against `process.cwd()`, which isn't the
-    // project when e.g. `next build <dir>` or knip run from a monorepo root.
+    // project when e.g. `next build <dir>` runs from a monorepo root.
     // Turbopack resolves the candidates against the project instead and falls
     // back to the `next-intl/config` export that throws if none exists.
     if (!cwd) {
