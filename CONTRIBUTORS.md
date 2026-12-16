@@ -38,7 +38,7 @@ We aim to create resources that help developers in the following situations:
 
 Now, you're all set and you can work on individual packages.
 
-While you work on a package, `pnpm dev` rebuilds it and the packages that depend on it on every change. Examples use the packages from the workspace, so an example's dev server running next to it (e.g. `pnpm --filter example-app-router dev`) picks up your changes without a restart.
+While you work on a package, `pnpm dev` rebuilds it and its dependents whenever you save. Examples use the packages from the workspace, so an example's dev server running alongside (e.g. `pnpm --filter example-app-router dev`) picks up your changes. Changes to `next-intl/plugin` or the message extractor need a restart of the dev server, since `next.config.ts` loads them once at startup.
 
 ### Tests
 
