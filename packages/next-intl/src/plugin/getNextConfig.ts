@@ -51,6 +51,10 @@ function pruneUndefined<Value>(value: Value): Value {
   return value;
 }
 
+const defaultI18nPaths = ['./i18n/request', './src/i18n/request'];
+
+function resolveI18nPath(providedPath: string | undefined, cwd: string): string;
+function resolveI18nPath(providedPath?: string): string | Array<string>;
 function resolveI18nPath(providedPath?: string, cwd?: string) {
   function resolvePath(pathname: string) {
     const parts = [];
@@ -72,13 +76,18 @@ function resolveI18nPath(providedPath?: string, cwd?: string) {
     }
     return providedPath;
   } else {
-    for (const candidate of [
-      ...withExtensions('./i18n/request'),
-      ...withExtensions('./src/i18n/request')
-    ]) {
+    for (const candidate of defaultI18nPaths.flatMap(withExtensions)) {
       if (pathExists(candidate)) {
         return candidate;
       }
+    }
+
+    // Without `cwd`, the lookup ran against `process.cwd()`, which isn't the
+    // project when e.g. `next build <dir>` or knip run from a monorepo root.
+    // Turbopack resolves the candidates against the project instead and falls
+    // back to the `next-intl/config` export that throws if none exists.
+    if (!cwd) {
+      return defaultI18nPaths;
     }
 
     if (isDevelopmentOrNextBuild) {
@@ -175,7 +184,7 @@ export default function getNextConfig(
     }
 
     // Assign alias for `next-intl/config`
-    const resolveAlias: Record<string, string> = {
+    const resolveAlias: Record<string, string | Array<string>> = {
       // Turbo aliases don't work with absolute
       // paths (see error handling above)
       'next-intl/config': resolveI18nPath(pluginConfig.requestConfig)
@@ -275,7 +284,7 @@ export default function getNextConfig(
       // (Webpack requires absolute paths)
       (config.resolve.alias as Record<string, string>)['next-intl/config'] = path.resolve(
         config.context!,
-        resolveI18nPath(pluginConfig.requestConfig, config.context)
+        resolveI18nPath(pluginConfig.requestConfig, config.context!)
       );
 
       // Add alias for precompiled message formatting
