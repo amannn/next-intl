@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 4.17.4
+
+### Patch Changes
+
+- Keep warning about the invalid locale `und` on Node.js 26 (see [V8 fix](https://issues.chromium.org/issues/334251989)) ([#2617](https://github.com/amannn/next-intl/pull/2617), [`9618c7b`](https://github.com/amannn/next-intl/commit/9618c7b2845745a295ceffba4e4d2d03e48f0cdf), [@amannn](https://github.com/amannn))
+
 ## 4.17.3
 
 ### Patch Changes
