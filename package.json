@@ -18,6 +18,13 @@
     "turbo": "^2.11.13",
     "vite-plus": "^1.9.0"
   },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "^26.0.0",
+      "onFail": "warn"
+    }
+  },
   "packageManager": "pnpm@12.21.0",
   "sherif": {
     "failOnWarnings": true,
