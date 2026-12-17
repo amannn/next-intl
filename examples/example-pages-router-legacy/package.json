@@ -2,9 +2,9 @@
   "name": "example-pages-router-legacy",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start"
+    "dev": "NODE_OPTIONS=--require=./polyfills.cjs next dev",
+    "build": "NODE_OPTIONS=--require=./polyfills.cjs next build",
+    "start": "NODE_OPTIONS=--require=./polyfills.cjs next start"
   },
   "dependencies": {
     "next": "^12.0.0",
