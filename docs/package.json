@@ -4,7 +4,6 @@
   "scripts": {
     "dev": "next dev",
     "lint": "node lintLinks.mjs",
-    "test": "echo 'No tests yet'",
     "build": "next build && next-sitemap && node scripts/generate-rss.mjs",
     "typegen": "next typegen",
     "start": "next start"

@@ -6,8 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "typegen": "next typegen",
-    "start": "next start",
-    "test": "echo 'No tests yet'"
+    "start": "next start"
   },
   "dependencies": {
     "next": "^16.5.0",
