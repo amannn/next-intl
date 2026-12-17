@@ -1,7 +1,8 @@
 export default function validateLocale(locale: string) {
   try {
     const constructed = new Intl.Locale(locale);
-    if (!constructed.language) {
+    // Node.js 26 returns `und` as the language, previously `undefined`
+    if (!constructed.language || constructed.language === 'und') {
       throw new Error('Language is required');
     }
   } catch {
