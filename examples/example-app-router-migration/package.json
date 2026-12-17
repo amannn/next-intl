@@ -3,7 +3,6 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "test": "echo 'No tests yet'",
     "build": "next build",
     "typegen": "next typegen",
     "start": "next start"
