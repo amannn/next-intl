@@ -4,7 +4,7 @@ export default class IntlError extends Error {
   public readonly code: IntlErrorCode;
   public readonly originalMessage: string | undefined;
 
-  constructor(code: IntlErrorCode, originalMessage?: string) {
+  public constructor(code: IntlErrorCode, originalMessage?: string) {
     let message: string = code;
     if (originalMessage) {
       message += ': ' + originalMessage;
