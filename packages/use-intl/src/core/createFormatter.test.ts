@@ -344,7 +344,7 @@ describe('dateTimeRange', () => {
       )
     )
       // 1 hour more given that the timezone is Europe/Berlin and the date is in UTC
-      .toBe('1/10/06, 11:00 AM – 12:00 PM');
+      .toBe('1/10/06, 11:00 AM – 12:00 PM');
   });
 
   it('returns a reasonable fallback if an invalid format is provided', () => {
@@ -373,7 +373,7 @@ describe('dateTimeRange', () => {
         dateStyle: 'medium',
         timeZone: 'America/New_York'
       })
-    ).toBe('Jan 10, 2007, 4:00:00 AM – Jan 10, 2008, 5:00:00 AM');
+    ).toBe('Jan 10, 2007, 4:00:00 AM – Jan 10, 2008, 5:00:00 AM');
   });
 
   it('can combine a global format with an override', () => {
@@ -398,7 +398,7 @@ describe('dateTimeRange', () => {
           timeZone: 'America/New_York'
         }
       )
-    ).toBe('1/10/07, 4:00 AM – 1/10/08, 5:00 AM');
+    ).toBe('1/10/07, 4:00 AM – 1/10/08, 5:00 AM');
   });
 });
 
