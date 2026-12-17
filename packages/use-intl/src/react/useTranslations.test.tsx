@@ -23,7 +23,7 @@ vi.mock('intl-messageformat', async (importOriginal) => {
     IntlMessageFormat: class MockIntlMessageFormat extends ActualIntlMessageFormat {
       public static invocationsByMessage: Record<string, number> = {};
 
-      constructor(...[message, ...rest]: ConstructorParameters<typeof IntlMessageFormat>) {
+      public constructor(...[message, ...rest]: ConstructorParameters<typeof IntlMessageFormat>) {
         if (typeof message !== 'string') {
           throw new Error('Unsupported invocation for testing.');
         }

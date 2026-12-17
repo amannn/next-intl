@@ -76,12 +76,6 @@ export default defineConfig({
         }
       },
       {
-        files: ['packages/use-intl/**'],
-
-        // Off until the existing classes declare their member accessibility
-        rules: {'typescript/explicit-member-accessibility': 'off'}
-      },
-      {
         files: ['packages/next-intl/**'],
         rules: {
           'no-restricted-imports': [
