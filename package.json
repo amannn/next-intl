@@ -2,7 +2,7 @@
   "name": "root",
   "private": true,
   "scripts": {
-    "check": "sherif && pnpm build-packages && knip && turbo run typegen && vp check",
+    "check": "sherif && pnpm build-packages --output-logs=errors-only && knip && turbo run typegen --output-logs=errors-only && vp check",
     "version-packages": "changeset version && pnpm install --lockfile-only",
     "build-packages": "turbo run build --filter './packages/**'",
     "dev-packages": "turbo watch build --filter './packages/**' --output-logs=new-only",
