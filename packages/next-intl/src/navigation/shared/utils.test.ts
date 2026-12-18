@@ -273,4 +273,19 @@ describe('HrefOrHrefWithParams', () => {
     const invalid: Href = {pathname};
     expect([valid, invalid]).toBeDefined();
   });
+
+  it('only accepts the params of a pathname for pathnames that are template literal types', () => {
+    type Href = HrefOrHrefWithParams<`/users/${string}` | `/[orgSlug]/${string}` | '/about'>;
+    const valid: Array<Href> = [
+      '/about',
+      '/users/1',
+      {pathname: '/users/1'},
+      {pathname: '/[orgSlug]/about', params: {orgSlug: 'acme'}}
+    ];
+    // @ts-expect-error -- Params of another pathname
+    const invalidStatic: Href = {pathname: '/about', params: {orgSlug: 'acme'}};
+    // @ts-expect-error -- Params of another pathname
+    const invalidTemplate: Href = {pathname: '/users/1', params: {orgSlug: 'acme'}};
+    expect([valid, invalidStatic, invalidTemplate]).toBeDefined();
+  });
 });

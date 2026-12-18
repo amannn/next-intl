@@ -17,11 +17,12 @@ import type StrictParams from './StrictParams.ts';
 
 type SearchParamValue = ParsedUrlQueryInput[keyof ParsedUrlQueryInput];
 
-// Pathnames are grouped by the params they accept, so that a union of
-// pathnames that share their params (e.g. from a navigation config) can be
-// checked against a single member. One member per pathname would require
-// TypeScript to check each pathname of the union separately, which it gives
-// up on beyond 25 pathnames (see https://github.com/amannn/next-intl/issues/726).
+// Pathnames are grouped by their params template (their dynamic segments in
+// order), so that a union of pathnames that share their params (e.g. from a
+// navigation config) can be checked against a single member. One member per
+// pathname would require TypeScript to check each pathname of the union
+// separately, which it gives up on beyond 25 pathnames
+// (see https://github.com/amannn/next-intl/issues/726).
 // The conditional type is required: without it, declarations emitted for apps
 // reference `HrefOrHrefWithParams` by name, which apps with `declaration: true`
 // can't do since it's internal (TS2883). `infer` binds the groups to a type
@@ -34,8 +35,10 @@ type HrefOrHrefWithParamsImpl<Pathname, Other> = [Pathname] extends [never]
   : PathnamesByParamsTemplate<Pathname> extends infer Groups extends Record<PropertyKey, unknown>
     ? {
         [Template in keyof Groups]: HrefForParamsTemplate<
-          // Intersected so that the implementation can read `pathname` while `Pathname` is generic
-          Groups[Template] & Pathname,
+          // Lets the implementation read `pathname` while `Pathname` is generic. An
+          // intersection would keep pairs of template literal types, e.g.
+          // `/users/${string}` & `/[orgSlug]/${string}`, and accept their params
+          Extract<Groups[Template], Pathname>,
           Template,
           Other
         >;
