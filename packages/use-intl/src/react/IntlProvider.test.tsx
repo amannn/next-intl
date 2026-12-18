@@ -1,3 +1,5 @@
+// @vitest-environment jsdom
+
 import {fireEvent, render, screen} from '@testing-library/react';
 import {memo, useState} from 'react';
 import {expect, it, vi} from 'vite-plus/test';
