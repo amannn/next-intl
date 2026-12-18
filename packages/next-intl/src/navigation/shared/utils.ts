@@ -24,17 +24,23 @@ type SearchParamValue = ParsedUrlQueryInput[keyof ParsedUrlQueryInput];
 // up on beyond 25 pathnames (see https://github.com/amannn/next-intl/issues/726).
 // The conditional type is required: without it, declarations emitted for apps
 // reference `HrefOrHrefWithParams` by name, which apps with `declaration: true`
-// can't do since it's internal (TS2883).
+// can't do since it's internal (TS2883). `infer` binds the groups to a type
+// variable: `keyof PathnamesByParamsTemplate<Pathname>` is resolved incorrectly
+// by TypeScript < 5.4 once `Pathname` is instantiated, and the binding keeps the
+// inlined declarations small. Its constraint lets the implementation read
+// `pathname` while `Pathname` is generic.
 type HrefOrHrefWithParamsImpl<Pathname, Other> = [Pathname] extends [never]
   ? never
-  : {
-      [Template in keyof PathnamesByParamsTemplate<Pathname>]: HrefForParamsTemplate<
-        // Intersected so that the implementation can read `pathname` while `Pathname` is generic
-        PathnamesByParamsTemplate<Pathname>[Template] & Pathname,
-        Template,
-        Other
-      >;
-    }[keyof PathnamesByParamsTemplate<Pathname>];
+  : PathnamesByParamsTemplate<Pathname> extends infer Groups extends Record<PropertyKey, unknown>
+    ? {
+        [Template in keyof Groups]: HrefForParamsTemplate<
+          // Intersected so that the implementation can read `pathname` while `Pathname` is generic
+          Groups[Template] & Pathname,
+          Template,
+          Other
+        >;
+      }[keyof Groups]
+    : never;
 
 // Keys that aren't strings stay separate, e.g. `number` for `Record<string, string>`
 // (whose `keyof` is `string | number`) so that `{pathname: string | number}` isn't accepted
