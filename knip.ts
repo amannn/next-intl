@@ -12,8 +12,9 @@ export default {
   // Used by `vp pack` through its `publint` and `attw` options
   ignoreDependencies: ['@arethetypeswrong/core', 'publint'],
 
-  // Reported for `next.config.ts` files, although the plugin also looks in `src/`
-  ignoreUnresolved: ['./i18n/request.ts'],
+  // The plugin lets Turbopack pick from `./(src/)i18n/request`, knip expects both.
+  // Remove once https://github.com/webpro-nl/knip/pull/2624 is released.
+  ignoreUnresolved: ['./i18n/request'],
 
   compilers: {
     // Imports of an MDX page, without the ones in code blocks
