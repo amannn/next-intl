@@ -1,3 +1,5 @@
+// @vitest-environment jsdom
+
 import {render, screen} from '@testing-library/react';
 import {
   permanentRedirect as nextPermanentRedirect,
@@ -36,15 +38,8 @@ function mockCurrentLocale(locale: Locale) {
   vi.mocked(useLocale).mockImplementation(() => locale);
 }
 
-function mockLocation(location: Partial<typeof window.location>) {
-  delete (global.window as any).location;
-  global.window = Object.create(window);
-  (global.window as any).location = location;
-}
-
 beforeEach(() => {
   mockCurrentLocale('en');
-  mockLocation({host: 'localhost:3000'});
 });
 
 const locales = ['en', 'de', 'ja'] as const;
@@ -926,7 +921,6 @@ describe.each([
       });
 
       it('renders a prefix eventually on the client side', () => {
-        mockLocation({host: 'example.com'});
         render(<Link href="/about">About</Link>);
         expect(screen.getByRole('link', {name: 'About'}).getAttribute('href')).toBe('/en/about');
       });
@@ -979,13 +973,11 @@ describe.each([
       });
 
       it('does not render a prefix eventually on the client side for the default locale of the given domain', () => {
-        mockLocation({host: 'example.com'});
         render(<Link href="/about">About</Link>);
         expect(screen.getByRole('link', {name: 'About'}).getAttribute('href')).toBe('/about');
       });
 
       it('renders a prefix when when linking to a secondary locale on an unknown domain', () => {
-        mockLocation({host: 'localhost:3000'});
         render(
           <Link href="/about" locale="de">
             Über uns
@@ -995,21 +987,18 @@ describe.each([
       });
 
       it('renders a prefix when currently on a secondary locale', () => {
-        mockLocation({host: 'example.de'});
         mockCurrentLocale('ja');
         render(<Link href="/about">About</Link>);
         expect(screen.getByRole('link', {name: 'About'}).getAttribute('href')).toBe('/ja/about');
       });
 
       it('does not render a prefix when currently on a domain with a different default locale', () => {
-        mockLocation({host: 'example.de'});
         mockCurrentLocale('de');
         render(<Link href="/about">About</Link>);
         expect(screen.getByRole('link', {name: 'About'}).getAttribute('href')).toBe('/about');
       });
 
       it('renders a prefix when currently on a secondary locale and linking to the default locale', () => {
-        mockLocation({host: 'example.de'});
         mockCurrentLocale('en');
         const markup = renderToString(
           <Link href="/about" locale="de">
