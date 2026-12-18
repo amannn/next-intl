@@ -45,7 +45,6 @@ function resolveSource(relativePath: string) {
 
 export default defineConfig({
   test: {
-    environment: 'jsdom',
     // VM pools and `isolate: false` (as suggested by Vitest) are faster, but
     // break tests that rely on fresh module state per file
     pool: 'forks',

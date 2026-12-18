@@ -1,3 +1,5 @@
+// @vitest-environment jsdom
+
 import {render, renderHook, screen} from '@testing-library/react';
 import {parseISO} from 'date-fns';
 import {IntlMessageFormat} from 'intl-messageformat';

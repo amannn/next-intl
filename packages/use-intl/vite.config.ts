@@ -20,7 +20,6 @@ export default defineConfig({
     }
   }),
   test: {
-    environment: 'jsdom',
     // Creates jsdom once per worker instead of once per test file (threads
     // would share the process time zone and ignore `env.TZ`)
     pool: 'vmForks',

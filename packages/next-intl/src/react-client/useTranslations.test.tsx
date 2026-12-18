@@ -1,3 +1,5 @@
+// @vitest-environment jsdom
+
 import {render, screen} from '@testing-library/react';
 import {expect, it, vi} from 'vite-plus/test';
 import {NextIntlClientProvider, useTranslations} from './index.ts';
