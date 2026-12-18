@@ -20,7 +20,8 @@ export default defineConfig({
     }
   }),
   test: {
-    // Creates jsdom once per worker instead of once per test file (threads
+    // Reuses the environment per worker instead of setting it up per test
+    // file, which mostly saves jsdom setup for the component tests (threads
     // would share the process time zone and ignore `env.TZ`)
     pool: 'vmForks',
     setupFiles: './test/setup.ts',
