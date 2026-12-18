@@ -36,8 +36,10 @@ type HrefOrHrefWithParamsImpl<Pathname, Other> = [Pathname] extends [never]
       >;
     }[keyof PathnamesByParamsTemplate<Pathname>];
 
+// Keys that aren't strings stay separate, e.g. `number` for `Record<string, string>`
+// (whose `keyof` is `string | number`) so that `{pathname: string | number}` isn't accepted
 type PathnamesByParamsTemplate<Pathname> = {
-  [Key in Pathname & PropertyKey as ParamsTemplate<Key>]: Key;
+  [Key in Pathname & PropertyKey as Key extends string ? ParamsTemplate<Key> : Key]: Key;
 };
 
 // Minor false positive: A route that has both optional and

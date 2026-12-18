@@ -1,5 +1,6 @@
 import {afterEach, describe, expect, it} from 'vite-plus/test';
 import {compileLocalizedPathname, getBasePath, serializeSearchParams} from './utils.ts';
+import type {HrefOrHrefWithParams} from './utils.ts';
 
 describe('serializeSearchParams', () => {
   it('handles strings', () => {
@@ -259,5 +260,17 @@ describe('getBasePath', () => {
 
   it('returns an empty string when no base path is configured', () => {
     expect(getBasePath()).toBe('');
+  });
+});
+
+describe('HrefOrHrefWithParams', () => {
+  it('keeps pathnames that are not strings apart', () => {
+    // `keyof Record<string, string>` is `string | number`
+    type Href = HrefOrHrefWithParams<string | number>;
+    const pathname = '/about' as string | number;
+    const valid: Array<Href> = ['/about', 1, {pathname: '/about'}, {pathname: 1}];
+    // @ts-expect-error -- A pathname is either a string or a number
+    const invalid: Href = {pathname};
+    expect([valid, invalid]).toBeDefined();
   });
 });
