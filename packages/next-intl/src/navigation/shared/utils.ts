@@ -12,18 +12,53 @@ import {
   normalizeTrailingSlash,
   prefixPathname
 } from '../../shared/utils.ts';
+import type {ParamsTemplate} from './StrictParams.ts';
 import type StrictParams from './StrictParams.ts';
 
 type SearchParamValue = ParsedUrlQueryInput[keyof ParsedUrlQueryInput];
 
+// Pathnames are grouped by their params template (their dynamic segments in
+// order), so that a union of pathnames that share their params (e.g. from a
+// navigation config) can be checked against a single member. One member per
+// pathname would require TypeScript to check each pathname of the union
+// separately, which it gives up on beyond 25 pathnames
+// (see https://github.com/amannn/next-intl/issues/726).
+// The conditional type is required: without it, declarations emitted for apps
+// reference `HrefOrHrefWithParams` by name, which apps with `declaration: true`
+// can't do since it's internal (TS2883). `infer` binds the groups to a type
+// variable: `keyof PathnamesByParamsTemplate<Pathname>` is resolved incorrectly
+// by TypeScript < 5.4 once `Pathname` is instantiated, and the binding keeps the
+// inlined declarations small. Its constraint lets the implementation read
+// `pathname` while `Pathname` is generic.
+type HrefOrHrefWithParamsImpl<Pathname, Other> = [Pathname] extends [never]
+  ? never
+  : PathnamesByParamsTemplate<Pathname> extends infer Groups extends Record<PropertyKey, unknown>
+    ? {
+        [Template in keyof Groups]: HrefForParamsTemplate<
+          // Lets the implementation read `pathname` while `Pathname` is generic. An
+          // intersection would keep pairs of template literal types, e.g.
+          // `/users/${string}` & `/[orgSlug]/${string}`, and accept their params
+          Extract<Groups[Template], Pathname>,
+          Template,
+          Other
+        >;
+      }[keyof Groups]
+    : never;
+
+// Keys that aren't strings stay separate, e.g. `number` for `Record<string, string>`
+// (whose `keyof` is `string | number`) so that `{pathname: string | number}` isn't accepted
+type PathnamesByParamsTemplate<Pathname> = {
+  [Key in Pathname & PropertyKey as Key extends string ? ParamsTemplate<Key> : Key]: Key;
+};
+
 // Minor false positive: A route that has both optional and
 // required params will allow optional params.
-type HrefOrHrefWithParamsImpl<Pathname, Other> = Pathname extends `${string}[[...${string}`
+type HrefForParamsTemplate<Pathname, Template, Other> = Template extends `${string}[[...${string}`
   ? // Optional catch-all
-    Pathname | ({pathname: Pathname; params?: StrictParams<Pathname>} & Other)
-  : Pathname extends `${string}[${string}`
+    Pathname | ({pathname: Pathname; params?: StrictParams<Template>} & Other)
+  : Template extends `${string}[${string}`
     ? // Required catch-all & regular params
-      {pathname: Pathname; params: StrictParams<Pathname>} & Other
+      {pathname: Pathname; params: StrictParams<Template>} & Other
     : // No params
       Pathname | ({pathname: Pathname} & Other);
 
