@@ -10,7 +10,7 @@
     "get-port": "^7.2.0"
   },
   "devDependencies": {
-    "@types/node": "^20.19.43"
+    "@types/node": "catalog:"
   },
   "peerDependencies": {
     "@playwright/test": "^1.0.0"

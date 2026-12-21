@@ -33,13 +33,13 @@
   "dependencies": {
     "@eloqnt/messages": "workspace:~",
     "@eloqnt/swc-plugin-extractor": "workspace:*",
-    "@swc/core": "~1.16.0"
+    "@swc/core": "catalog:"
   },
   "devDependencies": {
-    "@arethetypeswrong/core": "^0.18.5",
-    "@types/node": "^20.19.43",
-    "publint": "^0.3.25",
+    "@arethetypeswrong/core": "catalog:",
+    "@types/node": "catalog:",
+    "publint": "catalog:",
     "tools": "workspace:^",
-    "vite-plus": "^1.9.0"
+    "vite-plus": "catalog:"
   }
 }
