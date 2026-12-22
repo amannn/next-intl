@@ -166,38 +166,37 @@ export default function createMiddleware<
           internalTemplateName
         );
 
+        let sourceTemplate: string | undefined;
         if (matchesPathname(localeTemplate, unprefixedExternalPathname)) {
-          unprefixedInternalPathname = formatTemplatePathname(
-            unprefixedExternalPathname,
-            localeTemplate,
-            internalTemplateName as string
+          unprefixedInternalPathname =
+            formatTemplatePathname(
+              unprefixedExternalPathname,
+              localeTemplate,
+              internalTemplateName
+            ) ?? unprefixedExternalPathname;
+        } else if (resolvedTemplateLocale) {
+          // A localized pathname from another locale has matched
+          sourceTemplate = getLocalizedTemplate(
+            pathnameConfig,
+            resolvedTemplateLocale,
+            internalTemplateName
           );
         } else {
-          let sourceTemplate: string;
-          if (resolvedTemplateLocale) {
-            // A localized pathname from another locale has matched
-            sourceTemplate = getLocalizedTemplate(
-              pathnameConfig,
-              resolvedTemplateLocale,
-              internalTemplateName
-            );
-          } else {
-            // An internal pathname has matched that
-            // doesn't have a localized pathname
-            sourceTemplate = internalTemplateName;
-          }
+          // An internal pathname has matched that
+          // doesn't have a localized pathname
+          sourceTemplate = internalTemplateName;
+        }
 
+        const redirectPathname =
+          sourceTemplate &&
+          formatTemplatePathname(unprefixedExternalPathname, sourceTemplate, localeTemplate);
+        if (redirectPathname) {
           const localePrefix = isUnprefixedRouting
             ? undefined
             : getLocalePrefix(locale, resolvedRouting.localePrefix);
-
-          const template = formatTemplatePathname(
-            unprefixedExternalPathname,
-            sourceTemplate,
-            localeTemplate
+          response = redirect(
+            formatPathname(redirectPathname, localePrefix, request.nextUrl.search)
           );
-
-          response = redirect(formatPathname(template, localePrefix, request.nextUrl.search));
         }
       }
     }

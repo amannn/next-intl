@@ -70,10 +70,12 @@ export default function getAlternateLinksHeaderValue<
     if (localizedPathnames && typeof localizedPathnames === 'object') {
       const sourceTemplate = localizedPathnames[resolvedLocale];
 
-      return formatTemplatePathname(
-        pathname,
-        sourceTemplate ?? internalTemplateName!,
-        localizedPathnames[locale] ?? internalTemplateName!
+      return (
+        formatTemplatePathname(
+          pathname,
+          sourceTemplate ?? internalTemplateName!,
+          localizedPathnames[locale] ?? internalTemplateName!
+        ) ?? pathname
       );
     } else {
       return pathname;
