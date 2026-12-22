@@ -11,7 +11,7 @@
     "@changesets/changelog-github": "^1.0.1",
     "@changesets/cli": "^3.0.3",
     "@types/node": "^20.19.43",
-    "knip": "^6.55.0",
+    "knip": "^6.57.0",
     "pkg-pr-new": "^0.0.95",
     "sherif": "^1.13.0",
     "turbo": "^2.11.13",
