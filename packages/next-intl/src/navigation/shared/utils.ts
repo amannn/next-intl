@@ -17,27 +17,16 @@ import type StrictParams from './StrictParams.ts';
 
 type SearchParamValue = ParsedUrlQueryInput[keyof ParsedUrlQueryInput];
 
-// Pathnames are grouped by their params template (their dynamic segments in
-// order), so that a union of pathnames that share their params (e.g. from a
-// navigation config) can be checked against a single member. One member per
-// pathname would require TypeScript to check each pathname of the union
-// separately, which it gives up on beyond 25 pathnames
-// (see https://github.com/amannn/next-intl/issues/726).
-// The conditional type is required: without it, declarations emitted for apps
-// reference `HrefOrHrefWithParams` by name, which apps with `declaration: true`
-// can't do since it's internal (TS2883). `infer` binds the groups to a type
-// variable: `keyof PathnamesByParamsTemplate<Pathname>` is resolved incorrectly
-// by TypeScript < 5.4 once `Pathname` is instantiated, and the binding keeps the
-// inlined declarations small. Its constraint lets the implementation read
-// `pathname` while `Pathname` is generic.
-type HrefOrHrefWithParamsImpl<Pathname, Other> = [Pathname] extends [never]
-  ? never
-  : PathnamesByParamsTemplate<Pathname> extends infer Groups extends Record<PropertyKey, unknown>
+// Pathnames that take the same params share one member, so that TypeScript can
+// check a union of them at any size. With one member per pathname, it gives up
+// beyond 25 (see https://github.com/amannn/next-intl/issues/726).
+// `infer` is required so that the type is inlined in declarations that apps emit,
+// since they can't reference this internal type by name (TS2883).
+type HrefOrHrefWithParamsImpl<Pathname, Other> =
+  PathnamesByParamsTemplate<Pathname> extends infer Groups extends Record<PropertyKey, unknown>
     ? {
         [Template in keyof Groups]: HrefForParamsTemplate<
-          // Lets the implementation read `pathname` while `Pathname` is generic. An
-          // intersection would keep pairs of template literal types, e.g.
-          // `/users/${string}` & `/[orgSlug]/${string}`, and accept their params
+          // `&` would let template literal pathnames accept each other's params
           Extract<Groups[Template], Pathname>,
           Template,
           Other

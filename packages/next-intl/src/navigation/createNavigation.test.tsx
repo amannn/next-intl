@@ -84,6 +84,7 @@ const digits = [1, 2, 3, 4, 5, 6] as const;
 const sections = letters.flatMap((letter) => digits.map((digit) => `${letter}${digit}` as const));
 type Section = (typeof sections)[number];
 type OrgPathname = `/[orgSlug]/${Section}`;
+type OrgLastPathname = `/${Section}/[orgSlug]`;
 type StaticPathname = `/static/${Section}`;
 type ItemPathname = `/[orgSlug]/${Section}/[itemId]`;
 type DocsPathname = `/docs/${Section}/[...parts]`;
@@ -98,6 +99,7 @@ function getSectionPathnames<Pathname extends string>(getPathname: (section: Sec
 const manyPathnames = {
   ...pathnames,
   ...getSectionPathnames((section): OrgPathname => `/[orgSlug]/${section}`),
+  ...getSectionPathnames((section): OrgLastPathname => `/${section}/[orgSlug]`),
   ...getSectionPathnames((section): StaticPathname => `/static/${section}`),
   ...getSectionPathnames((section): ItemPathname => `/[orgSlug]/${section}/[itemId]`),
   ...getSectionPathnames((section): DocsPathname => `/docs/${section}/[...parts]`),
@@ -817,6 +819,34 @@ describe.each([
         <Link href={{pathname}} />;
         // @ts-expect-error -- Unknown param
         <Link href={{pathname, params: {slug: 'acme'}}} />;
+      });
+
+      it('accepts a union of pathnames that have the same param in different positions', () => {
+        function NavLink({pathname}: {pathname: OrgLastPathname | OrgPathname}) {
+          return <Link href={{pathname, params: {orgSlug: 'acme'}}}>Org</Link>;
+        }
+        const {rerender} = render(<NavLink pathname="/[orgSlug]/e6" />);
+        expect(screen.getByRole('link', {name: 'Org'}).getAttribute('href')).toBe('/en/acme/e6');
+        rerender(<NavLink pathname="/e6/[orgSlug]" />);
+        expect(screen.getByRole('link', {name: 'Org'}).getAttribute('href')).toBe('/en/e6/acme');
+
+        // @ts-expect-error -- Missing params
+        <Link href={{pathname: '/e6/[orgSlug]'}} />;
+        // @ts-expect-error -- Unknown param
+        <Link href={{pathname: '/e6/[orgSlug]', params: {slug: 'acme'}}} />;
+      });
+
+      it('distinguishes a pathname from a longer one with an additional param', () => {
+        <Link href={{pathname: '/[orgSlug]/a1', params: {orgSlug: 'acme'}}} />;
+        <Link href={{pathname: '/[orgSlug]/a1/[itemId]', params: {orgSlug: 'acme', itemId: 3}}} />;
+        // @ts-expect-error -- `itemId` is only known for the longer pathname
+        <Link href={{pathname: '/[orgSlug]/a1', params: {orgSlug: 'acme', itemId: 3}}} />;
+        // @ts-expect-error -- Missing `itemId`
+        <Link href={{pathname: '/[orgSlug]/a1/[itemId]', params: {orgSlug: 'acme'}}} />;
+
+        const pathname = '/[orgSlug]/a1' as '/[orgSlug]/a1' | '/[orgSlug]/a1/[itemId]';
+        // @ts-expect-error -- Missing `itemId` for the longer pathname
+        <Link href={{pathname, params: {orgSlug: 'acme'}}} />;
       });
     });
 
