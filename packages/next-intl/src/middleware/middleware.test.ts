@@ -1061,6 +1061,50 @@ describe('prefix-based routing', () => {
       });
     });
 
+    describe('localized pathnames with a more specific route next to a param', () => {
+      const middlewareWithPathnames = createMiddleware({
+        defaultLocale: 'en',
+        locales: ['en', 'de'],
+        localePrefix: 'as-needed',
+        pathnames: {
+          '/users/[id]': {en: '/users/[id]', de: '/benutzer/[id]'},
+          '/users/settings': {en: '/users/settings', de: '/benutzer/einstellungen'},
+          '/docs/[...slug]': '/docs/[...slug]',
+          '/docs/intro': {en: '/docs/introduction', de: '/docs/einfuehrung'},
+          '/docs/[id]/edit': {en: '/docs/[id]/edit', de: '/docs/[id]/bearbeiten'}
+        }
+      });
+
+      it.each([
+        ['/users/5', '/en/users/5'],
+        ['/de/benutzer/5', '/de/users/5'],
+        ['/de/benutzer/einstellungen', '/de/users/settings'],
+        ['/docs/a/b', '/en/docs/a/b'],
+        ['/docs/introduction', '/en/docs/intro'],
+        ['/de/docs/5/bearbeiten', '/de/docs/5/edit']
+      ])('serves %s from %s', (pathname, target) => {
+        middlewareWithPathnames(createMockRequest(pathname));
+        expect(MockedNextResponse.redirect).not.toHaveBeenCalled();
+        expect(MockedNextResponse.rewrite.mock.calls[0][0].toString()).toBe(
+          `http://localhost:3000${target}`
+        );
+      });
+
+      it.each([
+        ['/de/benutzer/settings', '/de/benutzer/einstellungen'],
+        ['/de/benutzer/settings?a=1', '/de/benutzer/einstellungen?a=1'],
+        ['/docs/intro', '/docs/introduction'],
+        ['/de/docs/intro', '/de/docs/einfuehrung'],
+        ['/de/docs/5/edit', '/de/docs/5/bearbeiten']
+      ])('redirects %s to %s', (pathname, target) => {
+        middlewareWithPathnames(createMockRequest(pathname));
+        expect(MockedNextResponse.rewrite).not.toHaveBeenCalled();
+        expect(MockedNextResponse.redirect.mock.calls[0][0].toString()).toBe(
+          `http://localhost:3000${target}`
+        );
+      });
+    });
+
     describe('localized pathnames with different internal and external pathnames', () => {
       const middlewareWithPathnames = createMiddleware({
         defaultLocale: 'en',
