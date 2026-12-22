@@ -12,18 +12,42 @@ import {
   normalizeTrailingSlash,
   prefixPathname
 } from '../../shared/utils.ts';
+import type {ParamsTemplate} from './StrictParams.ts';
 import type StrictParams from './StrictParams.ts';
 
 type SearchParamValue = ParsedUrlQueryInput[keyof ParsedUrlQueryInput];
 
+// Pathnames that take the same params share one member, so that TypeScript can
+// check a union of them at any size. With one member per pathname, it gives up
+// beyond 25 (see https://github.com/amannn/next-intl/issues/726).
+// `infer` is required so that the type is inlined in declarations that apps emit,
+// since they can't reference this internal type by name (TS2883).
+type HrefOrHrefWithParamsImpl<Pathname, Other> =
+  PathnamesByParamsTemplate<Pathname> extends infer Groups extends Record<PropertyKey, unknown>
+    ? {
+        [Template in keyof Groups]: HrefForParamsTemplate<
+          // `&` would let template literal pathnames accept each other's params
+          Extract<Groups[Template], Pathname>,
+          Template,
+          Other
+        >;
+      }[keyof Groups]
+    : never;
+
+// Keys that aren't strings stay separate, e.g. `number` for `Record<string, string>`
+// (whose `keyof` is `string | number`) so that `{pathname: string | number}` isn't accepted
+type PathnamesByParamsTemplate<Pathname> = {
+  [Key in Pathname & PropertyKey as Key extends string ? ParamsTemplate<Key> : Key]: Key;
+};
+
 // Minor false positive: A route that has both optional and
 // required params will allow optional params.
-type HrefOrHrefWithParamsImpl<Pathname, Other> = Pathname extends `${string}[[...${string}`
+type HrefForParamsTemplate<Pathname, Template, Other> = Template extends `${string}[[...${string}`
   ? // Optional catch-all
-    Pathname | ({pathname: Pathname; params?: StrictParams<Pathname>} & Other)
-  : Pathname extends `${string}[${string}`
+    Pathname | ({pathname: Pathname; params?: StrictParams<Template>} & Other)
+  : Template extends `${string}[${string}`
     ? // Required catch-all & regular params
-      {pathname: Pathname; params: StrictParams<Pathname>} & Other
+      {pathname: Pathname; params: StrictParams<Template>} & Other
     : // No params
       Pathname | ({pathname: Pathname} & Other);
 
