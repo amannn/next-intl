@@ -1,6 +1,6 @@
 {
   "$schema": "https://turbo.build/schema.json",
-  "globalDependencies": ["vite.config.ts", "tools/src/**"],
+  "globalDependencies": ["tools/src/**"],
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
@@ -28,6 +28,10 @@
     "@eloqnt/extractor#build": {
       "dependsOn": ["@eloqnt/messages#build", "@eloqnt/swc-plugin-extractor#build"],
       "outputs": ["dist/**"]
+    },
+    "e2e-shared-ui#build": {
+      "dependsOn": ["^build"],
+      "outputs": ["messages/**"]
     },
     "typegen": {
       "dependsOn": ["^build"],

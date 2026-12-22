@@ -11,16 +11,16 @@
   "dependencies": {
     "@tailwindcss/postcss": "^4.3.5",
     "e2e-shared-ui": "workspace:*",
-    "next": "^16.5.0",
+    "next": "catalog:",
     "next-intl": "workspace:*",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
+    "react": "catalog:",
+    "react-dom": "catalog:",
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
-    "@types/react": "^19.3.0",
-    "@types/react-dom": "^19.3.0",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
     "postcss": "^8.5.33",
-    "typescript": "^7.0.2"
+    "typescript": "catalog:"
   }
 }

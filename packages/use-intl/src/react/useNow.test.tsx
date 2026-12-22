@@ -1,3 +1,5 @@
+// @vitest-environment jsdom
+
 import {render, waitFor} from '@testing-library/react';
 import {parseISO} from 'date-fns';
 import {expect, it} from 'vite-plus/test';

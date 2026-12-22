@@ -10,9 +10,9 @@
     "build": "node extractMessages.mjs"
   },
   "devDependencies": {
-    "@types/react": "^19.3.0",
+    "@types/react": "catalog:",
     "next-intl": "workspace:*",
-    "typescript": "^7.0.2"
+    "typescript": "catalog:"
   },
   "peerDependencies": {
     "next-intl": "workspace:*",

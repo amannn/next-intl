@@ -11,15 +11,15 @@
   },
   "dependencies": {
     "e2e-utils": "workspace:*",
-    "next": "^16.5.0",
+    "next": "catalog:",
     "next-intl": "workspace:*",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react": "catalog:",
+    "react-dom": "catalog:"
   },
   "devDependencies": {
-    "@playwright/test": "^1.65.1",
-    "@types/react": "^19.3.0",
-    "@types/react-dom": "^19.3.0",
-    "typescript": "^7.0.2"
+    "@playwright/test": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "typescript": "catalog:"
   }
 }

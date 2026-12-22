@@ -1,3 +1,5 @@
+// @vitest-environment jsdom
+
 import {render, screen} from '@testing-library/react';
 import {usePathname as useNextPathname} from 'next/navigation.js';
 import {useLocale} from 'use-intl';

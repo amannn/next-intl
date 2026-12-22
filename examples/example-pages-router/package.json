@@ -3,7 +3,6 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "test": "echo 'No tests yet'",
     "build": "next build",
     "typegen": "next typegen",
     "start": "next start"
@@ -20,6 +19,6 @@
     "typescript": "^7.0.2"
   },
   "engines": {
-    "node": ">=22.18.0"
+    "node": ">=26.0.0"
   }
 }

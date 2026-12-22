@@ -38,6 +38,8 @@ We aim to create resources that help developers in the following situations:
 
 Now, you're all set and you can work on individual packages.
 
+While you work on a package, `pnpm dev-packages` rebuilds it and its dependents whenever you save. Examples use the packages from the workspace, so an example's dev server running alongside (e.g. `pnpm --filter example-app-router dev`) picks up your changes.
+
 ### Tests
 
 There are currently two test setups:

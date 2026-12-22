@@ -1,3 +1,5 @@
+// @vitest-environment jsdom
+
 import {render, screen} from '@testing-library/react';
 import {parseISO} from 'date-fns';
 import type {ComponentProps, ReactElement, ReactNode} from 'react';

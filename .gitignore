@@ -10,3 +10,7 @@ tsconfig.tsbuildinfo
 .turbo
 .swc
 .pnpm-store
+
+# Written by `next dev`
+examples/*/AGENTS.md
+e2e/*/AGENTS.md

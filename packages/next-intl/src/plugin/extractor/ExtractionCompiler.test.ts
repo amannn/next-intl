@@ -1,4 +1,3 @@
-// @vitest-environment node
 import fs from 'fs/promises';
 import path from 'path';
 import {beforeEach, describe, expect, it, vi} from 'vite-plus/test';
