@@ -5,6 +5,25 @@ packages:
   - 'docs'
   - 'tools'
 
+# Examples keep their own versions, so they still install when copied out of the repo
+catalog:
+  '@arethetypeswrong/core': ^0.18.5
+  '@playwright/test': ^1.65.1
+  '@size-limit/preset-small-lib': ^11.2.0
+  '@swc/core': ~1.16.0
+  '@testing-library/react': ^16.3.3
+  '@types/node': ^20.19.43
+  '@types/react': ^19.3.0
+  '@types/react-dom': ^19.3.0
+  jsdom: ^31.2.0
+  next: ^16.5.0
+  publint: ^0.3.25
+  react: ^19.3.1
+  react-dom: ^19.3.1
+  size-limit: ^11.2.0
+  typescript: ^7.0.2
+  vite-plus: ^1.9.0
+
 linkWorkspacePackages: true
 preferWorkspacePackages: true
 

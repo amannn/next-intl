@@ -77,21 +77,21 @@
     "intl-messageformat": "^11.1.0 || ^12.0.0"
   },
   "devDependencies": {
-    "@arethetypeswrong/core": "^0.18.5",
-    "@size-limit/preset-small-lib": "^11.2.0",
-    "@testing-library/react": "^16.3.3",
-    "@types/node": "^20.19.43",
-    "@types/react": "^19.3.0",
-    "@types/react-dom": "^19.3.0",
+    "@arethetypeswrong/core": "catalog:",
+    "@size-limit/preset-small-lib": "catalog:",
+    "@testing-library/react": "catalog:",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
     "date-fns": "^4.4.0",
-    "jsdom": "^31.2.0",
-    "publint": "^0.3.25",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "size-limit": "^11.2.0",
+    "jsdom": "catalog:",
+    "publint": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "size-limit": "catalog:",
     "tinyspy": "^4.0.6",
     "tools": "workspace:^",
-    "vite-plus": "^1.9.0"
+    "vite-plus": "catalog:"
   },
   "peerDependencies": {
     "@types/react": "^17.0.0 || ^18.0.0 || ^19.0.0",

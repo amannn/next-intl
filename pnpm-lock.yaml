@@ -171,6 +171,57 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+catalogs:
+  default:
+    '@arethetypeswrong/core':
+      specifier: ^0.18.5
+      version: 0.18.5
+    '@playwright/test':
+      specifier: ^1.65.1
+      version: 1.65.1
+    '@size-limit/preset-small-lib':
+      specifier: ^11.2.0
+      version: 11.2.0
+    '@swc/core':
+      specifier: ~1.16.0
+      version: 1.16.22
+    '@testing-library/react':
+      specifier: ^16.3.3
+      version: 16.3.3
+    '@types/node':
+      specifier: ^20.19.43
+      version: 20.19.43
+    '@types/react':
+      specifier: ^19.3.0
+      version: 19.3.0
+    '@types/react-dom':
+      specifier: ^19.3.0
+      version: 19.3.0
+    jsdom:
+      specifier: ^31.2.0
+      version: 31.2.0
+    next:
+      specifier: ^16.5.0
+      version: 16.5.0
+    publint:
+      specifier: ^0.3.25
+      version: 0.3.25
+    react:
+      specifier: ^19.3.1
+      version: 19.3.1
+    react-dom:
+      specifier: ^19.3.1
+      version: 19.3.1
+    size-limit:
+      specifier: ^11.2.0
+      version: 11.2.0
+    typescript:
+      specifier: ^7.0.2
+      version: 7.0.2
+    vite-plus:
+      specifier: ^1.9.0
+      version: 1.9.0
+
 patchedDependencies:
   nextra-theme-docs: c2aeac89d5e5b8dd66566232f0a6fbe91a248914e51308fa9cbf3c8c64d470ba
 
@@ -185,7 +236,7 @@ importers:
         specifier: ^3.0.3
         version: 3.1.0
       '@types/node':
-        specifier: ^20.19.43
+        specifier: 'catalog:'
         version: 20.19.43
       knip:
         specifier: ^6.55.0
@@ -200,7 +251,7 @@ importers:
         specifier: ^2.11.13
         version: 2.11.13
       vite-plus:
-        specifier: ^1.9.0
+        specifier: 'catalog:'
         version: 1.9.0(@arethetypeswrong/core@0.18.5)(@edge-runtime/vm@5.0.0)(@opentelemetry/api@1.9.0)(@types/node@20.19.43)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.2)(jiti@2.7.0)(jsdom@20.0.3(supports-color@8.1.1))(playwright@1.65.1)(publint@0.3.25)(terser@5.51.4)(typescript@7.0.2)(vite@8.4.1(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vitest@5.1.2)(yaml@2.9.1)
 
   docs:
@@ -252,10 +303,10 @@ importers:
         version: 3.4.19(yaml@2.9.1)
     devDependencies:
       '@types/node':
-        specifier: ^20.19.43
+        specifier: 'catalog:'
         version: 20.19.43
       '@types/react':
-        specifier: ^19.3.0
+        specifier: 'catalog:'
         version: 19.3.0
       autoprefixer:
         specifier: ^10.6.2
@@ -279,29 +330,29 @@ importers:
         specifier: workspace:*
         version: link:../utils
       next:
-        specifier: ^16.5.0
+        specifier: 'catalog:'
         version: 16.5.0(@babel/core@7.29.13(supports-color@8.1.1))(@opentelemetry/api@1.9.0)(@playwright/test@1.65.1)(@types/node@20.19.43)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       next-intl:
         specifier: workspace:*
         version: link:../../packages/next-intl
       react:
-        specifier: ^19.3.1
+        specifier: 'catalog:'
         version: 19.3.1
       react-dom:
-        specifier: ^19.3.1
+        specifier: 'catalog:'
         version: 19.3.1(react@19.3.1)
     devDependencies:
       '@playwright/test':
-        specifier: ^1.65.1
+        specifier: 'catalog:'
         version: 1.65.1
       '@types/react':
-        specifier: ^19.3.0
+        specifier: 'catalog:'
         version: 19.3.0
       '@types/react-dom':
-        specifier: ^19.3.0
+        specifier: 'catalog:'
         version: 19.3.0(@types/react@19.3.0)
       typescript:
-        specifier: ^7.0.2
+        specifier: 'catalog:'
         version: 7.0.2
 
   e2e/extracted-monorepo-app:
@@ -313,32 +364,32 @@ importers:
         specifier: workspace:*
         version: link:../shared-ui
       next:
-        specifier: ^16.5.0
+        specifier: 'catalog:'
         version: 16.5.0(@babel/core@7.29.13(supports-color@8.1.1))(@opentelemetry/api@1.9.0)(@playwright/test@1.65.1)(@types/node@20.19.43)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       next-intl:
         specifier: workspace:*
         version: link:../../packages/next-intl
       react:
-        specifier: ^19.3.1
+        specifier: 'catalog:'
         version: 19.3.1
       react-dom:
-        specifier: ^19.3.1
+        specifier: 'catalog:'
         version: 19.3.1(react@19.3.1)
       tailwindcss:
         specifier: ^4.3.5
         version: 4.3.5
     devDependencies:
       '@types/react':
-        specifier: ^19.3.0
+        specifier: 'catalog:'
         version: 19.3.0
       '@types/react-dom':
-        specifier: ^19.3.0
+        specifier: 'catalog:'
         version: 19.3.0(@types/react@19.3.0)
       postcss:
         specifier: ^8.5.33
         version: 8.5.35
       typescript:
-        specifier: ^7.0.2
+        specifier: 'catalog:'
         version: 7.0.2
 
   e2e/extracted-po:
@@ -347,91 +398,91 @@ importers:
         specifier: workspace:*
         version: link:../utils
       next:
-        specifier: ^16.5.0
+        specifier: 'catalog:'
         version: 16.5.0(@babel/core@7.29.13(supports-color@8.1.1))(@opentelemetry/api@1.9.0)(@playwright/test@1.65.1)(@types/node@20.19.43)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       next-intl:
         specifier: workspace:*
         version: link:../../packages/next-intl
       react:
-        specifier: ^19.3.1
+        specifier: 'catalog:'
         version: 19.3.1
       react-dom:
-        specifier: ^19.3.1
+        specifier: 'catalog:'
         version: 19.3.1(react@19.3.1)
     devDependencies:
       '@playwright/test':
-        specifier: ^1.65.1
+        specifier: 'catalog:'
         version: 1.65.1
       '@types/react':
-        specifier: ^19.3.0
+        specifier: 'catalog:'
         version: 19.3.0
       '@types/react-dom':
-        specifier: ^19.3.0
+        specifier: 'catalog:'
         version: 19.3.0(@types/react@19.3.0)
       typescript:
-        specifier: ^7.0.2
+        specifier: 'catalog:'
         version: 7.0.2
 
   e2e/no-js:
     dependencies:
       next:
-        specifier: ^16.5.0
+        specifier: 'catalog:'
         version: 16.5.0(@babel/core@7.29.13(supports-color@8.1.1))(@opentelemetry/api@1.9.0)(@playwright/test@1.65.1)(@types/node@20.19.43)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       next-intl:
         specifier: workspace:*
         version: link:../../packages/next-intl
       react:
-        specifier: ^19.3.1
+        specifier: 'catalog:'
         version: 19.3.1
       react-dom:
-        specifier: ^19.3.1
+        specifier: 'catalog:'
         version: 19.3.1(react@19.3.1)
     devDependencies:
       '@playwright/test':
-        specifier: ^1.65.1
+        specifier: 'catalog:'
         version: 1.65.1
       '@types/react':
-        specifier: ^19.3.0
+        specifier: 'catalog:'
         version: 19.3.0
       '@types/react-dom':
-        specifier: ^19.3.0
+        specifier: 'catalog:'
         version: 19.3.0(@types/react@19.3.0)
       e2e-utils:
         specifier: workspace:*
         version: link:../utils
       typescript:
-        specifier: ^7.0.2
+        specifier: 'catalog:'
         version: 7.0.2
 
   e2e/partial-prefetching:
     dependencies:
       next:
-        specifier: ^16.5.0
+        specifier: 'catalog:'
         version: 16.5.0(@babel/core@7.29.13(supports-color@8.1.1))(@opentelemetry/api@1.9.0)(@playwright/test@1.65.1)(@types/node@20.19.43)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       next-intl:
         specifier: workspace:*
         version: link:../../packages/next-intl
       react:
-        specifier: ^19.3.1
+        specifier: 'catalog:'
         version: 19.3.1
       react-dom:
-        specifier: ^19.3.1
+        specifier: 'catalog:'
         version: 19.3.1(react@19.3.1)
     devDependencies:
       '@playwright/test':
-        specifier: ^1.65.1
+        specifier: 'catalog:'
         version: 1.65.1
       '@types/react':
-        specifier: ^19.3.0
+        specifier: 'catalog:'
         version: 19.3.0
       '@types/react-dom':
-        specifier: ^19.3.0
+        specifier: 'catalog:'
         version: 19.3.0(@types/react@19.3.0)
       e2e-utils:
         specifier: workspace:*
         version: link:../utils
       typescript:
-        specifier: ^7.0.2
+        specifier: 'catalog:'
         version: 7.0.2
 
   e2e/shared-ui:
@@ -441,13 +492,13 @@ importers:
         version: 19.3.1
     devDependencies:
       '@types/react':
-        specifier: ^19.3.0
+        specifier: 'catalog:'
         version: 19.3.0
       next-intl:
         specifier: workspace:*
         version: link:../../packages/next-intl
       typescript:
-        specifier: ^7.0.2
+        specifier: 'catalog:'
         version: 7.0.2
 
   e2e/utils:
@@ -460,7 +511,7 @@ importers:
         version: 7.2.0
     devDependencies:
       '@types/node':
-        specifier: ^20.19.43
+        specifier: 'catalog:'
         version: 20.19.43
 
   examples/example-app-router:
@@ -755,19 +806,19 @@ importers:
   packages/config:
     devDependencies:
       '@arethetypeswrong/core':
-        specifier: ^0.18.5
+        specifier: 'catalog:'
         version: 0.18.5
       '@types/node':
-        specifier: ^20.19.43
+        specifier: 'catalog:'
         version: 20.19.43
       publint:
-        specifier: ^0.3.25
+        specifier: 'catalog:'
         version: 0.3.25
       tools:
         specifier: workspace:^
         version: link:../../tools
       vite-plus:
-        specifier: ^1.9.0
+        specifier: 'catalog:'
         version: 1.9.0(@arethetypeswrong/core@0.18.5)(@edge-runtime/vm@5.0.0)(@opentelemetry/api@1.9.0)(@types/node@20.19.43)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.2)(jiti@2.7.0)(jsdom@20.0.3(supports-color@8.1.1))(playwright@1.65.1)(publint@0.3.25)(terser@5.51.4)(typescript@7.0.2)(vite@8.4.1(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vitest@5.1.2)(yaml@2.9.1)
 
   packages/extractor:
@@ -779,23 +830,23 @@ importers:
         specifier: workspace:*
         version: link:../swc-plugin-extractor
       '@swc/core':
-        specifier: ~1.16.0
+        specifier: 'catalog:'
         version: 1.16.22(@swc/helpers@0.5.24)
     devDependencies:
       '@arethetypeswrong/core':
-        specifier: ^0.18.5
+        specifier: 'catalog:'
         version: 0.18.5
       '@types/node':
-        specifier: ^20.19.43
+        specifier: 'catalog:'
         version: 20.19.43
       publint:
-        specifier: ^0.3.25
+        specifier: 'catalog:'
         version: 0.3.25
       tools:
         specifier: workspace:^
         version: link:../../tools
       vite-plus:
-        specifier: ^1.9.0
+        specifier: 'catalog:'
         version: 1.9.0(@arethetypeswrong/core@0.18.5)(@edge-runtime/vm@5.0.0)(@opentelemetry/api@1.9.0)(@types/node@20.19.43)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.2)(jiti@2.7.0)(jsdom@20.0.3(supports-color@8.1.1))(playwright@1.65.1)(publint@0.3.25)(terser@5.51.4)(typescript@7.0.2)(vite@8.4.1(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vitest@5.1.2)(yaml@2.9.1)
 
   packages/format-json:
@@ -805,19 +856,19 @@ importers:
         version: link:../config
     devDependencies:
       '@arethetypeswrong/core':
-        specifier: ^0.18.5
+        specifier: 'catalog:'
         version: 0.18.5
       '@types/node':
-        specifier: ^20.19.43
+        specifier: 'catalog:'
         version: 20.19.43
       publint:
-        specifier: ^0.3.25
+        specifier: 'catalog:'
         version: 0.3.25
       tools:
         specifier: workspace:^
         version: link:../../tools
       vite-plus:
-        specifier: ^1.9.0
+        specifier: 'catalog:'
         version: 1.9.0(@arethetypeswrong/core@0.18.5)(@edge-runtime/vm@5.0.0)(@opentelemetry/api@1.9.0)(@types/node@20.19.43)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.2)(jiti@2.7.0)(jsdom@20.0.3(supports-color@8.1.1))(playwright@1.65.1)(publint@0.3.25)(terser@5.51.4)(typescript@7.0.2)(vite@8.4.1(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vitest@5.1.2)(yaml@2.9.1)
 
   packages/format-po:
@@ -830,19 +881,19 @@ importers:
         version: link:../po-parser
     devDependencies:
       '@arethetypeswrong/core':
-        specifier: ^0.18.5
+        specifier: 'catalog:'
         version: 0.18.5
       '@types/node':
-        specifier: ^20.19.43
+        specifier: 'catalog:'
         version: 20.19.43
       publint:
-        specifier: ^0.3.25
+        specifier: 'catalog:'
         version: 0.3.25
       tools:
         specifier: workspace:^
         version: link:../../tools
       vite-plus:
-        specifier: ^1.9.0
+        specifier: 'catalog:'
         version: 1.9.0(@arethetypeswrong/core@0.18.5)(@edge-runtime/vm@5.0.0)(@opentelemetry/api@1.9.0)(@types/node@20.19.43)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.2)(jiti@2.7.0)(jsdom@20.0.3(supports-color@8.1.1))(playwright@1.65.1)(publint@0.3.25)(terser@5.51.4)(typescript@7.0.2)(vite@8.4.1(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vitest@5.1.2)(yaml@2.9.1)
 
   packages/icu-minify:
@@ -852,25 +903,25 @@ importers:
         version: 3.5.23
     devDependencies:
       '@arethetypeswrong/core':
-        specifier: ^0.18.5
+        specifier: 'catalog:'
         version: 0.18.5
       '@size-limit/preset-small-lib':
-        specifier: ^11.2.0
+        specifier: 'catalog:'
         version: 11.2.0(size-limit@11.2.0)
       '@types/node':
-        specifier: ^20.19.43
+        specifier: 'catalog:'
         version: 20.19.43
       publint:
-        specifier: ^0.3.25
+        specifier: 'catalog:'
         version: 0.3.25
       size-limit:
-        specifier: ^11.2.0
+        specifier: 'catalog:'
         version: 11.2.0
       tools:
         specifier: workspace:^
         version: link:../../tools
       vite-plus:
-        specifier: ^1.9.0
+        specifier: 'catalog:'
         version: 1.9.0(@arethetypeswrong/core@0.18.5)(@edge-runtime/vm@5.0.0)(@opentelemetry/api@1.9.0)(@types/node@20.19.43)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.2)(jiti@2.7.0)(jsdom@20.0.3(supports-color@8.1.1))(playwright@1.65.1)(publint@0.3.25)(terser@5.51.4)(typescript@7.0.2)(vite@8.4.1(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vitest@5.1.2)(yaml@2.9.1)
 
   packages/messages:
@@ -886,19 +937,19 @@ importers:
         version: link:../format-po
     devDependencies:
       '@arethetypeswrong/core':
-        specifier: ^0.18.5
+        specifier: 'catalog:'
         version: 0.18.5
       '@types/node':
-        specifier: ^20.19.43
+        specifier: 'catalog:'
         version: 20.19.43
       publint:
-        specifier: ^0.3.25
+        specifier: 'catalog:'
         version: 0.3.25
       tools:
         specifier: workspace:^
         version: link:../../tools
       vite-plus:
-        specifier: ^1.9.0
+        specifier: 'catalog:'
         version: 1.9.0(@arethetypeswrong/core@0.18.5)(@edge-runtime/vm@5.0.0)(@opentelemetry/api@1.9.0)(@types/node@20.19.43)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.2)(jiti@2.7.0)(jsdom@20.0.3(supports-color@8.1.1))(playwright@1.65.1)(publint@0.3.25)(terser@5.51.4)(typescript@7.0.2)(vite@8.4.1(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vitest@5.1.2)(yaml@2.9.1)
 
   packages/next-intl:
@@ -922,7 +973,7 @@ importers:
         specifier: ^2.6.0
         version: 2.6.0
       '@swc/core':
-        specifier: ~1.16.0
+        specifier: 'catalog:'
         version: 1.16.22(@swc/helpers@0.5.24)
       negotiator:
         specifier: ^1.0.0
@@ -932,7 +983,7 @@ importers:
         version: link:../use-intl
     devDependencies:
       '@arethetypeswrong/core':
-        specifier: ^0.18.5
+        specifier: 'catalog:'
         version: 0.18.5
       '@edge-runtime/vm':
         specifier: ^5.0.0
@@ -947,70 +998,70 @@ importers:
         specifier: workspace:~
         version: link:../po-parser
       '@size-limit/preset-small-lib':
-        specifier: ^11.2.0
+        specifier: 'catalog:'
         version: 11.2.0(size-limit@11.2.0)
       '@testing-library/react':
-        specifier: ^16.3.3
+        specifier: 'catalog:'
         version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@types/negotiator':
         specifier: ^0.6.5
         version: 0.6.5
       '@types/node':
-        specifier: ^20.19.43
+        specifier: 'catalog:'
         version: 20.19.43
       '@types/react':
-        specifier: ^19.3.0
+        specifier: 'catalog:'
         version: 19.3.0
       '@types/react-dom':
-        specifier: ^19.3.0
+        specifier: 'catalog:'
         version: 19.3.0(@types/react@19.3.0)
       '@types/webpack':
         specifier: ^5.28.5
         version: 5.28.5(@swc/core@1.16.22(@swc/helpers@0.5.24))(esbuild@0.28.2)(uglify-js@3.19.3)
       jsdom:
-        specifier: ^31.2.0
+        specifier: 'catalog:'
         version: 31.2.0
       next:
-        specifier: ^16.5.0
+        specifier: 'catalog:'
         version: 16.5.0(@babel/core@7.29.13(supports-color@8.1.1))(@opentelemetry/api@1.9.0)(@playwright/test@1.65.1)(@types/node@20.19.43)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       path-to-regexp:
         specifier: ^6.3.0
         version: 6.3.0
       publint:
-        specifier: ^0.3.25
+        specifier: 'catalog:'
         version: 0.3.25
       react:
-        specifier: ^19.3.1
+        specifier: 'catalog:'
         version: 19.3.1
       react-dom:
-        specifier: ^19.3.1
+        specifier: 'catalog:'
         version: 19.3.1(react@19.3.1)
       size-limit:
-        specifier: ^11.2.0
+        specifier: 'catalog:'
         version: 11.2.0
       tools:
         specifier: workspace:^
         version: link:../../tools
       vite-plus:
-        specifier: ^1.9.0
+        specifier: 'catalog:'
         version: 1.9.0(@arethetypeswrong/core@0.18.5)(@edge-runtime/vm@5.0.0)(@opentelemetry/api@1.9.0)(@types/node@20.19.43)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.2)(jiti@2.7.0)(jsdom@31.2.0)(playwright@1.65.1)(publint@0.3.25)(terser@5.51.4)(typescript@7.0.2)(vite@8.4.1(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vitest@5.1.2)(yaml@2.9.1)
 
   packages/po-parser:
     devDependencies:
       '@arethetypeswrong/core':
-        specifier: ^0.18.5
+        specifier: 'catalog:'
         version: 0.18.5
       '@types/node':
-        specifier: ^20.19.43
+        specifier: 'catalog:'
         version: 20.19.43
       publint:
-        specifier: ^0.3.25
+        specifier: 'catalog:'
         version: 0.3.25
       tools:
         specifier: workspace:^
         version: link:../../tools
       vite-plus:
-        specifier: ^1.9.0
+        specifier: 'catalog:'
         version: 1.9.0(@arethetypeswrong/core@0.18.5)(@edge-runtime/vm@5.0.0)(@opentelemetry/api@1.9.0)(@types/node@20.19.43)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.2)(jiti@2.7.0)(jsdom@20.0.3(supports-color@8.1.1))(playwright@1.65.1)(publint@0.3.25)(terser@5.51.4)(typescript@7.0.2)(vite@8.4.1(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vitest@5.1.2)(yaml@2.9.1)
 
   packages/swc-plugin-extractor: {}
@@ -1031,40 +1082,40 @@ importers:
         version: 12.2.1
     devDependencies:
       '@arethetypeswrong/core':
-        specifier: ^0.18.5
+        specifier: 'catalog:'
         version: 0.18.5
       '@size-limit/preset-small-lib':
-        specifier: ^11.2.0
+        specifier: 'catalog:'
         version: 11.2.0(size-limit@11.2.0)
       '@testing-library/react':
-        specifier: ^16.3.3
+        specifier: 'catalog:'
         version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@types/node':
-        specifier: ^20.19.43
+        specifier: 'catalog:'
         version: 20.19.43
       '@types/react':
-        specifier: ^19.3.0
+        specifier: 'catalog:'
         version: 19.3.0
       '@types/react-dom':
-        specifier: ^19.3.0
+        specifier: 'catalog:'
         version: 19.3.0(@types/react@19.3.0)
       date-fns:
         specifier: ^4.4.0
         version: 4.4.0
       jsdom:
-        specifier: ^31.2.0
+        specifier: 'catalog:'
         version: 31.2.0
       publint:
-        specifier: ^0.3.25
+        specifier: 'catalog:'
         version: 0.3.25
       react:
-        specifier: ^19.3.1
+        specifier: 'catalog:'
         version: 19.3.1
       react-dom:
-        specifier: ^19.3.1
+        specifier: 'catalog:'
         version: 19.3.1(react@19.3.1)
       size-limit:
-        specifier: ^11.2.0
+        specifier: 'catalog:'
         version: 11.2.0
       tinyspy:
         specifier: ^4.0.6
@@ -1073,16 +1124,16 @@ importers:
         specifier: workspace:^
         version: link:../../tools
       vite-plus:
-        specifier: ^1.9.0
+        specifier: 'catalog:'
         version: 1.9.0(@arethetypeswrong/core@0.18.5)(@edge-runtime/vm@5.0.0)(@opentelemetry/api@1.9.0)(@types/node@20.19.43)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.2)(jiti@2.7.0)(jsdom@31.2.0)(playwright@1.65.1)(publint@0.3.25)(terser@5.51.4)(typescript@7.0.2)(vite@8.4.1(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vitest@5.1.2)(yaml@2.9.1)
 
   tools:
     devDependencies:
       '@types/node':
-        specifier: ^20.19.43
+        specifier: 'catalog:'
         version: 20.19.43
       vite-plus:
-        specifier: ^1.9.0
+        specifier: 'catalog:'
         version: 1.9.0(@arethetypeswrong/core@0.18.5)(@edge-runtime/vm@5.0.0)(@opentelemetry/api@1.9.0)(@types/node@20.19.43)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.2)(jiti@2.7.0)(jsdom@20.0.3(supports-color@8.1.1))(playwright@1.65.1)(publint@0.3.25)(terser@5.51.4)(typescript@7.0.2)(vite@8.4.1(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vitest@5.1.2)(yaml@2.9.1)
 
 packages:
