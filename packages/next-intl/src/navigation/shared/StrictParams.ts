@@ -22,4 +22,13 @@ type StrictParams<Pathname> = Pathname extends `${string}[${string}`
     }
   : never;
 
+/**
+ * The pathname without its static parts, e.g. `[orgSlug][...rest]` for
+ * `/[orgSlug]/docs/[...rest]`. Brackets are matched like in `StrictParams`,
+ * therefore all pathnames with the same template accept the same `params`.
+ */
+export type ParamsTemplate<Pathname> = Pathname extends `${string}[${infer Segment}]${infer Rest}`
+  ? `[${Segment}]${ParamsTemplate<Rest>}`
+  : '';
+
 export default StrictParams;
