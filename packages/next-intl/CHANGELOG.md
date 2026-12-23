@@ -3,6 +3,20 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 4.17.5
+
+### Patch Changes
+
+- Only apply a localized pathname in the middleware if every param consists of regular segments in the target pathname (i.e. no empty, `.` or `..` segments). ([#2624](https://github.com/amannn/next-intl/pull/2624), [`a46081e`](https://github.com/amannn/next-intl/commit/a46081efeca6740ca44dd9f93d8548eca2108d13), [@amannn](https://github.com/amannn))
+
+- If a param in a localized pathname has the value of a more specific route, redirect to the localized pathname of that route in the middleware. ([#2624](https://github.com/amannn/next-intl/pull/2624), [`a46081e`](https://github.com/amannn/next-intl/commit/a46081efeca6740ca44dd9f93d8548eca2108d13), [@amannn](https://github.com/amannn))
+
+- Accept a `pathname` that is a union of more than 25 pathnames in navigation APIs like `Link` and `useRouter`, as long as all of them have the same params. ([#2624](https://github.com/amannn/next-intl/pull/2624), [`a46081e`](https://github.com/amannn/next-intl/commit/a46081efeca6740ca44dd9f93d8548eca2108d13), [@amannn](https://github.com/amannn))
+
+- Find the default `(src/)i18n/request` with Turbopack also when Next.js runs from another directory than the app (e.g. `next build apps/web` from a monorepo root). If no request config is found, the error now lists the supported paths in all cases. ([#2624](https://github.com/amannn/next-intl/pull/2624), [`a46081e`](https://github.com/amannn/next-intl/commit/a46081efeca6740ca44dd9f93d8548eca2108d13), [@amannn](https://github.com/amannn))
+
+- Fix alternate links containing placeholders like `[slug]` instead of the actual values when a localized pathname with non-ASCII characters and params is requested (e.g. `/ja/ユーザー/1`) ([#2624](https://github.com/amannn/next-intl/pull/2624), [`a46081e`](https://github.com/amannn/next-intl/commit/a46081efeca6740ca44dd9f93d8548eca2108d13), [@amannn](https://github.com/amannn))
+
 ## 4.17.4
 
 ### Patch Changes
