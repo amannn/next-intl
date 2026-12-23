@@ -923,6 +923,13 @@ describe('prefix-based routing', () => {
           '<http://localhost:3000/ja/%E3%83%A6%E3%83%BC%E3%82%B6%E3%83%BC/1>; rel="alternate"; hreflang="ja"',
           '<http://localhost:3000/users/1>; rel="alternate"; hreflang="x-default"'
         ]);
+        expect(getLinks(createMockRequest('/ja/ユーザー/1', 'ja'))).toEqual([
+          '<http://localhost:3000/users/1>; rel="alternate"; hreflang="en"',
+          '<http://localhost:3000/de/benutzer/1>; rel="alternate"; hreflang="de"',
+          '<http://localhost:3000/de-AT/benutzer/1>; rel="alternate"; hreflang="de-AT"',
+          '<http://localhost:3000/ja/%E3%83%A6%E3%83%BC%E3%82%B6%E3%83%BC/1>; rel="alternate"; hreflang="ja"',
+          '<http://localhost:3000/users/1>; rel="alternate"; hreflang="x-default"'
+        ]);
         expect(getLinks(createMockRequest('/products/apparel/t-shirts', 'en'))).toEqual([
           '<http://localhost:3000/products/apparel/t-shirts>; rel="alternate"; hreflang="en"',
           '<http://localhost:3000/de/produkte/apparel/t-shirts>; rel="alternate"; hreflang="de"',
@@ -987,6 +994,113 @@ describe('prefix-based routing', () => {
         );
         expect(MockedNextResponse.rewrite.mock.calls[3][0].toString()).toBe(
           'http://localhost:3000/de/b/2'
+        );
+      });
+    });
+
+    describe('localized pathnames with params that share a segment', () => {
+      const middlewareWithPathnames = createMiddleware({
+        defaultLocale: 'en',
+        locales: ['en', 'de'],
+        localePrefix: 'as-needed',
+        pathnames: {
+          '/archive/[year]/[month]/[day]': '/p/[year]-[month]-[day]',
+          '/shop/[id]/reviews': '/item-[id]/reviews',
+          '/docs/[...slug]': {
+            en: '/[...slug]/info',
+            de: '/info-[...slug]'
+          }
+        }
+      });
+
+      it.each([
+        ['/p/2026-12-22', '/en/archive/2026/12/22'],
+        ['/p/..a-b..-1.2', '/en/archive/..a/b../1.2'],
+        ['/item-5/reviews', '/en/shop/5/reviews'],
+        ['/de/info-a/b', '/de/docs/a/b']
+      ])('rewrites %s to %s', (pathname, target) => {
+        middlewareWithPathnames(createMockRequest(pathname));
+        expect(MockedNextResponse.rewrite.mock.calls[0][0].toString()).toBe(
+          `http://localhost:3000${target}`
+        );
+      });
+
+      it.each(['/p/..-a-b', '/p/%2e%2e-a-b', '/p/%2E.-a-b', '/p/a-.-b', '/item-%2e%2e/reviews'])(
+        'does not apply the template for %s',
+        (pathname) => {
+          middlewareWithPathnames(createMockRequest(pathname));
+          expect(MockedNextResponse.redirect).not.toHaveBeenCalled();
+          expect(MockedNextResponse.rewrite.mock.calls[0][0].toString()).toBe(
+            `http://localhost:3000/en${pathname}`
+          );
+        }
+      );
+
+      it('redirects to the pathname of another locale', () => {
+        middlewareWithPathnames(createMockRequest('/info-a/b'));
+        expect(MockedNextResponse.redirect.mock.calls[0][0].toString()).toBe(
+          'http://localhost:3000/a/b/info'
+        );
+      });
+
+      it('does not redirect if a catch-all param starts with a slash', () => {
+        middlewareWithPathnames(createMockRequest('/info-/example%2Ecom'));
+        expect(MockedNextResponse.redirect).not.toHaveBeenCalled();
+      });
+
+      it('only returns alternate links for the current host', () => {
+        const response = middlewareWithPathnames(createMockRequest('/de/info-/example%2Ecom'));
+        const urls = [...response.headers.get('link')!.matchAll(/<([^>]+)>/g)].map(
+          ([, url]) => new URL(url).host
+        );
+        expect(new Set(urls)).toEqual(new Set(['localhost:3000']));
+      });
+
+      it('does not throw if a catch-all param starts with a slash', () => {
+        expect(() => middlewareWithPathnames(createMockRequest('/de/info-/%2F'))).not.toThrow();
+      });
+    });
+
+    describe('localized pathnames with a more specific route next to a param', () => {
+      const middlewareWithPathnames = createMiddleware({
+        defaultLocale: 'en',
+        locales: ['en', 'de'],
+        localePrefix: 'as-needed',
+        pathnames: {
+          '/users/[id]': {en: '/users/[id]', de: '/benutzer/[id]'},
+          '/users/settings': {en: '/users/settings', de: '/benutzer/einstellungen'},
+          '/docs/[...slug]': '/docs/[...slug]',
+          '/docs/intro': {en: '/docs/introduction', de: '/docs/einfuehrung'},
+          '/docs/[id]/edit': {en: '/docs/[id]/edit', de: '/docs/[id]/bearbeiten'}
+        }
+      });
+
+      it.each([
+        ['/users/5', '/en/users/5'],
+        ['/de/benutzer/5', '/de/users/5'],
+        ['/de/benutzer/einstellungen', '/de/users/settings'],
+        ['/docs/a/b', '/en/docs/a/b'],
+        ['/docs/introduction', '/en/docs/intro'],
+        ['/de/docs/5/bearbeiten', '/de/docs/5/edit']
+      ])('serves %s from %s', (pathname, target) => {
+        middlewareWithPathnames(createMockRequest(pathname));
+        expect(MockedNextResponse.redirect).not.toHaveBeenCalled();
+        expect(MockedNextResponse.rewrite.mock.calls[0][0].toString()).toBe(
+          `http://localhost:3000${target}`
+        );
+      });
+
+      it.each([
+        ['/de/benutzer/settings', '/de/benutzer/einstellungen'],
+        ['/de/benutzer/settings?a=1', '/de/benutzer/einstellungen?a=1'],
+        ['/docs/intro', '/docs/introduction'],
+        ['/de/docs/intro', '/de/docs/einfuehrung'],
+        ['/de/docs/5/edit', '/de/docs/5/bearbeiten']
+      ])('redirects %s to %s', (pathname, target) => {
+        middlewareWithPathnames(createMockRequest(pathname));
+        expect(MockedNextResponse.rewrite).not.toHaveBeenCalled();
+        expect(MockedNextResponse.redirect.mock.calls[0][0].toString()).toBe(
+          `http://localhost:3000${target}`
         );
       });
     });

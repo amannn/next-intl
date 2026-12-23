@@ -69,26 +69,25 @@ export function getInternalTemplate<
   return [undefined, undefined];
 }
 
+/**
+ * Returns `undefined` if a param value doesn't consist of regular segments in
+ * the target pathname (i.e. if there are empty, `.` or `..` segments).
+ */
 export function formatTemplatePathname(
   sourcePathname: string,
   sourceTemplate: string,
-  targetTemplate: string,
-  prefix?: string
+  targetTemplate: string
 ) {
-  const params = getRouteParams(sourceTemplate, sourcePathname);
-  let targetPathname = '';
-  if (prefix) {
-    targetPathname = `/${prefix}`;
-  }
-
-  targetPathname += formatPathnameTemplate(targetTemplate, params);
+  const targetPathname = formatPathnameTemplate(
+    targetTemplate,
+    getRouteParams(sourceTemplate, sourcePathname)
+  );
+  if (/\/(?:(?:\.|%2e){1,2}(?:\/|$)|\/)/i.test(targetPathname)) return undefined;
 
   // A pathname with an optional catchall like `/categories/[[...slug]]`
   // should be normalized to `/categories` if the catchall is not present
   // and no trailing slash is configured
-  targetPathname = normalizeTrailingSlash(targetPathname);
-
-  return targetPathname;
+  return normalizeTrailingSlash(targetPathname);
 }
 
 /**

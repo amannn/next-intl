@@ -532,6 +532,50 @@ describe("localePrefix: 'always', with `pathnames`", () => {
   });
 });
 
+// TypeScript gives up on comparing an object whose `pathname` is a union of
+// more than 25 members against one union member per pathname (see #726)
+describe('with more than 25 `pathnames`', () => {
+  // 30 sections, more than the 25 pathnames TypeScript compares one at a time
+  const letters = ['a', 'b', 'c', 'd', 'e'] as const;
+  const digits = [1, 2, 3, 4, 5, 6] as const;
+  const sections = letters.flatMap((letter) => digits.map((digit) => `${letter}${digit}` as const));
+  type OrgPathname = `/[orgSlug]/${(typeof sections)[number]}`;
+
+  const {useRouter} = createNavigation({
+    locales,
+    defaultLocale,
+    pathnames: {
+      ...pathnames,
+      ...(Object.fromEntries(
+        sections.map((section) => [`/[orgSlug]/${section}`, `/[orgSlug]/${section}`])
+      ) as Record<OrgPathname, string>)
+    }
+  });
+
+  describe('useRouter', () => {
+    const invokeRouter = getInvokeRouter(useRouter);
+
+    describe.each(['push', 'replace', 'prefetch'] as const)('`%s`', (method) => {
+      it('accepts a union of pathnames that share their params', () => {
+        const pathname = '/[orgSlug]/e6' as OrgPathname;
+        invokeRouter((router) => router[method]({pathname, params: {orgSlug: 'acme'}}));
+        expect(useNextRouter()[method]).toHaveBeenCalledWith('/en/acme/e6');
+      });
+
+      it('restricts invalid usage', () => {
+        const pathname = '/[orgSlug]/a1' as OrgPathname;
+        // oxlint-disable-next-line no-unused-expressions
+        (router: ReturnType<typeof useRouter>) => {
+          // @ts-expect-error -- Missing params
+          router[method]({pathname});
+          // @ts-expect-error -- Unknown param
+          router[method]({pathname, params: {slug: 'acme'}});
+        };
+      });
+    });
+  });
+});
+
 describe("localePrefix: 'always', custom `prefixes`", () => {
   const {usePathname} = createNavigation({
     locales,

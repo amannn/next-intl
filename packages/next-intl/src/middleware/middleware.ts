@@ -5,6 +5,7 @@ import {HEADER_LOCALE_NAME} from '../shared/constants.ts';
 import {
   getLocalePrefix,
   getLocalizedTemplate,
+  getSortedPathnames,
   matchesPathname,
   normalizeTrailingSlash
 } from '../shared/utils.ts';
@@ -166,38 +167,54 @@ export default function createMiddleware<
           internalTemplateName
         );
 
+        let sourcePathname = unprefixedExternalPathname;
+        let sourceTemplate: string | undefined;
         if (matchesPathname(localeTemplate, unprefixedExternalPathname)) {
-          unprefixedInternalPathname = formatTemplatePathname(
+          const internalPathname = formatTemplatePathname(
             unprefixedExternalPathname,
             localeTemplate,
-            internalTemplateName as string
+            internalTemplateName
+          );
+          if (internalPathname) {
+            const servedTemplate = getSortedPathnames(pathnames).find((template) =>
+              matchesPathname(template, internalPathname)
+            );
+            if (!servedTemplate || servedTemplate === internalTemplateName) {
+              unprefixedInternalPathname = internalPathname;
+            } else {
+              // Next.js prefers a more specific route for this
+              // pathname, which has its own localized pathname
+              sourcePathname = internalPathname;
+              sourceTemplate = internalTemplateName = servedTemplate;
+            }
+          }
+        } else if (resolvedTemplateLocale) {
+          // A localized pathname from another locale has matched
+          sourceTemplate = getLocalizedTemplate(
+            pathnameConfig,
+            resolvedTemplateLocale,
+            internalTemplateName
           );
         } else {
-          let sourceTemplate: string;
-          if (resolvedTemplateLocale) {
-            // A localized pathname from another locale has matched
-            sourceTemplate = getLocalizedTemplate(
-              pathnameConfig,
-              resolvedTemplateLocale,
-              internalTemplateName
-            );
-          } else {
-            // An internal pathname has matched that
-            // doesn't have a localized pathname
-            sourceTemplate = internalTemplateName;
-          }
+          // An internal pathname has matched that
+          // doesn't have a localized pathname
+          sourceTemplate = internalTemplateName;
+        }
 
+        const redirectPathname =
+          sourceTemplate &&
+          formatTemplatePathname(
+            sourcePathname,
+            sourceTemplate,
+            getLocalizedTemplate(pathnames[internalTemplateName], locale, internalTemplateName)
+          );
+        if (redirectPathname) {
           const localePrefix = isUnprefixedRouting
             ? undefined
             : getLocalePrefix(locale, resolvedRouting.localePrefix);
-
-          const template = formatTemplatePathname(
-            unprefixedExternalPathname,
-            sourceTemplate,
-            localeTemplate
+          response = redirect(
+            formatPathname(redirectPathname, localePrefix, request.nextUrl.search)
           );
-
-          response = redirect(formatPathname(template, localePrefix, request.nextUrl.search));
         }
       }
     }

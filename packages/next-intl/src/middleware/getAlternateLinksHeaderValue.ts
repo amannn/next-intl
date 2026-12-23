@@ -4,6 +4,7 @@ import type {DomainsConfig, LocalePrefixMode, Locales, Pathnames} from '../routi
 import {normalizeTrailingSlash} from '../shared/utils.ts';
 import {
   applyBasePath,
+  decodePathname,
   formatTemplatePathname,
   getHost,
   getLocalePrefixes,
@@ -47,8 +48,9 @@ export default function getAlternateLinksHeaderValue<
   }
   normalizedUrl.protocol = request.headers.get('x-forwarded-proto') ?? normalizedUrl.protocol;
 
-  normalizedUrl.pathname = getNormalizedPathname(
-    normalizedUrl.pathname,
+  // Kept separate from `normalizedUrl`, which would encode it again
+  const unprefixedPathname = getNormalizedPathname(
+    decodePathname(normalizedUrl.pathname),
     routing.locales,
     routing.localePrefix
   );
@@ -68,10 +70,12 @@ export default function getAlternateLinksHeaderValue<
     if (localizedPathnames && typeof localizedPathnames === 'object') {
       const sourceTemplate = localizedPathnames[resolvedLocale];
 
-      return formatTemplatePathname(
-        pathname,
-        sourceTemplate ?? internalTemplateName!,
-        localizedPathnames[locale] ?? internalTemplateName!
+      return (
+        formatTemplatePathname(
+          pathname,
+          sourceTemplate ?? internalTemplateName!,
+          localizedPathnames[locale] ?? internalTemplateName!
+        ) ?? pathname
       );
     } else {
       return pathname;
@@ -101,9 +105,9 @@ export default function getAlternateLinksHeaderValue<
         url.port = '';
         url.host = domainConfig.domain;
 
-        // Important: Use `normalizedUrl` here, as `url` potentially uses
+        // Important: Use `unprefixedPathname` here, as `url` potentially uses
         // a `basePath` that automatically gets applied to the pathname
-        url.pathname = getLocalizedPathname(normalizedUrl.pathname, locale);
+        url.pathname = getLocalizedPathname(unprefixedPathname, locale);
 
         // Use domain-specific localePrefix mode if available
         const domainMode = domainConfig.localePrefix || routing.localePrefix.mode;
@@ -117,9 +121,9 @@ export default function getAlternateLinksHeaderValue<
     } else {
       let pathname: string;
       if (localizedPathnames && typeof localizedPathnames === 'object') {
-        pathname = getLocalizedPathname(normalizedUrl.pathname, locale);
+        pathname = getLocalizedPathname(unprefixedPathname, locale);
       } else {
-        pathname = normalizedUrl.pathname;
+        pathname = unprefixedPathname;
       }
 
       if (locale !== routing.defaultLocale || routing.localePrefix.mode === 'always') {
@@ -136,7 +140,7 @@ export default function getAlternateLinksHeaderValue<
     // For domain-based routing there is no reasonable x-default
     !routing.domains || routing.domains.length === 0;
   if (shouldAddXDefault) {
-    const localizedPathname = getLocalizedPathname(normalizedUrl.pathname, routing.defaultLocale);
+    const localizedPathname = getLocalizedPathname(unprefixedPathname, routing.defaultLocale);
     if (localizedPathname) {
       const url = new URL(localizedPathname, normalizedUrl);
       links.push(getAlternateEntry(url, 'x-default'));

@@ -78,6 +78,34 @@ const pathnames = {
   '/catch-all/[[...parts]]': '/catch-all/[[...parts]]'
 } satisfies Pathnames<typeof locales>;
 
+// 30 sections, more than the 25 pathnames TypeScript compares one at a time
+const letters = ['a', 'b', 'c', 'd', 'e'] as const;
+const digits = [1, 2, 3, 4, 5, 6] as const;
+const sections = letters.flatMap((letter) => digits.map((digit) => `${letter}${digit}` as const));
+type Section = (typeof sections)[number];
+type OrgPathname = `/[orgSlug]/${Section}`;
+type OrgLastPathname = `/${Section}/[orgSlug]`;
+type StaticPathname = `/static/${Section}`;
+type ItemPathname = `/[orgSlug]/${Section}/[itemId]`;
+type DocsPathname = `/docs/${Section}/[...parts]`;
+type ArchivePathname = `/archive/${Section}/[[...parts]]`;
+
+function getSectionPathnames<Pathname extends string>(getPathname: (section: Section) => Pathname) {
+  return Object.fromEntries(
+    sections.map((section) => [getPathname(section), getPathname(section)])
+  ) as Record<Pathname, Pathname>;
+}
+
+const manyPathnames = {
+  ...pathnames,
+  ...getSectionPathnames((section): OrgPathname => `/[orgSlug]/${section}`),
+  ...getSectionPathnames((section): OrgLastPathname => `/${section}/[orgSlug]`),
+  ...getSectionPathnames((section): StaticPathname => `/static/${section}`),
+  ...getSectionPathnames((section): ItemPathname => `/[orgSlug]/${section}/[itemId]`),
+  ...getSectionPathnames((section): DocsPathname => `/docs/${section}/[...parts]`),
+  ...getSectionPathnames((section): ArchivePathname => `/archive/${section}/[[...parts]]`)
+} satisfies Pathnames<typeof locales>;
+
 function runInRender(cb: () => void) {
   function Component() {
     cb();
@@ -719,6 +747,175 @@ describe.each([
         expect(nextRedirectFn).toHaveBeenLastCalledWith(
           '/ja/%E3%83%8B%E3%83%A5%E3%83%BC%E3%82%B9/launch-party-3?foo=%E3%81%93%E3%82%93%E3%81%AB%E3%81%A1%E3%81%AF'
         );
+      });
+    });
+  });
+
+  // TypeScript gives up on comparing an object whose `pathname` is a union of
+  // more than 25 members against one union member per pathname (see #726)
+  describe('with more than 25 `pathnames`', () => {
+    const {Link, getPathname, permanentRedirect, redirect} = createNavigation({
+      locales,
+      defaultLocale,
+      pathnames: manyPathnames
+    });
+
+    describe('Link', () => {
+      it('accepts a union of pathnames that share their params', () => {
+        function NavLink({pathname}: {pathname: OrgPathname}) {
+          return <Link href={{pathname, params: {orgSlug: 'acme'}}}>Org</Link>;
+        }
+        render(<NavLink pathname="/[orgSlug]/e6" />);
+        expect(screen.getByRole('link', {name: 'Org'}).getAttribute('href')).toBe('/en/acme/e6');
+      });
+
+      it('accepts a union of pathnames without params', () => {
+        function NavLink({pathname}: {pathname: StaticPathname}) {
+          return (
+            <>
+              <Link href={pathname}>String</Link>
+              <Link href={{pathname, query: {foo: 'bar'}}}>Object</Link>
+            </>
+          );
+        }
+        render(<NavLink pathname="/static/e6" />);
+        expect(screen.getByRole('link', {name: 'String'}).getAttribute('href')).toBe(
+          '/en/static/e6'
+        );
+        expect(screen.getByRole('link', {name: 'Object'}).getAttribute('href')).toBe(
+          '/en/static/e6?foo=bar'
+        );
+      });
+
+      it('restricts invalid usage', () => {
+        const pathname = '/[orgSlug]/a1' as OrgPathname;
+        // @ts-expect-error -- Missing params
+        <Link href={{pathname}} />;
+        // @ts-expect-error -- Unknown param
+        <Link href={{pathname, params: {slug: 'acme'}}} />;
+        // @ts-expect-error -- Params for pathnames without params
+        <Link href={{pathname: '/static/a1' as StaticPathname, params: {orgSlug: 'acme'}}} />;
+      });
+
+      // These unions are small enough for TypeScript to check each pathname,
+      // therefore an error is caused by the params, not by the limit
+      it('checks a few pathnames that take different params against each pathname', () => {
+        const pathname = '/[orgSlug]/a1' as '/[orgSlug]/a1' | '/news/[articleSlug]-[articleId]';
+        // Inline object literals are checked for excess params per pathname
+        const params = {orgSlug: 'acme', articleSlug: 'launch', articleId: 3};
+        <Link href={{pathname, params}} />;
+        // @ts-expect-error -- Missing params for `/news/[articleSlug]-[articleId]`
+        <Link href={{pathname, params: {orgSlug: 'acme'}}} />;
+        // @ts-expect-error -- Missing params for `/[orgSlug]/a1`
+        <Link href={{pathname, params: {articleSlug: 'launch', articleId: 3}}} />;
+        // @ts-expect-error -- Pathnames with and without params
+        <Link href={{pathname: '/static/a1' as '/static/a1' | '/[orgSlug]/a1'}} />;
+      });
+
+      it('checks a few pathnames that share their params', () => {
+        const pathname = '/[orgSlug]/a1' as '/[orgSlug]/a1' | '/[orgSlug]/a2';
+        <Link href={{pathname, params: {orgSlug: 'acme'}}} />;
+        // @ts-expect-error -- Missing params
+        <Link href={{pathname}} />;
+        // @ts-expect-error -- Unknown param
+        <Link href={{pathname, params: {slug: 'acme'}}} />;
+      });
+
+      it('accepts a union of pathnames that have the same param in different positions', () => {
+        function NavLink({pathname}: {pathname: OrgLastPathname | OrgPathname}) {
+          return <Link href={{pathname, params: {orgSlug: 'acme'}}}>Org</Link>;
+        }
+        const {rerender} = render(<NavLink pathname="/[orgSlug]/e6" />);
+        expect(screen.getByRole('link', {name: 'Org'}).getAttribute('href')).toBe('/en/acme/e6');
+        rerender(<NavLink pathname="/e6/[orgSlug]" />);
+        expect(screen.getByRole('link', {name: 'Org'}).getAttribute('href')).toBe('/en/e6/acme');
+
+        // @ts-expect-error -- Missing params
+        <Link href={{pathname: '/e6/[orgSlug]'}} />;
+        // @ts-expect-error -- Unknown param
+        <Link href={{pathname: '/e6/[orgSlug]', params: {slug: 'acme'}}} />;
+      });
+
+      it('distinguishes a pathname from a longer one with an additional param', () => {
+        <Link href={{pathname: '/[orgSlug]/a1', params: {orgSlug: 'acme'}}} />;
+        <Link href={{pathname: '/[orgSlug]/a1/[itemId]', params: {orgSlug: 'acme', itemId: 3}}} />;
+        // @ts-expect-error -- `itemId` is only known for the longer pathname
+        <Link href={{pathname: '/[orgSlug]/a1', params: {orgSlug: 'acme', itemId: 3}}} />;
+        // @ts-expect-error -- Missing `itemId`
+        <Link href={{pathname: '/[orgSlug]/a1/[itemId]', params: {orgSlug: 'acme'}}} />;
+
+        const pathname = '/[orgSlug]/a1' as '/[orgSlug]/a1' | '/[orgSlug]/a1/[itemId]';
+        // @ts-expect-error -- Missing `itemId` for the longer pathname
+        <Link href={{pathname, params: {orgSlug: 'acme'}}} />;
+      });
+    });
+
+    describe('getPathname', () => {
+      it('accepts a union of pathnames that share their params', () => {
+        const pathname = '/[orgSlug]/e6' as OrgPathname;
+        expect(getPathname({locale: 'de', href: {pathname, params: {orgSlug: 'acme'}}})).toBe(
+          '/de/acme/e6'
+        );
+      });
+
+      it('accepts unions of pathnames with multiple params, catch-all and optional catch-all params', () => {
+        const item = '/[orgSlug]/e6/[itemId]' as ItemPathname;
+        expect(
+          getPathname({locale: 'en', href: {pathname: item, params: {orgSlug: 'acme', itemId: 3}}})
+        ).toBe('/en/acme/e6/3');
+
+        const docs = '/docs/e6/[...parts]' as DocsPathname;
+        expect(
+          getPathname({locale: 'en', href: {pathname: docs, params: {parts: ['a', 'b']}}})
+        ).toBe('/en/docs/e6/a/b');
+
+        const archive = '/archive/e6/[[...parts]]' as ArchivePathname;
+        expect(getPathname({locale: 'en', href: archive})).toBe('/en/archive/e6');
+        expect(getPathname({locale: 'en', href: {pathname: archive}})).toBe('/en/archive/e6');
+        expect(getPathname({locale: 'en', href: {pathname: archive, params: {parts: ['a']}}})).toBe(
+          '/en/archive/e6/a'
+        );
+      });
+
+      it('restricts invalid params for unions of each kind', () => {
+        const item = '/[orgSlug]/a1/[itemId]' as ItemPathname;
+        const docs = '/docs/a1/[...parts]' as DocsPathname;
+        const archive = '/archive/a1/[[...parts]]' as ArchivePathname;
+        // oxlint-disable-next-line no-unused-expressions
+        () => {
+          // @ts-expect-error -- Missing `itemId`
+          getPathname({locale: 'en', href: {pathname: item, params: {orgSlug: 'acme'}}});
+          // @ts-expect-error -- Missing catch-all params
+          getPathname({locale: 'en', href: {pathname: docs}});
+          // @ts-expect-error -- Required catch-all can't be passed as a string
+          getPathname({locale: 'en', href: docs});
+          // @ts-expect-error -- Catch-all params need an array
+          getPathname({locale: 'en', href: {pathname: docs, params: {parts: 'a'}}});
+          // @ts-expect-error -- Optional catch-all params need an array
+          getPathname({locale: 'en', href: {pathname: archive, params: {parts: 'a'}}});
+        };
+      });
+
+      it('restricts invalid usage', () => {
+        const pathname = '/[orgSlug]/a1' as OrgPathname;
+        // oxlint-disable-next-line no-unused-expressions
+        () => {
+          // @ts-expect-error -- Missing params
+          getPathname({locale: 'en', href: {pathname}});
+          // @ts-expect-error -- Pathnames with params can't be passed as a string
+          getPathname({locale: 'en', href: pathname});
+        };
+      });
+    });
+
+    describe.each([
+      ['redirect', redirect, nextRedirect],
+      ['permanentRedirect', permanentRedirect, nextPermanentRedirect]
+    ])('%s', (_, redirectFn, nextRedirectFn) => {
+      it('accepts a union of pathnames that share their params', () => {
+        const pathname = '/[orgSlug]/e6' as OrgPathname;
+        runInRender(() => redirectFn({href: {pathname, params: {orgSlug: 'acme'}}, locale: 'en'}));
+        expect(nextRedirectFn).toHaveBeenLastCalledWith('/en/acme/e6');
       });
     });
   });
