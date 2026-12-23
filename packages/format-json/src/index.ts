@@ -1,4 +1,5 @@
 import {defineCodec} from '@eloqnt/config';
+import parseJson from './parseJson.ts';
 
 /** A message's path through its file: numbers are array indices. */
 type ValueSegments = Array<string | number>;
@@ -23,7 +24,7 @@ export default defineCodec(() => {
         return [];
       }
 
-      const root: unknown = JSON.parse(content);
+      const root = parseJson(content);
       if (root === null || typeof root !== 'object' || Array.isArray(root)) {
         throw new Error('The top level of a messages file must be an object.');
       }

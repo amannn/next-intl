@@ -1,6 +1,7 @@
 import {randomUUID} from 'crypto';
 import fs from 'fs/promises';
 import fsPath from 'path';
+import assertUniqueIds from '../assertUniqueIds.ts';
 import type ExtractorCodec from '../format/ExtractorCodec.ts';
 import type {ExtractorMessage, Locale} from '../types.ts';
 import {warnAboutMissingReferences} from '../utils.ts';
@@ -46,6 +47,7 @@ export default class CatalogPersister {
         sourceLocale: this.sourceLocale
       });
       assertNoArrayMessages(messages);
+      assertUniqueIds(messages);
       return messages;
     } catch (error) {
       throw new Error(`Error while decoding ${this.getDisplayPath(locale)}:\n> ${String(error)}`, {

@@ -1,6 +1,7 @@
 import path from 'path';
 import compile from '@eloqnt/icu-minify/compile';
 import {
+  assertUniqueIds,
   type ExtractorCodec,
   type ExtractorMessage,
   getFormatExtension,
@@ -67,6 +68,7 @@ export default function catalogLoader(
         locale,
         sourceLocale: options.messages.sourceLocale
       });
+      assertUniqueIds(decoded);
 
       let messages: Record<string, unknown>;
       if (options.messages.precompile) {

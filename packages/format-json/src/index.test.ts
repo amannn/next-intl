@@ -263,3 +263,29 @@ it('treats a blank file as an empty catalog', () => {
   });
   expect(output).toBe('{\n  "title": ""\n}\n');
 });
+
+it('throws for a key that is defined twice in the same object', () => {
+  function decode(content: string) {
+    return createJsonCodec().decode(content, {locale: 'en', sourceLocale: 'en'});
+  }
+
+  expect(() =>
+    decode('{"Cart": {"title": "Cart"}, "Pay": {"title": "Pay", "total": "a", "title": "b"}}')
+  ).toThrow('The key "Pay.title" is defined more than once.');
+  expect(() => decode('{"items": [{"title": "a"}, {"title": "b", "title": "c"}]}')).toThrow(
+    'The key "items.1.title" is defined more than once.'
+  );
+  // A repeated namespace would drop all messages of the first one
+  expect(() => decode('{"Cart": {"title": "Cart"}, "Cart": {"total": "Total"}}')).toThrow(
+    'The key "Cart" is defined more than once.'
+  );
+  expect(() => decode(String.raw`{"caf\u00e9": "a", "café": "b"}`)).toThrow(
+    'The key "café" is defined more than once.'
+  );
+});
+
+it('does not mistake JSON syntax within strings for duplicate keys', () => {
+  const content = String.raw`{"a": "\"a\": {b}, [", "b": "a\\", "c": ": \"b\":"}`;
+  const messages = createJsonCodec().decode(content, {locale: 'en', sourceLocale: 'en'});
+  expect(messages.map((message) => message.id)).toEqual(['a', 'b', 'c']);
+});

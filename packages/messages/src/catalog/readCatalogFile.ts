@@ -1,5 +1,6 @@
 import fs from 'fs/promises';
 import path from 'path';
+import assertUniqueIds from '../assertUniqueIds.ts';
 import type {Locale} from '../types.ts';
 import UserError, {type UserErrorCode} from '../UserError.ts';
 import {addNamespacePrefix} from './namespacePrefix.ts';
@@ -23,6 +24,7 @@ export default async function readCatalogFile(input: {
   let messages;
   try {
     messages = codec.decode(content, {locale, sourceLocale});
+    assertUniqueIds(messages);
   } catch (error) {
     throw toDecodeError(error, filePath);
   }
@@ -45,7 +47,7 @@ export async function readIfExists(filePath: string): Promise<string | undefined
 
 /**
  * A codec error that carries a hint already knows how to fix the problem, so
- * it's kept. Anything else is a parse failure, where the file needs fixing.
+ * it's kept. Anything else means that the file needs fixing.
  */
 export function toDecodeError(error: unknown, filePath: string): UserError {
   const details = path.relative(process.cwd(), filePath);
@@ -60,6 +62,6 @@ export function toDecodeError(error: unknown, filePath: string): UserError {
   return new UserError(String(message ?? error), {
     code: 'MALFORMED_CATALOG',
     details,
-    hint: 'Fix the file so it parses, then run the command again.'
+    hint: 'Fix the file, then run the command again.'
   });
 }

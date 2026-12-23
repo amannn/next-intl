@@ -2,6 +2,7 @@ import {mkdir, mkdtemp, rm, writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {dirname, join} from 'node:path';
 import createJsonCodec from '@eloqnt/format-json';
+import createPoCodec from '@eloqnt/format-po';
 import {describe, expect, it} from 'vite-plus/test';
 import type UserError from '../UserError.ts';
 import loadCatalogs, {type LoadCatalogsOptions} from './loadCatalogs.ts';
@@ -9,7 +10,7 @@ import type {MessagesCodec} from './types.ts';
 
 function loadCatalogGroups(
   options: Omit<LoadCatalogsOptions, 'codecFactory' | 'extension'> &
-    Partial<Pick<LoadCatalogsOptions, 'codecFactory'>>
+    Partial<Pick<LoadCatalogsOptions, 'codecFactory' | 'extension'>>
 ) {
   return loadCatalogs({
     codecFactory: createJsonCodec,
@@ -652,5 +653,76 @@ describe('write/discover round-trip', () => {
         ids: [first.catalogs[0].messages[0].id]
       });
     }
+  });
+});
+
+describe('duplicate messages in one file', () => {
+  it('throws for a key that the JSON codec finds twice', async () => {
+    await using tmp = await tempDir();
+    await tmp.writeFile('messages/en.json', '{"title": "One", "title": "Two"}');
+
+    await expect(
+      loadCatalogGroups({messagesPath: 'messages', sourceLocale: 'en', rootDir: tmp.path})
+    ).rejects.toMatchObject({
+      code: 'MALFORMED_CATALOG',
+      message: 'The key "title" is defined more than once.'
+    });
+  });
+
+  it('throws for an id that a codec returns twice', async () => {
+    await using tmp = await tempDir();
+    await tmp.writeFile(
+      'messages/en.po',
+      'msgid "title"\nmsgstr "One"\n\nmsgid "title"\nmsgstr "Two"\n'
+    );
+
+    await expect(
+      loadCatalogGroups({
+        messagesPath: 'messages',
+        sourceLocale: 'en',
+        rootDir: tmp.path,
+        extension: '.po',
+        codecFactory: createPoCodec
+      })
+    ).rejects.toMatchObject({
+      code: 'MALFORMED_CATALOG',
+      message: 'The message "title" is defined more than once.'
+    });
+  });
+
+  it('checks each locale of a shared file on its own', async () => {
+    await using tmp = await tempDir();
+    await tmp.writeFile('messages.txt', 'en title One\nde title Eins\nde title Zwei');
+    const codecFactory = (): MessagesCodec => ({
+      file: 'shared',
+      decodeAll(content) {
+        const lines = content.split('\n').map((line) => line.split(' '));
+        return Object.groupBy(
+          lines.map(([locale, id, message]) => ({
+            locale,
+            id,
+            message,
+            description: [],
+            references: []
+          })),
+          (message) => message.locale
+        ) as ReturnType<Extract<MessagesCodec, {file: 'shared'}>['decodeAll']>;
+      },
+      encodeAll: () => ''
+    });
+    const options = {
+      messagesPath: 'messages',
+      sourceLocale: 'en',
+      rootDir: tmp.path,
+      extension: '.txt',
+      codecFactory
+    };
+
+    await expect(loadCatalogGroups(options)).rejects.toThrow(
+      'The message "title" is defined more than once.'
+    );
+
+    await tmp.writeFile('messages.txt', 'en title One\nde title Eins');
+    await expect(loadCatalogGroups(options)).resolves.toBeDefined();
   });
 });

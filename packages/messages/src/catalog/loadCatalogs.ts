@@ -1,5 +1,6 @@
 import fs from 'fs/promises';
 import path from 'path';
+import assertUniqueIds from '../assertUniqueIds.ts';
 import type {ExtractorMessage, Locale, MessagesPathEntry} from '../types.ts';
 import UserError from '../UserError.ts';
 import {addNamespacePrefix} from './namespacePrefix.ts';
@@ -270,7 +271,9 @@ async function decodeSharedFile(
   const content = await readIfExists(filePath);
   if (content === undefined) return undefined;
   try {
-    return codec.decodeAll(content);
+    const decoded = codec.decodeAll(content);
+    Object.values(decoded).forEach(assertUniqueIds);
+    return decoded;
   } catch (error) {
     throw toDecodeError(error, filePath);
   }
