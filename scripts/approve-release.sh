@@ -7,7 +7,12 @@ set -e
 # Approving publishes the staged versions, so first check that the SWC plugin's
 # Wasm binary was built from its source
 git fetch --tags --quiet
-staged=$(pnpm stage list @eloqnt/swc-plugin-extractor --json | node -p 'JSON.parse(require("fs").readFileSync(0, "utf8")).map((item) => `${item.id}@${item.version}`).join(" ")')
+response=$(pnpm stage list @eloqnt/swc-plugin-extractor --json) || {
+  printf '%s\n' "$response" >&2
+  echo "Couldn't list the staged versions. If you're not logged in, run \`npm login\` and try again." >&2
+  exit 1
+}
+staged=$(printf '%s' "$response" | node -p 'JSON.parse(require("fs").readFileSync(0, "utf8")).map((item) => `${item.id}@${item.version}`).join(" ")')
 for item in $staged; do
   packages/swc-plugin-extractor/verify.sh "${item#*@}" "${item%%@*}"
 done
