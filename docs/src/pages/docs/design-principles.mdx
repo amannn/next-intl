@@ -33,8 +33,6 @@ Considering this list, it might be apparent how large the problem space is and h
 
 `next-intl` takes a holistic approach to internationalization that nudges you towards best practices for handling languages and country-specific conventions. This way, you have more time to focus on what makes your app unique.
 
-→ [Planned enhancements](https://github.com/amannn/next-intl/labels/area%3A%20routing)
-
 ## Ergonomic
 
 The bold claim of this library is that your app code will become simpler instead of complex when you implement internationalization.
@@ -42,8 +40,6 @@ The bold claim of this library is that your app code will become simpler instead
 If you consider the [holistic picture](/docs/design-principles#holistic) of what internationalization entails, it's clear that a majority of your components will be involved with internationalization in one way or another. Due to this, `next-intl` makes it a priority to provide convenient APIs that ensure you feel productive and in control. As a developer, you should be able to focus solely on solving practical problems, with internationalization seamlessly integrated as a side effect of your efforts.
 
 Once internationalization is set up, adding a new language is in the simplest case only a matter of adding a new JSON file with translations—everything else is being taken care of by `next-intl`.
-
-→ [Planned enhancements](https://github.com/amannn/next-intl/labels/area%3A%20ergonomics)
 
 ## Standards-based
 
@@ -56,8 +52,6 @@ By being based on standards, `next-intl` ensures that your internationalization 
 `next-intl` uses a [nested style](/docs/usage/translations#structuring-messages) to provide structure to messages, allowing to express hierarchies of messages without redundancy. By supporting only a single style, we can offer advanced features that rely on these assumptions like [type-safety for messages](/docs/workflows/typescript#messages). If you're coming from a different style, you can consider migrating to the nested style (see "Can I use a different style for structuring my messages?" in the [structuring messages docs](/docs/usage/translations#structuring-messages)).
 
 As standards can change, `next-intl` is expected to keep up with the latest developments in the ECMAScript standard (e.g. [`Temporal`](https://tc39.es/proposal-temporal/docs/) and [`Intl.MessageFormat`](https://github.com/tc39/proposal-intl-messageformat)).
-
-→ [Planned enhancements](https://github.com/amannn/next-intl/labels/area%3A%20standards)
 
 ## Compatible
 
@@ -85,8 +79,6 @@ Similar to a CMS, you might have data in a backend service or database that need
 
 Next.js has a rich ecosystem of libraries that can be used alongside `next-intl`, e.g. to handle authentication. By providing documentation and examples for [common integrations](/docs/routing/middleware#composing-other-middlewares), `next-intl` ensures that you'll have a frictionless experience when integrating with other libraries.
 
-→ [Planned enhancements](https://github.com/amannn/next-intl/labels/area%3A%20integrations)
-
 ## Performance-obsessed
 
 `next-intl` was designed with high-traffic sites in mind that need to deliver a fast and reliable user experience and has proven to work on complex e-commerce pages with outstanding Core Web Vitals.
@@ -97,8 +89,6 @@ To achieve this, `next-intl` primarily relies on these techniques currently:
 2. **Splitting of messages**: By splitting messages by locale, and optionally also by server, client and component, we can reduce the amount of messages that are sent to the client. This is especially important for apps that support many languages and have a large amount of messages.
 3. **Caching**: Parsing of messages, as well as the instantiation of [`Intl`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl) constructors is cached across your app, therefore reducing the amount of necessary computation.
 4. **Shortcuts**: Better than caching the result of repetitive work is not doing it in the first place (e.g. by detecting plain messages that don't require parsing).
-
-→ [Planned enhancements](https://github.com/amannn/next-intl/labels/area%3A%20performance)
 
 ## Next.js-first
 
