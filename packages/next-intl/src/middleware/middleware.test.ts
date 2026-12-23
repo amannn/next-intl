@@ -923,6 +923,13 @@ describe('prefix-based routing', () => {
           '<http://localhost:3000/ja/%E3%83%A6%E3%83%BC%E3%82%B6%E3%83%BC/1>; rel="alternate"; hreflang="ja"',
           '<http://localhost:3000/users/1>; rel="alternate"; hreflang="x-default"'
         ]);
+        expect(getLinks(createMockRequest('/ja/ユーザー/1', 'ja'))).toEqual([
+          '<http://localhost:3000/users/1>; rel="alternate"; hreflang="en"',
+          '<http://localhost:3000/de/benutzer/1>; rel="alternate"; hreflang="de"',
+          '<http://localhost:3000/de-AT/benutzer/1>; rel="alternate"; hreflang="de-AT"',
+          '<http://localhost:3000/ja/%E3%83%A6%E3%83%BC%E3%82%B6%E3%83%BC/1>; rel="alternate"; hreflang="ja"',
+          '<http://localhost:3000/users/1>; rel="alternate"; hreflang="x-default"'
+        ]);
         expect(getLinks(createMockRequest('/products/apparel/t-shirts', 'en'))).toEqual([
           '<http://localhost:3000/products/apparel/t-shirts>; rel="alternate"; hreflang="en"',
           '<http://localhost:3000/de/produkte/apparel/t-shirts>; rel="alternate"; hreflang="de"',
