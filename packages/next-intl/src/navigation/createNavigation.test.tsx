@@ -282,6 +282,15 @@ describe.each([
         ).toBe('/en/about?foo=bar');
       });
 
+      it('serializes `undefined` and `null` search params like `Link`', () => {
+        const href = {pathname: '/about', query: {foo: undefined, bar: null}};
+        render(<Link href={href}>About</Link>);
+        const linkHref = screen.getByRole('link', {name: 'About'}).getAttribute('href');
+
+        expect(linkHref).toBe('/en/about?foo=&bar=');
+        expect(getPathname({href, locale: 'en'})).toBe(linkHref);
+      });
+
       it('does not accept `query` on the root', () => {
         // oxlint-disable-next-line no-unused-expressions
         () =>
