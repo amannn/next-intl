@@ -270,6 +270,13 @@ describe('number formatting', () => {
     expect(formatMessage(compiled, 'en', {val: 3.1})).toMatchInlineSnapshot(`"3.10"`);
   });
 
+  it('formats a bigint', () => {
+    const compiled = compile('{val, number}');
+    expect(formatMessage(compiled, 'en', {val: 12345678901234567890n})).toMatchInlineSnapshot(
+      `"12,345,678,901,234,567,890"`
+    );
+  });
+
   it('throws for non-number values', () => {
     const compiled = compile('{val, number}');
     expect(() => formatMessage(compiled, 'en', {val: 'hello'})).toThrow(
@@ -709,6 +716,13 @@ describe('select', () => {
 });
 
 describe('cardinal plural (plural)', () => {
+  it('selects a branch for a bigint', () => {
+    const compiled = compile('{count, plural, =0 {none} one {# item} other {# items}}');
+    expect(formatMessage(compiled, 'en', {count: 0n})).toBe('none');
+    expect(formatMessage(compiled, 'en', {count: 1n})).toBe('1 item');
+    expect(formatMessage(compiled, 'en', {count: 1234n})).toBe('1,234 items');
+  });
+
   it('formats plural with one/other', () => {
     const compiled = compile('{count, plural, one {# item} other {# items}}');
     expect(compiled).toMatchInlineSnapshot(`
