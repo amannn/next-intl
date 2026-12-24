@@ -95,7 +95,8 @@ export function serializeSearchParams(searchParams: QueryParams | string) {
   }
 
   function serializeValue(value: SearchParamValue) {
-    return String(value);
+    // Same as Next.js does for `Link`
+    return value == null ? '' : String(value);
   }
 
   const urlSearchParams = new URLSearchParams();
