@@ -22,7 +22,12 @@ export type {CompiledMessage} from './types.ts';
 // Could potentially share this with `use-intl` if we had a shared package for both
 export type FormatValues<RichTextElement = unknown> = Record<
   string,
-  string | number | boolean | Date | ((chunks: Array<string | RichTextElement>) => RichTextElement)
+  | string
+  | number
+  | bigint
+  | boolean
+  | Date
+  | ((chunks: Array<string | RichTextElement>) => RichTextElement)
 >;
 
 export type Formats = {
@@ -193,6 +198,10 @@ function getValue<RichTextElement>(
   return values[name];
 }
 
+function isNumeric(value: unknown) {
+  return typeof value === 'number' || typeof value === 'bigint';
+}
+
 function formatSelect<RichTextElement>(
   name: string,
   options: SelectOptions,
@@ -226,10 +235,11 @@ function formatPlural<RichTextElement>(
 ): string | RichTextElement | Array<string | RichTextElement> {
   const rawValue = getValue(values, name);
 
-  if (process.env.NODE_ENV !== 'production' && typeof rawValue !== 'number') {
+  if (process.env.NODE_ENV !== 'production' && !isNumeric(rawValue)) {
     throw new Error(`Expected number for plural argument "${name}", got ${typeof rawValue}`);
   }
-  const value = rawValue as number;
+  // `Intl.PluralRules` doesn't support bigint
+  const value = Number(rawValue);
 
   const exactKey = `=${value}`;
 
@@ -279,10 +289,10 @@ function formatNumberValue<RichTextElement>(
   formatOptions: FormatOptions
 ): string {
   const rawValue = getValue(values, name);
-  if (process.env.NODE_ENV !== 'production' && typeof rawValue !== 'number') {
+  if (process.env.NODE_ENV !== 'production' && !isNumeric(rawValue)) {
     throw new Error(`Expected number for argument "${name}", got ${typeof rawValue}`);
   }
-  const value = rawValue as number;
+  const value = rawValue as number | bigint;
   const opts = getNumberFormatOptions(style, formatOptions);
   return formatOptions.formatters.getNumberFormat(locale, opts).format(value);
 }

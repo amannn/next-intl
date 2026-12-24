@@ -186,7 +186,7 @@ describe('built-in styles', () => {
   const value = new Date('2026-09-27T14:30:00Z');
 
   // Same output as without precompilation
-  function formatWithIntlMessageFormat(message: string, val: Date | number) {
+  function formatWithIntlMessageFormat(message: string, val: Date | number | bigint) {
     return new IntlMessageFormat(
       message,
       'en',
@@ -219,6 +219,20 @@ describe('built-in styles', () => {
       expect(result).toBe(formatWithIntlMessageFormat(message, 0.5));
     }
   );
+
+  it.each([
+    '{value, number}',
+    '{value, number, percent}',
+    '{value, plural, =5 {five} one {# item} other {# items}}',
+    '{value, selectordinal, one {#st} other {#th}}'
+  ])('formats a bigint in `%s` like intl-messageformat', (message) => {
+    const t = getTranslator(message);
+    for (const bigint of [1n, 5n, 1234n]) {
+      // @ts-expect-error -- Only allowed if the message is known statically
+      const result = t('message', {value: bigint});
+      expect(result).toBe(formatWithIntlMessageFormat(message, bigint));
+    }
+  });
 
   it('distinguishes date and time styles with the same name', () => {
     const message = '{value, date, short} {value, time, short}';
