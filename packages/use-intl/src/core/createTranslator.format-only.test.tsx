@@ -211,14 +211,16 @@ describe('built-in styles', () => {
     expect(result).toBe(formatWithIntlMessageFormat(message, value));
   });
 
-  it.each(['{value, number, integer}', '{value, number, percent}'])(
-    'formats `%s` like intl-messageformat',
-    (message) => {
-      const t = getTranslator(message);
-      const result = t('message', {value: 0.5});
-      expect(result).toBe(formatWithIntlMessageFormat(message, 0.5));
-    }
-  );
+  it.each([
+    '{value, number, integer}',
+    '{value, number, percent}',
+    '{value, number, ::scale/100}',
+    '{value, number, ::%x100}'
+  ])('formats `%s` like intl-messageformat', (message) => {
+    const t = getTranslator(message);
+    const result = t('message', {value: 0.5});
+    expect(result).toBe(formatWithIntlMessageFormat(message, 0.5));
+  });
 
   it('distinguishes date and time styles with the same name', () => {
     const message = '{value, date, short} {value, time, short}';
