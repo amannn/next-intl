@@ -1,4 +1,4 @@
-import {describe, expect, it} from 'vite-plus/test';
+import {describe, expect, it, vi} from 'vite-plus/test';
 import compile from '../src/compile.ts';
 import format, {type FormatOptions, type FormatValues} from '../src/format.ts';
 import type {CompiledMessage} from '../src/types.ts';
@@ -285,6 +285,17 @@ describe('number formatting', () => {
         ]
       `);
     expect(formatMessage(compiled, 'en', {val: 25})).toMatchInlineSnapshot(`"25%"`);
+  });
+
+  it('formats a bigint with a scale skeleton in production', () => {
+    vi.stubEnv('NODE_ENV', 'production');
+    try {
+      const compiled = compile('{val, number, ::scale/100}');
+      // @ts-expect-error -- `FormatValues` doesn't include bigint
+      expect(formatMessage(compiled, 'en', {val: 25n})).toBe('2,500');
+    } finally {
+      vi.unstubAllEnvs();
+    }
   });
 
   it('throws for non-number values', () => {

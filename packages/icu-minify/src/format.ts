@@ -285,7 +285,7 @@ function formatNumberValue<RichTextElement>(
   let value = rawValue as number;
   const opts = getNumberFormatOptions(style, formatOptions);
   // Not supported by `Intl.NumberFormat`
-  if (opts?.scale) value *= opts.scale;
+  if (opts?.scale) value = Number(value) * opts.scale;
   return formatOptions.formatters.getNumberFormat(locale, opts).format(value);
 }
 
