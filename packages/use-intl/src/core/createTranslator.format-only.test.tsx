@@ -228,7 +228,6 @@ describe('built-in styles', () => {
   ])('formats a bigint in `%s` like intl-messageformat', (message) => {
     const t = getTranslator(message);
     for (const bigint of [1n, 5n, 1234n]) {
-      // @ts-expect-error -- Only allowed if the message is known statically
       const result = t('message', {value: bigint});
       expect(result).toBe(formatWithIntlMessageFormat(message, bigint));
     }
