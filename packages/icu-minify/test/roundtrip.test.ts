@@ -270,6 +270,30 @@ describe('number formatting', () => {
     expect(formatMessage(compiled, 'en', {val: 3.1})).toMatchInlineSnapshot(`"3.10"`);
   });
 
+  it('formats a bigint', () => {
+    const compiled = compile('{val, number}');
+    expect(formatMessage(compiled, 'en', {val: 12345678901234567890n})).toMatchInlineSnapshot(
+      `"12,345,678,901,234,567,890"`
+    );
+  });
+
+  it('formats with a scale skeleton', () => {
+    const compiled = compile('{val, number, ::percent scale/0.01}');
+    expect(compiled).toMatchInlineSnapshot(`
+        [
+          [
+            "val",
+            4,
+            {
+              "scale": 0.01,
+              "style": "percent",
+            },
+          ],
+        ]
+      `);
+    expect(formatMessage(compiled, 'en', {val: 25})).toMatchInlineSnapshot(`"25%"`);
+  });
+
   it('throws for non-number values', () => {
     const compiled = compile('{val, number}');
     expect(() => formatMessage(compiled, 'en', {val: 'hello'})).toThrow(
@@ -530,6 +554,25 @@ describe('time formatting', () => {
     expect(result).toBe('March March');
   });
 
+  it('uses the hour format of the locale for `j`', () => {
+    const compiled = compile('{t, time, ::jmm}');
+    expect(compiled).toMatchInlineSnapshot(`
+      [
+        [
+          "t",
+          6,
+          {
+            "hour": "numeric",
+            "minute": "2-digit",
+          },
+        ],
+      ]
+    `);
+    const value = new Date('2024-03-15T14:30:00Z');
+    expect(formatMessage(compiled, 'en', {t: value}, {timeZone: 'UTC'})).toMatch(/^2:30\sPM$/);
+    expect(formatMessage(compiled, 'de', {t: value}, {timeZone: 'UTC'})).toBe('14:30');
+  });
+
   it('throws for non-Date values', () => {
     const compiled = compile('{t, time}');
     expect(() => formatMessage(compiled, 'en', {t: 'not a date'})).toThrow(
@@ -709,6 +752,13 @@ describe('select', () => {
 });
 
 describe('cardinal plural (plural)', () => {
+  it('selects a branch for a bigint', () => {
+    const compiled = compile('{count, plural, =0 {none} one {# item} other {# items}}');
+    expect(formatMessage(compiled, 'en', {count: 0n})).toBe('none');
+    expect(formatMessage(compiled, 'en', {count: 1n})).toBe('1 item');
+    expect(formatMessage(compiled, 'en', {count: 1234n})).toBe('1,234 items');
+  });
+
   it('formats plural with one/other', () => {
     const compiled = compile('{count, plural, one {# item} other {# items}}');
     expect(compiled).toMatchInlineSnapshot(`
@@ -794,6 +844,37 @@ describe('cardinal plural (plural)', () => {
     const compiled = compile('{count, plural, =0 {} other {# new}}');
     expect(formatMessage(compiled, 'en', {count: 0})).toBe('');
     expect(formatMessage(compiled, 'en', {count: 2})).toBe('2 new');
+  });
+
+  it('subtracts an offset for everything except exact matches', () => {
+    const compiled = compile(
+      '{count, plural, offset:1 =1 {you} one {you and # other} other {you and # others}}'
+    );
+    expect(compiled).toMatchInlineSnapshot(`
+      [
+        [
+          "count",
+          2,
+          {
+            "=1": "you",
+            "one": [
+              "you and ",
+              0,
+              " other",
+            ],
+            "other": [
+              "you and ",
+              0,
+              " others",
+            ],
+          },
+          1,
+        ],
+      ]
+    `);
+    expect(formatMessage(compiled, 'en', {count: 1})).toBe('you');
+    expect(formatMessage(compiled, 'en', {count: 2})).toBe('you and 1 other');
+    expect(formatMessage(compiled, 'en', {count: 3})).toBe('you and 2 others');
   });
 
   it('throws for a plural without other', () => {

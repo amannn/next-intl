@@ -68,7 +68,7 @@ export default class CatalogManager implements Disposable {
   private translationsByTargetLocale: Map<Locale, Map</* ID */ string, ExtractorMessage>> =
     new Map();
 
-  private lastWriteByLocale: Map<Locale, Date | undefined> = new Map();
+  private lastVersionByLocale: Map<Locale, string | undefined> = new Map();
 
   /**
    * Files that failed to parse during the initial scan in development. Their
@@ -78,6 +78,7 @@ export default class CatalogManager implements Disposable {
   private unparsedFiles: Set<string> = new Set();
 
   private saveScheduler: SaveScheduler<void>;
+  private debounceMs: number;
   private projectRoot: string;
   private warn: (message: string) => void;
 
@@ -104,7 +105,8 @@ export default class CatalogManager implements Disposable {
     }
   ) {
     this.config = config;
-    this.saveScheduler = new SaveScheduler<void>(opts.saveDebounceMs ?? 50);
+    this.debounceMs = opts.saveDebounceMs ?? 50;
+    this.saveScheduler = new SaveScheduler<void>(this.debounceMs);
     this.projectRoot = opts.projectRoot;
     this.warn = opts.warn ?? console.warn;
 
@@ -212,9 +214,10 @@ export default class CatalogManager implements Disposable {
 
   private async loadLocaleMessages(locale: Locale): Promise<Array<ExtractorMessage>> {
     const persister = await this.getPersister();
+    // Before reading, so that the next save notices an edit in between
+    const version = await persister.getVersion(locale);
     const messages = await persister.read(locale);
-    const fileTime = await persister.getLastModified(locale);
-    this.lastWriteByLocale.set(locale, fileTime);
+    this.lastVersionByLocale.set(locale, version);
     return messages;
   }
 
@@ -435,9 +438,8 @@ export default class CatalogManager implements Disposable {
 
     // Check if file was modified externally (poll-at-save is cheaper than
     // watchers here since stat() is fast and avoids continuous overhead)
-    const lastWriteTime = this.lastWriteByLocale.get(locale);
-    const currentFileTime = await persister.getLastModified(locale);
-    if (currentFileTime && lastWriteTime && currentFileTime > lastWriteTime) {
+    const currentVersion = await persister.getVersion(locale);
+    if (currentVersion !== this.lastVersionByLocale.get(locale)) {
       await this.reloadLocaleCatalog(locale);
     }
 
@@ -445,14 +447,17 @@ export default class CatalogManager implements Disposable {
       ? this.messagesById
       : this.translationsByTargetLocale.get(locale);
 
-    await persister.write(getLocaleMessages(this.messagesById, localeMessages, isSourceLocale), {
-      locale,
-      sourceMessagesById: this.messagesById
-    });
+    const result = await persister.writeIfUnmodified(
+      getLocaleMessages(this.messagesById, localeMessages, isSourceLocale),
+      {locale, sourceMessagesById: this.messagesById},
+      this.lastVersionByLocale.get(locale)
+    );
 
-    // Update timestamps
-    const newTime = await persister.getLastModified(locale);
-    this.lastWriteByLocale.set(locale, newTime);
+    if (result.status === 'conflict') {
+      await this.saveLocale(locale);
+    } else if (result.status === 'written') {
+      this.lastVersionByLocale.set(locale, result.version);
+    }
   }
 
   private onLocalesChange = async (params: {
@@ -462,19 +467,27 @@ export default class CatalogManager implements Disposable {
     // Chain to existing promise
     this.loadCatalogsPromise = Promise.all([
       this.loadCatalogsPromise,
-      ...params.added.map((locale) => this.reloadLocaleCatalog(locale))
+      ...params.added.map(async (locale) => {
+        // Files are often created empty and filled right after. Replacing one
+        // in between would lose what's still being written to it.
+        await new Promise((resolve) => setTimeout(resolve, this.debounceMs));
+        await this.reloadLocaleCatalog(locale);
+      })
     ]);
 
     // While saving is paused, the catch-up save writes new locales too
     if (this.unparsedFiles.size === 0) {
+      await this.loadCatalogsPromise;
+      const targetLocales = await this.getTargetLocales();
       for (const locale of params.added) {
-        await this.saveLocale(locale);
+        // Could have been deleted again while waiting
+        if (targetLocales.includes(locale)) await this.saveLocale(locale);
       }
     }
 
     for (const locale of params.removed) {
       this.translationsByTargetLocale.delete(locale);
-      this.lastWriteByLocale.delete(locale);
+      this.lastVersionByLocale.delete(locale);
     }
   };
 

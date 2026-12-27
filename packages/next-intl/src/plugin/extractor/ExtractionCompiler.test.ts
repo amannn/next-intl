@@ -43,16 +43,21 @@ beforeEach(() => {
   watchCallbacks.clear();
   mockWatchers.clear();
   readFileInterceptors.clear();
+  beforeStat.clear();
+  afterRename.clear();
   watcherCallbacks.clear();
   vi.clearAllMocks();
 });
 
 describe('json format', {timeout: 20_000}, () => {
-  function createCompiler() {
+  function createCompiler({
+    locales = 'infer',
+    saveDebounceMs = 0
+  }: {locales?: 'infer' | Array<string>; saveDebounceMs?: number} = {}) {
     return new ExtractionCompiler(
       {
         extract: {
-          locales: 'infer',
+          locales,
           path: './messages',
           sourceLocale: 'en',
           srcPath: './src'
@@ -64,7 +69,7 @@ describe('json format', {timeout: 20_000}, () => {
       },
       {
         projectRoot: '/project',
-        saveDebounceMs: 0
+        saveDebounceMs
       }
     );
   }
@@ -393,6 +398,165 @@ describe('json format', {timeout: 20_000}, () => {
         de.OpKKos === undefined ||
         Object.prototype.hasOwnProperty.call(de, 'OpKKos') === false;
       expect(reset).toBe(true);
+    });
+  });
+
+  describe('translations that are edited while extraction is running', () => {
+    const translated = '{"OpKKos": "Hallo!"}';
+
+    beforeEach(() => {
+      filesystem.project.src['Greeting.tsx'] = createFile('Greeting', 'Hello!');
+      filesystem.project.messages = {
+        'en.json': '{"OpKKos": "Hello!"}',
+        'de.json': '{"OpKKos": ""}'
+      };
+    });
+
+    function editSource(message: string) {
+      return simulateSourceFileUpdate(
+        '/project/src/Greeting.tsx',
+        createFile('Greeting', 'Hello!') + createFile('Other', message)
+      );
+    }
+
+    function expectTranslation() {
+      expect(JSON.parse(filesystem.project.messages!['de.json']).OpKKos).toBe('Hallo!');
+    }
+
+    it('keeps translations from a file that is older than the last save', async () => {
+      using compiler = createCompiler();
+      await compiler.extractAll();
+
+      // E.g. `mv de.new.json de.json`
+      simulateManualFileEdit('messages/de.json', translated, Date.now() - 60_000);
+
+      await editSource('Hi!');
+      expectTranslation();
+    });
+
+    it('keeps an edit with the same modification time as the last save', async () => {
+      using compiler = createCompiler();
+      await compiler.extractAll();
+
+      // Some file systems only update it every few milliseconds
+      const savedAt = fileTimestamps.get('messages/de.json')!;
+      simulateManualFileEdit('messages/de.json', translated, savedAt);
+
+      await editSource('Hi!');
+      expectTranslation();
+    });
+
+    it('creates a deleted messages file again with its translations when locales are explicit', async () => {
+      filesystem.project.messages!['de.json'] = translated;
+      using compiler = createCompiler({locales: ['en', 'de']});
+      await compiler.extractAll();
+
+      delete filesystem.project.messages!['de.json'];
+
+      await editSource('Hi!');
+      expectTranslation();
+    });
+
+    it('keeps an edit right after a messages file was read', async () => {
+      using compiler = createCompiler();
+      readFileInterceptors.set('de.json', async () => {
+        readFileInterceptors.clear();
+        beforeStat.set('messages/de.json', () =>
+          simulateManualFileEdit('messages/de.json', translated)
+        );
+      });
+      await compiler.extractAll();
+
+      await editSource('Hi!');
+      expectTranslation();
+    });
+
+    it('keeps an edit right before a messages file is replaced', async () => {
+      using compiler = createCompiler();
+      await compiler.extractAll();
+
+      readFileInterceptors.set('de.json', async () => {
+        readFileInterceptors.clear();
+        simulateManualFileEdit('messages/de.json', translated);
+      });
+
+      await editSource('Hi!');
+      expectTranslation();
+      expect(filesystem.project.messages!['de.json']).toContain('nm_7yQ');
+    });
+
+    it('keeps an edit right after a messages file was replaced', async () => {
+      using compiler = createCompiler();
+      await compiler.extractAll();
+
+      afterRename.set('messages/de.json', () =>
+        simulateManualFileEdit('messages/de.json', translated)
+      );
+      await editSource('Hi!');
+      await editSource('Hey!');
+      expectTranslation();
+    });
+
+    it('keeps translations when a messages file is deleted and created again', async () => {
+      using compiler = createCompiler();
+      filesystem.project.messages!['de.json'] = translated;
+      await compiler.extractAll();
+
+      // E.g. `git checkout`
+      delete filesystem.project.messages!['de.json'];
+      fileTimestamps.delete('messages/de.json');
+      simulateFileEvent('/project/messages', 'rename', 'de.json');
+      await new Promise((resolve) => setTimeout(resolve, 10));
+
+      // The new file is empty at first and gets its content after it was read
+      simulateManualFileEdit('messages/de.json', '', Date.now());
+      let reads = 0;
+      readFileInterceptors.set('de.json', async () => {
+        reads++;
+        if (reads === 2) simulateManualFileEdit('messages/de.json', translated);
+      });
+      simulateFileEvent('/project/messages', 'rename', 'de.json');
+      await vi.waitFor(() => expect(reads).toBeGreaterThanOrEqual(2));
+      await new Promise((resolve) => setTimeout(resolve, 10));
+      expectTranslation();
+    });
+
+    it('keeps a messages file deleted that is removed right after it was created', async () => {
+      using compiler = createCompiler({saveDebounceMs: 50});
+      await compiler.extractAll();
+
+      simulateManualFileEdit('messages/fr.json', '');
+      simulateFileEvent('/project/messages', 'rename', 'fr.json');
+      await new Promise((resolve) => setTimeout(resolve, 10));
+
+      delete filesystem.project.messages!['fr.json'];
+      simulateFileEvent('/project/messages', 'rename', 'fr.json');
+      await new Promise((resolve) => setTimeout(resolve, 100));
+
+      expect(filesystem.project.messages).not.toHaveProperty('fr.json');
+    });
+
+    it('waits until a messages file that is created again has its content', async () => {
+      filesystem.project.messages!['de.json'] = translated;
+      using compiler = createCompiler({saveDebounceMs: 50});
+      await compiler.extractAll();
+
+      delete filesystem.project.messages!['de.json'];
+      simulateFileEvent('/project/messages', 'rename', 'de.json');
+      await new Promise((resolve) => setTimeout(resolve, 70));
+
+      simulateManualFileEdit('messages/de.json', '');
+      simulateFileEvent('/project/messages', 'rename', 'de.json');
+      await new Promise((resolve) => setTimeout(resolve, 10));
+
+      // If the file was replaced by now, the content would go to the old one
+      expect(filesystem.project.messages!['de.json']).toBe('');
+      simulateManualFileEdit('messages/de.json', translated);
+      simulateFileEvent('/project/messages', 'rename', 'de.json');
+
+      await vi.waitFor(() => expect(fs.writeFile).toHaveBeenCalled());
+      await new Promise((resolve) => setTimeout(resolve, 70));
+      expectTranslation();
     });
   });
 
@@ -1743,7 +1907,7 @@ msgstr "Hallo!"`
       `
     );
 
-    await waitForWriteFileCalls(4);
+    await waitForWriteFileCalls(4, {atLeast: true});
     expect(reloadReadCount).toBeGreaterThan(0);
 
     const deWrites = vi
@@ -1835,7 +1999,7 @@ msgstr "Hallo!"`
       }
     `
       );
-      fileTimestamps.set('/project/src/new/Button.tsx', new Date());
+      fileTimestamps.set('/project/src/new/Button.tsx', Date.now());
 
       delete (filesystem.project.src as any).old;
       fileTimestamps.delete('/project/src/old/Button.tsx');
@@ -2167,10 +2331,15 @@ function waitForWriteFileCalls(length: number, opts: {atLeast?: boolean; timeout
   );
 }
 
-function simulateManualFileEdit(filePath: string, content: string) {
+function simulateManualFileEdit(filePath: string, content: string, modifiedAt = Date.now() + 1000) {
   setNestedValue(filesystem, filePath, content);
-  const futureTime = new Date(Date.now() + 1000);
-  fileTimestamps.set(filePath, futureTime);
+  fileTimestamps.set(filePath, modifiedAt);
+}
+
+function runOnce(callbacks: Map<string, () => void>, filePath: string) {
+  const callback = callbacks.get(filePath);
+  callbacks.delete(filePath);
+  callback?.();
 }
 
 function getNestedValue(obj: any, pathname: string): any {
@@ -2296,10 +2465,13 @@ function getDirectoryContents(obj: any, dirPath: string): Array<string> {
   return [];
 }
 
-const fileTimestamps = new Map<string, Date>();
+const fileTimestamps = new Map<string, number>();
 const watchCallbacks: Map<string, (event: string, filename: string) => void> = new Map();
 const mockWatchers: Map<string, {close(): void}> = new Map();
 const readFileInterceptors = new Map<string, () => Promise<void>>();
+// Run once, to edit files at an exact point of a save
+const beforeStat = new Map<string, () => void>();
+const afterRename = new Map<string, () => void>();
 const pendingWrites = new Map<string, string>();
 const watcherCallbacks: Map<
   string,
@@ -2347,7 +2519,7 @@ function simulateFileEvent(dirPath: string, event: 'rename', filename: string): 
 
 async function simulateSourceFileCreate(filePath: string, content: string): Promise<void> {
   setNestedValue(filesystem, filePath, content);
-  fileTimestamps.set(filePath, new Date());
+  fileTimestamps.set(filePath, Date.now());
 
   // Find matching watcher callback
   const normalizedPath = path.resolve(filePath);
@@ -2372,7 +2544,7 @@ async function simulateSourceFileCreate(filePath: string, content: string): Prom
 
 async function simulateSourceFileUpdate(filePath: string, content: string): Promise<void> {
   setNestedValue(filesystem, filePath, content);
-  fileTimestamps.set(filePath, new Date());
+  fileTimestamps.set(filePath, Date.now());
 
   // Find matching watcher callback
   const normalizedPath = path.resolve(filePath);
@@ -2525,6 +2697,7 @@ vi.mock('fs/promises', () => ({
     // Catalogs are written to a temporary file that is then renamed
     writeFile: vi.fn(async (filePath: string, content: string) => {
       pendingWrites.set(filePath, content);
+      fileTimestamps.set(filePath, Date.now());
     }),
     rename: vi.fn(async (fromPath: string, toPath: string) => {
       const content = pendingWrites.get(fromPath);
@@ -2534,17 +2707,23 @@ vi.mock('fs/promises', () => ({
       const call = vi.mocked(fs.writeFile).mock.calls.find((args) => args[0] === fromPath);
       if (call) call[0] = toPath;
       setNestedValue(filesystem, toPath, content);
-      fileTimestamps.set(toPath, new Date());
+      // Renames keep the modification time
+      fileTimestamps.set(toPath, fileTimestamps.get(fromPath)!);
+      runOnce(afterRename, toPath);
     }),
     rm: vi.fn(async (filePath: string) => {
       pendingWrites.delete(filePath);
     }),
     stat: vi.fn(async (filePath: string) => {
-      const content = getNestedValue(filesystem, filePath);
+      runOnce(beforeStat, filePath);
+      const content = pendingWrites.get(filePath) ?? getNestedValue(filesystem, filePath);
       if (content !== undefined) {
         const isDir = typeof content === 'object';
+        if (!fileTimestamps.has(filePath)) fileTimestamps.set(filePath, Date.now());
         return {
-          mtime: fileTimestamps.get(filePath) || new Date(),
+          mtimeMs: fileTimestamps.get(filePath)!,
+          size: isDir ? 0 : content.length,
+          ino: 0,
           isDirectory: () => isDir,
           isFile: () => !isDir
         };

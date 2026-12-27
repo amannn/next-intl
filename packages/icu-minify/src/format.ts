@@ -22,7 +22,12 @@ export type {CompiledMessage} from './types.ts';
 // Could potentially share this with `use-intl` if we had a shared package for both
 export type FormatValues<RichTextElement = unknown> = Record<
   string,
-  string | number | boolean | Date | ((chunks: Array<string | RichTextElement>) => RichTextElement)
+  | string
+  | number
+  | bigint
+  | boolean
+  | Date
+  | ((chunks: Array<string | RichTextElement>) => RichTextElement)
 >;
 
 export type Formats = {
@@ -147,10 +152,26 @@ function formatNode<RichTextElement>(
       return formatSelect(name, rest[0] as SelectOptions, locale, values, options, rawPluralCtx);
 
     case TYPE_PLURAL:
-      return formatPlural(name, rest[0] as PluralOptions, locale, values, options, 'cardinal');
+      return formatPlural(
+        name,
+        rest[0] as PluralOptions,
+        locale,
+        values,
+        options,
+        'cardinal',
+        rest[1] as number | undefined
+      );
 
     case TYPE_SELECTORDINAL:
-      return formatPlural(name, rest[0] as PluralOptions, locale, values, options, 'ordinal');
+      return formatPlural(
+        name,
+        rest[0] as PluralOptions,
+        locale,
+        values,
+        options,
+        'ordinal',
+        rest[1] as number | undefined
+      );
 
     case TYPE_NUMBER:
       return formatNumberValue(name, rest[0] as NumberStyle | undefined, locale, values, options);
@@ -193,6 +214,10 @@ function getValue<RichTextElement>(
   return values[name];
 }
 
+function isNumeric(value: unknown) {
+  return typeof value === 'number' || typeof value === 'bigint';
+}
+
 function formatSelect<RichTextElement>(
   name: string,
   options: SelectOptions,
@@ -222,27 +247,28 @@ function formatPlural<RichTextElement>(
   locale: string,
   values: FormatValues<RichTextElement>,
   formatOptions: FormatOptions,
-  pluralType: Intl.PluralRulesOptions['type']
+  pluralType: Intl.PluralRulesOptions['type'],
+  offset = 0
 ): string | RichTextElement | Array<string | RichTextElement> {
   const rawValue = getValue(values, name);
 
-  if (process.env.NODE_ENV !== 'production' && typeof rawValue !== 'number') {
+  if (process.env.NODE_ENV !== 'production' && !isNumeric(rawValue)) {
     throw new Error(`Expected number for plural argument "${name}", got ${typeof rawValue}`);
   }
-  const value = rawValue as number;
+  // `Intl.PluralRules` doesn't support bigint
+  const value = Number(rawValue);
 
+  // Exact matches ignore the offset, but `#` and the plural category use it
   const exactKey = `=${value}`;
+  const pluralCtx = {value: value - offset, locale};
 
   if (exactKey in options) {
-    return formatBranch(options[exactKey], locale, values, formatOptions, {
-      value,
-      locale
-    });
+    return formatBranch(options[exactKey], locale, values, formatOptions, pluralCtx);
   }
 
   const category = formatOptions.formatters
     .getPluralRules(locale, {type: pluralType})
-    .select(value);
+    .select(pluralCtx.value);
   const branch: CompiledNode | undefined = options[category] ?? options.other;
 
   // oxlint-disable-next-line typescript/no-unnecessary-condition -- Messages can lack a branch the types assume to exist
@@ -250,7 +276,7 @@ function formatPlural<RichTextElement>(
     throw new Error(`No matching branch for plural "${name}" with category "${category}"`);
   }
 
-  return formatBranch(branch, locale, values, formatOptions, {value, locale});
+  return formatBranch(branch, locale, values, formatOptions, pluralCtx);
 }
 
 function formatBranch<RichTextElement>(
@@ -279,11 +305,13 @@ function formatNumberValue<RichTextElement>(
   formatOptions: FormatOptions
 ): string {
   const rawValue = getValue(values, name);
-  if (process.env.NODE_ENV !== 'production' && typeof rawValue !== 'number') {
+  if (process.env.NODE_ENV !== 'production' && !isNumeric(rawValue)) {
     throw new Error(`Expected number for argument "${name}", got ${typeof rawValue}`);
   }
-  const value = rawValue as number;
+  let value = rawValue as number | bigint;
   const opts = getNumberFormatOptions(style, formatOptions);
+  // Not supported by `Intl.NumberFormat`
+  if (opts?.scale) value = Number(value) * opts.scale;
   return formatOptions.formatters.getNumberFormat(locale, opts).format(value);
 }
 
@@ -314,7 +342,7 @@ function formatDateTimeValue<RichTextElement>(
 function getNumberFormatOptions(
   style: NumberStyle | undefined,
   formatOptions: FormatOptions
-): Intl.NumberFormatOptions | undefined {
+): NumberStyleOptions | undefined {
   if (!style) return undefined;
 
   if (typeof style === 'string') {
@@ -327,7 +355,7 @@ function getNumberFormatOptions(
     return undefined;
   }
 
-  return style as NumberStyleOptions;
+  return style;
 }
 
 function getDateTimeFormatOptions(

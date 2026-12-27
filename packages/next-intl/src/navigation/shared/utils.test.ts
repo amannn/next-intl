@@ -19,6 +19,10 @@ describe('serializeSearchParams', () => {
     expect(serializeSearchParams({v: ['a', 'b']})).toEqual('?v=a&v=b');
   });
 
+  it('handles `undefined` and `null` as empty values', () => {
+    expect(serializeSearchParams({a: undefined, b: null, c: ''})).toEqual('?a=&b=&c=');
+  });
+
   it('handles empty objects', () => {
     expect(serializeSearchParams({})).toEqual('');
   });

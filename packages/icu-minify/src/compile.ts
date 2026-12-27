@@ -169,8 +169,18 @@ function compileDateTimeStyle(
   }
 
   if ('parsedOptions' in style) {
-    const opts = (style as DateTimeSkeleton).parsedOptions;
-    return Object.keys(opts).length > 0 ? (opts as DateTimeStyleOptions) : undefined;
+    const {parsedOptions, pattern} = style as DateTimeSkeleton;
+    const opts = parsedOptions as DateTimeStyleOptions;
+
+    // The parser only resolves these if it knows the locale. Leaving out
+    // `hourCycle` for `j` makes `Intl` use the one of the locale.
+    const localeHour = /j+|J+/.exec(pattern.replace(/'[^']*'/g, ''))?.[0];
+    if (localeHour) {
+      opts.hour = localeHour.length % 2 ? 'numeric' : '2-digit';
+      if (localeHour.startsWith('J')) opts.hourCycle = 'h23';
+    }
+
+    return Object.keys(opts).length > 0 ? opts : undefined;
   }
 
   return undefined;
@@ -186,18 +196,15 @@ function compileSelect(node: SelectElement): CompiledNode {
   return [node.value, TYPE_SELECT, options];
 }
 
-// Plural offset is not supported
 function compilePlural(node: PluralElementBase): CompiledNode {
-  if (process.env.NODE_ENV !== 'production' && node.offset) {
-    throw new Error('Plural offsets are not supported');
-  }
   const options = Object.create(null) as PluralOptions;
 
   for (const [key, option] of Object.entries(node.options)) {
     options[key] = compileNodesToNode(option.value);
   }
 
-  return [node.value, node.pluralType === 'ordinal' ? TYPE_SELECTORDINAL : TYPE_PLURAL, options];
+  const type = node.pluralType === 'ordinal' ? TYPE_SELECTORDINAL : TYPE_PLURAL;
+  return node.offset ? [node.value, type, options, node.offset] : [node.value, type, options];
 }
 
 function compileTag(node: TagElement): CompiledNode {
