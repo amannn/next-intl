@@ -477,8 +477,11 @@ export default class CatalogManager implements Disposable {
 
     // While saving is paused, the catch-up save writes new locales too
     if (this.unparsedFiles.size === 0) {
+      await this.loadCatalogsPromise;
+      const targetLocales = await this.getTargetLocales();
       for (const locale of params.added) {
-        await this.saveLocale(locale);
+        // Could have been deleted again while waiting
+        if (targetLocales.includes(locale)) await this.saveLocale(locale);
       }
     }
 

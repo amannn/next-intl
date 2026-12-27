@@ -521,6 +521,21 @@ describe('json format', {timeout: 20_000}, () => {
       expectTranslation();
     });
 
+    it('keeps a messages file deleted that is removed right after it was created', async () => {
+      using compiler = createCompiler({saveDebounceMs: 50});
+      await compiler.extractAll();
+
+      simulateManualFileEdit('messages/fr.json', '');
+      simulateFileEvent('/project/messages', 'rename', 'fr.json');
+      await new Promise((resolve) => setTimeout(resolve, 10));
+
+      delete filesystem.project.messages!['fr.json'];
+      simulateFileEvent('/project/messages', 'rename', 'fr.json');
+      await new Promise((resolve) => setTimeout(resolve, 100));
+
+      expect(filesystem.project.messages).not.toHaveProperty('fr.json');
+    });
+
     it('waits until a messages file that is created again has its content', async () => {
       filesystem.project.messages!['de.json'] = translated;
       using compiler = createCompiler({saveDebounceMs: 50});
