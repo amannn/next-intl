@@ -30,11 +30,11 @@ type CompiledPoundNode = typeof TYPE_POUND;
 // Select: ["name", TYPE_SELECT, {options}]
 type CompiledSelectNode = [string, typeof TYPE_SELECT, SelectOptions];
 
-// Plural: ["name", TYPE_PLURAL, {options}]
-type CompiledPluralNode = [string, typeof TYPE_PLURAL, PluralOptions];
+// Plural: ["name", TYPE_PLURAL, {options}, offset?]
+type CompiledPluralNode = [string, typeof TYPE_PLURAL, PluralOptions, number?];
 
-// Select ordinal: ["name", TYPE_SELECTORDINAL, {options}]
-type CompiledSelectOrdinalNode = [string, typeof TYPE_SELECTORDINAL, PluralOptions];
+// Select ordinal: ["name", TYPE_SELECTORDINAL, {options}, offset?]
+type CompiledSelectOrdinalNode = [string, typeof TYPE_SELECTORDINAL, PluralOptions, number?];
 
 // Number format: ["name", TYPE_NUMBER, style?]
 type CompiledNumberNode = [string, typeof TYPE_NUMBER, NumberStyle?];
