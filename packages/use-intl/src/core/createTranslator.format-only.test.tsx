@@ -257,6 +257,8 @@ describe('parity with `intl-messageformat`', async () => {
     '{value, number, ::.00}',
     '{value, number, ::.0#}',
     '{value, number, ::precision-integer}',
+    '{value, number, ::scale/100}',
+    '{value, number, ::percent scale/0.01}',
     '{value, number, ::@@#}',
     '{value, number, ::.00/w}',
     '{value, number, ::rounding-mode-floor .0}',

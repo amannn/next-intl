@@ -298,8 +298,10 @@ function formatNumberValue<RichTextElement>(
   if (process.env.NODE_ENV !== 'production' && typeof rawValue !== 'number') {
     throw new Error(`Expected number for argument "${name}", got ${typeof rawValue}`);
   }
-  const value = rawValue as number;
+  let value = rawValue as number;
   const opts = getNumberFormatOptions(style, formatOptions);
+  // Not supported by `Intl.NumberFormat`
+  if (opts?.scale) value = Number(value) * opts.scale;
   return formatOptions.formatters.getNumberFormat(locale, opts).format(value);
 }
 
@@ -330,7 +332,7 @@ function formatDateTimeValue<RichTextElement>(
 function getNumberFormatOptions(
   style: NumberStyle | undefined,
   formatOptions: FormatOptions
-): Intl.NumberFormatOptions | undefined {
+): NumberStyleOptions | undefined {
   if (!style) return undefined;
 
   if (typeof style === 'string') {
@@ -343,7 +345,7 @@ function getNumberFormatOptions(
     return undefined;
   }
 
-  return style as NumberStyleOptions;
+  return style;
 }
 
 function getDateTimeFormatOptions(
