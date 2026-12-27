@@ -5,6 +5,15 @@ import type ExtractorCodec from '../format/ExtractorCodec.ts';
 import type {ExtractorMessage, Locale} from '../types.ts';
 import {warnAboutMissingReferences} from '../utils.ts';
 
+type WriteContext = {
+  locale: Locale;
+  sourceMessagesById: Map<string, ExtractorMessage>;
+};
+
+type WriteResult =
+  | {status: 'written'; fileTime: number}
+  | {status: 'unchanged' | 'conflict' | 'failed'};
+
 export default class CatalogPersister {
   private getFilePath: (locale: Locale) => string;
   private codec: ExtractorCodec;
@@ -54,13 +63,25 @@ export default class CatalogPersister {
     }
   }
 
-  public async write(
+  public async write(messages: Array<ExtractorMessage>, context: WriteContext): Promise<boolean> {
+    const result = await this.replaceFile(messages, context);
+    return result.status === 'written';
+  }
+
+  /** Doesn't write if the file has another modification time by now (`conflict`). */
+  public writeIfUnmodified(
     messages: Array<ExtractorMessage>,
-    context: {
-      locale: Locale;
-      sourceMessagesById: Map<string, ExtractorMessage>;
-    }
-  ): Promise<boolean> {
+    context: WriteContext,
+    expectedFileTime: number | undefined
+  ): Promise<WriteResult> {
+    return this.replaceFile(messages, context, {expectedFileTime});
+  }
+
+  private async replaceFile(
+    messages: Array<ExtractorMessage>,
+    context: WriteContext,
+    opts?: {expectedFileTime: number | undefined}
+  ): Promise<WriteResult> {
     const filePath = this.getFilePath(context.locale);
     warnAboutMissingReferences(messages, this.warn);
     const content = this.codec.encode(messages, context);
@@ -68,7 +89,7 @@ export default class CatalogPersister {
     // Skip unchanged catalogs to avoid needless file system writes, which
     // would otherwise trigger watchers and bundler recompilation
     const currentContent = await fs.readFile(filePath, 'utf8').catch(() => undefined);
-    if (currentContent === content) return false;
+    if (currentContent === content) return {status: 'unchanged'};
 
     // Write to a temporary file first and move it into place, so that
     // concurrent readers (e.g. a build compiling catalogs) never observe a
@@ -79,20 +100,33 @@ export default class CatalogPersister {
       const outputDir = fsPath.dirname(filePath);
       await fs.mkdir(outputDir, {recursive: true});
       await fs.writeFile(tempPath, content);
+      // Kept by the rename. Reading it afterwards could pick up a later edit.
+      const {mtimeMs: fileTime} = await fs.stat(tempPath);
+
+      // As late as possible, since an edit after this check is overwritten
+      if (opts) {
+        const currentFileTime = await this.getLastModified(context.locale);
+        if (currentFileTime !== opts.expectedFileTime) {
+          await fs.rm(tempPath, {force: true});
+          return {status: 'conflict'};
+        }
+      }
+
       await fs.rename(tempPath, filePath);
-      return true;
+      return {status: 'written', fileTime};
     } catch (error) {
       await fs.rm(tempPath, {force: true}).catch(() => {});
       console.error(`❌ Failed to write catalog: ${String(error)}`);
-      return false;
+      return {status: 'failed'};
     }
   }
 
-  public async getLastModified(locale: Locale): Promise<Date | undefined> {
+  /** Includes fractions of a millisecond, since edits can be that close together. */
+  public async getLastModified(locale: Locale): Promise<number | undefined> {
     const filePath = this.getFilePath(locale);
     try {
       const stats = await fs.stat(filePath);
-      return stats.mtime;
+      return stats.mtimeMs;
     } catch {
       return undefined;
     }

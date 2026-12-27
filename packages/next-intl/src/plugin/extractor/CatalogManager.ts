@@ -68,7 +68,7 @@ export default class CatalogManager implements Disposable {
   private translationsByTargetLocale: Map<Locale, Map</* ID */ string, ExtractorMessage>> =
     new Map();
 
-  private lastWriteByLocale: Map<Locale, Date | undefined> = new Map();
+  private lastWriteByLocale: Map<Locale, number | undefined> = new Map();
 
   /**
    * Files that failed to parse during the initial scan in development. Their
@@ -212,8 +212,9 @@ export default class CatalogManager implements Disposable {
 
   private async loadLocaleMessages(locale: Locale): Promise<Array<ExtractorMessage>> {
     const persister = await this.getPersister();
-    const messages = await persister.read(locale);
+    // Before reading, so that the next save notices an edit in between
     const fileTime = await persister.getLastModified(locale);
+    const messages = await persister.read(locale);
     this.lastWriteByLocale.set(locale, fileTime);
     return messages;
   }
@@ -435,9 +436,9 @@ export default class CatalogManager implements Disposable {
 
     // Check if file was modified externally (poll-at-save is cheaper than
     // watchers here since stat() is fast and avoids continuous overhead)
-    const lastWriteTime = this.lastWriteByLocale.get(locale);
+    // Not only newer files count: moving a file into place keeps its older time.
     const currentFileTime = await persister.getLastModified(locale);
-    if (currentFileTime && lastWriteTime && currentFileTime > lastWriteTime) {
+    if (currentFileTime && currentFileTime !== this.lastWriteByLocale.get(locale)) {
       await this.reloadLocaleCatalog(locale);
     }
 
@@ -445,14 +446,17 @@ export default class CatalogManager implements Disposable {
       ? this.messagesById
       : this.translationsByTargetLocale.get(locale);
 
-    await persister.write(getLocaleMessages(this.messagesById, localeMessages, isSourceLocale), {
-      locale,
-      sourceMessagesById: this.messagesById
-    });
+    const result = await persister.writeIfUnmodified(
+      getLocaleMessages(this.messagesById, localeMessages, isSourceLocale),
+      {locale, sourceMessagesById: this.messagesById},
+      currentFileTime && this.lastWriteByLocale.get(locale)
+    );
 
-    // Update timestamps
-    const newTime = await persister.getLastModified(locale);
-    this.lastWriteByLocale.set(locale, newTime);
+    if (result.status === 'conflict') {
+      await this.saveLocale(locale);
+    } else if (result.status === 'written') {
+      this.lastWriteByLocale.set(locale, result.fileTime);
+    }
   }
 
   private onLocalesChange = async (params: {
