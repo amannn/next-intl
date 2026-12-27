@@ -50,11 +50,14 @@ beforeEach(() => {
 });
 
 describe('json format', {timeout: 20_000}, () => {
-  function createCompiler() {
+  function createCompiler({
+    locales = 'infer',
+    saveDebounceMs = 0
+  }: {locales?: 'infer' | Array<string>; saveDebounceMs?: number} = {}) {
     return new ExtractionCompiler(
       {
         extract: {
-          locales: 'infer',
+          locales,
           path: './messages',
           sourceLocale: 'en',
           srcPath: './src'
@@ -66,7 +69,7 @@ describe('json format', {timeout: 20_000}, () => {
       },
       {
         projectRoot: '/project',
-        saveDebounceMs: 0
+        saveDebounceMs
       }
     );
   }
@@ -431,12 +434,24 @@ describe('json format', {timeout: 20_000}, () => {
       expectTranslation();
     });
 
-    it('keeps an edit from the same millisecond as the last save', async () => {
+    it('keeps an edit with the same modification time as the last save', async () => {
       using compiler = createCompiler();
       await compiler.extractAll();
 
+      // Some file systems only update it every few milliseconds
       const savedAt = fileTimestamps.get('messages/de.json')!;
-      simulateManualFileEdit('messages/de.json', translated, savedAt + 0.5);
+      simulateManualFileEdit('messages/de.json', translated, savedAt);
+
+      await editSource('Hi!');
+      expectTranslation();
+    });
+
+    it('creates a deleted messages file again with its translations when locales are explicit', async () => {
+      filesystem.project.messages!['de.json'] = translated;
+      using compiler = createCompiler({locales: ['en', 'de']});
+      await compiler.extractAll();
+
+      delete filesystem.project.messages!['de.json'];
 
       await editSource('Hi!');
       expectTranslation();
@@ -503,6 +518,29 @@ describe('json format', {timeout: 20_000}, () => {
       simulateFileEvent('/project/messages', 'rename', 'de.json');
       await vi.waitFor(() => expect(reads).toBeGreaterThanOrEqual(2));
       await new Promise((resolve) => setTimeout(resolve, 10));
+      expectTranslation();
+    });
+
+    it('waits until a messages file that is created again has its content', async () => {
+      filesystem.project.messages!['de.json'] = translated;
+      using compiler = createCompiler({saveDebounceMs: 50});
+      await compiler.extractAll();
+
+      delete filesystem.project.messages!['de.json'];
+      simulateFileEvent('/project/messages', 'rename', 'de.json');
+      await new Promise((resolve) => setTimeout(resolve, 70));
+
+      simulateManualFileEdit('messages/de.json', '');
+      simulateFileEvent('/project/messages', 'rename', 'de.json');
+      await new Promise((resolve) => setTimeout(resolve, 10));
+
+      // If the file was replaced by now, the content would go to the old one
+      expect(filesystem.project.messages!['de.json']).toBe('');
+      simulateManualFileEdit('messages/de.json', translated);
+      simulateFileEvent('/project/messages', 'rename', 'de.json');
+
+      await vi.waitFor(() => expect(fs.writeFile).toHaveBeenCalled());
+      await new Promise((resolve) => setTimeout(resolve, 70));
       expectTranslation();
     });
   });
@@ -1854,7 +1892,7 @@ msgstr "Hallo!"`
       `
     );
 
-    await waitForWriteFileCalls(4);
+    await waitForWriteFileCalls(4, {atLeast: true});
     expect(reloadReadCount).toBeGreaterThan(0);
 
     const deWrites = vi
@@ -2669,6 +2707,8 @@ vi.mock('fs/promises', () => ({
         if (!fileTimestamps.has(filePath)) fileTimestamps.set(filePath, Date.now());
         return {
           mtimeMs: fileTimestamps.get(filePath)!,
+          size: isDir ? 0 : content.length,
+          ino: 0,
           isDirectory: () => isDir,
           isFile: () => !isDir
         };

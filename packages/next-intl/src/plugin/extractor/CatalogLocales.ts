@@ -11,6 +11,7 @@ type CatalogLocalesParams = {
   sourceLocale: Locale;
   extension: string;
   locales: 'infer' | ReadonlyArray<Locale>;
+  debounceMs: number;
 };
 
 export default class CatalogLocales {
@@ -18,7 +19,9 @@ export default class CatalogLocales {
   private extension: string;
   private sourceLocale: Locale;
   private locales: 'infer' | ReadonlyArray<Locale>;
+  private debounceMs: number;
   private watcher?: fs.FSWatcher;
+  private changeTimeout?: NodeJS.Timeout;
   private targetLocales?: Array<Locale>;
   private onChangeCallbacks: Set<LocaleChangeCallback> = new Set();
 
@@ -27,6 +30,7 @@ export default class CatalogLocales {
     this.sourceLocale = params.sourceLocale;
     this.extension = params.extension;
     this.locales = params.locales;
+    this.debounceMs = params.debounceMs;
   }
 
   public async getTargetLocales(): Promise<Array<Locale>> {
@@ -73,13 +77,17 @@ export default class CatalogLocales {
           filename != null && filename.endsWith(this.extension) && !filename.includes(path.sep);
 
         if (isCatalogFile) {
-          void this.onChange();
+          // Files are often created empty and filled right after. Replacing one
+          // in between would lose what's still being written to it.
+          clearTimeout(this.changeTimeout);
+          this.changeTimeout = setTimeout(() => void this.onChange(), this.debounceMs);
         }
       }
     );
   }
 
   private stopWatcher(): void {
+    clearTimeout(this.changeTimeout);
     if (this.watcher) {
       this.watcher.close();
       this.watcher = undefined;

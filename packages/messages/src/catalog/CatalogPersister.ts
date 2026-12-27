@@ -1,4 +1,5 @@
 import {randomUUID} from 'crypto';
+import type {Stats} from 'fs';
 import fs from 'fs/promises';
 import fsPath from 'path';
 import type ExtractorCodec from '../format/ExtractorCodec.ts';
@@ -10,9 +11,7 @@ type WriteContext = {
   sourceMessagesById: Map<string, ExtractorMessage>;
 };
 
-type WriteResult =
-  | {status: 'written'; fileTime: number}
-  | {status: 'unchanged' | 'conflict' | 'failed'};
+type WriteResult = {status: 'written'; version: string} | {status: 'conflict' | 'skipped'};
 
 export default class CatalogPersister {
   private getFilePath: (locale: Locale) => string;
@@ -68,19 +67,19 @@ export default class CatalogPersister {
     return result.status === 'written';
   }
 
-  /** Doesn't write if the file has another modification time by now (`conflict`). */
+  /** Doesn't write if the file has another version by now (`conflict`). */
   public writeIfUnmodified(
     messages: Array<ExtractorMessage>,
     context: WriteContext,
-    expectedFileTime: number | undefined
+    expectedVersion: string | undefined
   ): Promise<WriteResult> {
-    return this.replaceFile(messages, context, {expectedFileTime});
+    return this.replaceFile(messages, context, {expectedVersion});
   }
 
   private async replaceFile(
     messages: Array<ExtractorMessage>,
     context: WriteContext,
-    opts?: {expectedFileTime: number | undefined}
+    opts?: {expectedVersion: string | undefined}
   ): Promise<WriteResult> {
     const filePath = this.getFilePath(context.locale);
     warnAboutMissingReferences(messages, this.warn);
@@ -89,7 +88,7 @@ export default class CatalogPersister {
     // Skip unchanged catalogs to avoid needless file system writes, which
     // would otherwise trigger watchers and bundler recompilation
     const currentContent = await fs.readFile(filePath, 'utf8').catch(() => undefined);
-    if (currentContent === content) return {status: 'unchanged'};
+    if (currentContent === content) return {status: 'skipped'};
 
     // Write to a temporary file first and move it into place, so that
     // concurrent readers (e.g. a build compiling catalogs) never observe a
@@ -101,36 +100,51 @@ export default class CatalogPersister {
       await fs.mkdir(outputDir, {recursive: true});
       await fs.writeFile(tempPath, content);
       // Kept by the rename. Reading it afterwards could pick up a later edit.
-      const {mtimeMs: fileTime} = await fs.stat(tempPath);
+      const version = getFileVersion(await fs.stat(tempPath));
 
       // As late as possible, since an edit after this check is overwritten
       if (opts) {
-        const currentFileTime = await this.getLastModified(context.locale);
-        if (currentFileTime !== opts.expectedFileTime) {
+        const currentVersion = await this.getVersion(context.locale);
+        if (currentVersion !== opts.expectedVersion) {
           await fs.rm(tempPath, {force: true});
           return {status: 'conflict'};
         }
       }
 
       await fs.rename(tempPath, filePath);
-      return {status: 'written', fileTime};
+      return {status: 'written', version};
     } catch (error) {
       await fs.rm(tempPath, {force: true}).catch(() => {});
       console.error(`❌ Failed to write catalog: ${String(error)}`);
-      return {status: 'failed'};
+      return {status: 'skipped'};
     }
   }
 
-  /** Includes fractions of a millisecond, since edits can be that close together. */
-  public async getLastModified(locale: Locale): Promise<number | undefined> {
-    const filePath = this.getFilePath(locale);
+  /** Changes with every edit of the file, `undefined` if it doesn't exist. */
+  public async getVersion(locale: Locale): Promise<string | undefined> {
     try {
-      const stats = await fs.stat(filePath);
-      return stats.mtimeMs;
+      return getFileVersion(await fs.stat(this.getFilePath(locale)));
     } catch {
       return undefined;
     }
   }
+
+  // Unused here, but called by released versions of `next-intl`
+  public async getLastModified(locale: Locale): Promise<Date | undefined> {
+    const filePath = this.getFilePath(locale);
+    try {
+      const stats = await fs.stat(filePath);
+      return stats.mtime;
+    } catch {
+      return undefined;
+    }
+  }
+}
+
+// The modification time alone isn't enough, since some file systems only update
+// it every few milliseconds. All of these are kept when a file is renamed.
+function getFileVersion(stats: Stats): string {
+  return [stats.mtimeMs, stats.size, stats.ino].join(':');
 }
 
 // The codecs read arrays fine (numeric path segments), but the runtime only

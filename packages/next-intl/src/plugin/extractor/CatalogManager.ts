@@ -68,7 +68,7 @@ export default class CatalogManager implements Disposable {
   private translationsByTargetLocale: Map<Locale, Map</* ID */ string, ExtractorMessage>> =
     new Map();
 
-  private lastWriteByLocale: Map<Locale, number | undefined> = new Map();
+  private lastVersionByLocale: Map<Locale, string | undefined> = new Map();
 
   /**
    * Files that failed to parse during the initial scan in development. Their
@@ -78,6 +78,7 @@ export default class CatalogManager implements Disposable {
   private unparsedFiles: Set<string> = new Set();
 
   private saveScheduler: SaveScheduler<void>;
+  private debounceMs: number;
   private projectRoot: string;
   private warn: (message: string) => void;
 
@@ -104,7 +105,8 @@ export default class CatalogManager implements Disposable {
     }
   ) {
     this.config = config;
-    this.saveScheduler = new SaveScheduler<void>(opts.saveDebounceMs ?? 50);
+    this.debounceMs = opts.saveDebounceMs ?? 50;
+    this.saveScheduler = new SaveScheduler<void>(this.debounceMs);
     this.projectRoot = opts.projectRoot;
     this.warn = opts.warn ?? console.warn;
 
@@ -142,7 +144,8 @@ export default class CatalogManager implements Disposable {
         messagesDir,
         extension: getFormatExtension(this.config.messages.format),
         locales: this.config.extract.locales,
-        sourceLocale: this.config.extract.sourceLocale
+        sourceLocale: this.config.extract.sourceLocale,
+        debounceMs: this.debounceMs
       });
       return this.catalogLocales;
     }
@@ -213,9 +216,9 @@ export default class CatalogManager implements Disposable {
   private async loadLocaleMessages(locale: Locale): Promise<Array<ExtractorMessage>> {
     const persister = await this.getPersister();
     // Before reading, so that the next save notices an edit in between
-    const fileTime = await persister.getLastModified(locale);
+    const version = await persister.getVersion(locale);
     const messages = await persister.read(locale);
-    this.lastWriteByLocale.set(locale, fileTime);
+    this.lastVersionByLocale.set(locale, version);
     return messages;
   }
 
@@ -436,9 +439,8 @@ export default class CatalogManager implements Disposable {
 
     // Check if file was modified externally (poll-at-save is cheaper than
     // watchers here since stat() is fast and avoids continuous overhead)
-    // Not only newer files count: moving a file into place keeps its older time.
-    const currentFileTime = await persister.getLastModified(locale);
-    if (currentFileTime && currentFileTime !== this.lastWriteByLocale.get(locale)) {
+    const currentVersion = await persister.getVersion(locale);
+    if (currentVersion !== this.lastVersionByLocale.get(locale)) {
       await this.reloadLocaleCatalog(locale);
     }
 
@@ -449,13 +451,13 @@ export default class CatalogManager implements Disposable {
     const result = await persister.writeIfUnmodified(
       getLocaleMessages(this.messagesById, localeMessages, isSourceLocale),
       {locale, sourceMessagesById: this.messagesById},
-      currentFileTime && this.lastWriteByLocale.get(locale)
+      this.lastVersionByLocale.get(locale)
     );
 
     if (result.status === 'conflict') {
       await this.saveLocale(locale);
     } else if (result.status === 'written') {
-      this.lastWriteByLocale.set(locale, result.fileTime);
+      this.lastVersionByLocale.set(locale, result.version);
     }
   }
 
@@ -478,7 +480,7 @@ export default class CatalogManager implements Disposable {
 
     for (const locale of params.removed) {
       this.translationsByTargetLocale.delete(locale);
-      this.lastWriteByLocale.delete(locale);
+      this.lastVersionByLocale.delete(locale);
     }
   };
 
