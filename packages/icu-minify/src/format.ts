@@ -250,7 +250,7 @@ function formatPlural<RichTextElement>(
 
   // Exact matches ignore the offset, but `#` and the plural category use it
   const exactKey = `=${value}`;
-  const pluralCtx = {value: value - offset, locale};
+  const pluralCtx = {value: Number(value) - offset, locale};
 
   if (exactKey in options) {
     return formatBranch(options[exactKey], locale, values, formatOptions, pluralCtx);

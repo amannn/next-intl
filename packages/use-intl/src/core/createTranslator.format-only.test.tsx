@@ -213,6 +213,7 @@ describe('parity with `intl-messageformat`', async () => {
     '{value, time, full}',
     '{value, date, ::yyyyMMMd}',
     '{value, date, ::EEEEMMMMdGy}',
+    "{value, date, ::yyyy 'Jahr'}",
     '{value, time, ::hmma}',
     '{value, time, ::HHmmss}',
     '{value, time, ::Kmm}',

@@ -174,7 +174,7 @@ function compileDateTimeStyle(
 
     // The parser only resolves these if it knows the locale. Leaving out
     // `hourCycle` for `j` makes `Intl` use the one of the locale.
-    const localeHour = /j+|J+/.exec(pattern)?.[0];
+    const localeHour = /j+|J+/.exec(pattern.replace(/'[^']*'/g, ''))?.[0];
     if (localeHour) {
       opts.hour = localeHour.length % 2 ? 'numeric' : '2-digit';
       if (localeHour.startsWith('J')) opts.hourCycle = 'h23';
