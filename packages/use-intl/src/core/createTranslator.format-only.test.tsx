@@ -211,7 +211,7 @@ describe('built-in styles', () => {
     expect(result).toBe(formatWithIntlMessageFormat(message, value));
   });
 
-  it.each(['{value, number, integer}', '{value, number, percent}'])(
+  it.each(['{value, number, integer}', '{value, number, percent}', '{value, number, ::scale/100}'])(
     'formats `%s` like intl-messageformat',
     (message) => {
       const t = getTranslator(message);
@@ -223,6 +223,7 @@ describe('built-in styles', () => {
   it.each([
     '{value, number}',
     '{value, number, percent}',
+    '{value, number, ::scale/100}',
     '{value, plural, =5 {five} one {# item} other {# items}}',
     '{value, selectordinal, one {#st} other {#th}}'
   ])('formats a bigint in `%s` like intl-messageformat', (message) => {
