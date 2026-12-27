@@ -270,6 +270,23 @@ describe('number formatting', () => {
     expect(formatMessage(compiled, 'en', {val: 3.1})).toMatchInlineSnapshot(`"3.10"`);
   });
 
+  it('formats with a scale skeleton', () => {
+    const compiled = compile('{val, number, ::percent scale/0.01}');
+    expect(compiled).toMatchInlineSnapshot(`
+        [
+          [
+            "val",
+            4,
+            {
+              "scale": 0.01,
+              "style": "percent",
+            },
+          ],
+        ]
+      `);
+    expect(formatMessage(compiled, 'en', {val: 25})).toMatchInlineSnapshot(`"25%"`);
+  });
+
   it('throws for non-number values', () => {
     const compiled = compile('{val, number}');
     expect(() => formatMessage(compiled, 'en', {val: 'hello'})).toThrow(

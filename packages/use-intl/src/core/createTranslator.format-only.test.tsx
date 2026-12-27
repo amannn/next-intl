@@ -211,7 +211,7 @@ describe('built-in styles', () => {
     expect(result).toBe(formatWithIntlMessageFormat(message, value));
   });
 
-  it.each(['{value, number, integer}', '{value, number, percent}'])(
+  it.each(['{value, number, integer}', '{value, number, percent}', '{value, number, ::scale/100}'])(
     'formats `%s` like intl-messageformat',
     (message) => {
       const t = getTranslator(message);
