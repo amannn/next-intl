@@ -144,8 +144,7 @@ export default class CatalogManager implements Disposable {
         messagesDir,
         extension: getFormatExtension(this.config.messages.format),
         locales: this.config.extract.locales,
-        sourceLocale: this.config.extract.sourceLocale,
-        debounceMs: this.debounceMs
+        sourceLocale: this.config.extract.sourceLocale
       });
       return this.catalogLocales;
     }
@@ -468,7 +467,12 @@ export default class CatalogManager implements Disposable {
     // Chain to existing promise
     this.loadCatalogsPromise = Promise.all([
       this.loadCatalogsPromise,
-      ...params.added.map((locale) => this.reloadLocaleCatalog(locale))
+      ...params.added.map(async (locale) => {
+        // Files are often created empty and filled right after. Replacing one
+        // in between would lose what's still being written to it.
+        await new Promise((resolve) => setTimeout(resolve, this.debounceMs));
+        await this.reloadLocaleCatalog(locale);
+      })
     ]);
 
     // While saving is paused, the catch-up save writes new locales too
