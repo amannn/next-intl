@@ -151,18 +151,18 @@ The compiled format uses a compact array-based representation that:
 
 #### Node types
 
-| Node          | Format                     | Example                                        |
-| ------------- | -------------------------- | ---------------------------------------------- |
-| String        | `"text"`                   | `"Hello"`                                      |
-| Pound sign    | `0`                        | `0` (represents `#` in plural)                 |
-| Simple arg    | `["name"]`                 | `["name"]`                                     |
-| Tag           | `["tagName", ...children]` | `["b", "bold"]`                                |
-| Select        | `["name", 1, {options}]`   | `["gender", 1, {male: "He", other: "They"}]`   |
-| Plural        | `["name", 2, {options}]`   | `["n", 2, {one: "item", other: "items"}]`      |
-| Ordinal       | `["name", 3, {options}]`   | `["n", 3, {one: [0, "st"], other: [0, "th"]}]` |
-| Number format | `["name", 4, style?]`      | `["val", 4, "percent"]`                        |
-| Date format   | `["name", 5, style?]`      | `["d", 5, "short"]`                            |
-| Time format   | `["name", 6, style?]`      | `["t", 6, "medium"]`                           |
+| Node          | Format                            | Example                                        |
+| ------------- | --------------------------------- | ---------------------------------------------- |
+| String        | `"text"`                          | `"Hello"`                                      |
+| Pound sign    | `0`                               | `0` (represents `#` in plural)                 |
+| Simple arg    | `["name"]`                        | `["name"]`                                     |
+| Tag           | `["tagName", ...children]`        | `["b", "bold"]`                                |
+| Select        | `["name", 1, {options}]`          | `["gender", 1, {male: "He", other: "They"}]`   |
+| Plural        | `["name", 2, {options}, offset?]` | `["n", 2, {one: "item", other: "items"}]`      |
+| Ordinal       | `["name", 3, {options}, offset?]` | `["n", 3, {one: [0, "st"], other: [0, "th"]}]` |
+| Number format | `["name", 4, style?]`             | `["val", 4, "percent"]`                        |
+| Date format   | `["name", 5, style?]`             | `["d", 5, "short"]`                            |
+| Time format   | `["name", 6, style?]`             | `["t", 6, "medium"]`                           |
 
 #### Examples
 
@@ -215,12 +215,11 @@ Ahead-of-time compilation was heavily inspired by [`icu-to-json`](https://github
 | Select        | `["g", 1, {...}]`                  | `["g", 1, {...}]`                  | `["g", "select", {...}]` |
 | Pound sign    | `0`                                | `0`                                | `"#"`                    |
 | Tags          | `["b", child1, ...]`               | `["b", 5, child1, ...]`            | Not supported            |
-| Plural offset | Not supported                      | Supported                          | Supported                |
+| Plural offset | `["n", 2, {...}, 1]`               | Supported                          | Supported                |
 
 ### Design choices in `icu-minify`
 
 - **Numeric type constants**: More compact than using string type identifiers (e.g., `2` vs `"plural"`)
 - **Distinct type constants for formats (4/5/6)**: More compact than e.g. `[name, 4, "number"]` since the subtype is encoded in the constant itself
 - **No type constant for tags**: Tags are detected by `typeof node[1] !== 'number'` to save bytes per tag
-- **No support for plural offsets**: Simplifies runtime and is rarely needed in practice
 - **Zero runtime dependencies**: Uses native `Intl` APIs
