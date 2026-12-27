@@ -1,9 +1,9 @@
 import compile from '@eloqnt/icu-minify/compile';
-import {IntlMessageFormat} from 'intl-messageformat';
 import {isValidElement, type ReactElement} from 'react';
 import {describe, expect, it, vi} from 'vite-plus/test';
-import convertFormatsToIntlMessageFormat from './convertFormatsToIntlMessageFormat.ts';
 import createTranslator from './createTranslator.ts';
+import type * as CompileFormat from './format-message/compile-format.ts';
+import {createCache, createIntlFormatters} from './formatters.ts';
 import type IntlError from './IntlError.ts';
 import IntlErrorCode from './IntlErrorCode.ts';
 
@@ -182,16 +182,22 @@ it('uses the global time zone when no local time zone is set', async () => {
   expect(result).toMatchInlineSnapshot(`"01/01/2020"`);
 });
 
-describe('built-in styles', () => {
+describe('parity with `intl-messageformat`', async () => {
+  // The import would otherwise be replaced by the mock above
+  const {default: formatWithoutPrecompilation} = await vi.importActual<typeof CompileFormat>(
+    './format-message/compile-format.ts'
+  );
   const value = new Date('2026-09-27T14:30:00Z');
 
   // Same output as without precompilation
-  function formatWithIntlMessageFormat(message: string, val: Date | number) {
-    return new IntlMessageFormat(
+  function formatWithIntlMessageFormat(message: string, val: Date | number, locale = 'en') {
+    const cache = createCache();
+    return formatWithoutPrecompilation(
+      'message',
       message,
-      'en',
-      convertFormatsToIntlMessageFormat(undefined, undefined, 'UTC')
-    ).format({value: val});
+      {value: val},
+      {cache, formatters: createIntlFormatters(cache), locale, timeZone: 'UTC'}
+    );
   }
 
   it.each([
@@ -204,21 +210,74 @@ describe('built-in styles', () => {
     '{value, time, short}',
     '{value, time, medium}',
     '{value, time, long}',
-    '{value, time, full}'
+    '{value, time, full}',
+    '{value, date, ::yyyyMMMd}',
+    '{value, date, ::EEEEMMMMdGy}',
+    '{value, time, ::hmma}',
+    '{value, time, ::HHmmss}',
+    '{value, time, ::Kmm}',
+    '{value, time, ::kmmz}'
   ])('formats `%s` like intl-messageformat', (message) => {
     const t = getTranslator(message, {timeZone: 'UTC'});
     const result = t('message', {value});
     expect(result).toBe(formatWithIntlMessageFormat(message, value));
   });
 
-  it.each(['{value, number, integer}', '{value, number, percent}'])(
-    'formats `%s` like intl-messageformat',
-    (message) => {
-      const t = getTranslator(message);
-      const result = t('message', {value: 0.5});
-      expect(result).toBe(formatWithIntlMessageFormat(message, 0.5));
+  it.each(['j', 'jmm', 'jjmm', 'jmmss', 'yMMMdjmm', 'Jmm'])(
+    'uses the hour format of the locale for `::%s`',
+    (skeleton) => {
+      const message = `{value, time, ::${skeleton}}`;
+      for (const locale of ['en', 'en-GB', 'de', 'ja', 'ko', 'ar-EG']) {
+        const t = createTranslator({
+          locale,
+          messages: {message: compile(message)},
+          timeZone: 'UTC'
+        });
+        const result = t('message', {value});
+        expect(result).toBe(formatWithIntlMessageFormat(message, value, locale));
+      }
     }
   );
+
+  it.each([
+    '{value, number}',
+    '{value, number, integer}',
+    '{value, number, percent}',
+    '{value, number, ::percent .0}',
+    '{value, number, ::currency/EUR}',
+    '{value, number, ::currency/CAD unit-width-narrow}',
+    '{value, number, ::currency/EUR unit-width-full-name}',
+    '{value, number, ::currency/USD sign-accounting}',
+    '{value, number, ::unit/kilometer-per-hour}',
+    '{value, number, ::measure-unit/length-kilometer unit-width-full-name}',
+    '{value, number, ::compact-short}',
+    '{value, number, ::compact-long}',
+    '{value, number, ::scientific}',
+    '{value, number, ::engineering}',
+    '{value, number, ::.00}',
+    '{value, number, ::.0#}',
+    '{value, number, ::precision-integer}',
+    '{value, number, ::@@#}',
+    '{value, number, ::.00/w}',
+    '{value, number, ::rounding-mode-floor .0}',
+    '{value, number, ::group-off}',
+    '{value, number, ::000}',
+    '{value, number, ::sign-always}',
+    '{value, number, ::sign-except-zero}',
+    '{value, plural, =0 {none} one {# item} other {# items}}',
+    '{value, plural, =-1 {minus one} other {#}}',
+    '{value, plural, offset:1 =0 {nobody} =1 {you} one {you and # other} other {you and # others}}',
+    '{value, plural, offset:1 =3 {# exactly} other {#}}',
+    '{value, plural, other {{value, select, 3 {# is literal} other {-}}}}',
+    '{value, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}',
+    '{value, selectordinal, offset:1 one {#st} two {#nd} few {#rd} other {#th}}'
+  ])('formats `%s` like intl-messageformat', (message) => {
+    const t = getTranslator(message);
+    for (const number of [0, 1, 2, 3, -1, 0.5, 1234.567]) {
+      const result = t('message', {value: number});
+      expect(result).toBe(formatWithIntlMessageFormat(message, number));
+    }
+  });
 
   it('distinguishes date and time styles with the same name', () => {
     const message = '{value, date, short} {value, time, short}';
