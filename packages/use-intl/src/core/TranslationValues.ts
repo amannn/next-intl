@@ -5,7 +5,7 @@ export type TranslationValues = Record<
   // All params that are allowed for basic params as well as operators like
   // `plural`, `select`, `number` and `date`. Note that `Date` is not supported
   // for plain params, but this requires type information from the ICU parser.
-  string | number | Date
+  string | number | bigint | Date
 >;
 
 export type RichTagsFunction = (chunks: ReactNode) => ReactNode;

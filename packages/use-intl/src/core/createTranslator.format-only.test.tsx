@@ -190,7 +190,11 @@ describe('parity with `intl-messageformat`', async () => {
   const value = new Date('2026-09-27T14:30:00Z');
 
   // Same output as without precompilation
-  function formatWithIntlMessageFormat(message: string, val: Date | number, locale = 'en') {
+  function formatWithIntlMessageFormat(
+    message: string,
+    val: Date | number | bigint,
+    locale = 'en'
+  ) {
     const cache = createCache();
     return formatWithoutPrecompilation(
       'message',
@@ -279,6 +283,21 @@ describe('parity with `intl-messageformat`', async () => {
     for (const number of [0, 1, 2, 3, -1, 0.5, 1234.567]) {
       const result = t('message', {value: number});
       expect(result).toBe(formatWithIntlMessageFormat(message, number));
+    }
+  });
+
+  it.each([
+    '{value, number}',
+    '{value, number, percent}',
+    '{value, number, ::scale/100}',
+    '{value, plural, =0 {none} =5 {five} one {# item} other {# items}}',
+    '{value, plural, offset:1 =0 {nobody} =1 {you} one {you and # other} other {you and # others}}',
+    '{value, selectordinal, one {#st} other {#th}}'
+  ])('formats a bigint in `%s` like intl-messageformat', (message) => {
+    const t = getTranslator(message);
+    for (const bigint of [0n, 1n, 2n, 5n, 1234n]) {
+      const result = t('message', {value: bigint});
+      expect(result).toBe(formatWithIntlMessageFormat(message, bigint));
     }
   });
 
