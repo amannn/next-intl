@@ -223,7 +223,7 @@ TypeScript currently has a [limitation](https://github.com/microsoft/TypeScript/
 2. Configure the `createMessagesDeclaration` setting in your Next.js config:
 
 ```tsx filename="next.config.mjs"
-import {createNextIntlPlugin} from 'next-intl/plugin';
+import createNextIntlPlugin from 'next-intl/plugin';
 
 const withNextIntl = createNextIntlPlugin({
   experimental: {
