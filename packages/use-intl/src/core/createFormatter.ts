@@ -332,24 +332,22 @@ export default function createFormatter(props: Props) {
     formatOrOptions?: FormatNames['list'] | Intl.ListFormatOptions,
     overrides?: Intl.ListFormatOptions
   ): Value extends string ? string : Iterable<ReactElement> {
-    const serializedValue: Array<string> = [];
+    const items = Array.from(value);
     const richValues = new Map<string, Value>();
-
-    // `formatToParts` only accepts strings, therefore we have to temporarily
-    // replace React elements with a placeholder ID that can be used to retrieve
-    // the original value afterwards.
+    let reserved: Set<FormattableListValue> | undefined;
     let index = 0;
-    for (const item of value) {
-      let serializedItem;
-      if (typeof item === 'object') {
-        serializedItem = String(index);
-        richValues.set(serializedItem, item);
-      } else {
-        serializedItem = String(item);
-      }
-      serializedValue.push(serializedItem);
-      index++;
-    }
+
+    // Keep strings intact for locale-specific list formatting. React elements
+    // need placeholder IDs that don't occur anywhere in the input.
+    const serializedValue = items.map((item) => {
+      if (typeof item !== 'object') return String(item);
+
+      reserved ??= new Set(items);
+      while (reserved.has(String(index))) index++;
+      const id = String(index++);
+      richValues.set(id, item);
+      return id;
+    });
 
     return getFormattedValue<
       Intl.ListFormatOptions,
