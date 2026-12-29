@@ -618,6 +618,21 @@ describe('list', () => {
     screen.getByText('apple, banana, and orange');
   });
 
+  it('keeps numeric strings distinct from rich elements in a mixed list', () => {
+    function Component() {
+      const format = useFormatter();
+      return <>{format.list(['1', <strong key="item">two</strong>, '1'])}</>;
+    }
+
+    const {container} = render(
+      <MockProvider>
+        <Component />
+      </MockProvider>
+    );
+
+    expect(container.innerHTML).toBe('1, <strong>two</strong>, and 1');
+  });
+
   it('formats a list of rich elements', () => {
     const users = [
       {id: 1, name: 'Alice'},
