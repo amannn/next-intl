@@ -218,16 +218,22 @@ function splitSegment(segment: string, literals: Array<string>) {
   return values;
 }
 
-function isOptionalCatchAllSegment(pathname: string) {
-  return pathname.includes('[[...');
-}
+// Checked in order of specificity: static < dynamic < catch-all < optional catch-all
+const DYNAMIC_SEGMENT_MARKERS = ['[', '[...', '[[...'];
 
-function isCatchAllSegment(pathname: string) {
-  return pathname.includes('[...');
-}
+function compareSegments(segmentA: string, segmentB: string): number {
+  if (!segmentA && !segmentB) return 0;
+  if (!segmentA) return -1;
+  if (!segmentB) return 1;
 
-function isDynamicSegment(pathname: string) {
-  return pathname.includes('[');
+  for (const marker of DYNAMIC_SEGMENT_MARKERS) {
+    const aHasMarker = segmentA.includes(marker);
+    const bHasMarker = segmentB.includes(marker);
+    if (!aHasMarker && bHasMarker) return -1;
+    if (aHasMarker && !bHasMarker) return 1;
+  }
+
+  return 0;
 }
 
 function comparePathnamePairs(a: string, b: string): number {
@@ -236,35 +242,11 @@ function comparePathnamePairs(a: string, b: string): number {
 
   const maxLength = Math.max(pathA.length, pathB.length);
   for (let i = 0; i < maxLength; i++) {
-    const segmentA = pathA[i];
-    const segmentB = pathB[i];
-
-    // If one of the paths ends, prioritize the shorter path
-    if (!segmentA && segmentB) return -1;
-    if (segmentA && !segmentB) return 1;
-
-    if (!segmentA && !segmentB) continue;
-
-    // Prioritize static segments over dynamic segments
-    if (!isDynamicSegment(segmentA) && isDynamicSegment(segmentB)) return -1;
-    if (isDynamicSegment(segmentA) && !isDynamicSegment(segmentB)) return 1;
-
-    // Prioritize non-catch-all segments over catch-all segments
-    if (!isCatchAllSegment(segmentA) && isCatchAllSegment(segmentB)) return -1;
-    if (isCatchAllSegment(segmentA) && !isCatchAllSegment(segmentB)) return 1;
-
-    // Prioritize non-optional catch-all segments over optional catch-all segments
-    if (!isOptionalCatchAllSegment(segmentA) && isOptionalCatchAllSegment(segmentB)) {
-      return -1;
-    }
-    if (isOptionalCatchAllSegment(segmentA) && !isOptionalCatchAllSegment(segmentB)) {
-      return 1;
-    }
-
-    if (segmentA === segmentB) continue;
+    const diff = compareSegments(pathA[i], pathB[i]);
+    if (diff !== 0) return diff;
   }
 
-  // Both pathnames are completely static
+  // Both pathnames have identical segment priorities
   return 0;
 }
 
