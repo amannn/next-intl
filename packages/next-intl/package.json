@@ -145,7 +145,7 @@
     "@types/webpack": "^5.28.5",
     "jsdom": "catalog:",
     "next": "catalog:",
-    "path-to-regexp": "^6.3.0",
+    "path-to-regexp": "^9.0.1",
     "publint": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
