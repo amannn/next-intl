@@ -217,6 +217,11 @@ describe.each([
         expect(markup).toContain('href="test"');
       });
 
+      it('handles object hrefs without a pathname correctly', () => {
+        const markup = renderToString(<Link href={{query: {foo: 'bar'}}}>Test</Link>);
+        expect(markup).toContain('href="?foo=bar"');
+      });
+
       it('handles external links correctly', () => {
         const markup = renderToString(<Link href="https://example.com/test">Test</Link>);
         expect(markup).toContain('href="https://example.com/test"');
