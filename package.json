@@ -13,7 +13,7 @@
     "@changesets/cli": "^3.0.3",
     "@types/node": "catalog:",
     "knip": "^6.57.0",
-    "pkg-pr-new": "^0.0.95",
+    "pkg-pr-new": "^0.0.96",
     "sherif": "^1.13.0",
     "turbo": "^2.11.13",
     "vite-plus": "catalog:"
