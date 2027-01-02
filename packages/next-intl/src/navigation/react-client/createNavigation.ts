@@ -51,7 +51,8 @@ export default function createNavigation<
 
     return useMemo(() => {
       function createHandler<Options, Fn extends (href: string, options?: Options) => void>(
-        fn: Fn
+        fn: Fn,
+        {isPrefetch = false}: {isPrefetch?: boolean} = {}
       ) {
         return function handler(
           href: Parameters<typeof getPathname>[0]['href'],
@@ -77,7 +78,17 @@ export default function createNavigation<
             args.push(rest);
           }
 
-          syncLocaleCookie(config.localeCookie, curLocale, nextLocale);
+          if (isPrefetch) {
+            // The user hasn't switched the locale yet, so the cookie has to stay
+            // as is. If the middleware redirects to an unprefixed pathname, the
+            // response would therefore be in the current locale.
+            const isSwitchingLocale = nextLocale != null && nextLocale !== curLocale;
+            if (isSwitchingLocale && getPathname({href, locale: nextLocale}) !== pathname) {
+              return;
+            }
+          } else {
+            syncLocaleCookie(config.localeCookie, curLocale, nextLocale);
+          }
 
           fn(...args);
         };
@@ -93,7 +104,8 @@ export default function createNavigation<
         ),
         /** @see https://next-intl.dev/docs/routing/navigation#userouter */
         prefetch: createHandler<Parameters<typeof router.prefetch>[1], typeof router.prefetch>(
-          router.prefetch
+          router.prefetch,
+          {isPrefetch: true}
         )
       };
     }, [curLocale, router]);
