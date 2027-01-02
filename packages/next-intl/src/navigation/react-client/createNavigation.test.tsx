@@ -678,6 +678,12 @@ describe("localePrefix: 'as-needed'", () => {
         invokeRouter((router) => router.prefetch('/about', {locale: 'de'}));
         expect(useNextRouter().prefetch).toHaveBeenCalledWith('/de/about');
       });
+
+      it('does not update the cookie when prefetching another locale', () => {
+        document.cookie = 'NEXT_LOCALE=en';
+        invokeRouter((router) => router.prefetch('/about', {locale: 'de'}));
+        expect(document.cookie).toContain('NEXT_LOCALE=en');
+      });
     });
   });
 
@@ -898,14 +904,6 @@ describe("localePrefix: 'never'", () => {
 
       invokeRouter((router) => router.replace('/about', {locale: 'de'}));
       expect(document.cookie).toContain('NEXT_LOCALE=de');
-
-      invokeRouter((router) =>
-        router.prefetch('/about', {
-          locale: 'ja',
-          kind: 'auto'
-        })
-      );
-      expect(document.cookie).toContain('NEXT_LOCALE=ja');
     });
 
     describe('prefetch', () => {

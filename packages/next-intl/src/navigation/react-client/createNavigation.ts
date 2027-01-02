@@ -51,7 +51,8 @@ export default function createNavigation<
 
     return useMemo(() => {
       function createHandler<Options, Fn extends (href: string, options?: Options) => void>(
-        fn: Fn
+        fn: Fn,
+        {syncCookie = true}: {syncCookie?: boolean} = {}
       ) {
         return function handler(
           href: Parameters<typeof getPathname>[0]['href'],
@@ -77,7 +78,9 @@ export default function createNavigation<
             args.push(rest);
           }
 
-          syncLocaleCookie(config.localeCookie, curLocale, nextLocale);
+          if (syncCookie) {
+            syncLocaleCookie(config.localeCookie, curLocale, nextLocale);
+          }
 
           fn(...args);
         };
@@ -93,7 +96,9 @@ export default function createNavigation<
         ),
         /** @see https://next-intl.dev/docs/routing/navigation#userouter */
         prefetch: createHandler<Parameters<typeof router.prefetch>[1], typeof router.prefetch>(
-          router.prefetch
+          router.prefetch,
+          // The user hasn't switched the locale yet
+          {syncCookie: false}
         )
       };
     }, [curLocale, router]);
