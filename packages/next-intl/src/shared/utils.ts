@@ -10,7 +10,7 @@ type Href = LinkProps['href'];
 
 function isRelativeHref(href: Href) {
   const pathname = typeof href === 'object' ? href.pathname : href;
-  return pathname != null && !pathname.startsWith('/');
+  return pathname == null || !pathname.startsWith('/');
 }
 
 function isLocalHref(href: Href) {
