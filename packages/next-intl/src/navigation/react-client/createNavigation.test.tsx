@@ -684,6 +684,17 @@ describe("localePrefix: 'as-needed'", () => {
         invokeRouter((router) => router.prefetch('/about', {locale: 'de'}));
         expect(document.cookie).toContain('NEXT_LOCALE=en');
       });
+
+      it('does not prefetch the default locale from a secondary locale', () => {
+        mockCurrentLocale('de');
+        invokeRouter((router) => router.prefetch('/about', {locale: 'en'}));
+        expect(useNextRouter().prefetch).not.toHaveBeenCalled();
+      });
+
+      it('prefetches when the current locale is provided', () => {
+        invokeRouter((router) => router.prefetch('/about', {locale: 'en'}));
+        expect(useNextRouter().prefetch).toHaveBeenCalledWith('/en/about');
+      });
     });
   });
 
@@ -912,9 +923,9 @@ describe("localePrefix: 'never'", () => {
         expect(useNextRouter().prefetch).toHaveBeenCalledWith('/about');
       });
 
-      it('does prefix a pathname when switching to another locale', () => {
+      it('does not prefetch another locale', () => {
         invokeRouter((router) => router.prefetch('/about', {locale: 'de'}));
-        expect(useNextRouter().prefetch).toHaveBeenCalledWith('/de/about');
+        expect(useNextRouter().prefetch).not.toHaveBeenCalled();
       });
     });
   });
